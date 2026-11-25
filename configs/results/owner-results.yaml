@@ -1,0 +1,118 @@
+schema_version: results-owner-results/v1
+# Owner verdicts the thesis cites that come from dated scaldp reports, not from
+# the run table: the DMC reimplementation parity (thesis Ch6 Reproducing the
+# Reference Implementation, R-8, F14) and the Ant-Flat rows (Ch6 Ant-Flat, R-7).
+# results_inventory reads every row's source line and refuses the row unless
+# each `check` string occurs on that line. The values are transcribed from the
+# owner; this file owns no number.
+as_of: '2026-11-05'
+attributed_to: lane results-thesis-coverage (thesis coverage map, overleaf-thesis results-handoff R-7/R-8)
+rows:
+  - id: dmc-walkerrun
+    group: DMC parity
+    thesis: Ch6 Reproducing the Reference Implementation
+    result: WalkerRun (repair target), 15M / 14,417,920
+    ours: 795.5 (789.2, 805.0)
+    reference: 806.9 (800.1, 828.2)
+    gap: 1.4%, intervals overlap
+    status: PASS
+    reading: Direct positive remedy evidence; takeoff pathology removed.
+    scope: five seeds per arm; IQM of episode_return_ode_100, deterministic ODE at coefficient 1.0; 95% bootstrap intervals; gate = relative IQM gap ≤ 5% and overlapping intervals
+    source: scaldp/docs/reports/2026-09-07-reimplementation-parity/report.html:144
+    check: [WalkerRun, "795.5", "806.9", "1.4%"]
+  - id: dmc-cartpolebalance
+    group: DMC parity
+    thesis: Ch6 Reproducing the Reference Implementation
+    result: CartpoleBalance (control), 15M / 14,417,920
+    ours: 935.1 (845.5, 986.6)
+    reference: 976.2 (906.2, 999.8)
+    gap: 4.2%, intervals overlap
+    status: PASS (formal)
+    reading: Scientifically inconclusive because the endpoint oscillates.
+    scope: as WalkerRun
+    source: scaldp/docs/reports/2026-09-07-reimplementation-parity/report.html:145
+    check: [CartpoleBalance, "935.1", "976.2", "4.2%"]
+  - id: dmc-ballincup
+    group: DMC parity
+    thesis: Ch6 Reproducing the Reference Implementation
+    result: BallInCup (regression check), accepted 10M / 9,830,400
+    ours: '975.0'
+    reference: '973.7'
+    gap: 0.1%, intervals overlap
+    status: PASS
+    reading: Positive current-code fidelity evidence.
+    scope: as WalkerRun; 10M nominal extension budget
+    source: scaldp/docs/reports/2026-09-07-reimplementation-parity/report.html:146
+    check: [BallInCup, "975.0", "973.7", "0.1%"]
+  - id: dmc-fingerspin
+    group: DMC parity
+    thesis: Ch6 Reproducing the Reference Implementation
+    result: FingerSpin (generalisation test), accepted 10M / 9,830,400
+    ours: '703.3'
+    reference: '700.1'
+    gap: 0.5%, intervals overlap
+    status: PASS
+    reading: Takeoff timing matches seed for seed; the repair generalises beyond WalkerRun.
+    scope: as WalkerRun; 10M nominal extension budget
+    source: scaldp/docs/reports/2026-09-07-reimplementation-parity/report.html:147
+    check: [FingerSpin, "703.3", "700.1", "0.5%"]
+  - id: dmc-reachereasy
+    group: DMC parity
+    thesis: Ch6 Reproducing the Reference Implementation
+    result: ReacherEasy (regression check), accepted 10M / 9,830,400
+    ours: '976.3'
+    reference: '977.2'
+    gap: 0.1%, intervals overlap
+    status: PASS
+    reading: Positive current-code fidelity evidence.
+    scope: as WalkerRun; 10M nominal extension budget
+    source: scaldp/docs/reports/2026-09-07-reimplementation-parity/report.html:148
+    check: [ReacherEasy, "976.3", "977.2", "0.1%"]
+  - id: dmc-cheetahrun
+    group: DMC parity
+    thesis: Ch6 Reproducing the Reference Implementation
+    result: CheetahRun (regression check), accepted 10M / 9,830,400
+    ours: '872.1'
+    reference: '862.3'
+    gap: 1.1%, intervals overlap
+    status: PASS
+    reading: Positive current-code fidelity evidence.
+    scope: as WalkerRun; 10M nominal extension budget
+    source: scaldp/docs/reports/2026-09-07-reimplementation-parity/report.html:149
+    check: [CheetahRun, "872.1", "862.3", "1.1%"]
+  - id: dmc-hopperhop
+    group: DMC parity
+    thesis: Ch6 Reproducing the Reference Implementation
+    result: HopperHop (hard-exploration read), accepted 10M / 9,830,400
+    ours: 1/5 leaves floor; reaches 7.7 and still rises
+    reference: 1/5 clearly escapes to 81.8
+    gap: not defined
+    status: not percentage-evaluable
+    reading: Takeoff-only. Equal counts do not imply equal performance.
+    scope: descriptive under T34; no PASS/FAIL
+    source: scaldp/docs/reports/2026-09-07-reimplementation-parity/report.html:150
+    check: [HopperHop, "7.7", "81.8"]
+  - id: ant-trudi-vs-ppo
+    group: Ant-Flat
+    thesis: Ch6 Ant-Flat (context)
+    result: Ant-Flat Base TruDi against untuned PPO, final point
+    ours: 65.07 [63.21, 67.21]
+    reference: 49.91 [49.00, 50.50] (PPO, mjlab default)
+    gap: +15.16
+    status: owner verdict (preregistered)
+    reading: Base TruDi ends above untuned PPO on Ant-Flat.
+    scope: five training seeds; seed IQM with 95% bootstrap interval
+    source: scaldp/docs/reports/2026-09-19-ant-vs-ppo/README.md:43
+    check: ["131,072,000", "49.91", "65.07"]
+  - id: ant-kd-vs-zero
+    group: Ant-Flat
+    thesis: Ch6 Ant-Flat
+    result: Ant-Flat KD λ = 0.1 against zero KD, 131,072,000 transitions
+    ours: 51.68 ± 6.77 (KD)
+    reference: 61.45 ± 6.09 (zero KD)
+    gap: −9.77 (−15.9%)
+    status: exploratory
+    reading: KD costs return at this weight; 51.68 sits next to the seed-1000 teacher's own 50.33.
+    scope: one training seed, one weight; own ODE evaluation protocol; mean ± SD over evaluation episodes
+    source: scaldp/docs/reports/2026-09-24-candidate-a-ant-flat/README.md:98
+    check: ["131,072,000", "61.45", "51.68"]

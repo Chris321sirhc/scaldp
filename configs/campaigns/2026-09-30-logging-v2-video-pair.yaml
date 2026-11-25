@@ -1,0 +1,19 @@
+# C4 matched G1 4096-env / 30-update pair.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 15728640
+  checkpoint_interval_transitions: 20000000
+  evaluation_interval_transitions: 20000000
+  video_every_n_evaluations: 0
+  video_cost_timing: true
+monitor_current:
+  enabled: false
+logging:
+  video:
+    enabled: false
+  eval:
+    enabled: false
+  clip:
+    every_n_evaluations: 0

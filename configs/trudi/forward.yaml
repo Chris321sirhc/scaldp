@@ -1,0 +1,12 @@
+# Archive launcher forward-cost alternate. The shared contract, 50M local budget,
+# environment, and evaluation protocol remain project-owned; only the Base objective
+# identity and source-inert K=1 selector differ from canonical reverse.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+algorithm_profile: forward_trajectory_kl_base
+diffusion:
+  # Archive launcher keeps this inert selector at its source literal. Dispatch is
+  # selected by algorithm_profile, not by this key.
+  dime_loss: reverse_kl
+  kl_action_rep: 1

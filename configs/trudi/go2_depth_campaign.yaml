@@ -1,0 +1,92 @@
+# Shared scientific settings for the Go2 final, H1a and smoke recipes.
+contract:
+  teacher_kind: fwdscan_actor
+  teacher_observation_dim: 388
+  actor_observation_dim: 47
+  critic_observation_dim: 1222
+  action_dim: 12
+  control_frequency_hz: 50
+  observation_schema_version: 2
+  forward_scan_rays: 961
+  camera_shape:
+  - 1
+  - 58
+  - 87
+perception:
+  sensor: front_depth
+  near: 0.3
+  far: 3.0
+  fovy: 58.0
+  latency_steps: 7
+  parent_body: robot/base_link
+  pos:
+  - 0.35
+  - 0.0
+  - 0.1
+  quat:
+  - 0.6472
+  - 0.2848
+  - -0.2848
+  - -0.6472
+  storage_dtype: float32
+  camera_noise:
+    kind: gaussian
+    units: normalized
+    mean: 0.0
+    std: 0.0115470054
+  camera_clip:
+  - -0.5
+  - 0.5
+terrain:
+  num_rows: 10
+  num_cols: 20
+  seed: 0
+  difficulty_range:
+  - 0.0
+  - 1.0
+  restrict_to_teacher_subterrains: true
+  family_allocation: uniform
+evaluation:
+  conditions: []
+  episodes: 0
+  stairs_slice:
+    enabled: false
+rewards:
+  action_rate_space: tanh
+diffusion:
+  action_bounds:
+    record: configs/action-boxes/go2-fwdscan-v1.json
+    sha256: d32faac76035e282e0f02233faeb29098950dc04fa3b38ca5faf865fd09d1724
+monitor_current:
+  enabled: false
+network:
+  depth_encoder: php_small_v1
+capacity_preflight:
+  candidates:
+  - 4096
+  - 2048
+  - 1024
+  require_rollout_and_update: true
+training:
+  total_transitions: 150000000
+  rollout_steps: 128
+  epochs: 4
+  minibatches: 128
+  target_minibatch_size: 4096
+  checkpoint_interval_transitions: 15000000
+  evaluation_interval_transitions: 15000000
+  video_every_n_evaluations: 0
+logging:
+  eval:
+    enabled: false
+    conditions: []
+  checkpoint:
+    interval_transitions: 15000000
+  video:
+    enabled: false
+  clip:
+    every_n_evaluations: 0
+managed_checkpoint_grid:
+  enabled: true
+  interval_parameter: training.checkpoint_interval_transitions
+  evaluation_timing: after_training

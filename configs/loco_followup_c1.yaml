@@ -1,0 +1,51 @@
+# Follow-up campaign C1 — traversal protocol fix + re-analysis (Phase 4).
+# STATUS: SKELETON — ratified: false. Inert until the user sets ratified: true.
+# Prepared 2026-07-16 from Finding 4 of docs/continuous/loco-p32-intermediate-findings.md:
+# the O5 tracking gate (<=1.5x expert mean twist error) is insensitive to the
+# stand-still failure mode — the corrected DP posts LOWER err_xy than the
+# experts off-flat while visibly locomoting less. C1 adds a traversal metric
+# and re-evaluates the existing, immutable checkpoints under the extended
+# recorder. Diagnostic protocol validation: it declares NO new acceptance gate
+# and does not reopen the closed P3.2 verdict.
+campaign: loco_followup_c1_traversal_protocol
+prepared_on: 2026-07-16
+ratified: false
+extends: configs/eval_o5.yaml            # + amendment A1 (nas=1 for DP cells)
+motivation: docs/continuous/loco-p32-intermediate-findings.md#finding-4
+
+changes:
+  evaluator:                             # scripts/eval_loco_dp.py
+    record_per_episode:
+      - commanded_twist_mean             # mean |v_cmd_xy|, |w_cmd_yaw| over the episode
+      - commanded_displacement_m         # integral of the commanded planar velocity
+      - achieved_displacement_m          # net base displacement (world planar)
+      - complied_displacement_m          # achieved displacement projected on the
+                                         # commanded direction, clipped at commanded
+  summarizer:                            # scripts/summarize_loco_eval.py
+    add_aggregates:
+      - complied_displacement_ratio      # complied / commanded, all-episode and
+                                         # survivor-only, with bootstrap CIs
+    reported_non_gating: true            # informs the thesis and any future gate;
+                                         # gates nothing in C1
+
+protocol:
+  policies: [expert, corrected_dp]       # offline control optional (already
+                                         # characterized; add only if wall-clock allows)
+  paired_seed_start: 30000               # SAME paired seeds as O5 (30000..30099)
+  paired_seeds_per_cell: 100
+  inference:
+    corrected_dp: {n_action_steps: 1}    # per A1
+    num_inference_steps: null            # trained value (100)
+  out_root: logs/loco_dp_eval_c1         # canonical O5 roots stay immutable
+
+cost_note:
+  # Experts: ~25-40 min/cell (5 jobs). Corrected: 20 shards x 3-5 h (parallel,
+  # ~5 h wall). Fits days 16-18 of the endgame window.
+
+evidence:
+  wandb_continuation: [i4wfsgbd]         # corrected run; expert cells carry no W&B run
+  summary_files: [summary.json, summary.csv]
+  local_and_scratch: true                # while cluster access lasts
+
+# Filled only after execution.
+runs: {}

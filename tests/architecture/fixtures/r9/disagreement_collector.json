@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.eval.diagnostics.disagreement_metrics",
+  "source": "from scaldp.eval.diagnostics.gait import record\n",
+  "rule": "dependency"
+}

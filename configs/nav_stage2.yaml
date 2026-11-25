@@ -1,0 +1,95 @@
+# Canonical G11 P3.4 end-to-end Navigation Stage-2 contract.
+gate:
+  stage1_summary: logs/nav_stage1_eval/summary.json
+  require_stage1_accepted: true
+
+dataset:
+  offline_name: nav_stage2_offline
+  corrected_name: nav_stage2_corrected
+  source_tags: [nav_stage2_flat, nav_stage2_obstacles]
+  fps: 50
+  state_dim: 98
+  state_layout: [base_ang_vel_3, projected_gravity_3, relative_goal_3, phase_2,
+                 joint_pos_29, joint_vel_29, previous_action_29]
+  action_dim: 29
+  depth_key: observation.images.depth
+  depth_shape: [3, 58, 87]
+  depth_latency_ticks: 7
+  high_level_hold_ticks: 10
+  walker_path: logs/rsl_rl/g1_velocity/2026-07-02_23-07-22_flat-ppo-lateral0
+
+offline_collection:
+  episodes_per_terrain: 20
+  seed_start: 30042
+  high_level_source: accepted_stage1_corrected_dp
+  labels: accepted_stage1_dp_plus_walker_raw_joint_action
+
+offline_training:
+  initialize_from: locomotion_dp_final
+  vision_backbone: resnet18
+  pretrained_backbone_weights: null
+  n_obs_steps: 2
+  horizon: 16
+  n_action_steps: 8
+  drop_n_last_frames: 7
+  num_train_timesteps: 100
+  batch_size: 64
+  learning_rate: 0.0001
+  seed: 42
+  steps: 60000
+  save_freq: 5000
+  wandb_mode: offline
+  wandb_artifacts: false
+
+correction:
+  episodes_per_terrain: 20
+  seed_start: 40042
+  labeler: privileged_navigation_ppo_plus_walker
+  high_level_checkpoints:
+    flat: logs/rsl_rl/g1_navigation/2026-07-10_20-29-43_nav-flat-ppo-postsync/model_1499.pt
+    obstacles: logs/rsl_rl/g1_navigation_obstacles/2026-07-10_20-29-29_nav-obstacles-ppo-postsync/model_1999.pt
+  sources_frame_ratio: [0.45, 0.55]
+  balance: complete_deterministic_episode_replication
+
+corrected_training:
+  initialize_from: offline_training_final
+  batch_size: 64
+  learning_rate: 0.00005
+  seed: 42
+  steps: 20000
+  save_freq: 5000
+
+evaluation:
+  modes: [composite_teacher, stage1_dp, offline_stage2_dp, corrected_stage2_dp]
+  terrains: [flat, obstacles]
+  paired_seed_start: 50000
+  paired_seeds_per_terrain: 50
+  episode_length_s: 12
+  goal_threshold_m: 0.5
+  heading_threshold_deg: 30
+  bootstrap_samples: 10000
+  wandb:
+    project: scaldp-dp
+    continuation_mode: online
+    video_terrain: obstacles
+    videos_per_policy_run: 1
+    checkpoint_label: final
+  acceptance_relative_to_stage1:
+    corrected_goal_success_ratio: 0.90
+    max_safety_rate_increase_pp: 5
+
+# Filled only by canonical executions, never by infrastructure smokes.
+runs:
+  blocked_by_stage1_result: true
+  stage1_summary: /p/KIT_WORKSPACE//JSC_USER_PLACEHOLDER/scaldp-logs/nav_stage1_eval/summary.json
+  offline_collection_job_ids: {flat: null, obstacles: null}
+  offline_training_job_id: null
+  offline_checkpoint: null
+  correction_job_ids: {flat: null, obstacles: null}
+  corrected_training_job_id: null
+  corrected_checkpoint: null
+  wandb_run_ids:
+    offline_training: null
+    corrected_training: null
+  evaluation_job_ids: {}
+  stage2_accepted: null

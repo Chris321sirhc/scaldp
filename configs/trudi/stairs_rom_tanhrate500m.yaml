@@ -1,0 +1,19 @@
+# Base TruDi box arm 1, uncapped rom on the tanh-rate route: 250M -> 500M resume leg
+# (S-T-BOX-ARMS). Chris ordered the resume on 2026-09-14 after both 250M cells of array
+# 6923947 passed verification.
+#
+# Identical to configs/trudi/stairs_rom_tanhrate250m.yaml except for
+# training.total_transitions (250M -> 500M). The launcher pins the same log-determinant,
+# 39.422677237722475.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 500000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  action_bounds:
+    rule: rom
+rewards:
+  action_rate_space: tanh

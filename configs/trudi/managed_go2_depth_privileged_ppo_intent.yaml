@@ -1,0 +1,51 @@
+# Managed training intent for the privileged teacher PPO (privfb PF4, ruling PF4
+# item 4): Unitree-Go2-Stairs-G1Cmd-Depth-Privileged through scripts/train.py
+# main() with the EF5 gate. Modelled on managed_go2_depth_ppo_intent.yaml (the
+# native depth PPO declaration); the differences are the actor family and the
+# normalizer width: this producer's actor is a plain MLP over the clean critic
+# group (1222 = 261 critic terms + 961 forward-scan rays), whose
+# EmpiricalNormalization normalizes all 1222 inputs, not just the 47 proprio
+# terms the depth CNN actor normalizes. The input schema, history and action
+# stay the depth env's, because that is the training environment this task runs.
+{
+  "schema": "training-intent/v1",
+  "suite": {
+    "path": "../../eval/configs/suites/go2-native-stairs-v1.yaml",
+    "sha256": "f987fd6d22f65907c0dfd644738ea3398c5e62a5c700817095da32ee9f0d9a01"
+  },
+  "conditions": [
+    "stairs"
+  ],
+  "actor": {
+    "family": "go2_depth_privileged_ppo",
+    "profile": "ppo",
+    "observation_profile": "depth",
+    "robot": "go2",
+    "control_hz": 50,
+    "schema_version": 2,
+    "normalization": {
+      "kind": "EmpiricalNormalization",
+      "eps": 0.01,
+      "statistic_width": 1222,
+      "camera": "identity",
+      "formula": "(x-mean)/(std+eps)"
+    },
+    "history": {
+      "actor": {
+        "history_length": 1,
+        "flatten_history_dim": true
+      },
+      "camera": {
+        "history_length": null,
+        "flatten_history_dim": true
+      }
+    }
+  },
+  "metadata_promises": [
+    "training_task_id",
+    "input_schema",
+    "action",
+    "normalization",
+    "suite"
+  ]
+}

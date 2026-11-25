@@ -1,0 +1,62 @@
+# Base image for the LeRobot / DiffusionPolicy (DP) half of the perception
+# pipeline. Isolated from the sim container by a hard torch pin conflict (P0.3):
+# lerobot needs torch 2.10, the sim needs torch 2.12. The `.npz` collection dump
+# (scripts/collect_expert.py, sim image) is the seam; this image assembles those
+# into a LeRobotDataset (scripts/assemble_lerobot.py + validate_lerobot.py) and is
+# the future home for Phase-3 DiffusionPolicy training.
+#
+# Build context is this `containers/lerobot/` directory only (see
+# .containerignore). The repo scripts/ + data dirs are mounted at runtime, so code
+# edits need no rebuild; only dependency changes (pyproject.toml/uv.lock) do.
+
+# CUDA runtime base, same minor as the sim image (12.6.3) so both images pair with
+# the same host driver / NVIDIA Container Toolkit. torch bundles its own CUDA; this
+# provides cuDNN + a compatible userland. GPU is used by Phase-3 DP training; the
+# assembly/validation step runs CPU-only (fine on a GPU-less login node).
+FROM docker.io/nvidia/cuda:12.6.3-cudnn-runtime-ubuntu22.04
+
+ENV NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+    DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    # scripts/ is mounted read-write at runtime; don't dirty it with __pycache__.
+    PYTHONDONTWRITEBYTECODE=1
+
+# git/ca-certificates: general. ffmpeg: lerobot pulls torchcodec, which links the
+# FFmpeg shared libs (libavcodec/…) at import time — absent in the minimal base.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        git ca-certificates ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+# uv (copied from the official image, same as the sim Containerfile).
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_LINK_MODE=copy \
+    # torch+CUDA wheels are large; bump the default timeout for slow links.
+    UV_HTTP_TIMEOUT=300
+RUN uv python install 3.11
+
+# Bake the locked stack (lerobot + CUDA torch/torchvision + torchcodec) into
+# /opt/venv. The cu126 index is encoded in pyproject.toml/uv.lock.
+#
+# lerobot -> pynput -> evdev is an sdist with a C extension (no wheel) that needs
+# gcc + the userspace kernel headers (linux/input.h). Install those build deps for
+# the sync, then purge them so the runtime .sif stays lean.
+WORKDIR /opt/app
+COPY pyproject.toml uv.lock ./
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential linux-libc-dev \
+    && uv sync --locked --no-dev \
+    && apt-get purge -y build-essential linux-libc-dev \
+    && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/*
+
+# Put the venv on PATH so `python scripts/assemble_lerobot.py` uses it directly.
+ENV PATH="/opt/venv/bin:${PATH}"
+
+# The repo scripts/ + collection/dataset dirs are mounted here at runtime. The
+# assemble/validate scripts are self-contained (no `src` import), so no PYTHONPATH.
+WORKDIR /workspace
+CMD ["bash"]

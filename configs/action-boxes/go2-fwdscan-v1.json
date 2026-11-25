@@ -1,0 +1,206 @@
+{
+  "action_bounds": {
+    "b": [
+      -0.3817892372608185,
+      0.007912635803222656,
+      1.283322274684906,
+      0.3481447696685791,
+      -0.09973925352096558,
+      1.3619306087493896,
+      -0.3231823146343231,
+      0.07481217384338379,
+      0.6470277905464172,
+      0.32112894058227537,
+      0.36533236503601074,
+      0.6684099435806274
+    ],
+    "c": [
+      1.3900352776050569,
+      2.48827223777771,
+      4.32782610654831,
+      1.3565447330474854,
+      2.3245911717414858,
+      4.520795392990112,
+      1.46623153090477,
+      2.3620846033096314,
+      3.1125441193580627,
+      1.3211289405822755,
+      2.7133968830108643,
+      3.5388992547988893
+    ],
+    "joints": [
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint"
+    ]
+  },
+  "log_det": 10.281340212982938,
+  "demand": {
+    "FL_hip_joint": [
+      -1.3746715784072876,
+      0.6110931038856506
+    ],
+    "FL_thigh_joint": [
+      -1.7694246768951416,
+      1.785249948501587
+    ],
+    "FL_calf_joint": [
+      -1.807982087135315,
+      4.374626636505127
+    ],
+    "FR_hip_joint": [
+      -0.6208157539367676,
+      1.3171052932739258
+    ],
+    "FR_thigh_joint": [
+      -1.7601615190505981,
+      1.560683012008667
+    ],
+    "FR_calf_joint": [
+      -1.8672089576721191,
+      4.591070175170898
+    ],
+    "RL_hip_joint": [
+      -1.370490550994873,
+      0.7241259217262268
+    ],
+    "RL_thigh_joint": [
+      -1.6123911142349243,
+      1.762015461921692
+    ],
+    "RL_calf_joint": [
+      -1.5762180089950562,
+      2.8702735900878906
+    ],
+    "RR_hip_joint": [
+      -0.6050574779510498,
+      1.2677053213119507
+    ],
+    "RR_thigh_joint": [
+      -1.5728082656860352,
+      2.3034729957580566
+    ],
+    "RR_calf_joint": [
+      -1.859375238418579,
+      3.196195125579834
+    ]
+  },
+  "schema_version": 1,
+  "robot": "go2",
+  "id": "go2-fwdscan-v1",
+  "rule": {
+    "margin": 0.2,
+    "floor": 1.0,
+    "cap": "ctrlrange",
+    "pool": "min p1, max p99"
+  },
+  "measurements": {
+    "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/stairs/play_headline.json": "5a874f3288766ad3edbb804b5ff60f384a689d228dcad2343fccd387f37d6acd",
+    "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/stairs/training_bridge.json": "76e2d65a604e3343b5c8e54ffd033fed4d8942605f4e8e603995842f000651f8",
+    "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/slopes/play_headline.json": "e35523e2bee267857b72edac93368ddaa4d5ffd7505eedbce9aba658c666362a",
+    "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/slopes/training_bridge.json": "f38dbec7f4d8a2ac4feb1dab766ebf1071d9b599822bfe483dd8478e7eb87907",
+    "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/rough/play_headline.json": "a3d889cacd6fa89bb7e6c69b33ad65af2aa90ee5fe0442a71dc56593262181ca",
+    "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/rough/training_bridge.json": "f63ab90c2c8dc7b7edd7cef83517cf94b1075e53232a815c677fd9863880e35b",
+    "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/waves/play_headline.json": "891162842851f653a34d608217597cd7a0f71adcaf0776df500785f1025433dd",
+    "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/waves/training_bridge.json": "b9c6f8f4e9bcd6d16b8970eaef5c05517e03c46f197c5fc15348adc0cdd17ec1"
+  },
+  "measurement_archive": {
+    "configs/action-boxes/measurements/go2-fwdscan-v1/stairs-play_headline.json": "294ecf0f34eb657be963fd043a7cd02d028c9deabc5b620b2d2579fd73e934a5",
+    "configs/action-boxes/measurements/go2-fwdscan-v1/stairs-training_bridge.json": "c6ecfbcdd5c7b6d4ddb14bb7ec301845731932b038731e7e41dd6d85d54c90d5",
+    "configs/action-boxes/measurements/go2-fwdscan-v1/slopes-play_headline.json": "4a50079aebdef42aaa2a2f52d0f68e3fa0fe506c61fb1a5ecfecc76377321f47",
+    "configs/action-boxes/measurements/go2-fwdscan-v1/slopes-training_bridge.json": "9a0d94a821f61cb591caff3353ec3618d8671926aa121bf62152daf57ccdf4e7",
+    "configs/action-boxes/measurements/go2-fwdscan-v1/rough-play_headline.json": "83137bd8753697e95eca0b6daa008d8d71016bd9480ee172fc73e9f053884f50",
+    "configs/action-boxes/measurements/go2-fwdscan-v1/rough-training_bridge.json": "07f805ae110edb0336eec96bb5a77eeb8f4388e43a030dbaac54cdf012c63da4",
+    "configs/action-boxes/measurements/go2-fwdscan-v1/waves-play_headline.json": "52b0af00cec96f19b0b092785bde79a2dc750206439ecec1675b3573674b3e27",
+    "configs/action-boxes/measurements/go2-fwdscan-v1/waves-training_bridge.json": "24c07202ace0b5536af04510cfa32c46cd91f01e7a29ae2d37773da9fdd19042"
+  },
+  "teacher_manifest": {
+    "path": "configs/go2_teachers/fwdscan/artifacts.json",
+    "sha256": "9a64afacf6f3a777fd0816181b2e1d5b6a59458cc4de30b1d6adf34dc0b8c1d4"
+  },
+  "experts": {
+    "stairs": {
+      "task_id": "Unitree-Go2-Stairs-G1Cmd-FwdScan",
+      "checkpoint": {
+        "path": "go2_stairs_g1cmd/model_5086_actor.pt",
+        "sha256": "67d2d2a565431fb55ed65a2e1b61fc87d95c28a015bb12a119f9c8f79190f373"
+      }
+    },
+    "slopes": {
+      "task_id": "Unitree-Go2-Slopes-G1Cmd-FwdScan",
+      "checkpoint": {
+        "path": "go2_slopes_g1cmd/model_5086_actor.pt",
+        "sha256": "b9deaa92798fbdc9945e2f848ac8ca9cb0841299a257902c0bfe59019ad3ec41"
+      }
+    },
+    "rough": {
+      "task_id": "Unitree-Go2-Rough-G1Cmd-FwdScan",
+      "checkpoint": {
+        "path": "go2_rough_g1cmd/model_5086_actor.pt",
+        "sha256": "627f1c2e8f76024fffd01ad05e5640d58ec47c64c8dbd72c482219ac81e07930"
+      }
+    },
+    "waves": {
+      "task_id": "Unitree-Go2-Waves-G1Cmd-FwdScan",
+      "checkpoint": {
+        "path": "go2_waves_g1cmd/model_5086_actor.pt",
+        "sha256": "caae500baf4094fffb9147c06de326558bd750282ef3c16ab855031e3c428564"
+      }
+    }
+  },
+  "ctrlrange": {
+    "lower": [
+      -8.4888,
+      -14.5832,
+      -8.1908,
+      -9.2888,
+      -14.5832,
+      -8.1908,
+      -8.4888,
+      -10.394399999999997,
+      -8.1908,
+      -9.2888,
+      -10.394399999999997,
+      -8.1908
+    ],
+    "upper": [
+      9.2888,
+      15.062800000000001,
+      8.348960000000002,
+      8.4888,
+      15.062800000000001,
+      8.348960000000002,
+      9.2888,
+      19.251599999999996,
+      8.348960000000002,
+      8.4888,
+      19.251599999999996,
+      8.348960000000002
+    ],
+    "source": "robot_bounds(go2, ctrlrange)"
+  },
+  "protocol": {
+    "conditions": [
+      "play_headline",
+      "training_bridge"
+    ],
+    "episodes_per_condition": 100,
+    "actions": "deterministic raw PPO means, unclipped"
+  },
+  "derivation": {
+    "module": "src/scaldp/tooling/teacher_box.py",
+    "sha256": "4269e88b7f7cad8e28c9c49b3d690ac44cd62e81affc99455891328115d5292e",
+    "source_commit": "a9e3b2aada51c8b2f41964493161f40dae6a2250",
+    "builder_sha256": "b04324fd11f79a876998aef71a3ace5b24393de402d7df4c3ac634991b9c92c7",
+    "native_commit": "5a44d26bd288d61a62e639821fbebb80450d4137"
+  }
+}

@@ -1,0 +1,88 @@
+--- a/src/env_utils/torch_wrappers/mujoco_playground_env.py	2026-08-27 17:58:15.556394410 +0200
++++ b/src/env_utils/torch_wrappers/mujoco_playground_env.py	2026-08-27 18:07:23.481888592 +0200
+@@ -55,6 +55,22 @@
+         dones = wrapper_torch._jax_to_torch(self.state.done)
+         return next_obs, rewards, dones, dones, None
+ 
++    def render_trajectory(self, states, height: int = 240, width: int = 320):
++        """Render a list of batched States collected by the trainer's render loop.
++
++        The trainer calls this for env.type == "mjx" and swallows AttributeError,
++        which is why DMC runs silently produced no video: neither wrapper defined it.
++        MuJoCo Playground's own MjxEnv.render takes UNBATCHED states, so drop the
++        leading vmap axis (the render env is constructed with one env) and hand the
++        list straight over. Returns (T, H, W, C) uint8, which is the layout the
++        trainer's wandb.Video branch already transposes.
++        """
++        import jax
++        import numpy as np
++
++        unbatched = [jax.tree.map(lambda x: x[0], state) for state in states]
++        return np.array(self.env.render(unbatched, height=height, width=width))
++
+ 
+ class RandomizeInitialWrapper(wrapper_torch.RSLRLBraxWrapper):
+     """
+--- a/src/torchrl/envs.py	2026-08-27 19:50:20.064995397 +0200
++++ b/src/torchrl/envs.py	2026-08-27 19:35:21.965360179 +0200
+@@ -43,8 +43,13 @@
+             use_domain_randomization=cfg.env.use_domain_randomization,
+             use_push_randomization=cfg.env.use_push_randomization,
+         )
+-        # For MJX, create a separate render environment  
+-        render_env, _ = make_env(
++        # For MJX, create a separate render environment.
++        # Take make_env's SECOND return, not its first. The first is the
++        # RandomizeInitialWrapper used for training, which stores its state as
++        # `env_state`; the trainer's render loop reads `render_env.state` and so
++        # died with AttributeError on every DMC task. The second is
++        # PlaygroundEvalEnvWrapper, which has `.state` and now `.render_trajectory`.
++        _, render_env = make_env(
+             env_name=cfg.env.name,
+             seed=seed,
+             num_envs=1,
+@@ -56,6 +61,22 @@
+         )
+         return envs, eval_envs, render_env
+ 
++    elif cfg.env.type == "mjlab":
++        # Added by paper-repro. mjlab is not an upstream backend; the wrapper lives in
++        # src/env_utils/torch_wrappers/mjlab_env.py so both arms construct the same
++        # environment object.
++        from src.env_utils.torch_wrappers.mjlab_env import make_mjlab_env
++
++        envs, eval_envs = make_mjlab_env(
++            task_id=cfg.env.name,
++            seed=seed,
++            num_envs=cfg.hyperparameters.num_envs,
++            num_eval_envs=cfg.hyperparameters.num_envs,
++            device=device.type,
++        )
++        # No separate render env: mjlab records video through its own recorder.
++        return envs, eval_envs, eval_envs
++
+     elif cfg.env.type == "maniskill":
+         import gymnasium as gym
+         import mani_skill.envs  # noqa: F401
+--- a/src/torchrl/reppo_dime_rev_kl.py	2026-08-27 18:06:25.956827279 +0200
++++ b/src/torchrl/reppo_dime_rev_kl.py	2026-08-27 18:07:23.482265415 +0200
+@@ -1211,7 +1211,8 @@
+                     else:
+                         renders = result
+                     
+-                    if renders and len(renders) > 0:
++                    # `renders` is a numpy array on the mjx path, and a bare `if array` raises "truth value ... is ambiguous" for more than one frame. len() alone is the test that was meant.
++                    if renders is not None and len(renders) > 0:
+                         if cfg.env.type == "humanoid_bench":
+                             video_array = np.array(renders)
+                             if video_array.ndim == 4:  # (T, H, W, C)
+@@ -1451,7 +1452,8 @@
+                     try:
+                         # renders = render_rollout(train_state, stochastic_eval=stochastic_eval)
+                         renders = render_rollout(train_state, stochastic_eval=False)
+-                        if renders and len(renders) > 0:
++                        # `renders` is a numpy array on the mjx path, and a bare `if array` raises "truth value ... is ambiguous" for more than one frame. len() alone is the test that was meant.
++                        if renders is not None and len(renders) > 0:
+                             # Convert renders to numpy array with correct format for wandb
+                             if cfg.env.type == "humanoid_bench":
+                                 # renders is a list of (H, W, C) arrays

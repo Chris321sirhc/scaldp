@@ -1,0 +1,6 @@
+{
+  "family": "depth_student",
+  "task_id": "Unitree-Go2-Stairs-G1Cmd-Depth",
+  "observation_schema": 2,
+  "supervision": "guided_kd"
+}

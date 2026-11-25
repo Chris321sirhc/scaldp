@@ -1,0 +1,45 @@
+# KIT smoke for configs/trudi/candidate_a_g1_mixed_kd.yaml (H-E41): unchanged except the smoke
+# shape (4 iterations of 64 envs x 16 steps, one minibatch, evaluations every 2048
+# transitions over 40 episodes so every one of the 20 grid columns gets two robots).
+task_id: Unitree-G1-Rough
+terrain_family: mixed
+terrain:
+  num_rows: 10
+  num_cols: 20
+  seed: 0
+  difficulty_range: [0.0, 1.0]
+  restrict_to_teacher_subterrains: true
+evaluation:
+  conditions: []
+  episodes: 40
+monitor_current:
+  enabled: false
+guided_distillation:
+  lambda: 0.01
+  timestep_distribution: uniform
+  delta: 0.02
+  smoothing_std: teacher_std_centre
+  eta_min: 1.0e-4
+  a_min: 0.5
+  kd_seed_offset: 7919
+  diagnostics_every: 10
+  teacher:
+    manifest: configs/karam_specialists/artifacts.json
+    families: [stairs, slopes, rough, waves]
+    observation_dim: 285
+    action_dim: 29
+    action_term: joint_pos
+    joint_order: ["left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint", "left_knee_joint", "left_ankle_pitch_joint", "left_ankle_roll_joint", "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint", "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint", "waist_yaw_joint", "waist_roll_joint", "waist_pitch_joint", "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint", "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"]
+    action_scale: [0.5475464463233948, 0.3506614565849304, 0.5475464463233948, 0.3506614565849304, 0.4385773241519928, 0.4385773241519928, 0.5475464463233948, 0.3506614565849304, 0.5475464463233948, 0.3506614565849304, 0.4385773241519928, 0.4385773241519928, 0.5475464463233948, 0.4385773241519928, 0.4385773241519928, 0.4385773241519928, 0.4385773241519928, 0.4385773241519928, 0.4385773241519928, 0.4385773241519928, 0.07450087368488312, 0.07450087368488312, 0.4385773241519928, 0.4385773241519928, 0.4385773241519928, 0.4385773241519928, 0.4385773241519928, 0.07450087368488312, 0.07450087368488312]
+    action_offset: [-0.10000000149011612, 0.0, 0.0, 0.30000001192092896, -0.20000000298023224, 0.0, -0.10000000149011612, 0.0, 0.0, 0.30000001192092896, -0.20000000298023224, 0.0, 0.0, 0.0, 0.0, 0.3499999940395355, 0.18000000715255737, 0.0, 0.8700000047683716, 0.0, 0.0, 0.0, 0.3499999940395355, -0.18000000715255737, 0.0, 0.8700000047683716, 0.0, 0.0, 0.0]
+  evaluation:
+    sde_pass: true
+    teacher_action_distance: true
+    huber_delta: 0.25
+training:
+  rollout_steps: 16
+  total_transitions: 4096
+  checkpoint_interval_transitions: 2048
+  evaluation_interval_transitions: 2048
+  minibatches: 1
+  video_every_n_evaluations: 0

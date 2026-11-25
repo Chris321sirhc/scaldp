@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "artifact_root": "artifacts/karam_specialists",
+  "source": {
+    "repo": "github.com/karamdaaboul/unitree_rl_mjlab",
+    "branch": "g1-terrain-noisy-scan-cleanup",
+    "commit_reported": "0f09c6f",
+    "commit_status": "APPROXIMATE for slopes/waves/random_rough; CONTRADICTED for stairs",
+    "commit_note": "Relabelled 2026-08-18. `0f09c6f` was reported for all four, but it cannot have produced the stairs artefact: at that commit `_terrain_subset_env_cfg` applies `ccd_iterations = min(..., 250)` on a path every family goes through, while the shipped stairs params/env.yaml records 500. The four checkpoints therefore came from AT LEAST TWO different working-tree states. Treat this field as the branch and approximate point of origin, never as a reproducible pin. Evidence: docs/current/specialist-reproducibility-audit.md sections 2.3-2.4.",
+    "provenance_resolvable_by": "The supervisor's own run directories each contain a `git/<repo>.diff` written by safe_rl's store_code_state (safe_rl/safe_rl/utils/utils.py:88) recording the uncommitted working tree at run start -- one per run, at the four `upstream_run_dir` paths below. Not supplied to us; we received only model_1999.pt and params/. MOOT as of 2026-08-18 (D22/D23): these teachers are frozen inputs and will not be retrained, so the defect is carried as a stated thesis limitation rather than closed.",
+    "retrieved_on": "2026-08-17",
+    "supplied_by": "supervisor (M. K. Daaboul), via Chris",
+    "note": "Binaries are gitignored per /artifacts/; this manifest is the versioned record."
+  },
+  "trainer": {
+    "runner": "safe_rl OnPolicyRunner",
+    "algorithm": "PPO",
+    "constrained": false,
+    "trainer_configuration": "configuration 2 (safe_rl-runner PPO) per .agent/decisions.md 2026-08-17 trainer-path ADR",
+    "wandb_project": "g1_terrain_specialists"
+  },
+  "contract": {
+    "actor_observation_dim": 285,
+    "critic_observation_dim": 300,
+    "action_dim": 29,
+    "control_frequency_hz": 50,
+    "verified_on": "2026-08-17",
+    "verified_how": "tensor extents read from the checkpoint archive: first actor layer 583680 B = 512x285x4; output 14848 B = 128x29x4",
+    "control_frequency_hz_verified_how": "derived from these checkpoints' own params/env.yaml: decimation 4 x timestep 0.005 s = 0.02 s = 50 Hz, identical to our locked contract. Added 2026-08-18 when the teacher path was repointed here (D27); the field was absent, not different."
+  },
+  "noise_model": {
+    "variant": "unoise",
+    "observation_term": "height_scan",
+    "actor_noise": {
+      "operation": "add",
+      "n_min": -0.1,
+      "n_max": 0.1
+    },
+    "critic_noise": null,
+    "scale": 0.2,
+    "note": "NOT height_scan_noisy; recon_sigma.npz is not used by these checkpoints."
+  },
+  "loading": {
+    "teacher_path": "loads unchanged via trudi/teachers.py load_ppo_teacher",
+    "state_dict_key": "model_state_dict",
+    "actor_prefix": "actor.network.",
+    "normalizer_prefix": "actor_obs_normalizer.",
+    "verified_on": "2026-08-17"
+  },
+  "resumable": {
+    "answer": true,
+    "evidence": "optimizer_state_dict present with param_groups and Adam exp_avg; iter present (1999); safe_rl ActorCritic.load_state_dict returns True unconditionally, so load(..., load_optimizer=True) restores optimizer and current_learning_iteration",
+    "requires": [
+      "safe_rl OnPolicyRunner entry point (ours, per the own-code convention)",
+      "an env registration matching their contract: unoise observation mode, 285-D actor / 300-D critic",
+      "no intermediate checkpoints were published (save_interval 100, only model_1999.pt). CORRECTED 2026-08-18: resumption starts at iteration 1999, NOT 2000. safe_rl's OnPolicyRunner.load sets current_learning_iteration = iter = 1999 (on_policy_runner.py:647), and learn() iterates range(start_iter, start_iter + N) from that value (:250) -- while model_1999.pt was saved AFTER iteration 1999 completed (:360,:382). So a plain resume RE-RUNS iteration 1999: a one-iteration overlap. Upstream's scripts/train_safe_rl.py has the same behaviour, and ours matches it deliberately; scripts/train_ppo_safe_rl_mjlab.py --resume_at 2000 is the explicit opt-out. Verified by running a two-iteration smoke."
+    ],
+    "verified_on": "2026-08-18"
+  },
+  "specialists": {
+    "stairs": {
+      "terrain_family": "stairs",
+      "upstream_run_dir": "logs/safe_rl/g1_velocity_stairs/2026-08-14_12-02-30_Unitree-G1-Stairs",
+      "task_id_as_trained": "Unitree-G1-Stairs",
+      "experiment_name": "g1_velocity_stairs",
+      "iterations": 2000,
+      "checkpoint": {
+        "path": "stairs/model_1999.pt",
+        "sha256": "2f00e72e93068d596f20aa083fa595cdf03b17e5e458d92ad5088b56f4fe33bf"
+      },
+      "agent_cfg": {
+        "path": "stairs/params/agent.yaml",
+        "sha256": "8848141cc1a56c8101befe3bd45086bf08dc34c3896d3c0783ee24f52f523af8"
+      },
+      "env_cfg": {
+        "path": "stairs/params/env.yaml",
+        "sha256": "34d4b017ce344e78c6a8b38a506f64263886fdfa51837f65c864491c63d674bc"
+      }
+    },
+    "slopes": {
+      "terrain_family": "slopes",
+      "upstream_run_dir": "logs/safe_rl/g1_velocity_slopes/2026-08-14_13-27-17_Unitree-G1-Slopes",
+      "task_id_as_trained": "Unitree-G1-Slopes",
+      "experiment_name": "g1_velocity_slopes",
+      "iterations": 2000,
+      "checkpoint": {
+        "path": "slopes/model_1999.pt",
+        "sha256": "4da88fa82e907772d1d7cf14c749a3e74c210d6a67c9463c04b765394756b85f"
+      },
+      "agent_cfg": {
+        "path": "slopes/params/agent.yaml",
+        "sha256": "fec0d497ee30cd6f5c575c6cc955e5525857c3e5f7e264c27584d81b815fec8c"
+      },
+      "env_cfg": {
+        "path": "slopes/params/env.yaml",
+        "sha256": "34867acf5df37854da10fb98c4d0bf2dd07a793e597b2b9025bd8998599c67ed"
+      }
+    },
+    "waves": {
+      "terrain_family": "waves",
+      "upstream_run_dir": "logs/safe_rl/g1_velocity_waves/2026-08-14_14-49-23_Unitree-G1-Waves",
+      "task_id_as_trained": "Unitree-G1-Waves",
+      "experiment_name": "g1_velocity_waves",
+      "iterations": 2000,
+      "checkpoint": {
+        "path": "waves/model_1999.pt",
+        "sha256": "d474d1d76cfc433c56af00f97a0d5ee8cde1f3f612df15a5a1925758985d7f26"
+      },
+      "agent_cfg": {
+        "path": "waves/params/agent.yaml",
+        "sha256": "f457f6f2de0badb8e50980fad92451d3aa8b7f8d770bc4a8b0c4786a4d4cd652"
+      },
+      "env_cfg": {
+        "path": "waves/params/env.yaml",
+        "sha256": "a8e138a352832d6fee386c7e15252c7c376220728fd78a419f618424477c2949"
+      }
+    },
+    "random_rough": {
+      "terrain_family": "random_rough",
+      "upstream_run_dir": "logs/safe_rl/g1_velocity_random_rough/2026-08-14_16-09-43_Unitree-G1-RandomRough",
+      "task_id_as_trained": "Unitree-G1-RandomRough",
+      "experiment_name": "g1_velocity_random_rough",
+      "iterations": 2000,
+      "checkpoint": {
+        "path": "random_rough/model_1999.pt",
+        "sha256": "466c674d4cd7ee4bc5e290257a919b888d9045bbfc85899f1155d430b154db40"
+      },
+      "agent_cfg": {
+        "path": "random_rough/params/agent.yaml",
+        "sha256": "0c7e34c2632be58b73b3c3eae9c31da2d8db09284048dc8044dcca1548e02df5"
+      },
+      "env_cfg": {
+        "path": "random_rough/params/env.yaml",
+        "sha256": "6ee4049b851338d84bba2dfe3972156a015a19831863c4f9246ca1ba8ea46422"
+      }
+    }
+  }
+}

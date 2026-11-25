@@ -1,0 +1,133 @@
+# Declared snapshots, not live job state. Source pointers retain collection provenance.
+schema_version: results-status/v1
+entries:
+- id: collection-1
+  question: null
+  result: Waves expert corrected selection scores
+  dependency: H-E158
+  blocks: F9; historical waves expert scores
+  status: not answerable / pending
+  source: ../2026-10-26-hypothesis-results/figure-completion-plan.csv;review.md
+  outstanding: null
+  jobs: []
+  lambda_only: false
+  as_of: '2026-10-27'
+  attributed_to: 2026-10-27-results-collection/pending.csv (declared collection status)
+- id: collection-4
+  question: null
+  result: Final forward-expert disagreement panel
+  dependency: H-E95 (../../handoffs/2026-10-16-disagreement-brief.md)
+  blocks: F5 T4
+  status: not answerable / pending
+  source: ../2026-10-26-hypothesis-results/figure-completion-plan.csv;review.md
+  outstanding: the panel exists (KIT 8237430, configs/results/disagreement.yaml) and feeds H1a.2; figure F5 T4 is not built yet
+  jobs: []
+  lambda_only: false
+  as_of: '2026-11-02'
+  attributed_to: controller merge of H-R12 (panel landed in PR #86)
+- id: collection-5
+  question: null
+  result: Matched forward-vs-older scan expert evidence
+  dependency: matched cohort audit; no node allocated in brief
+  blocks: scan-design contrast
+  status: not answerable / pending
+  source: ../2026-10-26-hypothesis-results/figure-completion-plan.csv;review.md
+  outstanding: null
+  jobs: []
+  lambda_only: false
+  as_of: '2026-10-27'
+  attributed_to: 2026-10-27-results-collection/pending.csv (declared collection status)
+- id: collection-6
+  question: null
+  result: Per-joint action probe dataset
+  dependency: separate measurement scope; no node allocated in brief
+  blocks: F13
+  status: not answerable / pending
+  source: ../2026-10-26-hypothesis-results/figure-completion-plan.csv;review.md
+  outstanding: null
+  jobs: []
+  lambda_only: false
+  as_of: '2026-10-27'
+  attributed_to: 2026-10-27-results-collection/pending.csv (declared collection status)
+- id: collection-7
+  question: null
+  result: Pinned reproduction manifest and wrapper
+  dependency: separate scope; no node allocated in brief
+  blocks: F14
+  status: not answerable / pending
+  source: ../2026-10-26-hypothesis-results/figure-completion-plan.csv;review.md
+  outstanding: null
+  jobs: []
+  lambda_only: false
+  as_of: '2026-10-27'
+  attributed_to: 2026-10-27-results-collection/pending.csv (declared collection status)
+- id: collection-8
+  question: null
+  result: Paired teacher/student and perturbed/early-final stills
+  dependency: H-E152 / separate capture scope
+  blocks: R1 R2 R3
+  status: not answerable / pending
+  source: ../2026-10-26-hypothesis-results/figure-completion-plan.csv;review.md
+  outstanding: null
+  jobs: []
+  lambda_only: false
+  as_of: '2026-10-27'
+  attributed_to: 2026-10-27-results-collection/pending.csv (declared collection status)
+- id: collection-9
+  question: null
+  result: Registered figure crops and table layout
+  dependency: H-E167 / H-E156
+  blocks: F3; final thesis port
+  status: not answerable / pending
+  source: ../2026-10-26-hypothesis-results/figure-completion-plan.csv;review.md
+  outstanding: null
+  jobs: []
+  lambda_only: false
+  as_of: '2026-10-27'
+  attributed_to: 2026-10-27-results-collection/pending.csv (declared collection status)
+- id: collection-10
+  question: null
+  result: Full-span Gaussian Base AUC comparability
+  dependency: H-E182
+  blocks: X4 baseline full-span summary; early F10 overlay
+  status: 'pending: runtime fingerprint audit or separately authorized re-score'
+  source: curve-comparability.json:rows/common_window
+  outstanding: null
+  jobs: []
+  lambda_only: false
+  as_of: '2026-10-27'
+  attributed_to: 2026-10-27-results-collection/pending.csv (declared collection status)
+- id: forward-vs-older-scan
+  question: forward-vs-older scan
+  result: null
+  dependency: matched cohort audit / H-E158
+  blocks: null
+  status: not answerable / pending
+  outstanding: matched-cohort audit (lane scan-cohort); waves expert re-score (H-E158)
+  jobs: []
+  lambda_only: false
+  as_of: '2026-10-28'
+  attributed_to: controller list 2026-10-28; planning/reports/2026-10-28-results-brief/build.py:OUTSTANDING
+  source: pipeline/hypothesis/contrasts.csv:scoped fixed-weight rows; pending.csv
+answered:
+- question: H1 headline mixed
+  as_of: '2026-11-02'
+  source: configs/results/selection.yaml; results_verdicts computed evidence
+- question: H1b selected weights
+  as_of: '2026-11-02'
+  source: configs/results/selection.yaml; results_verdicts computed evidence
+- question: H2 headline mixed
+  as_of: '2026-11-02'
+  source: configs/results/selection.yaml; results_verdicts computed evidence
+- question: teacher-vs-student
+  as_of: '2026-11-02'
+  source: configs/results/selection.yaml; results_verdicts computed evidence
+- question: H1a.1
+  as_of: '2026-11-02'
+  source: configs/results/selection.yaml; results_verdicts computed evidence
+- question: H1 sample efficiency
+  as_of: '2026-11-02'
+  source: configs/results/selection.yaml; results_verdicts computed evidence
+- question: H1a.2
+  as_of: '2026-11-02'
+  source: configs/results/disagreement.yaml; results_verdicts computed evidence (h1a2-points)

@@ -1,0 +1,65 @@
+# Candidate A (hub H-E21, scaldp S-T-GUIDED-PREREQS) on Ant-Flat: Base TruDi plus the
+# noisy-time expert-distillation term lambda * ell_A (hub maths plan section 12.3),
+# integrated under the five hub ADRs of 2026-09-23. This is the KD arm; its zero-KD
+# control is candidate_a_ant_flat_zero_kd.yaml, which differs ONLY in
+# guided_distillation.lambda (a test pins that).
+#
+# Standalone overlay over shared.yaml, like ant_flat_vs_ppo.yaml: every key of that
+# file is repeated here unchanged, so budget, cadence, network, diffusion, the
+# evaluation protocol and the identity action box are the preregistered Base TruDi
+# Ant-Flat run's. Evaluation stays the run-wide ODE sampler (comparable with Base);
+# the guided block adds the SDE pass and the teacher action distance.
+task_id: Ant-Flat
+terrain_family: flat
+contract:
+  actor_observation_dim: 48
+  critic_observation_dim: 48
+  action_dim: 8
+  control_frequency_hz: 60
+training:
+  total_transitions: 131072000
+  checkpoint_interval_transitions: 13107200
+  evaluation_interval_transitions: 13107200
+evaluation:
+  conditions: []
+monitor_current:
+  enabled: false
+diffusion:
+  action_bounds:
+    b: [0, 0, 0, 0, 0, 0, 0, 0]
+    c: [1, 1, 1, 1, 1, 1, 1, 1]
+    joints: [hip_1, ankle_1, hip_2, ankle_2, hip_3, ankle_3, hip_4, ankle_4]
+guided_distillation:
+  # KD weight (ADR "KD weighting": swept later; this run fixes one constant value).
+  # 0.1 from a 4-iteration local scan at 256 envs (lane report, H-E21): the lowest of
+  # {0.1, 0.3, 1.0} and the only one whose KL-violation fraction fell back toward the
+  # lambda = 0 level (0.82 -> 0.43 vs 0.46 -> 0.35) without saturating the gradient
+  # clip (0.3 clipped 99% of minibatches by iteration 4; 1.0 held 94% violating).
+  lambda: 0.1
+  timestep_distribution: uniform    # p_r uniform over the 8 steps (ADR)
+  # Projection margin on the identity box, chosen per box (ADR "teacher target").
+  delta: 0.02
+  # sigma_E: the teacher's learned std mapped into latent units at the box centre.
+  # A heuristic, never the teacher's stochastic law (ADR "teacher target").
+  smoothing_std: teacher_std_centre
+  # A1 admissibility margins for the snapshot schedule (fail closed outside them).
+  # Base Ant-Flat friction ends near 0.17 (eta <= 0.76, a >= 0.88 at v_rho = 6.25);
+  # a_min 0.5 allows eta up to 3.125, eta_min 1e-4 allows friction up to ~48.
+  eta_min: 1.0e-4
+  a_min: 0.5
+  kd_seed_offset: 7919
+  diagnostics_every: 10
+  teacher:
+    path: null                      # --teacher, sha256-pinned at launch
+    sha256: null
+    family: flat
+    observation_dim: 48             # the Ant-Flat policy observation, raw
+    action_dim: 8
+    action_term: joint_effort
+    action_scale: 1.0               # JointEffortActionCfg(scale=1.0), offset 0
+    action_offset: 0.0
+    joint_order: [hip_1, ankle_1, hip_2, ankle_2, hip_3, ankle_3, hip_4, ankle_4]
+  evaluation:
+    sde_pass: true
+    teacher_action_distance: true
+    huber_delta: 0.25

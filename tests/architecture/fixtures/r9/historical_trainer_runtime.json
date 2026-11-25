@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.checkpoints.action_matching",
+  "source": "from scaldp.trainers.action_matching import ActionMatchingTrainer\n",
+  "rule": "dependency"
+}

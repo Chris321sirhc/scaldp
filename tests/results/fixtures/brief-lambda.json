@@ -1,0 +1,14 @@
+{
+  "source": "planning/reports/2026-10-28-results-brief/index.html §3",
+  "condition": "mixed",
+  "selections": [
+    {"student": "gaussian", "arm": "kd", "metric": "task_return_v1", "selected_lambda": 0.005},
+    {"student": "gaussian", "arm": "kd", "metric": "travel_v1/command_progress_efficiency", "selected_lambda": 0.005},
+    {"student": "gaussian", "arm": "am", "metric": "task_return_v1", "selected_lambda": 1.0},
+    {"student": "gaussian", "arm": "am", "metric": "travel_v1/command_progress_efficiency", "selected_lambda": 0.1},
+    {"student": "trudi", "arm": "kd", "metric": "task_return_v1", "selected_lambda": 0.005},
+    {"student": "trudi", "arm": "kd", "metric": "travel_v1/command_progress_efficiency", "selected_lambda": 0.005},
+    {"student": "trudi", "arm": "am", "metric": "task_return_v1", "selected_lambda": 10.0},
+    {"student": "trudi", "arm": "am", "metric": "travel_v1/command_progress_efficiency", "selected_lambda": 0.1}
+  ]
+}

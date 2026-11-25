@@ -1,0 +1,67 @@
+# P3O (Penalized Proximal Policy Optimization) config for safe_rl on our G1 Safe
+# mjlab tasks. Passed to safe_rl's trainer via `--config`.
+#
+#   python .../safe_rl/scripts/train/unitree_mjlab.py Unitree-G1-Flat-Safe \
+#     --config configs/safe_rl/p3o.yaml --num_envs 4096
+#
+# Schema mirrors safe_rl/scripts/train/unitree_mjlab.py::load_safe_rl_yaml:
+#   `algorithm` -> kwargs to safe_rl.algorithms.P3O
+#   `policy`    -> kwargs to safe_rl.modules.ActorCritic (num_costs injected by the runner)
+#   `runner`    -> OnPolicyRunnerCfg fields + experiment_name/max_iterations
+# Reward/PPO hyperparameters match our mjlab G1 PPO config
+# (unitree_rl_mjlab/.../config/g1/rl_cfg.py); the extra keys are P3O's cost machinery.
+
+algorithm:
+  class_name: P3O
+  # --- PPO core (inherited) ---
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  clip_param: 0.2
+  gamma: 0.99
+  lam: 0.95
+  value_loss_coef: 1.0
+  entropy_coef: 0.01
+  learning_rate: 1.0e-3
+  max_grad_norm: 1.0
+  use_clipped_value_loss: true
+  schedule: adaptive
+  desired_kl: 0.01
+  normalize_advantage_per_mini_batch: false
+  rnd_cfg: null
+  symmetry_cfg: null
+  # --- P3O cost machinery ---
+  # cost_limits column order matches g1_velocity_costs(): [base_orientation, self_collision].
+  # If omitted, the runner reads them from env.cost_limits (the CostManager).
+  cost_limits: [0.25, 0.0]
+  gamma_cost: null            # defaults to gamma when null
+  cost_loss_coef: 1.0
+  use_clipped_cost_loss: true
+  rho: 1.5                    # kappa growth factor (adaptive penalty)
+  kappa_max: 1000.0
+  adaptive_penalty: true
+  constraint_margin: 0.85
+
+policy:
+  class_name: ActorCritic
+  actor_type: gaussian
+  critic_type: standard
+  actor_obs_normalization: true
+  critic_obs_normalization: true
+  actor_kwargs:
+    hidden_dims: [512, 256, 128]
+    activation: elu
+    init_noise_std: 1.0
+    noise_std_type: scalar
+  critic_kwargs:
+    hidden_dims: [512, 256, 128]
+    activation: elu
+
+runner:
+  experiment_name: g1_velocity_safe
+  max_iterations: 1500
+  num_steps_per_env: 24
+  save_interval: 100
+  empirical_normalization: false
+  logger: tensorboard
+  wandb_project: safe_rl
+  run_name: ""

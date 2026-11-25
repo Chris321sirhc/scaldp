@@ -1,0 +1,46 @@
+# Single canonical-reverse Base policy. Teacher supervision is reward shaping during
+# collection only; evaluation and deployment are ordinary label-free Base inference.
+task_id: Unitree-G1-Rough
+algorithm_profile: canonical_reverse_base
+teacher_manifest: configs/karam_specialists/artifacts.json
+
+action_matching:
+  distance: huber
+  delta: 0.25
+  lambda: 1.0
+  lambda_schedule: constant
+  dt: 0.02
+  representation: post_tanh_pre_action_scale
+  projection: clamp_raw_teacher_mean
+
+terrain:
+  num_rows: 10
+  num_cols: 20
+  seed: 0
+  difficulty_range: [0.0, 1.0]
+  restrict_to_teacher_subterrains: true
+
+student:
+  families: [stairs, slopes, rough, waves]
+
+evaluation:
+  terrain_levels_curriculum: false
+  # W-0g D3. The mixed evaluation above averages stairs, slopes, rough and waves; the
+  # comparison curve for this work package is stairs alone (W0e run 6625085). This slice
+  # reads the same mixed student on the registered `Unitree-G1-Stairs` task, which is the
+  # environment 6625085 ran in. It is a stairs read OF A MIXED STUDENT, not a stairs-only
+  # student, and must not be tabulated as one.
+  #
+  # Whether the slice REPLACES the mixed evaluation or runs beside it is Chris's open
+  # call. Alongside is the default and costs a second 100-episode evaluation per interval,
+  # about 90 s. `replaces_mixed: true` is the other answer, and it is this one line.
+  stairs_slice:
+    enabled: true
+    replaces_mixed: false
+    task_id: Unitree-G1-Stairs
+    episodes: 100
+    # `interval_transitions` is deliberately absent. Left out, the slice follows
+    # `training.evaluation_interval_transitions` (5M here), so the two evaluations land on
+    # the same transition counts and can be read side by side -- and a smoke that passes
+    # `--evaluation-interval-transitions` moves the slice with it instead of leaving it
+    # scheduled past the end of the run. Set it here to give the slice its own cadence.

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "bundle_id": "p3.3-nav-stage1-20260714",
+  "description": "Immutable Navigation Stage-1 v1 offline/corrected policies, the exact two assembled datasets, and both-terrain final evaluation evidence.",
+  "thesis_critical": true,
+  "run_ids": ["P3.3"],
+  "job_ids": ["14105270", "14105271", "14105272", "14105273", "14105274", "14105275", "14105276", "14106084", "14106098", "14106099"],
+  "wandb_run_ids": ["jy3p1l3o", "esjg6obt"],
+  "config_references": ["configs/nav_stage1.yaml", "configs/nav_experts.yaml"],
+  "components": [
+    {"path": "scaldp-dp-outputs/nav_stage1_offline/train/checkpoints/last", "required": true},
+    {"path": "scaldp-dp-outputs/nav_stage1_corrected/train/checkpoints/last", "required": true},
+    {"path": "scaldp-datasets/lerobot_nav_stage1/nav_stage1_offline", "required": true},
+    {"path": "scaldp-datasets/lerobot_nav_stage1/nav_stage1_corrected", "required": true},
+    {"path": "scaldp-logs/nav_stage1_eval", "required": true, "include": ["summary.json", "summary.csv", "wandb_policy_evidence.json", "flat/**/*.json", "flat/**/*.csv", "obstacles/**/*.json", "obstacles/**/*.csv", "videos/**/*.mp4"], "exclude": ["wandb/**"]}
+  ]
+}

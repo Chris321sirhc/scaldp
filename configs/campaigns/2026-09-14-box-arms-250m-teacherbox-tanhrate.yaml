@@ -1,0 +1,38 @@
+# Base TruDi box arm 0, teacher-informed box on the tanh-space action-rate route:
+# Unitree-G1-Stairs at 250M transitions (S-T-BOX-ARMS).
+#
+# THE ARM. a = b + c*tanh(x) per joint. Rule ratified by Chris on 2026-09-14: pool the stairs
+# PPO teacher's signed p1 and p99 over its unclipped training_bridge and play_headline
+# rollouts (100 episodes each); widen each side by 20% of (p99 - p1); floor at +-1 so the arm
+# stays a pure widening against the identity comparator; cap at mjlab's ctrlrange. The
+# vectors below are pinned, not re-derived at launch.
+#
+# PROVENANCE. scripts/derive_teacher_box.py --margin 0.2 --floor 1.0 over
+#   logs/action-distribution/2026-09-14-stairs-teacher/training_bridge.json  sha256 62e3a9a9c17ead1039cab3e550ecabecb61ebbd2f4cb31e76c0529c7ba2cf08e
+#   logs/action-distribution/2026-09-14-stairs-teacher/play_headline.json    sha256 ae871cc9ecda8056fcd266873114b3fc3952f05abb309ff733517370f64be03c
+# teacher checkpoint artifacts/karam_specialists/stairs/model_1999.pt sha256
+# 2f00e72e93068d596f20aa083fa595cdf03b17e5e458d92ad5088b56f4fe33bf. Full output, including the
+# pooled per-joint demand: configs/trudi/derived/stairs_teacher_box_2026-09-14.json.
+# Evidence and the table: docs/reports/2026-09-14-teacher-demand-vs-action-box/README.md.
+#
+# WHY NOT CTRLRANGE. With the route on, ctrlrange drove elbows and wrist pitches through their
+# hard stops during early falls (docs/continuous/run-details.md#W0i-box-arms-smoke). This box
+# keeps PPO's pressing into the ankle stops (ankle pitch up to +3.8 units against a +1.65
+# stop); an estimated 17% of initial commands land past a stop, mostly ankles and waist roll.
+#
+# DENSITY. sum_j log c_j = 15.618156843436758, entropy target 100.38184315656324, running-cost offset
+# about +0.15 per step at alpha = 0.01.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 250000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  action_bounds:
+    joints: ['left_hip_pitch_joint', 'left_hip_roll_joint', 'left_hip_yaw_joint', 'left_knee_joint', 'left_ankle_pitch_joint', 'left_ankle_roll_joint', 'right_hip_pitch_joint', 'right_hip_roll_joint', 'right_hip_yaw_joint', 'right_knee_joint', 'right_ankle_pitch_joint', 'right_ankle_roll_joint', 'waist_yaw_joint', 'waist_roll_joint', 'waist_pitch_joint', 'left_shoulder_pitch_joint', 'left_shoulder_roll_joint', 'left_shoulder_yaw_joint', 'left_elbow_joint', 'left_wrist_roll_joint', 'left_wrist_pitch_joint', 'left_wrist_yaw_joint', 'right_shoulder_pitch_joint', 'right_shoulder_roll_joint', 'right_shoulder_yaw_joint', 'right_elbow_joint', 'right_wrist_roll_joint', 'right_wrist_pitch_joint', 'right_wrist_yaw_joint']
+    b: [-0.06340128183364868, 1.5601475834846497, -0.18703791499137878, 1.338108718395233, 0.7266412377357483, 0.008872020244598433, -0.3034375309944153, -0.5800903737545012, -0.5035049021244049, 1.2628812193870544, 0.8294677734375, 0.0, -0.30543971061706543, 0.022408783435821533, -0.003868401050567627, -0.1600661277770996, 0.21188564896583562, 0.5738943636417388, 0.0, 0.0, -0.06430709362030029, 0.4872988760471343, -0.013642460107803345, -0.48225423097610476, 0.0, 0.23513705730438228, -0.1834884628653526, -0.06475496292114258, -5.091983526945114]
+    c: [1.8343539834022522, 2.937323820590973, 1.1870379149913788, 3.3062296271324154, 2.908151590824127, 1.0088720202445984, 2.1727834582328795, 1.6071241080760954, 2.0072006046772004, 3.136540162563324, 2.9796509742736816, 1.0, 1.3054397106170654, 1.6200543522834778, 1.2264367818832398, 1.6527334213256837, 1.2118856489658356, 1.5738943636417388, 1.0, 1.0, 1.9232885122299195, 2.053936320543289, 1.3510055124759675, 1.4822542309761046, 1.0, 1.2351370573043823, 1.1834884628653526, 1.9256415367126465, 8.197535127401352]
+rewards:
+  action_rate_space: tanh

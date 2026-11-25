@@ -1,0 +1,49 @@
+# W-0g per-joint action bounds, Base TruDi preflight smoke on Unitree-G1-Stairs.
+#
+# THE ARM. a = b + c*tanh(x), per joint, inside the actor. The environment is untouched:
+# G1_ACTION_SCALE is the array it has always been and the env still applies
+# target = q0 + G1_ACTION_SCALE * action. What changes is the range of the number handed
+# to that scaling. Derivation and the full rule spectrum:
+# docs/reference/g1-action-space.md section 5.
+#
+# WHY. G1_ACTION_SCALE is derived from torque (0.25 * effort_limit / stiffness) and never
+# from range of motion, so a unit action means 4.6% of travel on one joint and 167.5% on
+# another, a 36-fold spread. Six joints cross their soft limit at unit action and both
+# ankle rolls cross the hard stop. rom_capped at cap 2.0 gives each joint its own box:
+# the knee opens from +-1.00 to -0.68 .. 2.00, ankle_roll tightens to +-0.54, and peak
+# demand is capped at 50% of the effort limit.
+#
+# NOT W-0f. The condemned W-0f arm was a UNIFORM s = 3.5, the same widening on every
+# joint, which drove the joint-limit penalty to 55 times the baseline's. This is the
+# opposite move on the joints that were the problem. Do not read the W-0f result as a
+# prediction for this one, and do not compose this file with any *_bounds*.yaml.
+#
+# THE RULE IS RE-DERIVED AT LAUNCH from the live MJCF ranges, home keyframe and action
+# scale, so the resolved box tracks the robot. It also tracks
+# SCALDP_ACTION_TORQUE_FRACTION, which is a declared W-0d C2 experiment parameter. The
+# launcher therefore passes --expect-action-bounds-log-det 14.170279892262917 and the
+# run refuses to start if the box it resolves is not this one.
+#
+# ENTROPY. The squash is a change of variables, so the log-density gains -sum_j log c_j
+# and the entropy target moves with it: 116 - 14.170279892262917 = 101.82972010773709
+# (trudi/diffusion.py:468). Nothing was retuned. The 116 is TruDi's own ent_target_mult
+# of 4.0 times 29 joints, transcribed from the reference IsaacLab locomotion config.
+# policy_entropy is NOT comparable against an s = 1 run; policy_entropy_unscaled is.
+#
+# SMOKE BUDGET. 4096 envs x 128 rollout steps x 24 iterations = 12,582,912 transitions,
+# matched on TRANSITIONS to the W-0f preflights, D1, C1, both C2 arms, B1 and both P5
+# arms. Stairs is the terrain because it is the strongest W0e baseline and the one the
+# comparison curve comes from.
+#
+# Exactly three keys differ from configs/trudi/stairs.yaml: total_transitions and the
+# two that name the box. shared.yaml gains no key, so every other run in the estate
+# resolves byte for byte as before.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 12582912
+diffusion:
+  action_bounds:
+    rule: rom_capped
+    cap: 2.0

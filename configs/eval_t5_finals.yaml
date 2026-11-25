@@ -1,0 +1,158 @@
+# T5 corrected-PPO finals — the 12-cell evaluation set, under the ratified protocol.
+#
+# WHAT IS RATIFIED HERE AND WHAT IS NOT. Read before quoting any number.
+#
+# RATIFIED (carried VERBATIM from configs/eval_benchmark.yaml, Chris 2026-08-14):
+#   the `protocol:`, `statistics:`, `latency:` and `acceptance:` blocks, and the
+#   terrain -> task map in `terrains:`. Not one value below is amended. The
+#   `ratified: true` flag asserts exactly that and nothing else; it is present
+#   because scripts/summarize_trudi_benchmark.py refuses to summarize without it,
+#   and the thing it guards -- "the protocol was fixed before the numbers were
+#   seen" -- is true of every field it covers.
+#
+# NOT RATIFIED (agent-derived 2026-08-19, and the reason this is a separate file):
+#   the `policies:` and `runs:` blocks. eval_benchmark.yaml's own cell set was
+#   RETIRED by Chris on 2026-08-17 and is immutable; this file does not amend it,
+#   does not replace it, and does not touch it. The derivation of these 12 cells is
+#   written up in REPORT.md at the worktree root. Nothing here is a method
+#   comparison and no row is a thesis result.
+ratified: true
+ratified_on: 2026-08-14        # the PROTOCOL's ratification date, carried forward.
+                               # The cell set below carries no ratification at all.
+
+# NO MARK, AND NO SECOND ARM. Recorded so the single-arm shape is a decision, not
+# an oversight:
+#   * .agent/decisions.md 2026-08-17 removed the mark. Our own corrected PPO -- this
+#     arm -- defines the reference level, and no external mark is claimed.
+#   * The inherited `ckpt_*_ft_v1` experts resolve only against
+#     configs/trudi/artifacts.json, RETIRED 2026-08-18 (D27). trudi.manifests refuses
+#     it without allow_retired=True, which is never passed. They are additionally a
+#     live open question (hub Q18, supervisor ~2026-08-23).
+#   * The live set, configs/karam_specialists/artifacts.json, declares
+#     `noise_model.variant: unoise` -- it was trained under the BARE ids, not the v1
+#     `-Noisy` ids these T5 checkpoints were trained under. Both observation modes
+#     are 285-D, so a mismatch raises nothing and merely reads as a worse policy
+#     (docs/current/task-mode-axis.md section 4). It is therefore not a matched
+#     comparator under this terrain -> task map.
+# The table is consequently SELF-CONTAINED: 12 cells, reported on their own terms.
+comparison:
+  reference: ppo_corrected     # documentary; only `differences` is consumed
+  differences: []              # one arm, so there is no difference to bootstrap.
+                               # Declared empty rather than omitted: the summarizer
+                               # refuses a contract that says nothing about what it
+                               # wants compared.
+
+# --- VERBATIM from configs/eval_benchmark.yaml. Do not edit. --------------------
+protocol:
+  episodes: 100
+  sampler: ode
+  secondary_sampler: sde
+  terrain_seed: 0
+  command_seed: 0
+  terrain_curriculum: false    # fixed difficulty spread, NOT the curriculum's level 0
+  command_space: forward_yaw_only
+  contract: {actor_obs: 285, critic_obs: 300, action: 29, control_hz: 50}
+  checkpoint_policy: final
+
+latency:
+  target_p95_ms: 20.0
+  warmup_calls: 20
+  timed_calls: 200
+
+statistics:
+  bootstrap_samples: 10000
+  bootstrap_seed: 42
+  ci: 0.95
+  unit: episode
+  pooling: seed_stratified
+  pairing: none
+
+acceptance:
+  gate: none
+# --- end verbatim block ---------------------------------------------------------
+
+terrains:
+  # The task ids are the ratified map, with ONE substitution, which is a pure rename
+  # and not a change of environment: T5 trained the rough family under
+  # `Unitree-G1-RoughOnly-Noisy` (submodule d9e1f11, the tree of the 2026-08-14
+  # submit). Submodule f3979fb -- the tree frozen on the cluster -- renamed that task
+  # to `Unitree-G1-RandomRough-Noisy` with an identical env_cfg body. Verified by
+  # diffing d9e1f11..f3979fb over src/tasks/velocity/config/g1/: the rename touches
+  # only identifiers, `_use_noisy_scan` is `_apply_noisy_height_scan` under a new
+  # name, and height_scan_noisy's arithmetic is unchanged. The ratified map already
+  # names the post-rename id, so this file matches it exactly.
+  #
+  # `clean_task` is deliberately ABSENT and no transfer condition is declared. The
+  # ratified file's `clean_task` values name the BARE ids, which under D19/D25 are
+  # the `Unoise` headline mode and not the noise-free `-Clean` mode; propagating
+  # that mapping into a new file would carry a known-stale reading forward. The
+  # headline table is the whole job here.
+  - {terrain: stairs, task: Unitree-G1-Stairs-Noisy}
+  - {terrain: slopes, task: Unitree-G1-Slopes-Noisy}
+  - {terrain: rough,  task: Unitree-G1-RandomRough-Noisy}
+  - {terrain: waves,  task: Unitree-G1-Waves-Noisy}
+
+policies:
+  ppo_corrected:
+    role: reference_level      # our own corrected PPO. NOT a mark, NOT a claim.
+    evaluator: scripts/eval_ppo_reference.py
+    training_seeds: [0, 1, 2]
+    checkpoint: model_19999.pt
+    clip: 1.0                  # same clip the ratified contract applies to every
+                               # PPO-side arm, so these numbers sit on that axis
+    iterations: 20000          # --agent.max_iterations=20000; final is model_19999.pt
+    initialised_from: null     # fresh scratch
+    experiment_name: g1_velocity_corrected_v1
+
+# The 12 finals. Paths are $LOGS-relative, as in the ratified contract.
+#
+# DERIVATION. g1_velocity_corrected_v1/ holds SEVENTEEN directories, not twelve.
+# Array 6311772_[0-11] lost five cells at ~90 s to one faulty node (uc3n075,
+# exit 134:0; ledger session 13), and 6314619_[1,8-11] reran them. Both waves left a
+# directory. The five first-wave corpses carry `policy.onnx` but NO `model_19999.pt`,
+# so the correct final is selected by checkpoint existence, cross-checked against
+# `sacct -X` COMPLETED 0:0 and each run's params/agent.yaml `seed:`. All twelve
+# model_19999.pt are 7,624,903 bytes.
+#
+# Array index layout is idx = terrain*3 + seed over
+# (stairs, slopes, roughonly, waves) x (0, 1, 2), which places the five dead cells at
+# 1, 8, 9, 10, 11 = stairs s1, rough s2, waves s0/s1/s2 -- exactly the five the ledger
+# names, so the mapping is confirmed from two directions.
+#
+# NOT a collision. Eight of these share the timestamp 2026-08-14_13-01-01: those array
+# tasks did start within the same second, which is the 2026-08-13 failure mode. The
+# `--agent.run_name` suffix added in kit-train.sbatch makes the directory a function of
+# (task, seed) instead of start time, so they are distinct. Same for the two
+# 2026-08-14_20-23-16 waves dirs. The fix held; this is evidence of it, not of a fault.
+runs:
+  ppo_corrected:
+    stairs:
+      0: rsl_rl/g1_velocity_corrected_v1/2026-08-14_13-01-01_stairs-noisy-corrected-v1-s0      # 6311772_0
+      1: rsl_rl/g1_velocity_corrected_v1/2026-08-14_20-10-44_stairs-noisy-corrected-v1-s1      # 6314619_1  (rerun)
+      2: rsl_rl/g1_velocity_corrected_v1/2026-08-14_13-01-01_stairs-noisy-corrected-v1-s2      # 6311772_2
+    slopes:
+      0: rsl_rl/g1_velocity_corrected_v1/2026-08-14_13-01-01_slopes-noisy-corrected-v1-s0      # 6311772_3
+      1: rsl_rl/g1_velocity_corrected_v1/2026-08-14_13-01-01_slopes-noisy-corrected-v1-s1      # 6311772_4
+      2: rsl_rl/g1_velocity_corrected_v1/2026-08-14_13-01-01_slopes-noisy-corrected-v1-s2      # 6311772_5
+    rough:
+      0: rsl_rl/g1_velocity_corrected_v1/2026-08-14_13-01-01_roughonly-noisy-corrected-v1-s0   # 6311772_6
+      1: rsl_rl/g1_velocity_corrected_v1/2026-08-14_13-01-01_roughonly-noisy-corrected-v1-s1   # 6311772_7
+      2: rsl_rl/g1_velocity_corrected_v1/2026-08-14_20-14-48_roughonly-noisy-corrected-v1-s2   # 6314619_8  (rerun)
+    waves:
+      0: rsl_rl/g1_velocity_corrected_v1/2026-08-14_20-21-03_waves-noisy-corrected-v1-s0       # 6314619_9  (rerun)
+      1: rsl_rl/g1_velocity_corrected_v1/2026-08-14_20-23-16_waves-noisy-corrected-v1-s1       # 6314619_10 (rerun)
+      2: rsl_rl/g1_velocity_corrected_v1/2026-08-14_20-23-16_waves-noisy-corrected-v1-s2       # 6314619_11 (rerun)
+
+evidence:
+  # W4-O3 answered by Chris 2026-08-19 as option A (.agent/decisions.md 2026-08-19):
+  # evaluation runs get their OWN wandb project, and training runs are never moved or
+  # re-logged. `mjlab` is a TRAINING project -- it holds the T5 training runs these
+  # checkpoints came from -- so an evaluation must not land there. These cells are
+  # exploratory and not W4 suite cells, but separating the eval surface from the
+  # training surface is the whole point of that decision, and it costs nothing to
+  # honour here because no run has been logged yet.
+  wandb_project: scaldp-eval
+  metrics_prefix: evaluation
+  clip_key: evaluation/clip
+  video_per_cell: true         # a cell without its clip in wandb counts as unfinished
+  summary_files: [summary.json, summary.csv, summary.md]

@@ -1,0 +1,76 @@
+{
+  "task_id": "Unitree-Go2-Slopes-G1Cmd",
+  "task_id_as_trained": "Unitree-Go2-Slopes-G1Cmd",
+  "checkpoint_sha256": "bef6eda9ad0f931b07cbb13196ffd358304aa1ba1962e0969b02cb0f612f9cb0",
+  "condition": "play_headline",
+  "episodes": 100,
+  "mode": "raw",
+  "clip": null,
+  "per_joint": [
+    {
+      "joint": "FL_hip_joint",
+      "p1": -1.1681236028671265,
+      "p99": 0.5182780027389526
+    },
+    {
+      "joint": "FL_thigh_joint",
+      "p1": -1.0424243211746216,
+      "p99": 0.9677010774612427
+    },
+    {
+      "joint": "FL_calf_joint",
+      "p1": -0.87796550989151,
+      "p99": 1.929983377456665
+    },
+    {
+      "joint": "FR_hip_joint",
+      "p1": -0.4698955714702606,
+      "p99": 1.1390933990478516
+    },
+    {
+      "joint": "FR_thigh_joint",
+      "p1": -1.0346747636795044,
+      "p99": 0.8412929177284241
+    },
+    {
+      "joint": "FR_calf_joint",
+      "p1": -0.6777106523513794,
+      "p99": 2.0809590816497803
+    },
+    {
+      "joint": "RL_hip_joint",
+      "p1": -1.1643611192703247,
+      "p99": 0.44145840406417847
+    },
+    {
+      "joint": "RL_thigh_joint",
+      "p1": -0.8934642672538757,
+      "p99": 1.2009488344192505
+    },
+    {
+      "joint": "RL_calf_joint",
+      "p1": -0.7447784543037415,
+      "p99": 2.037977457046509
+    },
+    {
+      "joint": "RR_hip_joint",
+      "p1": -0.45085832476615906,
+      "p99": 1.26179838180542
+    },
+    {
+      "joint": "RR_thigh_joint",
+      "p1": -0.8794941306114197,
+      "p99": 1.2723833322525024
+    },
+    {
+      "joint": "RR_calf_joint",
+      "p1": -0.820098340511322,
+      "p99": 2.11236310005188
+    }
+  ],
+  "source_report": {
+    "path": "logs/action-distribution/2026-09-30-go2-slopes-teacher/play_headline.json",
+    "sha256": "b0f009ce2517a6ede7f7d6f0cd8d7378c17e0a2205d8cb3c5059d5ef321437f0"
+  },
+  "archive_note": "Exact signed p1/p99 and rollout identity extracted from the hash-verified original report; raw action stream and episode details are not duplicated."
+}

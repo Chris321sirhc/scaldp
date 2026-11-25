@@ -1,0 +1,51 @@
+"""Compatibility forwarder. Logic lives in scaldp.media.schedule.
+Kept because: R3b preserves exact historical import and pickle paths.
+Do not edit or patch this module."""
+
+from scaldp.media.schedule import (
+    CLIP_WORKER,
+    CLIP_WORKER_TIMEOUT_SECONDS,
+    VIDEO_BURN_IN_EVALUATIONS,
+    action_matching_clip_output,
+    action_matching_clip_status,
+    action_matching_consume_clip_disturbances,
+    action_matching_record_clip,
+    action_matching_record_clip_from_snapshot,
+    action_matching_record_clip_impl,
+    action_matching_record_clip_variant,
+    action_matching_record_media_status,
+    action_matching_remove_clip_outputs,
+    action_matching_terminate_clip_worker,
+    assert_video_artifact,
+    assert_video_schedule,
+    base_record_clip,
+    base_record_clip_variant,
+    base_record_media_status,
+    base_record_qualitative_clip,
+    multihead_record_clip,
+    scheduled_video_evaluation_indices,
+)
+
+__all__ = [
+    "CLIP_WORKER",
+    "CLIP_WORKER_TIMEOUT_SECONDS",
+    "VIDEO_BURN_IN_EVALUATIONS",
+    "action_matching_clip_output",
+    "action_matching_clip_status",
+    "action_matching_consume_clip_disturbances",
+    "action_matching_record_clip",
+    "action_matching_record_clip_from_snapshot",
+    "action_matching_record_clip_impl",
+    "action_matching_record_clip_variant",
+    "action_matching_record_media_status",
+    "action_matching_remove_clip_outputs",
+    "action_matching_terminate_clip_worker",
+    "assert_video_artifact",
+    "assert_video_schedule",
+    "base_record_clip",
+    "base_record_clip_variant",
+    "base_record_media_status",
+    "base_record_qualitative_clip",
+    "multihead_record_clip",
+    "scheduled_video_evaluation_indices",
+]

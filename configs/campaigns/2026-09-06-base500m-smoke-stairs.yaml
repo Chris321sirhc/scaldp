@@ -1,0 +1,19 @@
+# Smoke gate for the 500M extension path: Unitree-G1-Stairs, ten iterations on
+# top of the 200M-extension final. Resumes the real 200M checkpoint (read-only)
+# but writes every artifact into the smoke job's scratch log root, never the
+# campaign directories. Evaluation and checkpoint cadence compress to one
+# iteration; video keeps the campaign's every-second-evaluation so the
+# completion verifier's clip model applies unchanged.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 205500000
+  checkpoint_interval_transitions: 524288
+  evaluation_interval_transitions: 524288
+  video_every_n_evaluations: 2
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  # Explicit default box: a = 0 + 1*tanh(x), sum(log c) = 0.0.
+  action_bounds: 1.0

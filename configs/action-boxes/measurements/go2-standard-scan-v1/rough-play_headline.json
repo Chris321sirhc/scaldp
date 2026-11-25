@@ -1,0 +1,76 @@
+{
+  "task_id": "Unitree-Go2-RandomRough-G1Cmd",
+  "task_id_as_trained": "Unitree-Go2-RandomRough-G1Cmd",
+  "checkpoint_sha256": "a995735670ca7c0829bdbe3c5e0938e3f21263b142234ce602a9043fca20407c",
+  "condition": "play_headline",
+  "episodes": 100,
+  "mode": "raw",
+  "clip": null,
+  "per_joint": [
+    {
+      "joint": "FL_hip_joint",
+      "p1": -1.3490197658538818,
+      "p99": 0.6895679235458374
+    },
+    {
+      "joint": "FL_thigh_joint",
+      "p1": -1.4181709289550781,
+      "p99": 1.519063949584961
+    },
+    {
+      "joint": "FL_calf_joint",
+      "p1": -1.4639415740966797,
+      "p99": 2.875422239303589
+    },
+    {
+      "joint": "FR_hip_joint",
+      "p1": -0.6930121779441833,
+      "p99": 1.3652323484420776
+    },
+    {
+      "joint": "FR_thigh_joint",
+      "p1": -1.4192261695861816,
+      "p99": 1.534974455833435
+    },
+    {
+      "joint": "FR_calf_joint",
+      "p1": -1.4068546295166016,
+      "p99": 2.8358042240142822
+    },
+    {
+      "joint": "RL_hip_joint",
+      "p1": -1.3616266250610352,
+      "p99": 0.6502702236175537
+    },
+    {
+      "joint": "RL_thigh_joint",
+      "p1": -1.5539432764053345,
+      "p99": 1.5928807258605957
+    },
+    {
+      "joint": "RL_calf_joint",
+      "p1": -1.3033503293991089,
+      "p99": 2.774420738220215
+    },
+    {
+      "joint": "RR_hip_joint",
+      "p1": -0.6784710884094238,
+      "p99": 1.4081372022628784
+    },
+    {
+      "joint": "RR_thigh_joint",
+      "p1": -1.4397926330566406,
+      "p99": 1.9646756649017334
+    },
+    {
+      "joint": "RR_calf_joint",
+      "p1": -1.3903536796569824,
+      "p99": 2.970022201538086
+    }
+  ],
+  "source_report": {
+    "path": "logs/action-distribution/2026-09-30-go2-rough-teacher/play_headline.json",
+    "sha256": "c155c42f393d79bb2b358101aafa68fd14f6b14e2b3aadc532029e4963dbb415"
+  },
+  "archive_note": "Exact signed p1/p99 and rollout identity extracted from the hash-verified original report; raw action stream and episode details are not duplicated."
+}

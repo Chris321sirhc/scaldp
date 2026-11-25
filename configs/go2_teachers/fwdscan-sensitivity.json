@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "artifact_root": "artifacts/go2_teachers/fwdscan-sensitivity",
+  "purpose": "sensitivity_only",
+  "contract": {
+    "actor_observation_dim": 388,
+    "critic_observation_dim": 415,
+    "action_dim": 12,
+    "control_frequency_hz": 50
+  },
+  "loading": {
+    "format": "rsl_rl actor_state_dict",
+    "state_dict_key": "actor_state_dict",
+    "actor_prefix": "",
+    "normalizer_prefix": "obs_normalizer.",
+    "normalizer_epsilon": 0.01,
+    "actor_output": "deterministic PPO mean before joint-position scale and offset",
+    "action_std_key": "distribution.std_param",
+    "activation": "ELU",
+    "hidden_dims": [512, 256, 128]
+  },
+  "source": {
+    "campaign": "2026-10-18-go2-fwdscan-experts",
+    "kit_array": "7822394",
+    "selection_rule": "s1 waves policy used only as a sensitivity expert"
+  },
+  "specialists": {
+    "go2_waves_g1cmd_s1": {
+      "terrain_family": "waves",
+      "task_id_as_trained": "Unitree-Go2-Waves-G1Cmd-FwdScan",
+      "seed": 1,
+      "iterations": 5087,
+      "transitions": 500072448,
+      "checkpoint": {
+        "path": "go2_waves_g1cmd_s1/model_5086_actor.pt",
+        "sha256": "6a03e22da7ba8697774b20887341facbc50cb9948e3369278d64596878c25014"
+      },
+      "source_checkpoint": {
+        "source_checkpoint_sha256": "5ca131cd2fe258c6ac6845698b3b25ef8ba069400c3437c2075eea8126475bb3",
+        "source_checkpoint_path": "logs/kit/2026-10-18-go2-fwdscan-experts/production/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-fwdscan-uniformnoise-s1-job7822394-10/model_5086.pt"
+      },
+      "inference_bundle": {
+        "size_bytes": 1469192,
+        "retained_state": "actor MLP weights, actor observation normalizer, and distribution.std_param"
+      }
+    }
+  }
+}

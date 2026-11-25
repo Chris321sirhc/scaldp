@@ -1,0 +1,6 @@
+# Profile-only overlay. Terrain identity stays in the family config selected by
+# the launcher; this file must never provide task_id or terrain_family.
+algorithm_profile: forward_trajectory_kl_base
+diffusion:
+  dime_loss: reverse_kl
+  kl_action_rep: 1

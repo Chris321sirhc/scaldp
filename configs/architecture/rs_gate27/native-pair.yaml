@@ -1,0 +1,34 @@
+# EF8 package 2 native pair attempt 2 (Chris OK 2026-10-09, disk only); main 96c3f7d (PPO normalizer parity). Same pins as 7550050.
+schema: eval-spec/v1
+id: ef8-native-pair-96c3f7d
+suite: {path: go2-native-stairs-v1.yaml, sha256: f987fd6d22f65907c0dfd644738ea3398c5e62a5c700817095da32ee9f0d9a01}
+policies:
+  scan:
+    loader: ppo_rsl_rl
+    observation_profile: scan
+    checkpoint: {path: /workspace/artifacts/go2_teachers/go2_stairs_g1cmd/model_9999.pt, sha256: 2e3ff3b9265731ce20cf450a3d44e8c26c6afdb5f4d6a7f3e6ca0541d78ceecb}
+    sampling: deterministic_mean
+    provenance:
+      training_task_id: Unitree-Go2-Stairs-G1Cmd
+      training_seed: 1
+      transitions: 983040000
+      source: {path: /workspace/configs/go2_teachers/artifacts.json, sha256: 9c4b776ac77c4f71108120676220521e22e1b177ca987291924575d76da453e7}
+  depth:
+    loader: go2_depth_ppo
+    observation_profile: depth
+    checkpoint: {path: /workspace/artifacts/go2_depth_ppo/go2-depth.g1cmd.ppo-stairs-uniformnoise-s0-job16542297/model_5086.pt, sha256: cc6ec8a777603785596b1c055283385bf781e3e663306c15aa863821d99b3cd2}
+    sampling: deterministic_mean
+    provenance:
+      training_task_id: Unitree-Go2-Stairs-G1Cmd-Depth
+      training_seed: 0
+      transitions: 500072448
+      source: {path: /workspace/artifacts/go2_depth_ppo/go2-depth.g1cmd.ppo-stairs-uniformnoise-s0-job16542297/ppo_run_identity.json, sha256: e525c6e77c43f71aca85c6dc6e1357d9094b401b17ae5cf53d56cba773d2c462}
+cells:
+  - {policies: [scan, depth], conditions: [stairs]}
+comparisons:
+  - {policies: [scan, depth], rule: scan_depth_native_v1}
+runtime:
+  parent_commit: 96f49a236f1107ee7adba72b7fc627957a314115
+  env_commit: 63905a61e8ea2346f4b39a590ac5b7bd3288f4a5
+  image_digest: sha256:a580149c25606988f17dcc82f1ebff412272348d01a9f4c06444f80940b17ecf
+publication: {mode: disk_only}

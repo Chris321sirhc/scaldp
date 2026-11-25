@@ -1,0 +1,76 @@
+/* Tiered hypothesis page (H-R13). Reuses the scope page tokens above. */
+.tiers .lede { max-width: 62rem; }
+.tiers .kicker { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 2.4rem 0 -1.6rem; }
+.tiers .legend, .tiers .small { color: var(--muted); font-size: 0.82rem; max-width: 62rem; }
+.tiers .grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.6rem; margin: 1.2rem 0 0.6rem; }
+.tiers figure.grid { margin: 0; min-width: 0; }
+.tiers figure.grid figcaption { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; margin-bottom: 0.35rem; }
+.tiers table.two { border-collapse: separate; border-spacing: 0.35rem; margin-left: -0.35rem; table-layout: fixed; }
+.tiers table.two th { background: none; border: 0; padding: 0 0.2rem; white-space: normal; }
+.tiers table.two th[scope=row] { width: 6.5rem; text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+.tiers table.two td { padding: 0; border: 0; }
+.tiers a.cell { display: flex; flex-direction: column; gap: 0.2rem; min-height: 5.6rem; padding: 0.65rem 0.7rem; border-radius: 6px; text-decoration: none; color: inherit; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--pending); transition: transform 0.12s ease-out, box-shadow 0.12s; }
+.tiers a.cell:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.tiers .word { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.1; }
+.tiers .word sup { font: 500 0.66rem var(--sans); color: var(--muted); margin-left: 0.12rem; }
+.tiers a.cell .num { font-family: var(--mono); font-size: 0.78rem; white-space: normal; }
+.tiers a.cell .num small { color: var(--muted); }
+.tiers a.cell .why { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+.tiers .v-supported { border-left-color: var(--supported); } .tiers .v-supported .word, .tiers .t-supported { color: var(--supported); }
+.tiers .v-against { border-left-color: var(--against); } .tiers .v-against .word, .tiers .t-against { color: var(--against); }
+.tiers .v-mixed { border-left-color: var(--mixed); } .tiers .v-mixed .word, .tiers .t-mixed { color: var(--mixed); }
+.tiers .v-inconclusive .word, .tiers .t-inconclusive, .tiers .t-na, .tiers .v-na .word, .tiers .v-awaiting .word { color: var(--pending); }
+.tiers a.v-na, .tiers a.v-awaiting { border-left-style: dashed; background: transparent; }
+.tiers .strip { display: flex; gap: 3px; margin-top: 0.15rem; }
+.tiers .sq { width: 14px; height: 8px; border-radius: 2px; background: var(--line); }
+.tiers .sq.v-supported { background: var(--supported); } .tiers .sq.v-against { background: var(--against); }
+.tiers .sq.v-mixed { background: var(--mixed); } .tiers .sq.v-inconclusive { background: var(--pending); }
+.tiers details.lvl { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; margin: 0.45rem 0; padding: 0 0.85rem; }
+.tiers details.lvl > summary { cursor: pointer; padding: 0.6rem 0; list-style: none; }
+.tiers details.lvl > summary::-webkit-details-marker { display: none; }
+.tiers details.lvl[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 0.6rem; }
+.tiers details.proto { background: transparent; }
+.tiers .tag { display: inline-block; font: 500 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-right: 0.6rem; min-width: 5rem; }
+.tiers table.ct { display: block; overflow-x: auto; margin: 0.4rem 0 0.9rem; }
+.tiers table.ct td.n, .tiers .n { font-family: var(--mono); font-size: 0.78rem; white-space: nowrap; }
+.tiers tr.head td { font-weight: 600; }
+.tiers button[data-open] { font: 500 0.72rem var(--sans); background: none; border: 1px solid var(--line); color: var(--accent); border-radius: 4px; padding: 0.1rem 0.5rem; cursor: pointer; }
+.tiers .sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; padding: 0.3rem 0; }
+.tiers .sides h4 { margin: 0 0 0.2rem; font-size: 0.8rem; }
+.tiers .sides ul { margin: 0; padding-left: 1.1rem; }
+.tiers dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.25rem 0.9rem; margin: 0.25rem 0 0.75rem; font-size: 0.84rem; }
+.tiers dt { color: var(--muted); } .tiers dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.tiers .miss { color: var(--against); font-style: normal; font-size: 0.78rem; }
+.tiers ol.cav { font-size: 0.82rem; color: var(--muted); }
+.tiers .pick { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.tiers .sel { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: center; margin: 1rem 0 0; }
+.tiers .sel .small { flex-basis: 100%; margin: 0; }
+.tiers .seg { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.tiers .seg > span { font: 500 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-right: 0.2rem; }
+.tiers .seg label { font: 500 0.8rem var(--sans); border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem 0.75rem; cursor: pointer; background: var(--panel); transition: background 0.12s, color 0.12s; }
+.tiers .seg label small { opacity: 0.75; font-size: 0.68rem; }
+.tiers .terr { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.2rem; }
+.tiers .terr .tl { line-height: 1.3; }
+.tiers .terr b { display: inline-block; min-width: 3.4rem; font-weight: 500; color: var(--muted); }
+.tiers .e { white-space: nowrap; }
+.tiers .terrains { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.2rem, 1fr)); gap: 0.35rem; }
+.tiers a.tcell { min-height: 0; padding: 0.45rem 0.55rem; }
+.tiers a.tcell .word { font-size: 1.02rem; }
+.tiers a.tcell .cond { font: 500 0.66rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.tiers footer { margin-top: 3rem; }
+/* style.css sets overflow-x: hidden on html and body; that makes body a scroll container that never
+   scrolls, and the sticky bar would pin to it. clip still cuts overflow but scrolls nothing. */
+body { overflow-x: clip; }
+/* Chapter bar: sticky, one link per panel. Wraps on wide screens, scrolls inside itself on narrow ones. */
+.tiers nav.chapters { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; margin: -0.4rem -1rem 1.2rem; padding: 0.55rem 1rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.tiers nav.chapters a { display: inline-flex; align-items: baseline; gap: 0.4rem; font: 500 0.8rem var(--sans); color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem 0.7rem; background: var(--panel); white-space: nowrap; transition: border-color 0.12s, background 0.12s; }
+.tiers nav.chapters a b { font: 500 0.7rem var(--mono); letter-spacing: 0.04em; color: var(--accent); }
+.tiers nav.chapters a:hover { border-color: var(--accent); }
+.tiers nav.chapters a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tiers nav.chapters a[aria-current] b { color: var(--bg); }
+.tiers [id] { scroll-margin-top: var(--navh, 6rem); }
+.tiers details.drill { margin: 0.6rem 0 0; }
+.tiers details.drill > summary { cursor: pointer; display: inline-block; font: 500 0.82rem var(--mono); color: var(--muted); padding: 0.3rem 0; }
+.tiers details.drill > summary:hover { color: var(--accent); }
+.tiers details.drill > summary::before { content: "▸ "; } .tiers details.drill[open] > summary::before { content: "▾ "; }
+@media (max-width: 560px) { .tiers nav.chapters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .tiers .has-sel table.two th[scope=row] { width: 4.4rem; font-size: 0.72rem; } .tiers .has-sel a.cell { padding: 0.55rem 0.5rem; } .tiers dl { grid-template-columns: 1fr; } .tiers dt { margin-top: 0.4rem; } }

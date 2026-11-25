@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "artifact_root": "artifacts/go2_teachers/fwdscan",
+  "status": {
+    "state": "ratified",
+    "selected_on": "2026-10-20",
+    "decision": "../.agent/decisions.md: 2026-10-20 — Forward-scan experts selected unclipped; final 42 at B\u2032 on KIT + KISSKI",
+    "note": "Chris ratified the four fixed unclipped play_headline teachers on 2026-10-20. Action-box readiness is tracked separately in the measurement report and remains pending."
+  },
+  "source": {
+    "campaign": "2026-10-18-go2-fwdscan-experts",
+    "kit_array": "7822394",
+    "selection_rule": "Chris-fixed experts ranked by unclipped play_headline/return_mean"
+  },
+  "contract": {
+    "actor_observation_dim": 388,
+    "critic_observation_dim": 415,
+    "action_dim": 12,
+    "control_frequency_hz": 50
+  },
+  "loading": {
+    "format": "rsl_rl actor_state_dict",
+    "state_dict_key": "actor_state_dict",
+    "actor_prefix": "",
+    "normalizer_prefix": "obs_normalizer.",
+    "normalizer_epsilon": 0.01,
+    "actor_output": "deterministic PPO mean before joint-position scale and offset",
+    "action_std_key": "distribution.std_param",
+    "action_std_use": "teacher_std_centre and Gaussian KD teacher_sigma_latent",
+    "activation": "ELU",
+    "hidden_dims": [
+      512,
+      256,
+      128
+    ]
+  },
+  "action_coordinates": {
+    "dimension": 12,
+    "joint_order": [
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint"
+    ],
+    "transmission_type": "joint",
+    "representation": "manager_input",
+    "term": "joint_pos",
+    "scale": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "offset": [
+      -0.1,
+      0.9,
+      -1.8,
+      0.1,
+      0.9,
+      -1.8,
+      -0.1,
+      0.9,
+      -1.8,
+      0.1,
+      0.9,
+      -1.8
+    ],
+    "transform": "joint_target = offset + scale * actor_mean",
+    "manager_input": true
+  },
+  "observation_spec": {
+    "profile": "scan",
+    "actor_observation_dim": 388,
+    "history": {
+      "flatten_history_dim": true,
+      "history_length": 1
+    },
+    "term_order": [
+      "base_ang_vel",
+      "projected_gravity",
+      "command",
+      "phase",
+      "joint_pos",
+      "joint_vel",
+      "actions",
+      "height_scan"
+    ],
+    "terms": [
+      {
+        "name": "base_ang_vel",
+        "function": "mjlab.envs.mdp.observations.builtin_sensor",
+        "params": {
+          "sensor_name": "robot/imu_ang_vel"
+        },
+        "scale": null,
+        "noise": {
+          "operation": "add",
+          "n_min": -0.2,
+          "n_max": 0.2
+        }
+      },
+      {
+        "name": "projected_gravity",
+        "function": "mjlab.envs.mdp.observations.projected_gravity",
+        "params": {},
+        "scale": null,
+        "noise": {
+          "operation": "add",
+          "n_min": -0.05,
+          "n_max": 0.05
+        }
+      },
+      {
+        "name": "command",
+        "function": "mjlab.envs.mdp.observations.generated_commands",
+        "params": {
+          "command_name": "twist"
+        },
+        "scale": null,
+        "noise": null
+      },
+      {
+        "name": "phase",
+        "function": "src.tasks.velocity.mdp.observations.phase",
+        "params": {
+          "command_name": "twist",
+          "period": 0.6
+        },
+        "scale": null,
+        "noise": null
+      },
+      {
+        "name": "joint_pos",
+        "function": "mjlab.envs.mdp.observations.joint_pos_rel",
+        "params": {},
+        "scale": null,
+        "noise": {
+          "operation": "add",
+          "n_min": -0.01,
+          "n_max": 0.01
+        }
+      },
+      {
+        "name": "joint_vel",
+        "function": "mjlab.envs.mdp.observations.joint_vel_rel",
+        "params": {},
+        "scale": null,
+        "noise": {
+          "operation": "add",
+          "n_min": -1.5,
+          "n_max": 1.5
+        }
+      },
+      {
+        "name": "actions",
+        "function": "mjlab.envs.mdp.observations.last_action",
+        "params": {},
+        "scale": null,
+        "noise": null
+      },
+      {
+        "name": "height_scan",
+        "function": "mjlab.envs.mdp.observations.height_scan",
+        "params": {
+          "sensor_name": "forward_terrain_scan"
+        },
+        "scale": 0.2,
+        "noise": {
+          "operation": "add",
+          "n_min": -0.1,
+          "n_max": 0.1
+        }
+      }
+    ],
+    "sensors": [
+      {
+        "name": "forward_terrain_scan",
+        "frame": {
+          "entity": "robot",
+          "name": "base_link",
+          "type": "body"
+        },
+        "pattern": {
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "resolution": 0.1,
+          "size": [
+            3.0,
+            1.0
+          ],
+          "x_offset": 0.7
+        },
+        "ray_alignment": "yaw",
+        "max_distance": 5.0,
+        "exclude_parent_body": true,
+        "include_geom_groups": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "normalization": {
+      "camera": null,
+      "eps": 0.01,
+      "formula": "(x-mean)/(std+eps)",
+      "kind": "EmpiricalNormalization",
+      "statistic_width": 388
+    }
+  },
+  "specialists": {
+    "go2_stairs_g1cmd": {
+      "terrain_family": "go2_stairs_g1cmd",
+      "task_id_as_trained": "Unitree-Go2-Stairs-G1Cmd-FwdScan",
+      "seed": 1,
+      "iterations": 5087,
+      "transitions": 500072448,
+      "checkpoint": {
+        "path": "go2_stairs_g1cmd/model_5086_actor.pt",
+        "sha256": "67d2d2a565431fb55ed65a2e1b61fc87d95c28a015bb12a119f9c8f79190f373"
+      },
+      "source_checkpoint": {
+        "source_checkpoint_sha256": "96da40ee329a6032306fb54451b905c0568464cd7cc2553351a60415580b0250",
+        "source_checkpoint_path": "logs/kit/2026-10-18-go2-fwdscan-experts/production/rsl_rl/go2_velocity/go2.g1cmd.ppo-stairs-fwdscan-uniformnoise-s1-job7822394-1/model_5086.pt"
+      },
+      "inference_bundle": {
+        "size_bytes": 1469192,
+        "retained_state": "actor MLP weights, actor observation normalizer, and distribution.std_param"
+      },
+      "training_run": {
+        "campaign": "2026-10-18-go2-fwdscan-experts",
+        "kit_job": "7822394_1",
+        "run_name": "go2.g1cmd.ppo-stairs-fwdscan-uniformnoise-s1-job7822394-1",
+        "wandb_run": "ziem341e",
+        "source_preflight_sha256": "13586a1664a8683e4f7c5044c91e7c0fbbfd4d574cd62975f61257b35fc18741"
+      }
+    },
+    "go2_slopes_g1cmd": {
+      "terrain_family": "go2_slopes_g1cmd",
+      "task_id_as_trained": "Unitree-Go2-Slopes-G1Cmd-FwdScan",
+      "seed": 2,
+      "iterations": 5087,
+      "transitions": 500072448,
+      "checkpoint": {
+        "path": "go2_slopes_g1cmd/model_5086_actor.pt",
+        "sha256": "b9deaa92798fbdc9945e2f848ac8ca9cb0841299a257902c0bfe59019ad3ec41"
+      },
+      "source_checkpoint": {
+        "source_checkpoint_sha256": "7b864599f1eb0a8b8223f8f35894061af84ac9aa1440ee8796c7fb51b52696f9",
+        "source_checkpoint_path": "logs/kit/2026-10-18-go2-fwdscan-experts/production/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-fwdscan-uniformnoise-s2-job7822394-5/model_5086.pt"
+      },
+      "inference_bundle": {
+        "size_bytes": 1469192,
+        "retained_state": "actor MLP weights, actor observation normalizer, and distribution.std_param"
+      },
+      "training_run": {
+        "campaign": "2026-10-18-go2-fwdscan-experts",
+        "kit_job": "7822394_5",
+        "run_name": "go2.g1cmd.ppo-slopes-fwdscan-uniformnoise-s2-job7822394-5",
+        "wandb_run": "tb349cor",
+        "source_preflight_sha256": "e2681bf13e8adac68812e359339db956a7b7ed5408d075531e4bb2f74fed3351"
+      }
+    },
+    "go2_rough_g1cmd": {
+      "terrain_family": "go2_rough_g1cmd",
+      "task_id_as_trained": "Unitree-Go2-Rough-G1Cmd-FwdScan",
+      "seed": 1,
+      "iterations": 5087,
+      "transitions": 500072448,
+      "checkpoint": {
+        "path": "go2_rough_g1cmd/model_5086_actor.pt",
+        "sha256": "627f1c2e8f76024fffd01ad05e5640d58ec47c64c8dbd72c482219ac81e07930"
+      },
+      "source_checkpoint": {
+        "source_checkpoint_sha256": "09c9378c11867cc4a136bc924e64712dcfa29fe85b08fe7ea9cc39662d1d4424",
+        "source_checkpoint_path": "logs/kit/2026-10-18-go2-fwdscan-experts/production/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-fwdscan-uniformnoise-s1-job7822394-7/model_5086.pt"
+      },
+      "inference_bundle": {
+        "size_bytes": 1469192,
+        "retained_state": "actor MLP weights, actor observation normalizer, and distribution.std_param"
+      },
+      "training_run": {
+        "campaign": "2026-10-18-go2-fwdscan-experts",
+        "kit_job": "7822394_7",
+        "run_name": "go2.g1cmd.ppo-rough-fwdscan-uniformnoise-s1-job7822394-7",
+        "wandb_run": "yqeydrl0",
+        "source_preflight_sha256": "3d13abb2dd21754a4e281328771652ca62aa67202d445f76ecf450187ccd48b7"
+      }
+    },
+    "go2_waves_g1cmd": {
+      "terrain_family": "go2_waves_g1cmd",
+      "task_id_as_trained": "Unitree-Go2-Waves-G1Cmd-FwdScan",
+      "seed": 0,
+      "iterations": 5087,
+      "transitions": 500072448,
+      "checkpoint": {
+        "path": "go2_waves_g1cmd/model_5086_actor.pt",
+        "sha256": "caae500baf4094fffb9147c06de326558bd750282ef3c16ab855031e3c428564"
+      },
+      "source_checkpoint": {
+        "source_checkpoint_sha256": "708c7f4dd86c0e5878c9bdc825b53628e09c72366f52fbf55d69680e65e6a596",
+        "source_checkpoint_path": "logs/kit/2026-10-18-go2-fwdscan-experts/production/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-fwdscan-uniformnoise-s0-job7822394-9/model_5086.pt"
+      },
+      "inference_bundle": {
+        "size_bytes": 1469192,
+        "retained_state": "actor MLP weights, actor observation normalizer, and distribution.std_param"
+      },
+      "training_run": {
+        "campaign": "2026-10-18-go2-fwdscan-experts",
+        "kit_job": "7822394_9",
+        "run_name": "go2.g1cmd.ppo-waves-fwdscan-uniformnoise-s0-job7822394-9",
+        "wandb_run": "1216iphs",
+        "source_preflight_sha256": "affa7a6eee1712da02b910c04bacd86a24558f80adc77bdc992bd3d728bd0d4e"
+      }
+    }
+  },
+  "bundle": {
+    "file_count": 4,
+    "total_size_bytes": 5876768,
+    "stop_threshold_bytes": 20000000,
+    "actor_equivalence": "exact tensor-output equality on a deterministic 7x388 observation batch and exact teacher_action_std equality for each selected original"
+  }
+}

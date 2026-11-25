@@ -1,0 +1,370 @@
+{
+  "schema": "eval-spec/v1",
+  "id": "f13-action-probe-production-v1",
+  "suite": {
+    "path": "production-suite.json",
+    "sha256": "83c7a7a8b1491fe32733160c81ac92626f8501895dcf101477b7ff82f3d8d169"
+  },
+  "policies": {
+    "gaussian-am-s0": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s0-job16783128-33/model_150208512.pt",
+        "sha256": "773ff80c7f450be1b7776794f66ebcc1bf286d5c69eb3f196a682aac77332f59"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 0,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s0-job16783128-33/producer.json",
+          "sha256": "00343dfb59e4bc32a5be9a17a6389c426edbd5e5d46f87c0ad6253b1a7a900c8"
+        }
+      }
+    },
+    "gaussian-am-s1": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s1-job16783128-34/model_150208512.pt",
+        "sha256": "ad8194c40dc3c563bad3ce57a67b350dd0f7289ec7a42efeed589d0febbf1a1c"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 1,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s1-job16783128-34/producer.json",
+          "sha256": "b1a027da9dcd02ae95778f53f19a831c50cd1cd35b97f0550239fab3a15b3fed"
+        }
+      }
+    },
+    "gaussian-am-s2": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s2-job16783128-35/model_150208512.pt",
+        "sha256": "22ab8e5f195cbc42d66bb479086066e47293b26748db4b41a98584934814aa90"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 2,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s2-job16783128-35/producer.json",
+          "sha256": "3410422e00371ba71bafd8aa9aa65a6ed6480af8877c720593c5e17a73f324ac"
+        }
+      }
+    },
+    "gaussian-kd-s0": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s0-job16783128-24/model_150208512.pt",
+        "sha256": "57c6400f7d3abe76286fe05c3d0803479096d75fe55e4a043a483aa67a3dc200"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 0,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s0-job16783128-24/producer.json",
+          "sha256": "7529c1cbddf3023b15fcf39b45a10d144ace9170526b2affb0ce54a8c4b6243b"
+        }
+      }
+    },
+    "gaussian-kd-s1": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job16783128-25/model_150208512.pt",
+        "sha256": "7f5cfbc3f34010b9993c17063fe8c02159ecba3df1909a94c74f593b80435507"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 1,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job16783128-25/producer.json",
+          "sha256": "3ae6b346f07b5b9bf5be919b2a30c911f604c090771df40bcc6580738ee35bc1"
+        }
+      }
+    },
+    "gaussian-kd-s2": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s2-job16783128-26/model_150208512.pt",
+        "sha256": "5f14ddfb452d29f25a8ab8d876ebdcb747f6c652d58f2e9619ea12a9f6925fef"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 2,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s2-job16783128-26/producer.json",
+          "sha256": "09c5b2b328629d4a7295976711bba7a4831b7e34223c92eb4e3e72f2b8e11221"
+        }
+      }
+    },
+    "gaussian-zero-s0": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s0-job16783128-21/model_150208512.pt",
+        "sha256": "4af4141f8712351cd3e0c65ad7a6fd1fdfcb660cbfbcd6e21dd814caa2752ae6"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 0,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s0-job16783128-21/producer.json",
+          "sha256": "305746cb2afaa2f44b781d42093b88a09bc5421aea2d961160f1c549171abd42"
+        }
+      }
+    },
+    "gaussian-zero-s1": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job16783128-22/model_150208512.pt",
+        "sha256": "2a4b026db43434f4eea8241c0be6337e79cd55a0648092bc945423797383e8bc"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 1,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job16783128-22/producer.json",
+          "sha256": "6acc25de9027385b1646d514eb61ffec13831ff978b78ed2d39953e658132578"
+        }
+      }
+    },
+    "gaussian-zero-s2": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s2-job16783128-23/model_150208512.pt",
+        "sha256": "95a9950a0507a1995ff3fcf9f5b71ea53dd4283a589c5fbc381cc210391bd6da"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 2,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s2-job16783128-23/producer.json",
+          "sha256": "c4d865bb82cca9db5093bda8aa9d498cb59a87a321ac377fe019f535a73e90c8"
+        }
+      }
+    },
+    "trudi-am-s0": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s0-job7840267-12/model_150208512.pt",
+        "sha256": "0e9f17dd4e352fa173a7f99d18360b443e910ab5604602bbb5b8a1c97ad64eae"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 0,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s0-job7840267-12/producer.json",
+          "sha256": "bc0018dad2caa9d00a14eaeeaf913f53506f57d66300bbe08a0c4d769eec147d"
+        }
+      }
+    },
+    "trudi-am-s1": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s1-job7840267-13/model_150208512.pt",
+        "sha256": "abd6cd9947bff4f25181bbedf461a17373bf59eb026dc9578875677fdfb79cce"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 1,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s1-job7840267-13/producer.json",
+          "sha256": "c9db513563426c9db7a946a9f24009e356e0266654c7e7e8019c2e559aa743ca"
+        }
+      }
+    },
+    "trudi-am-s2": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s2-job7840267-14/model_150208512.pt",
+        "sha256": "8f3cbff463c35b020dfa605c32e8dcce154efbf16d2deb283646b9439cea2406"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 2,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s2-job7840267-14/producer.json",
+          "sha256": "aa9decbbce03620c5d77ae9d12ef4b0834fe6c074703065b1370a867c24869be"
+        }
+      }
+    },
+    "trudi-kd-s0": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s0-job7840267-3/model_150208512.pt",
+        "sha256": "2fce734f813b66bf102721afc6693df6540a8f417b39d0be7b7c58799ca5e503"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 0,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s0-job7840267-3/producer.json",
+          "sha256": "ada02c739f1631b42d379400ba18bfd2255f126fe755e4bbc5ed11e6709cd7c3"
+        }
+      }
+    },
+    "trudi-kd-s1": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job7840267-4/model_150208512.pt",
+        "sha256": "8471d6ae898a056c775b0e6abaa9e878dbfdaa606fb957acdc3e621a10b405cf"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 1,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job7840267-4/producer.json",
+          "sha256": "e2ecb31565a802a1ee3e593dada20b959c44bd892c1a964a37d6f5c1a87a14b1"
+        }
+      }
+    },
+    "trudi-kd-s2": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s2-job7840267-5/model_150208512.pt",
+        "sha256": "6cf0226b399c0477d36acccb3cd348d45c217013ad8e2f7dac71669f90ab45ec"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 2,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s2-job7840267-5/producer.json",
+          "sha256": "114f7a4d50ac934997da49c2a773169467166265d5fa7a6ae584f867ca473a15"
+        }
+      }
+    },
+    "trudi-zero-s0": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s0-job7840267-0/model_150208512.pt",
+        "sha256": "f768b6b8115d777e40bce6950f5ad51195aac0dbad8f2e552e03a24709f97471"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 0,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s0-job7840267-0/producer.json",
+          "sha256": "43c89854cd25153a6e328b59af71d2d8ef40f08ea7e287a13c576cd09c305c96"
+        }
+      }
+    },
+    "trudi-zero-s1": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job7840267-1/model_150208512.pt",
+        "sha256": "1845f84b509f69411f2655182547e061949154c5d16bef549d1c282b021e1544"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 1,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job7840267-1/producer.json",
+          "sha256": "1ad46284ebc71466f1a0271081dde71cf12f9f37c036b416c8de9d3f946d935e"
+        }
+      }
+    },
+    "trudi-zero-s2": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s2-job7840267-2/model_150208512.pt",
+        "sha256": "3bf077d0df941a1f2e49275ef6a27e69e5ff0e1afb6e30a0182bbd4b87dcc7b4"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 2,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-10-f13-inputs/go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s2-job7840267-2/producer.json",
+          "sha256": "19a7651e64ca8d99664ab27bf259f35242e26500e8efb1cac9ed5f5e474156a0"
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "policies": [
+        "gaussian-am-s0",
+        "gaussian-am-s1",
+        "gaussian-am-s2",
+        "gaussian-kd-s0",
+        "gaussian-kd-s1",
+        "gaussian-kd-s2",
+        "gaussian-zero-s0",
+        "gaussian-zero-s1",
+        "gaussian-zero-s2",
+        "trudi-am-s0",
+        "trudi-am-s1",
+        "trudi-am-s2",
+        "trudi-kd-s0",
+        "trudi-kd-s1",
+        "trudi-kd-s2",
+        "trudi-zero-s0",
+        "trudi-zero-s1",
+        "trudi-zero-s2"
+      ],
+      "conditions": [
+        "mixed"
+      ]
+    }
+  ],
+  "comparisons": [],
+  "runtime": {
+    "parent_commit": "aea1891bb1d717ae328c377ac0719d220b4f50f7",
+    "env_commit": "89fb59398e3a01cc1d47bd70be469acf993ea973",
+    "image_digest": "sha256:884d534d52e46287cb127eb7b3063dfbaa1c4f4ce8d7e6c7852e2489c1c3091b"
+  },
+  "publication": {
+    "mode": "disk_only"
+  }
+}

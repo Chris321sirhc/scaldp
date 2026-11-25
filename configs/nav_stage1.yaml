@@ -1,0 +1,87 @@
+# Canonical G11 P3.3 Navigation Stage-1 contract and run matrix.
+dataset:
+  offline_name: nav_stage1_offline
+  corrected_name: nav_stage1_corrected
+  source_tags: [nav_flat, nav_obstacles_flat]
+  fps: 5
+  state_dim: 9
+  action_dim: 3
+  depth_key: observation.images.depth
+  depth_shape: [3, 58, 87]
+  walker_path: logs/rsl_rl/g1_velocity/2026-07-02_23-07-22_flat-ppo-lateral0
+
+offline_training:
+  vision_backbone: resnet18
+  pretrained_backbone_weights: null
+  n_obs_steps: 2
+  horizon: 16
+  n_action_steps: 1
+  drop_n_last_frames: 14
+  num_train_timesteps: 100
+  batch_size: 64
+  learning_rate: 0.0001
+  seed: 42
+  steps: 30000
+  save_freq: 5000
+  wandb_mode: offline
+  wandb_artifacts: false
+
+correction:
+  episodes_per_terrain: 20
+  seed_start: 10042
+  sources_frame_ratio: [0.45, 0.55]
+  balance: complete_deterministic_episode_replication
+
+corrected_training:
+  initialize_from: offline_training_final
+  batch_size: 64
+  learning_rate: 0.00005
+  seed: 42
+  steps: 20000
+  save_freq: 5000
+
+evaluation:
+  modes: [teacher, offline_dp, corrected_dp]
+  terrains: [flat, obstacles]
+  paired_seed_start: 20000
+  paired_seeds_per_terrain: 50
+  episode_length_s: 12
+  goal_threshold_m: 0.5
+  heading_threshold_deg: 30
+  bootstrap_samples: 10000
+  wandb:
+    project: scaldp-dp
+    continuation_mode: online
+    video_terrain: obstacles
+    videos_per_policy_run: 1
+    checkpoint_label: final
+  acceptance:
+    corrected_goal_success_relative_to_teacher: 0.90
+    max_safety_rate_increase_pp: 5
+
+# Filled only after execution; code/config readiness is not a run result.
+runs:
+  offline_training_job_id: 14105270
+  offline_checkpoint: /p/KIT_WORKSPACE//JSC_USER_PLACEHOLDER/scaldp-dp-outputs/nav_stage1_offline/train/checkpoints/last/pretrained_model
+  correction_job_ids: {flat: 14105271, obstacles: 14105274}
+  correction_executed_seed_start: 20000
+  correction_seed_overlaps_evaluation: true
+  corrected_training_job_id: 14106084
+  corrected_checkpoint: /p/KIT_WORKSPACE//JSC_USER_PLACEHOLDER/scaldp-dp-outputs/nav_stage1_corrected/train/checkpoints/last/pretrained_model
+  wandb_run_ids:
+    offline_training: jy3p1l3o
+    corrected_training: esjg6obt
+  evaluation_job_ids:
+    teacher_flat: 14105273
+    teacher_obstacles: 14105272
+    offline_dp_flat: 14105275
+    offline_dp_obstacles: 14105276
+    corrected_dp_flat: 14106098
+    corrected_dp_obstacles: 14106099
+  evaluation_summary: /p/KIT_WORKSPACE//JSC_USER_PLACEHOLDER/scaldp-logs/nav_stage1_eval/summary.json
+  artifact_hashes:
+    offline_dp: 57fcc6ba199c756eac5c50a3f0752893f573423eebd101c2f3cbf1d0387d317e
+    corrected_dp: 04748d0ca53573b10415f4c8b4214ce4d8c15ec8a30ebd50d7bccb4399492b30
+    walker: 86953b80b2996e86b3422f291835699cc69362dde944db40da9df93c07400944
+  terrain_gates: {flat: true, obstacles: false}
+  stage1_accepted: false

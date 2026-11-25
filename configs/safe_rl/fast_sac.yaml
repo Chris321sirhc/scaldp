@@ -1,0 +1,72 @@
+# FastSAC config for safe_rl on our G1 *plain* velocity tasks (R4 / thesis goal G6).
+# FastSAC is OFF-policy and reward-only: a squashed-Gaussian (tanh) actor + twin Q-critics
+# trained from a replay buffer, tuned for many parallel envs. Passed to our repo-owned
+# driver via `--config`; the driver dispatches off-policy algos to safe_rl's OffPolicyRunner
+# (scripts/train_safe_mjlab.py::OFF_POLICY_ALGORITHMS).
+#
+#   python scripts/train_safe_mjlab.py Unitree-G1-Flat \
+#     --config configs/safe_rl/fast_sac.yaml --num_envs 4096
+#
+# Schema mirrors scripts/train_safe_mjlab.py::load_train_cfg (off-policy branch):
+#   `algorithm` -> kwargs to safe_rl.algorithms.FastSAC
+#   `policy`    -> kwargs to safe_rl.modules.SACActorCritic
+#                  (num_actor_obs / num_critic_obs / num_actions injected by the runner)
+#   `runner`    -> OffPolicyRunner fields (kept NESTED) + experiment_name / max_iterations
+# Run on the PLAIN velocity tasks (Unitree-G1-Flat/Rough/Pyramid/Inverted-Pyramid), NOT the
+# -Safe variants: FastSAC has no cost head.
+#
+# First-run values are deliberately conservative (AMP off, modest batch/UTD) to de-risk the
+# initial cluster smoke; tune batch_size / num_updates_per_step upward once it runs cleanly.
+
+algorithm:
+  class_name: FastSAC
+  actor_lr: 3.0e-4
+  critic_lr: 3.0e-4
+  alpha_lr: 3.0e-4
+  gamma: 0.99
+  tau: 0.005                    # standard SAC polyak (target nets track slowly)
+  alpha: 0.2                    # initial entropy temperature
+  auto_entropy_tuning: true
+  target_entropy: null          # null -> defaults to -num_actions inside FastSAC
+  batch_size: 1024              # conservative smoke value; raise for sample efficiency
+  num_updates_per_step: 1       # UTD ratio; raise (with batch) once stable
+  policy_frequency: 1
+  n_step: 1
+  weight_decay: 0.001
+  adam_betas: [0.9, 0.95]
+  clipped_double_q: true
+  amp: false                    # keep AMP off for the first cluster smoke (de-risk)
+
+policy:
+  class_name: SACActorCritic
+  actor_type: stochastic        # squashed Gaussian (SAC)
+  critic_type: standard         # scalar twin Q (no distributional -> no v_min/v_max needed)
+  num_critics: 2
+  actor_obs_normalization: false
+  critic_obs_normalization: false
+  actor_kwargs:
+    hidden_dims: [256, 256]
+    activation: relu
+  critic_kwargs:
+    hidden_dims: [256, 256]
+    activation: relu
+
+runner:
+  experiment_name: g1_velocity  # plain velocity (non-Safe); lands in logs/safe_rl/g1_velocity/
+  max_iterations: 40000         # off-policy: num_steps_per_env=1 x 4096 envs = 4096 env-steps
+                                # /iter, so 40000 iters ~= 164M env steps -- matched to the
+                                # PPO/REPPO ~150M sample budget for a fair comparison. Pin the
+                                # final value from measured smoke throughput; compare on env
+                                # steps, NOT iterations. Smokes override via --max_iterations.
+  num_steps_per_env: 1          # off-policy: one collection step per iteration
+  max_size: 1000000             # replay buffer capacity (transitions); watch host/GPU RAM
+  start_random_steps: 10000     # random-action warmup before learning
+  update_after: 1000            # global steps before the first gradient update
+  save_interval: 5000
+  log_interval: 100             # off-policy iters are tiny; don't flood the console
+  empirical_normalization: false
+  reward_normalization: true
+  reward_normalization_mode: empirical
+  logger: tensorboard           # launcher overrides to wandb
+  wandb_project: safe_rl
+  run_name: ""

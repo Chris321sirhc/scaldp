@@ -1,0 +1,87 @@
+{
+  "scan-base": {
+    "kind": "learner",
+    "task": "Unitree-G1-Stairs",
+    "config": "configs/trudi/stairs.yaml"
+  },
+  "depth-kd001": {
+    "kind": "learner",
+    "task": "Unitree-Go2-Stairs-G1Cmd-Depth",
+    "config": "configs/trudi/candidate_a_go2_depth_stairs_kd001.yaml",
+    "teacher": "artifacts/go2_depth_ppo/go2-depth.g1cmd.ppo-stairs-uniformnoise-s0-job16542297/model_5086.pt"
+  },
+  "depth-kd0": {
+    "kind": "learner",
+    "task": "Unitree-Go2-Stairs-G1Cmd-Depth",
+    "config": "configs/trudi/candidate_a_go2_depth_stairs_kd0.yaml",
+    "teacher": "artifacts/go2_depth_ppo/go2-depth.g1cmd.ppo-stairs-uniformnoise-s0-job16542297/model_5086.pt"
+  },
+  "gaussian-kd001": {
+    "kind": "learner",
+    "task": "Unitree-Go2-Rough-G1Cmd",
+    "config": "configs/trudi/candidate_a_go2_mixed_gaussian_kd.yaml"
+  },
+  "gaussian-kd0": {
+    "kind": "learner",
+    "task": "Unitree-Go2-Rough-G1Cmd",
+    "config": "configs/trudi/candidate_a_go2_mixed_gaussian_zero_kd.yaml"
+  },
+  "ppo-scan": {
+    "kind": "ppo",
+    "task": "Unitree-Go2-Stairs-G1Cmd",
+    "config": "native task registry"
+  },
+  "ppo-depth": {
+    "kind": "ppo",
+    "task": "Unitree-Go2-Stairs-G1Cmd-Depth",
+    "config": "native task registry"
+  },
+  "viewer-scan": {
+    "kind": "viewer",
+    "task": "Unitree-Go2-Stairs-G1Cmd",
+    "checkpoint": "artifacts/go2_teachers/go2_stairs_g1cmd/model_9999.pt"
+  },
+  "viewer-depth": {
+    "kind": "viewer",
+    "task": "Unitree-Go2-Stairs-G1Cmd-Depth",
+    "checkpoint": "artifacts/go2_depth_ppo/go2-depth.g1cmd.ppo-stairs-uniformnoise-s0-job16542297/model_5086.pt"
+  },
+  "eval-scan-native": {
+    "kind": "eval",
+    "task": "Unitree-Go2-Stairs-G1Cmd",
+    "policy": "scan",
+    "mixed": false,
+    "config": "eval/configs/suites/go2-terrain-transfer-v1.yaml",
+    "checkpoint": "artifacts/go2_teachers/go2_stairs_g1cmd/model_9999.pt"
+  },
+  "eval-scan-mixed": {
+    "kind": "eval",
+    "task": "Unitree-Go2-Rough-G1Cmd",
+    "policy": "scan",
+    "mixed": true,
+    "config": "eval/configs/suites/go2-terrain-transfer-v1.yaml",
+    "checkpoint": "artifacts/go2_teachers/go2_stairs_g1cmd/model_9999.pt"
+  },
+  "eval-depth-native": {
+    "kind": "eval",
+    "task": "Unitree-Go2-Stairs-G1Cmd-Depth",
+    "policy": "depth",
+    "mixed": false,
+    "config": "eval/configs/suites/go2-terrain-transfer-v1.yaml",
+    "checkpoint": "artifacts/go2_depth_ppo/go2-depth.g1cmd.ppo-stairs-uniformnoise-s0-job16542297/model_5086.pt"
+  },
+  "eval-depth-mixed": {
+    "kind": "eval",
+    "task": "Unitree-Go2-Rough-G1Cmd-Depth",
+    "policy": "depth",
+    "mixed": true,
+    "config": "eval/configs/suites/go2-terrain-transfer-v1.yaml",
+    "checkpoint": "artifacts/go2_depth_ppo/go2-depth.g1cmd.ppo-stairs-uniformnoise-s0-job16542297/model_5086.pt"
+  },
+  "viewer-scan-base": {
+    "kind": "viewer",
+    "task": "Unitree-Go2-Rough-G1Cmd",
+    "checkpoint": "artifacts/kit-eval-protocol/model_144179200.pt",
+    "loader": "ctrudi"
+  }
+}

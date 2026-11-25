@@ -1,0 +1,7 @@
+{
+  "rule": "foreign-mutation",
+  "files": {
+    "client.py": "actor.raw_friction += value\n"
+  },
+  "manifest": {}
+}

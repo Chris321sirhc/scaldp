@@ -1,0 +1,6 @@
+{
+  "rule": "foreign-private-call",
+  "files": {
+    "client.py": "f = actor._coefficients\nf(0)\n"
+  }
+}

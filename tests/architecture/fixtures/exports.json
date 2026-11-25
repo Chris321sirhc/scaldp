@@ -1,0 +1,11 @@
+{
+  "rule": "exports",
+  "files": {
+    "policy.py": "\"\"\"Scope: x\nNon-goals: x\nShapes: x\nDtype/device: x\nRNG: x\nGradients: x\nState identity: x\nConfiguration: x\"\"\"\n"
+  },
+  "manifest": {
+    "documented": [
+      "policy.py"
+    ]
+  }
+}

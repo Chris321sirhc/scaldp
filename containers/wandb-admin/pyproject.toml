@@ -1,0 +1,28 @@
+# Standalone tooling project for administering the Weights & Biases account.
+#
+# This is deliberately NOT part of `containers/pyproject.toml`. That file mirrors
+# the unitree_rl_mjlab submodule's dependencies so uv can pin the training image;
+# adding wandb there would pollute the container. Nothing here is ever installed
+# into the training image, and nothing here runs on the cluster.
+#
+# Usage:  uv run --project containers/wandb-admin wandb-inventory --help
+[project]
+name = "wandb-admin"
+version = "0.1.0"
+description = "Read-only inventory and prune-proposal tooling for the scaldp wandb account."
+requires-python = ">=3.11"
+dependencies = [
+    "wandb>=0.18",
+]
+
+[project.scripts]
+wandb-inventory = "wandb_admin.inventory:main"
+wandb-report = "wandb_admin.report:main"
+wandb-prune = "wandb_admin.prune:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wandb_admin"]

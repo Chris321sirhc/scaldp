@@ -1,0 +1,15 @@
+# Shared H-E37 matched Base TruDi video-cost pair on G1 Stairs.
+# Identity fields match configs/trudi/stairs.yaml; only budget, disabled
+# evaluation/checkpoint/media cadence, video timing, and monitor settings differ
+# from the canonical shared config. Both envs use this exact overlay.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 15728640
+  checkpoint_interval_transitions: 20000000
+  evaluation_interval_transitions: 20000000
+  video_every_n_evaluations: 0
+  video_cost_timing: true
+monitor_current:
+  enabled: false

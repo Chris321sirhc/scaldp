@@ -1,0 +1,36 @@
+schema_version: results-selection/v1
+as_of: '2026-11-02'
+attributed_to: Chris
+reason: >-
+  Use the weights trained by the H1a single-terrain cohort for both students.
+  KD 0.005 and AM 0.1 are the declared headline choices. Keep the automatic
+  fixed-weight sweep and tie-break visible as supporting evidence.
+weights:
+  gaussian: {kd: 0.005, am: 0.1}
+  trudi: {kd: 0.005, am: 0.1}
+headline_fraction: 0.8
+weight_sensitive:
+  - question: H1b selected weights
+    student: trudi
+    metric: task_return_v1
+    conditions: [mixed, mixed-noslopes]
+    evidence_condition: mixed
+    reason: >-
+      KD 0.005 − AM 0.1 = +6.4 [1.5, 14.4], while KD 0.005 − AM 10 =
+      −6.9 [−13.1, 0.05]. The direction depends on the AM weight.
+    source: planning/reports/final-results-data/full/contrasts.csv; TruDi, mixed, task_return_v1
+    href: '#sec-lambda'
+caveats:
+  - question: H1a.1
+    as_of: '2026-11-02'
+    attributed_to: controller addendum to the H-R12 brief (item 5)
+    caveat: >-
+      Equal total budget, not equal per-family budget. Both arms trained
+      150,208,512 transitions. Four-terrain runs split the grid's columns
+      evenly over four families (terrain.family_allocation: uniform), so each
+      family gets about a quarter of the steps a single-terrain run spends on
+      it. A single-terrain win can reflect more practice on that family, not a
+      cost of mixing.
+    evidence: >-
+      resolved_config.yaml of all 114 runs (42 four-terrain, 72 H1a), checked
+      2026-11-02; src/scaldp/config.py FAMILY_ALLOCATIONS

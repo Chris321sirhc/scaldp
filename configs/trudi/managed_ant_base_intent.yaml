@@ -1,0 +1,40 @@
+# Managed training intent; no checkpoint or training reward overrides.
+{
+  "schema": "training-intent/v1",
+  "suite": {
+    "path": "../../eval/configs/suites/ant-flat-v1.yaml",
+    "sha256": "fb907786fb1ba100454d1c595d580c2e50e36646e1e0d332ffbfb02e9146c142"
+  },
+  "conditions": [
+    "flat"
+  ],
+  "actor": {
+    "family": "ctrudi",
+    "profile": "canonical_reverse_base",
+    "observation_profile": "state",
+    "robot": "ant",
+    "control_hz": 60,
+    "schema_version": 1,
+    "normalization": {
+      "kind": "EmpiricalNormalizer",
+      "eps": 0.01,
+      "chan_delta": "pre",
+      "statistic_width": 48,
+      "camera": null,
+      "formula": "(x-mean)/sqrt(var+eps)"
+    },
+    "history": {
+      "actor": {
+        "history_length": null,
+        "flatten_history_dim": true
+      }
+    }
+  },
+  "metadata_promises": [
+    "training_task_id",
+    "input_schema",
+    "action",
+    "normalization",
+    "suite"
+  ]
+}

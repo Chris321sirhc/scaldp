@@ -1,0 +1,14 @@
+# W-0g C2/C3: fixed 50M Base TruDi Stairs screen, identity control.
+#
+# This is an explicit 50M overlay, not the 12.6M smoke config. It keeps the current
+# shared actor/critic, evaluation, monitor, and media semantics while naming the
+# identity/default action contract for the paired record.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  # 4096 envs * 128 rollout steps * 96 iterations.
+  total_transitions: 50331648
+diffusion:
+  # Explicit no-op box: a = 0 + 1*tanh(x), sum(log c) = 0.0.
+  action_bounds: 1.0

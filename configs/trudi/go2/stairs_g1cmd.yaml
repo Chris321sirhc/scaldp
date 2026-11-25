@@ -1,0 +1,23 @@
+# Base TruDi overlay for Go2 Stairs recipe A (`-G1Cmd`, H-E27 Phase D): the
+# upstream Go2 rough recipe restricted to the stairs sub-terrains, with our G1
+# command and curriculum settings (forward-only commands, no lateral, start
+# level 2) on Go2's own rewards. Contract is the MEASURED one (build+reset in
+# the image: 234/261/12 at 50 Hz). The bridged conditions hold because recipe A
+# pins lateral to 0 exactly like the G1 family envs, so the same evaluation set
+# as G1 is legal here; the per-task values the checks compare against live in
+# the task registry (trudi/tasks.py), not in this overlay.
+task_id: Unitree-Go2-Stairs-G1Cmd
+terrain_family: stairs
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+evaluation:
+  conditions: [play_headline, training_bridge, sde_headline]
+# The live-terrain monitor has never been measured on a Go2 mount; no TruDi
+# run is part of Phase D. Opt in explicitly when H-E28 scopes the Go2 student.
+monitor_current:
+  enabled: false
+# No `teacher` key: ROBOT_SPECS["go2"].teacher_manifest is None until H-E24
+# trains the Go2 teachers; Base never loads one anyway.

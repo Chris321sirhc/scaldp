@@ -1,0 +1,7 @@
+{
+  "rule": "nested-reverse-import",
+  "files": {
+    "unitree_rl_mjlab/src/bad.py": "import trudi.policies\n"
+  },
+  "manifest": {}
+}

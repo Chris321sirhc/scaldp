@@ -1,0 +1,15 @@
+# Current-code Base TruDi 200M identity extension: Unitree-G1-Slopes.
+# Continues the 6756957 cell from its 100,139,008-transition checkpoint via the
+# extension launcher's --resume; the shared config supplies the canonical reverse
+# profile (checkpoint format v3), fixed rollout/evaluation cadence, and the
+# 4096-capacity preflight contract. Only the budget moves: 100M -> 200M.
+task_id: Unitree-G1-Slopes
+terrain_family: slopes
+teacher: slopes
+training:
+  total_transitions: 200000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  # Explicit default box: a = 0 + 1*tanh(x), sum(log c) = 0.0.
+  action_bounds: 1.0

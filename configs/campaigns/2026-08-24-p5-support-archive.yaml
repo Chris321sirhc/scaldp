@@ -1,0 +1,16 @@
+# W-0e P5 arm 2 (treatment): Slopes with the TruDi archive's own critic support.
+#
+# Identical to configs/campaigns/2026-08-24-p5-support-baseline.yaml except for
+# network.critic_support. [-10.0, +10.0] is what the archive ships for this robot
+# and this task (artifacts/trudi/trudi.zip, config/env/isaaclab.yaml): 0.13 return
+# units per atom instead of 0.93.
+#
+# If this support is too narrow for our reward scale, critic_boundary_fraction rises
+# past 0.01 and trudi/runner.py:591-605 doubles the support and restarts training
+# from transition zero. Grep the log for "critic support expanded once" before
+# reading any number off this run. See docs/plans/W0e-P5-critic-support.md.
+task_id: Unitree-G1-Slopes
+terrain_family: slopes
+teacher: slopes
+network:
+  critic_support: [-10.0, 10.0]

@@ -1,0 +1,16 @@
+{
+  "rule": "dependency",
+  "files": {
+    "leaf.py": "import engine\n"
+  },
+  "manifest": {
+    "dependencies": [
+      {
+        "from": "leaf",
+        "deny": [
+          "engine"
+        ]
+      }
+    ]
+  }
+}

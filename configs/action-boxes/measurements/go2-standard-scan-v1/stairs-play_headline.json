@@ -1,0 +1,76 @@
+{
+  "task_id": "Unitree-Go2-Stairs-G1Cmd",
+  "task_id_as_trained": "Unitree-Go2-Stairs-G1Cmd",
+  "checkpoint_sha256": "2e3ff3b9265731ce20cf450a3d44e8c26c6afdb5f4d6a7f3e6ca0541d78ceecb",
+  "condition": "play_headline",
+  "episodes": 100,
+  "mode": "raw",
+  "clip": null,
+  "per_joint": [
+    {
+      "joint": "FL_hip_joint",
+      "p1": -1.090885043144226,
+      "p99": 0.4967372715473175
+    },
+    {
+      "joint": "FL_thigh_joint",
+      "p1": -1.2707223892211914,
+      "p99": 0.9397539496421814
+    },
+    {
+      "joint": "FL_calf_joint",
+      "p1": -1.1539448499679565,
+      "p99": 2.2458066940307617
+    },
+    {
+      "joint": "FR_hip_joint",
+      "p1": -0.48005011677742004,
+      "p99": 1.1652348041534424
+    },
+    {
+      "joint": "FR_thigh_joint",
+      "p1": -1.1099779605865479,
+      "p99": 0.9446231722831726
+    },
+    {
+      "joint": "FR_calf_joint",
+      "p1": -0.957956075668335,
+      "p99": 2.4581336975097656
+    },
+    {
+      "joint": "RL_hip_joint",
+      "p1": -1.1005451679229736,
+      "p99": 0.48801133036613464
+    },
+    {
+      "joint": "RL_thigh_joint",
+      "p1": -0.794979989528656,
+      "p99": 1.3200573921203613
+    },
+    {
+      "joint": "RL_calf_joint",
+      "p1": -0.9691811203956604,
+      "p99": 2.0867719650268555
+    },
+    {
+      "joint": "RR_hip_joint",
+      "p1": -0.5065469741821289,
+      "p99": 1.1831692457199097
+    },
+    {
+      "joint": "RR_thigh_joint",
+      "p1": -1.0560392141342163,
+      "p99": 1.263472318649292
+    },
+    {
+      "joint": "RR_calf_joint",
+      "p1": -0.9093953371047974,
+      "p99": 2.145878553390503
+    }
+  ],
+  "source_report": {
+    "path": "logs/action-distribution/2026-09-25-go2-stairs-teacher/play_headline.json",
+    "sha256": "975fc31859a075b97e441c0f800adbbf78d54d5d7b92d3bbd660fcaa9003c404"
+  },
+  "archive_note": "Exact signed p1/p99 and rollout identity extracted from the hash-verified original report; raw action stream and episode details are not duplicated."
+}

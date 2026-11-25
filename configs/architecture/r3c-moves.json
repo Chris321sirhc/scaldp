@@ -1,0 +1,1272 @@
+{
+  "version": 1,
+  "moves": [
+    {
+      "old_path": "trudi/__init__.py",
+      "new_path": "src/trudi/__init__.py",
+      "old_module": "trudi",
+      "new_module": "trudi"
+    },
+    {
+      "old_path": "trudi/action_bounds.py",
+      "new_path": "src/trudi/action_bounds.py",
+      "old_module": "trudi.action_bounds",
+      "new_module": "trudi.action_bounds"
+    },
+    {
+      "old_path": "trudi/actions/__init__.py",
+      "new_path": "src/trudi/actions/__init__.py",
+      "old_module": "trudi.actions",
+      "new_module": "trudi.actions"
+    },
+    {
+      "old_path": "trudi/actions/bounds.py",
+      "new_path": "src/trudi/actions/bounds.py",
+      "old_module": "trudi.actions.bounds",
+      "new_module": "trudi.actions.bounds"
+    },
+    {
+      "old_path": "trudi/actions/projection.py",
+      "new_path": "src/trudi/actions/projection.py",
+      "old_module": "trudi.actions.projection",
+      "new_module": "trudi.actions.projection"
+    },
+    {
+      "old_path": "trudi/actions/specs.py",
+      "new_path": "src/trudi/actions/specs.py",
+      "old_module": "trudi.actions.specs",
+      "new_module": "trudi.actions.specs"
+    },
+    {
+      "old_path": "trudi/actions/transforms.py",
+      "new_path": "src/trudi/actions/transforms.py",
+      "old_module": "trudi.actions.transforms",
+      "new_module": "trudi.actions.transforms"
+    },
+    {
+      "old_path": "trudi/base/__init__.py",
+      "new_path": "src/trudi/base/__init__.py",
+      "old_module": "trudi.base",
+      "new_module": "trudi.base"
+    },
+    {
+      "old_path": "trudi/base/engine.py",
+      "new_path": "src/trudi/base/engine.py",
+      "old_module": "trudi.base.engine",
+      "new_module": "trudi.base.engine"
+    },
+    {
+      "old_path": "trudi/base/forward.py",
+      "new_path": "src/trudi/base/forward.py",
+      "old_module": "trudi.base.forward",
+      "new_module": "trudi.base.forward"
+    },
+    {
+      "old_path": "trudi/base/gaussian.py",
+      "new_path": "src/trudi/base/gaussian.py",
+      "old_module": "trudi.base.gaussian",
+      "new_module": "trudi.base.gaussian"
+    },
+    {
+      "old_path": "trudi/base/registry.py",
+      "new_path": "src/trudi/base/registry.py",
+      "old_module": "trudi.base.registry",
+      "new_module": "trudi.base.registry"
+    },
+    {
+      "old_path": "trudi/base/reverse.py",
+      "new_path": "src/trudi/base/reverse.py",
+      "old_module": "trudi.base.reverse",
+      "new_module": "trudi.base.reverse"
+    },
+    {
+      "old_path": "trudi/checkpoints/__init__.py",
+      "new_path": "src/trudi/checkpoints/__init__.py",
+      "old_module": "trudi.checkpoints",
+      "new_module": "trudi.checkpoints"
+    },
+    {
+      "old_path": "trudi/checkpoints/action_matching.py",
+      "new_path": "src/trudi/checkpoints/action_matching.py",
+      "old_module": "trudi.checkpoints.action_matching",
+      "new_module": "trudi.checkpoints.action_matching"
+    },
+    {
+      "old_path": "trudi/checkpoints/base.py",
+      "new_path": "src/trudi/checkpoints/base.py",
+      "old_module": "trudi.checkpoints.base",
+      "new_module": "trudi.checkpoints.base"
+    },
+    {
+      "old_path": "trudi/checkpoints/contracts.py",
+      "new_path": "src/trudi/checkpoints/contracts.py",
+      "old_module": "trudi.checkpoints.contracts",
+      "new_module": "trudi.checkpoints.contracts"
+    },
+    {
+      "old_path": "trudi/checkpoints/io.py",
+      "new_path": "src/trudi/checkpoints/io.py",
+      "old_module": "trudi.checkpoints.io",
+      "new_module": "trudi.checkpoints.io"
+    },
+    {
+      "old_path": "trudi/config.py",
+      "new_path": "src/trudi/config.py",
+      "old_module": "trudi.config",
+      "new_module": "trudi.config"
+    },
+    {
+      "old_path": "trudi/depth.py",
+      "new_path": "src/trudi/depth.py",
+      "old_module": "trudi.depth",
+      "new_module": "trudi.depth"
+    },
+    {
+      "old_path": "trudi/depth_policy_adapters.py",
+      "new_path": "src/trudi/depth_policy_adapters.py",
+      "old_module": "trudi.depth_policy_adapters",
+      "new_module": "trudi.depth_policy_adapters"
+    },
+    {
+      "old_path": "trudi/depth_smoke_witness.py",
+      "new_path": "src/trudi/depth_smoke_witness.py",
+      "old_module": "trudi.depth_smoke_witness",
+      "new_module": "trudi.depth_smoke_witness"
+    },
+    {
+      "old_path": "trudi/depth_storage.py",
+      "new_path": "src/trudi/depth_storage.py",
+      "old_module": "trudi.depth_storage",
+      "new_module": "trudi.depth_storage"
+    },
+    {
+      "old_path": "trudi/depth_teacher.py",
+      "new_path": "src/trudi/depth_teacher.py",
+      "old_module": "trudi.depth_teacher",
+      "new_module": "trudi.depth_teacher"
+    },
+    {
+      "old_path": "trudi/diagnostic_heads.py",
+      "new_path": "src/trudi/diagnostic_heads.py",
+      "old_module": "trudi.diagnostic_heads",
+      "new_module": "trudi.diagnostic_heads"
+    },
+    {
+      "old_path": "trudi/diffusion.py",
+      "new_path": "src/trudi/diffusion.py",
+      "old_module": "trudi.diffusion",
+      "new_module": "trudi.diffusion"
+    },
+    {
+      "old_path": "trudi/envs/__init__.py",
+      "new_path": "src/trudi/envs/__init__.py",
+      "old_module": "trudi.envs",
+      "new_module": "trudi.envs"
+    },
+    {
+      "old_path": "trudi/envs/curriculum_seed.py",
+      "new_path": "src/trudi/envs/curriculum_seed.py",
+      "old_module": "trudi.envs.curriculum_seed",
+      "new_module": "trudi.envs.curriculum_seed"
+    },
+    {
+      "old_path": "trudi/envs/instrumentation.py",
+      "new_path": "src/trudi/envs/instrumentation.py",
+      "old_module": "trudi.envs.instrumentation",
+      "new_module": "trudi.envs.instrumentation"
+    },
+    {
+      "old_path": "trudi/envs/mixed.py",
+      "new_path": "src/trudi/envs/mixed.py",
+      "old_module": "trudi.envs.mixed",
+      "new_module": "trudi.envs.mixed"
+    },
+    {
+      "old_path": "trudi/envs/mixed_recipe.py",
+      "new_path": "src/trudi/envs/mixed_recipe.py",
+      "old_module": "trudi.envs.mixed_recipe",
+      "new_module": "trudi.envs.mixed_recipe"
+    },
+    {
+      "old_path": "trudi/envs/mjlab.py",
+      "new_path": "src/trudi/envs/mjlab.py",
+      "old_module": "trudi.envs.mjlab",
+      "new_module": "trudi.envs.mjlab"
+    },
+    {
+      "old_path": "trudi/envs/oracle.py",
+      "new_path": "src/trudi/envs/oracle.py",
+      "old_module": "trudi.envs.oracle",
+      "new_module": "trudi.envs.oracle"
+    },
+    {
+      "old_path": "trudi/envs/recipe.py",
+      "new_path": "src/trudi/envs/recipe.py",
+      "old_module": "trudi.envs.recipe",
+      "new_module": "trudi.envs.recipe"
+    },
+    {
+      "old_path": "trudi/envs/terrain.py",
+      "new_path": "src/trudi/envs/terrain.py",
+      "old_module": "trudi.envs.terrain",
+      "new_module": "trudi.envs.terrain"
+    },
+    {
+      "old_path": "trudi/evaluation/__init__.py",
+      "new_path": "src/trudi/evaluation/__init__.py",
+      "old_module": "trudi.evaluation",
+      "new_module": "trudi.evaluation"
+    },
+    {
+      "old_path": "trudi/evaluation/common.py",
+      "new_path": "src/trudi/evaluation/common.py",
+      "old_module": "trudi.evaluation.common",
+      "new_module": "trudi.evaluation.common"
+    },
+    {
+      "old_path": "trudi/evaluation/depth_adapters.py",
+      "new_path": "src/trudi/evaluation/depth_adapters.py",
+      "old_module": "trudi.evaluation.depth_adapters",
+      "new_module": "trudi.evaluation.depth_adapters"
+    },
+    {
+      "old_path": "trudi/evaluation/latency.py",
+      "new_path": "src/trudi/evaluation/latency.py",
+      "old_module": "trudi.evaluation.latency",
+      "new_module": "trudi.evaluation.latency"
+    },
+    {
+      "old_path": "trudi/evaluation/legacy_identity.py",
+      "new_path": "src/trudi/evaluation/legacy_identity.py",
+      "old_module": "trudi.evaluation.legacy_identity",
+      "new_module": "trudi.evaluation.legacy_identity"
+    },
+    {
+      "old_path": "trudi/evaluation/monitor.py",
+      "new_path": "src/trudi/evaluation/monitor.py",
+      "old_module": "trudi.evaluation.monitor",
+      "new_module": "trudi.evaluation.monitor"
+    },
+    {
+      "old_path": "trudi/evaluation/policy_adapters.py",
+      "new_path": "src/trudi/evaluation/policy_adapters.py",
+      "old_module": "trudi.evaluation.policy_adapters",
+      "new_module": "trudi.evaluation.policy_adapters"
+    },
+    {
+      "old_path": "trudi/evaluation/publish.py",
+      "new_path": "src/trudi/evaluation/publish.py",
+      "old_module": "trudi.evaluation.publish",
+      "new_module": "trudi.evaluation.publish"
+    },
+    {
+      "old_path": "trudi/evaluation/routed_stratified.py",
+      "new_path": "src/trudi/evaluation/routed_stratified.py",
+      "old_module": "trudi.evaluation.routed_stratified",
+      "new_module": "trudi.evaluation.routed_stratified"
+    },
+    {
+      "old_path": "trudi/evaluation/stratified.py",
+      "new_path": "src/trudi/evaluation/stratified.py",
+      "old_module": "trudi.evaluation.stratified",
+      "new_module": "trudi.evaluation.stratified"
+    },
+    {
+      "old_path": "trudi/evaluation/training.py",
+      "new_path": "src/trudi/evaluation/training.py",
+      "old_module": "trudi.evaluation.training",
+      "new_module": "trudi.evaluation.training"
+    },
+    {
+      "old_path": "trudi/evaluation/window.py",
+      "new_path": "src/trudi/evaluation/window.py",
+      "old_module": "trudi.evaluation.window",
+      "new_module": "trudi.evaluation.window"
+    },
+    {
+      "old_path": "trudi/gaussian_actor.py",
+      "new_path": "src/trudi/gaussian_actor.py",
+      "old_module": "trudi.gaussian_actor",
+      "new_module": "trudi.gaussian_actor"
+    },
+    {
+      "old_path": "trudi/gaussian_kd.py",
+      "new_path": "src/trudi/gaussian_kd.py",
+      "old_module": "trudi.gaussian_kd",
+      "new_module": "trudi.gaussian_kd"
+    },
+    {
+      "old_path": "trudi/guided_distillation.py",
+      "new_path": "src/trudi/guided_distillation.py",
+      "old_module": "trudi.guided_distillation",
+      "new_module": "trudi.guided_distillation"
+    },
+    {
+      "old_path": "trudi/guided_kd.py",
+      "new_path": "src/trudi/guided_kd.py",
+      "old_module": "trudi.guided_kd",
+      "new_module": "trudi.guided_kd"
+    },
+    {
+      "old_path": "trudi/guided_kd_config.py",
+      "new_path": "src/trudi/guided_kd_config.py",
+      "old_module": "trudi.guided_kd_config",
+      "new_module": "trudi.guided_kd_config"
+    },
+    {
+      "old_path": "trudi/kit_naming.py",
+      "new_path": "src/trudi/kit_naming.py",
+      "old_module": "trudi.kit_naming",
+      "new_module": "trudi.kit_naming"
+    },
+    {
+      "old_path": "trudi/manifests.py",
+      "new_path": "src/trudi/manifests.py",
+      "old_module": "trudi.manifests",
+      "new_module": "trudi.manifests"
+    },
+    {
+      "old_path": "trudi/media/__init__.py",
+      "new_path": "src/trudi/media/__init__.py",
+      "old_module": "trudi.media",
+      "new_module": "trudi.media"
+    },
+    {
+      "old_path": "trudi/media/crossing.py",
+      "new_path": "src/trudi/media/crossing.py",
+      "old_module": "trudi.media.crossing",
+      "new_module": "trudi.media.crossing"
+    },
+    {
+      "old_path": "trudi/media/schedule.py",
+      "new_path": "src/trudi/media/schedule.py",
+      "old_module": "trudi.media.schedule",
+      "new_module": "trudi.media.schedule"
+    },
+    {
+      "old_path": "trudi/media/training.py",
+      "new_path": "src/trudi/media/training.py",
+      "old_module": "trudi.media.training",
+      "new_module": "trudi.media.training"
+    },
+    {
+      "old_path": "trudi/media/video.py",
+      "new_path": "src/trudi/media/video.py",
+      "old_module": "trudi.media.video",
+      "new_module": "trudi.media.video"
+    },
+    {
+      "old_path": "trudi/networks.py",
+      "new_path": "src/trudi/networks.py",
+      "old_module": "trudi.networks",
+      "new_module": "trudi.networks"
+    },
+    {
+      "old_path": "trudi/normalizer.py",
+      "new_path": "src/trudi/normalizer.py",
+      "old_module": "trudi.normalizer",
+      "new_module": "trudi.normalizer"
+    },
+    {
+      "old_path": "trudi/observations/__init__.py",
+      "new_path": "src/trudi/observations/__init__.py",
+      "old_module": "trudi.observations",
+      "new_module": "trudi.observations"
+    },
+    {
+      "old_path": "trudi/observations/depth_encoder_ids.py",
+      "new_path": "src/trudi/observations/depth_encoder_ids.py",
+      "old_module": "trudi.observations.depth_encoder_ids",
+      "new_module": "trudi.observations.depth_encoder_ids"
+    },
+    {
+      "old_path": "trudi/observations/depth_transport.py",
+      "new_path": "src/trudi/observations/depth_transport.py",
+      "old_module": "trudi.observations.depth_transport",
+      "new_module": "trudi.observations.depth_transport"
+    },
+    {
+      "old_path": "trudi/observations/extract.py",
+      "new_path": "src/trudi/observations/extract.py",
+      "old_module": "trudi.observations.extract",
+      "new_module": "trudi.observations.extract"
+    },
+    {
+      "old_path": "trudi/observations/history.py",
+      "new_path": "src/trudi/observations/history.py",
+      "old_module": "trudi.observations.history",
+      "new_module": "trudi.observations.history"
+    },
+    {
+      "old_path": "trudi/observations/inputs.py",
+      "new_path": "src/trudi/observations/inputs.py",
+      "old_module": "trudi.observations.inputs",
+      "new_module": "trudi.observations.inputs"
+    },
+    {
+      "old_path": "trudi/observations/normalizer.py",
+      "new_path": "src/trudi/observations/normalizer.py",
+      "old_module": "trudi.observations.normalizer",
+      "new_module": "trudi.observations.normalizer"
+    },
+    {
+      "old_path": "trudi/observations/observers.py",
+      "new_path": "src/trudi/observations/observers.py",
+      "old_module": "trudi.observations.observers",
+      "new_module": "trudi.observations.observers"
+    },
+    {
+      "old_path": "trudi/observations/perception.py",
+      "new_path": "src/trudi/observations/perception.py",
+      "old_module": "trudi.observations.perception",
+      "new_module": "trudi.observations.perception"
+    },
+    {
+      "old_path": "trudi/observations/specs.py",
+      "new_path": "src/trudi/observations/specs.py",
+      "old_module": "trudi.observations.specs",
+      "new_module": "trudi.observations.specs"
+    },
+    {
+      "old_path": "trudi/observations/temporal.py",
+      "new_path": "src/trudi/observations/temporal.py",
+      "old_module": "trudi.observations.temporal",
+      "new_module": "trudi.observations.temporal"
+    },
+    {
+      "old_path": "trudi/observations/window_buffer.py",
+      "new_path": "src/trudi/observations/window_buffer.py",
+      "old_module": "trudi.observations.window_buffer",
+      "new_module": "trudi.observations.window_buffer"
+    },
+    {
+      "old_path": "trudi/oracle.py",
+      "new_path": "src/trudi/oracle.py",
+      "old_module": "trudi.oracle",
+      "new_module": "trudi.oracle"
+    },
+    {
+      "old_path": "trudi/policies/__init__.py",
+      "new_path": "src/trudi/policies/__init__.py",
+      "old_module": "trudi.policies",
+      "new_module": "trudi.policies"
+    },
+    {
+      "old_path": "trudi/policies/critic.py",
+      "new_path": "src/trudi/policies/critic.py",
+      "old_module": "trudi.policies.critic",
+      "new_module": "trudi.policies.critic"
+    },
+    {
+      "old_path": "trudi/policies/depth.py",
+      "new_path": "src/trudi/policies/depth.py",
+      "old_module": "trudi.policies.depth",
+      "new_module": "trudi.policies.depth"
+    },
+    {
+      "old_path": "trudi/policies/diffusion.py",
+      "new_path": "src/trudi/policies/diffusion.py",
+      "old_module": "trudi.policies.diffusion",
+      "new_module": "trudi.policies.diffusion"
+    },
+    {
+      "old_path": "trudi/policies/distributions.py",
+      "new_path": "src/trudi/policies/distributions.py",
+      "old_module": "trudi.policies.distributions",
+      "new_module": "trudi.policies.distributions"
+    },
+    {
+      "old_path": "trudi/policies/factory.py",
+      "new_path": "src/trudi/policies/factory.py",
+      "old_module": "trudi.policies.factory",
+      "new_module": "trudi.policies.factory"
+    },
+    {
+      "old_path": "trudi/policies/gaussian.py",
+      "new_path": "src/trudi/policies/gaussian.py",
+      "old_module": "trudi.policies.gaussian",
+      "new_module": "trudi.policies.gaussian"
+    },
+    {
+      "old_path": "trudi/policies/interfaces.py",
+      "new_path": "src/trudi/policies/interfaces.py",
+      "old_module": "trudi.policies.interfaces",
+      "new_module": "trudi.policies.interfaces"
+    },
+    {
+      "old_path": "trudi/policies/mlp.py",
+      "new_path": "src/trudi/policies/mlp.py",
+      "old_module": "trudi.policies.mlp",
+      "new_module": "trudi.policies.mlp"
+    },
+    {
+      "old_path": "trudi/policies/multihead.py",
+      "new_path": "src/trudi/policies/multihead.py",
+      "old_module": "trudi.policies.multihead",
+      "new_module": "trudi.policies.multihead"
+    },
+    {
+      "old_path": "trudi/policies/objective_diagnostics.py",
+      "new_path": "src/trudi/policies/objective_diagnostics.py",
+      "old_module": "trudi.policies.objective_diagnostics",
+      "new_module": "trudi.policies.objective_diagnostics"
+    },
+    {
+      "old_path": "trudi/policies/score.py",
+      "new_path": "src/trudi/policies/score.py",
+      "old_module": "trudi.policies.score",
+      "new_module": "trudi.policies.score"
+    },
+    {
+      "old_path": "trudi/policies/specs.py",
+      "new_path": "src/trudi/policies/specs.py",
+      "old_module": "trudi.policies.specs",
+      "new_module": "trudi.policies.specs"
+    },
+    {
+      "old_path": "trudi/policies/temporal.py",
+      "new_path": "src/trudi/policies/temporal.py",
+      "old_module": "trudi.policies.temporal",
+      "new_module": "trudi.policies.temporal"
+    },
+    {
+      "old_path": "trudi/policies/time.py",
+      "new_path": "src/trudi/policies/time.py",
+      "old_module": "trudi.policies.time",
+      "new_module": "trudi.policies.time"
+    },
+    {
+      "old_path": "trudi/policies/trust_region.py",
+      "new_path": "src/trudi/policies/trust_region.py",
+      "old_module": "trudi.policies.trust_region",
+      "new_module": "trudi.policies.trust_region"
+    },
+    {
+      "old_path": "trudi/registry.py",
+      "new_path": "src/trudi/registry.py",
+      "old_module": "trudi.registry",
+      "new_module": "trudi.registry"
+    },
+    {
+      "old_path": "trudi/rewards/__init__.py",
+      "new_path": "src/trudi/rewards/__init__.py",
+      "old_module": "trudi.rewards",
+      "new_module": "trudi.rewards"
+    },
+    {
+      "old_path": "trudi/rewards/action_matching.py",
+      "new_path": "src/trudi/rewards/action_matching.py",
+      "old_module": "trudi.rewards.action_matching",
+      "new_module": "trudi.rewards.action_matching"
+    },
+    {
+      "old_path": "trudi/rewards/specs.py",
+      "new_path": "src/trudi/rewards/specs.py",
+      "old_module": "trudi.rewards.specs",
+      "new_module": "trudi.rewards.specs"
+    },
+    {
+      "old_path": "trudi/runs/__init__.py",
+      "new_path": "src/trudi/runs/__init__.py",
+      "old_module": "trudi.runs",
+      "new_module": "trudi.runs"
+    },
+    {
+      "old_path": "trudi/runs/action_matching_runner.py",
+      "new_path": "src/trudi/runs/action_matching_runner.py",
+      "old_module": "trudi.runs.action_matching_runner",
+      "new_module": "trudi.runs.action_matching_runner"
+    },
+    {
+      "old_path": "trudi/runs/complete.py",
+      "new_path": "src/trudi/runs/complete.py",
+      "old_module": "trudi.runs.complete",
+      "new_module": "trudi.runs.complete"
+    },
+    {
+      "old_path": "trudi/runs/depth_witness.py",
+      "new_path": "src/trudi/runs/depth_witness.py",
+      "old_module": "trudi.runs.depth_witness",
+      "new_module": "trudi.runs.depth_witness"
+    },
+    {
+      "old_path": "trudi/runs/environments.py",
+      "new_path": "src/trudi/runs/environments.py",
+      "old_module": "trudi.runs.environments",
+      "new_module": "trudi.runs.environments"
+    },
+    {
+      "old_path": "trudi/runs/identity.py",
+      "new_path": "src/trudi/runs/identity.py",
+      "old_module": "trudi.runs.identity",
+      "new_module": "trudi.runs.identity"
+    },
+    {
+      "old_path": "trudi/runs/lambda_sweep.py",
+      "new_path": "src/trudi/runs/lambda_sweep.py",
+      "old_module": "trudi.runs.lambda_sweep",
+      "new_module": "trudi.runs.lambda_sweep"
+    },
+    {
+      "old_path": "trudi/runs/launch.py",
+      "new_path": "src/trudi/runs/launch.py",
+      "old_module": "trudi.runs.launch",
+      "new_module": "trudi.runs.launch"
+    },
+    {
+      "old_path": "trudi/runs/launch_action_matching.py",
+      "new_path": "src/trudi/runs/launch_action_matching.py",
+      "old_module": "trudi.runs.launch_action_matching",
+      "new_module": "trudi.runs.launch_action_matching"
+    },
+    {
+      "old_path": "trudi/runs/launch_base.py",
+      "new_path": "src/trudi/runs/launch_base.py",
+      "old_module": "trudi.runs.launch_base",
+      "new_module": "trudi.runs.launch_base"
+    },
+    {
+      "old_path": "trudi/runs/launch_depth_dagger.py",
+      "new_path": "src/trudi/runs/launch_depth_dagger.py",
+      "old_module": "trudi.runs.launch_depth_dagger",
+      "new_module": "trudi.runs.launch_depth_dagger"
+    },
+    {
+      "old_path": "trudi/runs/launch_multihead.py",
+      "new_path": "src/trudi/runs/launch_multihead.py",
+      "old_module": "trudi.runs.launch_multihead",
+      "new_module": "trudi.runs.launch_multihead"
+    },
+    {
+      "old_path": "trudi/runs/legs.py",
+      "new_path": "src/trudi/runs/legs.py",
+      "old_module": "trudi.runs.legs",
+      "new_module": "trudi.runs.legs"
+    },
+    {
+      "old_path": "trudi/runs/lifecycle.py",
+      "new_path": "src/trudi/runs/lifecycle.py",
+      "old_module": "trudi.runs.lifecycle",
+      "new_module": "trudi.runs.lifecycle"
+    },
+    {
+      "old_path": "trudi/runs/logging.py",
+      "new_path": "src/trudi/runs/logging.py",
+      "old_module": "trudi.runs.logging",
+      "new_module": "trudi.runs.logging"
+    },
+    {
+      "old_path": "trudi/runs/memory_probe.py",
+      "new_path": "src/trudi/runs/memory_probe.py",
+      "old_module": "trudi.runs.memory_probe",
+      "new_module": "trudi.runs.memory_probe"
+    },
+    {
+      "old_path": "trudi/runs/metadata.py",
+      "new_path": "src/trudi/runs/metadata.py",
+      "old_module": "trudi.runs.metadata",
+      "new_module": "trudi.runs.metadata"
+    },
+    {
+      "old_path": "trudi/runs/multihead_runner.py",
+      "new_path": "src/trudi/runs/multihead_runner.py",
+      "old_module": "trudi.runs.multihead_runner",
+      "new_module": "trudi.runs.multihead_runner"
+    },
+    {
+      "old_path": "trudi/runs/naming.py",
+      "new_path": "src/trudi/runs/naming.py",
+      "old_module": "trudi.runs.naming",
+      "new_module": "trudi.runs.naming"
+    },
+    {
+      "old_path": "trudi/runs/runner.py",
+      "new_path": "src/trudi/runs/runner.py",
+      "old_module": "trudi.runs.runner",
+      "new_module": "trudi.runs.runner"
+    },
+    {
+      "old_path": "trudi/runs/startup.py",
+      "new_path": "src/trudi/runs/startup.py",
+      "old_module": "trudi.runs.startup",
+      "new_module": "trudi.runs.startup"
+    },
+    {
+      "old_path": "trudi/runs/telemetry.py",
+      "new_path": "src/trudi/runs/telemetry.py",
+      "old_module": "trudi.runs.telemetry",
+      "new_module": "trudi.runs.telemetry"
+    },
+    {
+      "old_path": "trudi/storage.py",
+      "new_path": "src/trudi/storage.py",
+      "old_module": "trudi.storage",
+      "new_module": "trudi.storage"
+    },
+    {
+      "old_path": "trudi/supervision/__init__.py",
+      "new_path": "src/trudi/supervision/__init__.py",
+      "old_module": "trudi.supervision",
+      "new_module": "trudi.supervision"
+    },
+    {
+      "old_path": "trudi/supervision/action_matching_config.py",
+      "new_path": "src/trudi/supervision/action_matching_config.py",
+      "old_module": "trudi.supervision.action_matching_config",
+      "new_module": "trudi.supervision.action_matching_config"
+    },
+    {
+      "old_path": "trudi/supervision/config.py",
+      "new_path": "src/trudi/supervision/config.py",
+      "old_module": "trudi.supervision.config",
+      "new_module": "trudi.supervision.config"
+    },
+    {
+      "old_path": "trudi/supervision/denoising_targets.py",
+      "new_path": "src/trudi/supervision/denoising_targets.py",
+      "old_module": "trudi.supervision.denoising_targets",
+      "new_module": "trudi.supervision.denoising_targets"
+    },
+    {
+      "old_path": "trudi/supervision/depth_teacher.py",
+      "new_path": "src/trudi/supervision/depth_teacher.py",
+      "old_module": "trudi.supervision.depth_teacher",
+      "new_module": "trudi.supervision.depth_teacher"
+    },
+    {
+      "old_path": "trudi/supervision/gaussian_kd.py",
+      "new_path": "src/trudi/supervision/gaussian_kd.py",
+      "old_module": "trudi.supervision.gaussian_kd",
+      "new_module": "trudi.supervision.gaussian_kd"
+    },
+    {
+      "old_path": "trudi/supervision/guided_kd.py",
+      "new_path": "src/trudi/supervision/guided_kd.py",
+      "old_module": "trudi.supervision.guided_kd",
+      "new_module": "trudi.supervision.guided_kd"
+    },
+    {
+      "old_path": "trudi/supervision/manifests.py",
+      "new_path": "src/trudi/supervision/manifests.py",
+      "old_module": "trudi.supervision.manifests",
+      "new_module": "trudi.supervision.manifests"
+    },
+    {
+      "old_path": "trudi/supervision/oracle.py",
+      "new_path": "src/trudi/supervision/oracle.py",
+      "old_module": "trudi.supervision.oracle",
+      "new_module": "trudi.supervision.oracle"
+    },
+    {
+      "old_path": "trudi/supervision/ppo.py",
+      "new_path": "src/trudi/supervision/ppo.py",
+      "old_module": "trudi.supervision.ppo",
+      "new_module": "trudi.supervision.ppo"
+    },
+    {
+      "old_path": "trudi/supervision/privileged_teacher.py",
+      "new_path": "src/trudi/supervision/privileged_teacher.py",
+      "old_module": "trudi.supervision.privileged_teacher",
+      "new_module": "trudi.supervision.privileged_teacher"
+    },
+    {
+      "old_path": "trudi/tasks.py",
+      "new_path": "src/trudi/tasks.py",
+      "old_module": "trudi.tasks",
+      "new_module": "trudi.tasks"
+    },
+    {
+      "old_path": "trudi/teachers.py",
+      "new_path": "src/trudi/teachers.py",
+      "old_module": "trudi.teachers",
+      "new_module": "trudi.teachers"
+    },
+    {
+      "old_path": "trudi/trainers/__init__.py",
+      "new_path": "src/trudi/trainers/__init__.py",
+      "old_module": "trudi.trainers",
+      "new_module": "trudi.trainers"
+    },
+    {
+      "old_path": "trudi/trainers/action_matching.py",
+      "new_path": "src/trudi/trainers/action_matching.py",
+      "old_module": "trudi.trainers.action_matching",
+      "new_module": "trudi.trainers.action_matching"
+    },
+    {
+      "old_path": "trudi/trainers/assembly.py",
+      "new_path": "src/trudi/trainers/assembly.py",
+      "old_module": "trudi.trainers.assembly",
+      "new_module": "trudi.trainers.assembly"
+    },
+    {
+      "old_path": "trudi/trainers/base/__init__.py",
+      "new_path": "src/trudi/trainers/base/__init__.py",
+      "old_module": "trudi.trainers.base",
+      "new_module": "trudi.trainers.base"
+    },
+    {
+      "old_path": "trudi/trainers/base/engine.py",
+      "new_path": "src/trudi/trainers/base/engine.py",
+      "old_module": "trudi.trainers.base.engine",
+      "new_module": "trudi.trainers.base.engine"
+    },
+    {
+      "old_path": "trudi/trainers/base/forward.py",
+      "new_path": "src/trudi/trainers/base/forward.py",
+      "old_module": "trudi.trainers.base.forward",
+      "new_module": "trudi.trainers.base.forward"
+    },
+    {
+      "old_path": "trudi/trainers/base/gaussian.py",
+      "new_path": "src/trudi/trainers/base/gaussian.py",
+      "old_module": "trudi.trainers.base.gaussian",
+      "new_module": "trudi.trainers.base.gaussian"
+    },
+    {
+      "old_path": "trudi/trainers/base/registry.py",
+      "new_path": "src/trudi/trainers/base/registry.py",
+      "old_module": "trudi.trainers.base.registry",
+      "new_module": "trudi.trainers.base.registry"
+    },
+    {
+      "old_path": "trudi/trainers/base/reverse.py",
+      "new_path": "src/trudi/trainers/base/reverse.py",
+      "old_module": "trudi.trainers.base.reverse",
+      "new_module": "trudi.trainers.base.reverse"
+    },
+    {
+      "old_path": "trudi/trainers/depth_dagger.py",
+      "new_path": "src/trudi/trainers/depth_dagger.py",
+      "old_module": "trudi.trainers.depth_dagger",
+      "new_module": "trudi.trainers.depth_dagger"
+    },
+    {
+      "old_path": "trudi/trainers/diagnostics.py",
+      "new_path": "src/trudi/trainers/diagnostics.py",
+      "old_module": "trudi.trainers.diagnostics",
+      "new_module": "trudi.trainers.diagnostics"
+    },
+    {
+      "old_path": "trudi/trainers/dppo.py",
+      "new_path": "src/trudi/trainers/dppo.py",
+      "old_module": "trudi.trainers.dppo",
+      "new_module": "trudi.trainers.dppo"
+    },
+    {
+      "old_path": "trudi/trainers/interfaces.py",
+      "new_path": "src/trudi/trainers/interfaces.py",
+      "old_module": "trudi.trainers.interfaces",
+      "new_module": "trudi.trainers.interfaces"
+    },
+    {
+      "old_path": "trudi/trainers/multihead.py",
+      "new_path": "src/trudi/trainers/multihead.py",
+      "old_module": "trudi.trainers.multihead",
+      "new_module": "trudi.trainers.multihead"
+    },
+    {
+      "old_path": "trudi/trainers/objectives/__init__.py",
+      "new_path": "src/trudi/trainers/objectives/__init__.py",
+      "old_module": "trudi.trainers.objectives",
+      "new_module": "trudi.trainers.objectives"
+    },
+    {
+      "old_path": "trudi/trainers/objectives/diffusion.py",
+      "new_path": "src/trudi/trainers/objectives/diffusion.py",
+      "old_module": "trudi.trainers.objectives.diffusion",
+      "new_module": "trudi.trainers.objectives.diffusion"
+    },
+    {
+      "old_path": "trudi/trainers/objectives/gaussian.py",
+      "new_path": "src/trudi/trainers/objectives/gaussian.py",
+      "old_module": "trudi.trainers.objectives.gaussian",
+      "new_module": "trudi.trainers.objectives.gaussian"
+    },
+    {
+      "old_path": "trudi/trainers/storage/__init__.py",
+      "new_path": "src/trudi/trainers/storage/__init__.py",
+      "old_module": "trudi.trainers.storage",
+      "new_module": "trudi.trainers.storage"
+    },
+    {
+      "old_path": "trudi/trainers/storage/depth.py",
+      "new_path": "src/trudi/trainers/storage/depth.py",
+      "old_module": "trudi.trainers.storage.depth",
+      "new_module": "trudi.trainers.storage.depth"
+    },
+    {
+      "old_path": "trudi/trainers/storage/rollout.py",
+      "new_path": "src/trudi/trainers/storage/rollout.py",
+      "old_module": "trudi.trainers.storage.rollout",
+      "new_module": "trudi.trainers.storage.rollout"
+    },
+    {
+      "old_path": "trudi/trainers/targets.py",
+      "new_path": "src/trudi/trainers/targets.py",
+      "old_module": "trudi.trainers.targets",
+      "new_module": "trudi.trainers.targets"
+    },
+    {
+      "old_path": "eval/__init__.py",
+      "new_path": "src/scaldp/eval/__init__.py",
+      "old_module": "eval",
+      "new_module": "scaldp.eval"
+    },
+    {
+      "old_path": "eval/adapters/__init__.py",
+      "new_path": "src/scaldp/eval/adapters/__init__.py",
+      "old_module": "eval.adapters",
+      "new_module": "scaldp.eval.adapters"
+    },
+    {
+      "old_path": "eval/adapters/common.py",
+      "new_path": "src/scaldp/eval/adapters/common.py",
+      "old_module": "eval.adapters.common",
+      "new_module": "scaldp.eval.adapters.common"
+    },
+    {
+      "old_path": "eval/adapters/depth.py",
+      "new_path": "src/scaldp/eval/adapters/depth.py",
+      "old_module": "eval.adapters.depth",
+      "new_module": "scaldp.eval.adapters.depth"
+    },
+    {
+      "old_path": "eval/adapters/flat.py",
+      "new_path": "src/scaldp/eval/adapters/flat.py",
+      "old_module": "eval.adapters.flat",
+      "new_module": "scaldp.eval.adapters.flat"
+    },
+    {
+      "old_path": "eval/adapters/oracle.py",
+      "new_path": "src/scaldp/eval/adapters/oracle.py",
+      "old_module": "eval.adapters.oracle",
+      "new_module": "scaldp.eval.adapters.oracle"
+    },
+    {
+      "old_path": "eval/adapters/privileged.py",
+      "new_path": "src/scaldp/eval/adapters/privileged.py",
+      "old_module": "eval.adapters.privileged",
+      "new_module": "scaldp.eval.adapters.privileged"
+    },
+    {
+      "old_path": "eval/adapters/server.py",
+      "new_path": "src/scaldp/eval/adapters/server.py",
+      "old_module": "eval.adapters.server",
+      "new_module": "scaldp.eval.adapters.server"
+    },
+    {
+      "old_path": "eval/cli.py",
+      "new_path": "src/scaldp/eval/cli.py",
+      "old_module": "eval.cli",
+      "new_module": "scaldp.eval.cli"
+    },
+    {
+      "old_path": "eval/identity.py",
+      "new_path": "src/scaldp/eval/identity.py",
+      "old_module": "eval.identity",
+      "new_module": "scaldp.eval.identity"
+    },
+    {
+      "old_path": "eval/interfaces.py",
+      "new_path": "src/scaldp/eval/interfaces.py",
+      "old_module": "eval.interfaces",
+      "new_module": "scaldp.eval.interfaces"
+    },
+    {
+      "old_path": "eval/metrics.py",
+      "new_path": "src/scaldp/eval/metrics.py",
+      "old_module": "eval.metrics",
+      "new_module": "scaldp.eval.metrics"
+    },
+    {
+      "old_path": "eval/preflight.py",
+      "new_path": "src/scaldp/eval/preflight.py",
+      "old_module": "eval.preflight",
+      "new_module": "scaldp.eval.preflight"
+    },
+    {
+      "old_path": "eval/protocols/__init__.py",
+      "new_path": "src/scaldp/eval/protocols/__init__.py",
+      "old_module": "eval.protocols",
+      "new_module": "scaldp.eval.protocols"
+    },
+    {
+      "old_path": "eval/protocols/mixed.py",
+      "new_path": "src/scaldp/eval/protocols/mixed.py",
+      "old_module": "eval.protocols.mixed",
+      "new_module": "scaldp.eval.protocols.mixed"
+    },
+    {
+      "old_path": "eval/protocols/native.py",
+      "new_path": "src/scaldp/eval/protocols/native.py",
+      "old_module": "eval.protocols.native",
+      "new_module": "scaldp.eval.protocols.native"
+    },
+    {
+      "old_path": "eval/publish.py",
+      "new_path": "src/scaldp/eval/publish.py",
+      "old_module": "eval.publish",
+      "new_module": "scaldp.eval.publish"
+    },
+    {
+      "old_path": "eval/resolve.py",
+      "new_path": "src/scaldp/eval/resolve.py",
+      "old_module": "eval.resolve",
+      "new_module": "scaldp.eval.resolve"
+    },
+    {
+      "old_path": "eval/results.py",
+      "new_path": "src/scaldp/eval/results.py",
+      "old_module": "eval.results",
+      "new_module": "scaldp.eval.results"
+    },
+    {
+      "old_path": "eval/runner.py",
+      "new_path": "src/scaldp/eval/runner.py",
+      "old_module": "eval.runner",
+      "new_module": "scaldp.eval.runner"
+    },
+    {
+      "old_path": "eval/saved_results.py",
+      "new_path": "src/scaldp/eval/saved_results.py",
+      "old_module": "eval.saved_results",
+      "new_module": "scaldp.eval.saved_results"
+    },
+    {
+      "old_path": "eval/spec.py",
+      "new_path": "src/scaldp/eval/spec.py",
+      "old_module": "eval.spec",
+      "new_module": "scaldp.eval.spec"
+    },
+    {
+      "old_path": "analysis/__init__.py",
+      "new_path": "src/scaldp/analysis/__init__.py",
+      "old_module": "analysis",
+      "new_module": "scaldp.analysis"
+    },
+    {
+      "old_path": "analysis/_cli.py",
+      "new_path": "src/scaldp/analysis/_cli.py",
+      "old_module": "analysis._cli",
+      "new_module": "scaldp.analysis._cli"
+    },
+    {
+      "old_path": "analysis/adapters/__init__.py",
+      "new_path": "src/scaldp/analysis/adapters/__init__.py",
+      "old_module": "analysis.adapters",
+      "new_module": "scaldp.analysis.adapters"
+    },
+    {
+      "old_path": "analysis/analyses/__init__.py",
+      "new_path": "src/scaldp/analysis/analyses/__init__.py",
+      "old_module": "analysis.analyses",
+      "new_module": "scaldp.analysis.analyses"
+    },
+    {
+      "old_path": "analysis/analyses/action_distributions.py",
+      "new_path": "src/scaldp/analysis/analyses/action_distributions.py",
+      "old_module": "analysis.analyses.action_distributions",
+      "new_module": "scaldp.analysis.analyses.action_distributions"
+    },
+    {
+      "old_path": "analysis/analyses/base.py",
+      "new_path": "src/scaldp/analysis/analyses/base.py",
+      "old_module": "analysis.analyses.base",
+      "new_module": "scaldp.analysis.analyses.base"
+    },
+    {
+      "old_path": "analysis/analyses/eval_curves.py",
+      "new_path": "src/scaldp/analysis/analyses/eval_curves.py",
+      "old_module": "analysis.analyses.eval_curves",
+      "new_module": "scaldp.analysis.analyses.eval_curves"
+    },
+    {
+      "old_path": "analysis/analyses/g1_monitor_occupancy.py",
+      "new_path": "src/scaldp/analysis/analyses/g1_monitor_occupancy.py",
+      "old_module": "analysis.analyses.g1_monitor_occupancy",
+      "new_module": "scaldp.analysis.analyses.g1_monitor_occupancy"
+    },
+    {
+      "old_path": "analysis/analyses/ppo_training_curves.py",
+      "new_path": "src/scaldp/analysis/analyses/ppo_training_curves.py",
+      "old_module": "analysis.analyses.ppo_training_curves",
+      "new_module": "scaldp.analysis.analyses.ppo_training_curves"
+    },
+    {
+      "old_path": "analysis/analyses/reward_composition.py",
+      "new_path": "src/scaldp/analysis/analyses/reward_composition.py",
+      "old_module": "analysis.analyses.reward_composition",
+      "new_module": "scaldp.analysis.analyses.reward_composition"
+    },
+    {
+      "old_path": "analysis/analyses/run_comparison.py",
+      "new_path": "src/scaldp/analysis/analyses/run_comparison.py",
+      "old_module": "analysis.analyses.run_comparison",
+      "new_module": "scaldp.analysis.analyses.run_comparison"
+    },
+    {
+      "old_path": "analysis/analyses/shared_metrics.py",
+      "new_path": "src/scaldp/analysis/analyses/shared_metrics.py",
+      "old_module": "analysis.analyses.shared_metrics",
+      "new_module": "scaldp.analysis.analyses.shared_metrics"
+    },
+    {
+      "old_path": "analysis/analyses/term_sizes.py",
+      "new_path": "src/scaldp/analysis/analyses/term_sizes.py",
+      "old_module": "analysis.analyses.term_sizes",
+      "new_module": "scaldp.analysis.analyses.term_sizes"
+    },
+    {
+      "old_path": "analysis/errors.py",
+      "new_path": "src/scaldp/analysis/errors.py",
+      "old_module": "analysis.errors",
+      "new_module": "scaldp.analysis.errors"
+    },
+    {
+      "old_path": "analysis/export.py",
+      "new_path": "src/scaldp/analysis/export.py",
+      "old_module": "analysis.export",
+      "new_module": "scaldp.analysis.export"
+    },
+    {
+      "old_path": "analysis/figures.py",
+      "new_path": "src/scaldp/analysis/figures.py",
+      "old_module": "analysis.figures",
+      "new_module": "scaldp.analysis.figures"
+    },
+    {
+      "old_path": "analysis/gait_figures.py",
+      "new_path": "src/scaldp/analysis/gait_figures.py",
+      "old_module": "analysis.gait_figures",
+      "new_module": "scaldp.analysis.gait_figures"
+    },
+    {
+      "old_path": "analysis/gait_probe.py",
+      "new_path": "src/scaldp/analysis/gait_probe.py",
+      "old_module": "analysis.gait_probe",
+      "new_module": "scaldp.analysis.gait_probe"
+    },
+    {
+      "old_path": "analysis/hashing.py",
+      "new_path": "src/scaldp/analysis/hashing.py",
+      "old_module": "analysis.hashing",
+      "new_module": "scaldp.analysis.hashing"
+    },
+    {
+      "old_path": "analysis/manifest_helper.py",
+      "new_path": "src/scaldp/analysis/manifest_helper.py",
+      "old_module": "analysis.manifest_helper",
+      "new_module": "scaldp.analysis.manifest_helper"
+    },
+    {
+      "old_path": "analysis/metrics.py",
+      "new_path": "src/scaldp/analysis/metrics.py",
+      "old_module": "analysis.metrics",
+      "new_module": "scaldp.analysis.metrics"
+    },
+    {
+      "old_path": "analysis/pathsafety.py",
+      "new_path": "src/scaldp/analysis/pathsafety.py",
+      "old_module": "analysis.pathsafety",
+      "new_module": "scaldp.analysis.pathsafety"
+    },
+    {
+      "old_path": "analysis/provenance.py",
+      "new_path": "src/scaldp/analysis/provenance.py",
+      "old_module": "analysis.provenance",
+      "new_module": "scaldp.analysis.provenance"
+    },
+    {
+      "old_path": "analysis/registry.py",
+      "new_path": "src/scaldp/analysis/registry.py",
+      "old_module": "analysis.registry",
+      "new_module": "scaldp.analysis.registry"
+    },
+    {
+      "old_path": "analysis/request.py",
+      "new_path": "src/scaldp/analysis/request.py",
+      "old_module": "analysis.request",
+      "new_module": "scaldp.analysis.request"
+    },
+    {
+      "old_path": "analysis/runner.py",
+      "new_path": "src/scaldp/analysis/runner.py",
+      "old_module": "analysis.runner",
+      "new_module": "scaldp.analysis.runner"
+    },
+    {
+      "old_path": "analysis/selector.py",
+      "new_path": "src/scaldp/analysis/selector.py",
+      "old_module": "analysis.selector",
+      "new_module": "scaldp.analysis.selector"
+    }
+  ],
+  "native_facade": {
+    "module": "eval.preflight",
+    "roster": [
+      "resolve_declaration",
+      "prepare_ppo",
+      "check_ppo_live",
+      "write_record"
+    ]
+  },
+  "anchors": [
+    {
+      "path": "eval/cli.py",
+      "line": 18,
+      "expression": "Path(__file__).resolve().parents[1]",
+      "resolved_before": "checkout",
+      "resolved_after": "same checkout anchor"
+    },
+    {
+      "path": "eval/preflight.py",
+      "line": 411,
+      "expression": "Path(__file__).resolve().parents[1]",
+      "resolved_before": "checkout",
+      "resolved_after": "same checkout anchor"
+    },
+    {
+      "path": "eval/resolve.py",
+      "line": 39,
+      "expression": "Path(__file__).parent",
+      "resolved_before": "checkout/eval",
+      "resolved_after": "same checkout anchor"
+    },
+    {
+      "path": "eval/resolve.py",
+      "line": 45,
+      "expression": "Path(__file__).parent",
+      "resolved_before": "checkout/eval",
+      "resolved_after": "same checkout anchor"
+    },
+    {
+      "path": "analysis/gait_figures.py",
+      "line": 166,
+      "expression": "Path(__file__).resolve().parents[1]",
+      "resolved_before": "checkout",
+      "resolved_after": "same checkout anchor"
+    },
+    {
+      "path": "analysis/gait_probe.py",
+      "line": 38,
+      "expression": "Path(__file__).resolve().parents[1]",
+      "resolved_before": "checkout",
+      "resolved_after": "same checkout anchor"
+    },
+    {
+      "path": "analysis/provenance.py",
+      "line": 78,
+      "expression": "Path(__file__).resolve().parents[1]",
+      "resolved_before": "checkout",
+      "resolved_after": "same checkout anchor"
+    },
+    {
+      "path": "analysis/runner.py",
+      "line": 154,
+      "expression": "Path(__file__).resolve().parents[1]",
+      "resolved_before": "checkout",
+      "resolved_after": "same checkout anchor"
+    }
+  ]
+}

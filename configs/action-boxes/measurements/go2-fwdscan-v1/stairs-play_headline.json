@@ -1,0 +1,79 @@
+{
+  "task_id": "Unitree-Go2-Stairs-G1Cmd-FwdScan",
+  "task_id_as_trained": "Unitree-Go2-Stairs-G1Cmd-FwdScan",
+  "checkpoint_sha256": "67d2d2a565431fb55ed65a2e1b61fc87d95c28a015bb12a119f9c8f79190f373",
+  "condition": "play_headline",
+  "episodes": 100,
+  "mode": "raw",
+  "clip": null,
+  "per_joint": [
+    {
+      "joint": "FL_hip_joint",
+      "p1": -1.1197137832641602,
+      "p99": 0.46161505579948425
+    },
+    {
+      "joint": "FL_thigh_joint",
+      "p1": -1.2294687032699585,
+      "p99": 0.8533558249473572
+    },
+    {
+      "joint": "FL_calf_joint",
+      "p1": -1.007812738418579,
+      "p99": 2.361999034881592
+    },
+    {
+      "joint": "FR_hip_joint",
+      "p1": -0.42351773381233215,
+      "p99": 1.165074110031128
+    },
+    {
+      "joint": "FR_thigh_joint",
+      "p1": -1.2583616971969604,
+      "p99": 0.960056483745575
+    },
+    {
+      "joint": "FR_calf_joint",
+      "p1": -0.8924550414085388,
+      "p99": 2.459066390991211
+    },
+    {
+      "joint": "RL_hip_joint",
+      "p1": -1.0617961883544922,
+      "p99": 0.4241844117641449
+    },
+    {
+      "joint": "RL_thigh_joint",
+      "p1": -0.9729657769203186,
+      "p99": 1.1532819271087646
+    },
+    {
+      "joint": "RL_calf_joint",
+      "p1": -1.0457403659820557,
+      "p99": 2.1948344707489014
+    },
+    {
+      "joint": "RR_hip_joint",
+      "p1": -0.4863930642604828,
+      "p99": 1.1117274761199951
+    },
+    {
+      "joint": "RR_thigh_joint",
+      "p1": -1.0583741664886475,
+      "p99": 1.2763792276382446
+    },
+    {
+      "joint": "RR_calf_joint",
+      "p1": -0.9962412714958191,
+      "p99": 2.353403329849243
+    }
+  ],
+  "source_report": {
+    "path": "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/stairs/play_headline.json",
+    "sha256": "5a874f3288766ad3edbb804b5ff60f384a689d228dcad2343fccd387f37d6acd"
+  },
+  "archive_note": "Exact signed p1/p99 and rollout identity; raw actions and episode details remain in experiment storage.",
+  "teacher_normalization": null,
+  "teacher_manifest_sha256": "9a64afacf6f3a777fd0816181b2e1d5b6a59458cc4de30b1d6adf34dc0b8c1d4",
+  "measurement_config_sha256": "00aec7eeda6db523add4943fd68a29c765fde724a7074c2f6419bbf2d1cfcc31"
+}

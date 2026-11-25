@@ -1,0 +1,112 @@
+"""Evaluate a safe_rl checkpoint on a task in this repo, optionally recording video.
+
+The counterpart to scripts/play.py, which uses rsl_rl. Loads the actor straight
+out of the checkpoint, so it needs neither the trainer nor the saved agent.yaml.
+
+  python scripts/play_safe_rl.py Unitree-G1-Stairs-Play-L1to6 \
+    --checkpoint logs/safe_rl/g1_velocity_stairs/<run>/model_1999.pt \
+    --video --steps 600
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+_REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_REPO))
+
+# Both must precede the mujoco import: MUJOCO_GL picks the GL backend at load
+# time, and setting it later leaves GLFW selected and offscreen rendering dead.
+os.environ.setdefault("MUJOCO_GL", "egl")
+os.environ.setdefault("CUDA_DEVICE_ORDER", "PCI_BUS_ID")
+
+import mjlab.tasks  # noqa: F401
+import torch
+import tyro
+from mjlab.envs import ManagerBasedRlEnv
+from mjlab.tasks.registry import list_tasks, load_env_cfg
+from mjlab.utils.gpu import select_gpus
+from mjlab.utils.torch import configure_torch_backends
+
+import src.tasks  # noqa: F401
+from src.tasks.velocity.router import SpecialistPolicy
+
+
+def main(
+  task: str,
+  /,
+  checkpoint: str,
+  num_envs: int = 1,
+  steps: int = 1000,
+  video: bool = False,
+  out: str | None = None,
+  width: int = 960,
+  height: int = 544,
+  episode_s: float | None = None,
+  gpu: int = 0,
+) -> None:
+  """Roll out `checkpoint` on `task`.
+
+  Args:
+    task: Registered task id; the play variant of its config is used.
+    out: Video path. Defaults to videos/<task>.mp4 in this repo.
+    episode_s: Override episode length, e.g. to bound a play config.
+    gpu: nvidia-smi GPU index, pinned by PCI order.
+  """
+  if task not in list_tasks():
+    raise SystemExit(f"unknown task {task!r}; try scripts/list_envs.py")
+
+  selected, _ = select_gpus([gpu])
+  os.environ["CUDA_VISIBLE_DEVICES"] = (
+    "" if selected is None else ",".join(map(str, selected))
+  )
+  device = "cpu" if selected is None else "cuda:0"
+  configure_torch_backends()
+
+  cfg = load_env_cfg(task, play=True)
+  cfg.scene.num_envs = num_envs
+  if episode_s is not None:
+    cfg.episode_length_s = episode_s
+  cfg.viewer.width, cfg.viewer.height = width, height
+
+  env = ManagerBasedRlEnv(cfg, device=device, render_mode="rgb_array" if video else None)
+  policy = SpecialistPolicy(checkpoint, device)
+
+  writer = None
+  if video:
+    import imageio.v2 as imageio
+
+    path = Path(out or _REPO / "videos" / f"{task}.mp4")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Streams to ffmpeg as frames render, so length is not capped by memory.
+    writer = imageio.get_writer(
+      str(path), fps=round(1.0 / env.step_dt), macro_block_size=1
+    )
+
+  falls = timeouts = 0
+  obs, _ = env.reset()
+  try:
+    for _ in range(steps):
+      with torch.no_grad():
+        action = policy(obs["actor"])
+      obs, _, terminated, timed_out, _ = env.step(action)
+      falls += int(terminated.sum())
+      timeouts += int(timed_out.sum())
+      if writer is not None:
+        writer.append_data(env.render())
+  finally:
+    if writer is not None:
+      writer.close()
+    env.close()
+
+  episodes = falls + timeouts
+  rate = f"{falls / episodes:.1%}" if episodes else "n/a"
+  print(f"{task}: {episodes} episodes, fall rate {rate}")
+  if video:
+    print(f"wrote {out or _REPO / 'videos' / f'{task}.mp4'}")
+
+
+if __name__ == "__main__":
+  tyro.cli(main)

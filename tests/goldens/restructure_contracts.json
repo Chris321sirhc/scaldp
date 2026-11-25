@@ -1,0 +1,1730 @@
+{
+  "checkpoint_dispatch": {
+    "canonical_reverse_base": {
+      "config_validator": null,
+      "evaluator_only_legacy": false,
+      "format_version": 3,
+      "name": "canonical_reverse_base",
+      "trainer_factory": null
+    },
+    "forward_trajectory_kl_base": {
+      "config_validator": null,
+      "evaluator_only_legacy": false,
+      "format_version": 4,
+      "name": "forward_trajectory_kl_base",
+      "trainer_factory": null
+    },
+    "gaussian_reverse_base": {
+      "config_validator": null,
+      "evaluator_only_legacy": false,
+      "format_version": 5,
+      "name": "gaussian_reverse_base",
+      "trainer_factory": null
+    },
+    "legacy_v1": {
+      "config_validator": null,
+      "evaluator_only_legacy": true,
+      "format_version": 1,
+      "name": "legacy_reverse_v1",
+      "trainer_factory": null
+    },
+    "legacy_v2": {
+      "config_validator": null,
+      "evaluator_only_legacy": true,
+      "format_version": 2,
+      "name": "legacy_reverse_v2",
+      "trainer_factory": null
+    }
+  },
+  "legacy_condition_identity": {
+    "play_headline": {
+      "block": {
+        "command_seed": 0,
+        "condition": "play_headline",
+        "control_frequency_hz": 50,
+        "difficulty_range": [
+          0.0,
+          1.0
+        ],
+        "episode_rule": "one_episode_per_env",
+        "episodes": 2,
+        "grid_shape": [
+          5,
+          5
+        ],
+        "lateral_command": [
+          0.0,
+          0.0
+        ],
+        "max_episode_steps": 1000,
+        "observation_mode": "bare_unoise",
+        "sampler": "ode",
+        "task_id": "Unitree-G1-Stairs",
+        "terrain_curriculum": false,
+        "terrain_levels_curriculum": false,
+        "terrain_seed": 0,
+        "terrain_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "fingerprint": "0a2745c2ba5d8685a12416a39f0feb0b482bd48d982a2074d3b68ced81a3b39f"
+    },
+    "training_bridge": {
+      "block": {
+        "command_seed": 0,
+        "condition": "training_bridge",
+        "control_frequency_hz": 50,
+        "difficulty_range": [
+          0.0,
+          1.0
+        ],
+        "episode_rule": "one_episode_per_env",
+        "episodes": 2,
+        "grid_shape": [
+          10,
+          20
+        ],
+        "lateral_command": [
+          0.0,
+          0.0
+        ],
+        "max_episode_steps": 1000,
+        "observation_mode": "bare_unoise",
+        "sampler": "ode",
+        "task_id": "Unitree-G1-Stairs",
+        "terrain_curriculum": false,
+        "terrain_levels_curriculum": false,
+        "terrain_seed": 0,
+        "terrain_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "fingerprint": "29c1e090a6747c23f0d0d3fe0b931d42e1f998f156deed989f53e1fa968ebf13"
+    }
+  },
+  "naming": {
+    "Ant-Flat": {
+      "name": "ant.smoke.trudi-action-matching-ant-flat-uniformnoise-s0-jobRS-0",
+      "wandb": {
+        "group": "trudi-action-matching-ant-flat-uniformnoise",
+        "job_type": "trudi-action-matching",
+        "tags": [
+          "algo:trudi-action-matching",
+          "terrain:ant-flat",
+          "noise:uniformnoise",
+          "seed:0",
+          "task:Ant-Flat",
+          "robot:ant",
+          "campaign:rs-baseline",
+          "site:local",
+          "purpose:smoke"
+        ]
+      }
+    },
+    "Unitree-G1-Stairs": {
+      "name": "smoke.trudi-base-stairs-uniformnoise-s0-jobRS-0",
+      "wandb": {
+        "group": "trudi-base-stairs-uniformnoise",
+        "job_type": "trudi-base",
+        "tags": [
+          "algo:trudi-base",
+          "terrain:stairs",
+          "noise:uniformnoise",
+          "seed:0",
+          "task:Unitree-G1-Stairs",
+          "robot:g1",
+          "campaign:rs-baseline",
+          "site:local",
+          "purpose:smoke"
+        ]
+      }
+    },
+    "Unitree-G1-Stairs-Clean": {
+      "name": "smoke.ppo-stairs-nonoise-s0-jobRS-0",
+      "wandb": {
+        "group": "ppo-stairs-nonoise",
+        "job_type": "ppo",
+        "tags": [
+          "algo:ppo",
+          "terrain:stairs",
+          "noise:nonoise",
+          "seed:0",
+          "task:Unitree-G1-Stairs-Clean",
+          "robot:g1",
+          "campaign:rs-baseline",
+          "site:local",
+          "purpose:smoke"
+        ]
+      }
+    },
+    "Unitree-G1-Stairs-Noisy2": {
+      "name": "smoke.ppo-stairs-stickynoise-s0-jobRS-0",
+      "wandb": {
+        "group": "ppo-stairs-stickynoise",
+        "job_type": "ppo",
+        "tags": [
+          "algo:ppo",
+          "terrain:stairs",
+          "noise:stickynoise",
+          "seed:0",
+          "task:Unitree-G1-Stairs-Noisy2",
+          "robot:g1",
+          "campaign:rs-baseline",
+          "site:local",
+          "purpose:smoke"
+        ]
+      }
+    },
+    "Unitree-G1-Stairs-TeacherBox": {
+      "name": "smoke.trudi-base-stairs-teacherbox-uniformnoise-s0-jobRS-0",
+      "wandb": {
+        "group": "trudi-base-stairs-teacherbox-uniformnoise",
+        "job_type": "trudi-base",
+        "tags": [
+          "algo:trudi-base",
+          "terrain:stairs-teacherbox",
+          "noise:uniformnoise",
+          "seed:0",
+          "task:Unitree-G1-Stairs-TeacherBox",
+          "robot:g1",
+          "campaign:rs-baseline",
+          "site:local",
+          "purpose:smoke"
+        ]
+      }
+    },
+    "Unitree-Go2-Stairs-G1Cmd": {
+      "name": "go2.g1cmd.smoke.ppo-stairs-uniformnoise-s0-jobRS-0",
+      "wandb": {
+        "group": "ppo-stairs-uniformnoise",
+        "job_type": "ppo",
+        "tags": [
+          "algo:ppo",
+          "terrain:stairs",
+          "noise:uniformnoise",
+          "seed:0",
+          "task:Unitree-Go2-Stairs-G1Cmd",
+          "robot:go2",
+          "recipe:g1cmd",
+          "campaign:rs-baseline",
+          "site:local",
+          "purpose:smoke"
+        ]
+      }
+    },
+    "Unitree-Go2-Stairs-G1Cmd-Depth": {
+      "name": "go2-depth.g1cmd.smoke.trudi-base-stairs-uniformnoise-s0-jobRS-0",
+      "wandb": {
+        "group": "go2-depth-trudi-base-stairs-uniformnoise",
+        "job_type": "trudi-base",
+        "tags": [
+          "algo:trudi-base",
+          "terrain:stairs",
+          "noise:uniformnoise",
+          "seed:0",
+          "task:Unitree-Go2-Stairs-G1Cmd-Depth",
+          "robot:go2-depth",
+          "recipe:g1cmd",
+          "campaign:rs-baseline",
+          "site:local",
+          "profile:go2-depth",
+          "purpose:smoke"
+        ]
+      }
+    }
+  },
+  "profiles": {
+    "canonical_reverse_base": {
+      "factory": "_create_canonical_trainer",
+      "version": 3
+    },
+    "forward_trajectory_kl_base": {
+      "factory": "_create_forward_trainer",
+      "version": 4
+    },
+    "gaussian_reverse_base": {
+      "factory": "_create_gaussian_trainer",
+      "version": 5
+    }
+  },
+  "robots": {
+    "ant": {
+      "foot_bodies": [],
+      "leg_joints": [],
+      "mixed_task_id": null,
+      "name_prefix": "ant",
+      "robot": "ant",
+      "stairs_slice_task_id": null,
+      "task_prefix": null,
+      "teacher_contract": [
+        48,
+        8
+      ],
+      "teacher_manifest": null
+    },
+    "g1": {
+      "foot_bodies": [
+        "left_ankle_roll_link",
+        "right_ankle_roll_link"
+      ],
+      "leg_joints": [
+        "hip_pitch",
+        "hip_roll",
+        "hip_yaw",
+        "knee",
+        "ankle_pitch",
+        "ankle_roll"
+      ],
+      "mixed_task_id": "Unitree-G1-Rough",
+      "name_prefix": "",
+      "robot": "g1",
+      "stairs_slice_task_id": "Unitree-G1-Stairs",
+      "task_prefix": "Unitree-G1-",
+      "teacher_contract": [
+        285,
+        29
+      ],
+      "teacher_manifest": "configs/karam_specialists/artifacts.json"
+    },
+    "go2": {
+      "foot_bodies": [
+        "FL_calf",
+        "FR_calf",
+        "RL_calf",
+        "RR_calf"
+      ],
+      "leg_joints": [
+        "FL_hip_joint",
+        "FL_thigh_joint",
+        "FL_calf_joint",
+        "FR_hip_joint",
+        "FR_thigh_joint",
+        "FR_calf_joint",
+        "RL_hip_joint",
+        "RL_thigh_joint",
+        "RL_calf_joint",
+        "RR_hip_joint",
+        "RR_thigh_joint",
+        "RR_calf_joint"
+      ],
+      "mixed_task_id": "Unitree-Go2-Rough",
+      "name_prefix": "go2",
+      "robot": "go2",
+      "stairs_slice_task_id": "Unitree-Go2-Stairs-G1Cmd",
+      "task_prefix": "Unitree-Go2-",
+      "teacher_contract": [
+        234,
+        12
+      ],
+      "teacher_manifest": "configs/go2_teachers/artifacts.json"
+    }
+  },
+  "tasks": {
+    "Ant-Flat": {
+      "action_dim": 8,
+      "action_matching": true,
+      "action_term": "joint_effort",
+      "actor_obs_dim": 48,
+      "analysis_profile": "ant_flat",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 60,
+      "critic_obs_dim": 48,
+      "eval_actor_scan_unoise": null,
+      "eval_lateral_command": null,
+      "family": "flat",
+      "has_terrain_grid": false,
+      "has_twist_command": false,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": null,
+      "robot": "ant",
+      "supports_bridged_eval": false,
+      "task_id": "Ant-Flat",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": null
+    },
+    "Unitree-G1-RandomRough": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-RandomRough",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-RandomRough-Clean": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-RandomRough-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-RandomRough-Noisy": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Noisy",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-RandomRough-Noisy",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-RandomRough-Noisy2": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Noisy2",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-RandomRough-Noisy2",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Rough": {
+      "action_dim": 29,
+      "action_matching": true,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": false,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "mixed",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Rough",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-RoughOnly": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": false,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": true,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-RoughOnly",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-RoughOnly-Clean": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": false,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": true,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-RoughOnly-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-RoughOnly-Noisy": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": false,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": true,
+      "mode": "-Noisy",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-RoughOnly-Noisy",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-RoughOnly-Noisy2": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": false,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": true,
+      "mode": "-Noisy2",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-RoughOnly-Noisy2",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Slopes": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "slopes",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Slopes",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Slopes-Clean": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "slopes",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Slopes-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Slopes-Noisy": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "slopes",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Noisy",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Slopes-Noisy",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Slopes-Noisy2": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "slopes",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Noisy2",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Slopes-Noisy2",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Stairs": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Stairs",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Stairs-Clean": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Stairs-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Stairs-Noisy": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Noisy",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Stairs-Noisy",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Stairs-Noisy2": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Noisy2",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Stairs-Noisy2",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Stairs-TeacherBox": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Stairs-TeacherBox",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Waves": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "waves",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Waves",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Waves-Clean": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "waves",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Waves-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Waves-Noisy": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "waves",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Noisy",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Waves-Noisy",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-G1-Waves-Noisy2": {
+      "action_dim": 29,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 285,
+      "analysis_profile": "g1_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 300,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "waves",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Noisy2",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "g1",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-G1-Waves-Noisy2",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-RandomRough-G1Cmd": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-RandomRough-G1Cmd",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-RandomRough-G1Cmd-Clean": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": null,
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "rough",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-RandomRough-G1Cmd-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Rough": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": false,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": null,
+      "family": "mixed",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": false,
+      "task_id": "Unitree-Go2-Rough",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Rough-G1Cmd": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": false,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "mixed",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": false,
+      "task_id": "Unitree-Go2-Rough-G1Cmd",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Rough-G1Cmd-Depth": {
+      "action_dim": 12,
+      "action_matching": true,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 47,
+      "analysis_profile": "go2_depth_velocity_v2",
+      "camera_shape": [
+        1,
+        58,
+        87
+      ],
+      "campaign_task": false,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 1222,
+      "eval_actor_scan_unoise": null,
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "mixed",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 2,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": false,
+      "task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+      "teacher_kind": "actor_camera",
+      "teacher_obs_dim": 5093,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Slopes-G1Cmd": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "slopes",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-Slopes-G1Cmd",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Slopes-G1Cmd-Clean": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": null,
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "slopes",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-Slopes-G1Cmd-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Stairs": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": null,
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": false,
+      "task_id": "Unitree-Go2-Stairs",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Stairs-Clean": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": null,
+      "eval_lateral_command": null,
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": false,
+      "task_id": "Unitree-Go2-Stairs-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Stairs-G1Cmd": {
+      "action_dim": 12,
+      "action_matching": true,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-Stairs-G1Cmd",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Stairs-G1Cmd-Clean": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": null,
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-Stairs-G1Cmd-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Stairs-G1Cmd-Depth": {
+      "action_dim": 12,
+      "action_matching": true,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 47,
+      "analysis_profile": "go2_depth_velocity_v2",
+      "camera_shape": [
+        1,
+        58,
+        87
+      ],
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 1222,
+      "eval_actor_scan_unoise": null,
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 2,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-Stairs-G1Cmd-Depth",
+      "teacher_kind": "actor_camera",
+      "teacher_obs_dim": 5093,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Stairs-G1Cmd-TeacherBox": {
+      "action_dim": 12,
+      "action_matching": true,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "stairs",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-Stairs-G1Cmd-TeacherBox",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Waves-G1Cmd": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": [
+        -0.1,
+        0.1
+      ],
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "waves",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-Waves-G1Cmd",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    },
+    "Unitree-Go2-Waves-G1Cmd-Clean": {
+      "action_dim": 12,
+      "action_matching": false,
+      "action_term": "joint_pos",
+      "actor_obs_dim": 234,
+      "analysis_profile": "go2_velocity",
+      "camera_shape": null,
+      "campaign_task": true,
+      "control_frequency_hz": 50,
+      "critic_obs_dim": 261,
+      "eval_actor_scan_unoise": null,
+      "eval_lateral_command": [
+        0.0,
+        0.0
+      ],
+      "family": "waves",
+      "has_terrain_grid": true,
+      "has_twist_command": true,
+      "legacy": false,
+      "mode": "-Clean",
+      "observation_schema_version": 1,
+      "play_grid": [
+        5,
+        5
+      ],
+      "robot": "go2",
+      "supports_bridged_eval": true,
+      "task_id": "Unitree-Go2-Waves-G1Cmd-Clean",
+      "teacher_kind": null,
+      "teacher_obs_dim": null,
+      "train_grid": [
+        10,
+        20
+      ]
+    }
+  }
+}

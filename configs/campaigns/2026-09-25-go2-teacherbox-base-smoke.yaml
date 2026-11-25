@@ -1,0 +1,36 @@
+# 2026-09-25-go2-teacherbox-base-smoke: the H-E32 Base TruDi smoke inside the Go2
+# recipe A env-side teacherbox (Unitree-Go2-Stairs-G1Cmd-TeacherBox).
+#
+# configs/trudi/go2/stairs_g1cmd_teacherbox.yaml in the H-E29 smoke shape, through
+# the Phase C campaign path (containers/kit/train.sbatch via submit.sh), on
+# gpu_h100_short, W&B online: the run name and the W&B keys get checked against
+# run-naming-convention §4.2.1 (`trudi-base`) and the logging authority's
+# comparability table. Two iterations of an untrained launcher check, not a run to
+# keep.
+#
+# NOT --smoke. train_trudi_mjlab.py --smoke zeroes evaluation episodes, which logs
+# eval/episodes: 0 and no return_mean at all; this smoke wants the gate keys
+# visible. The smoke shape lives here instead: a 512-transition budget (2
+# iterations at 2 envs x 128 rollout), evaluation and checkpoint every iteration,
+# 2 evaluation episodes. load_config deep-merges this file over
+# configs/trudi/shared.yaml, so the overlay's values are repeated here; they must
+# stay equal to the overlay's. `diffusion.action_bounds` is 1.0: the box lives in
+# the env (docs/plans/env-side-action-box.md), so the policy-side log-det is 0.
+task_id: Unitree-Go2-Stairs-G1Cmd-TeacherBox
+terrain_family: stairs
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+evaluation:
+  conditions: [play_headline, training_bridge, sde_headline]
+  episodes: 2
+diffusion:
+  action_bounds: 1.0
+monitor_current:
+  enabled: false
+training:
+  total_transitions: 512
+  checkpoint_interval_transitions: 256
+  evaluation_interval_transitions: 256

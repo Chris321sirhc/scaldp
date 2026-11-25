@@ -1,0 +1,15 @@
+# W-0g C2/C3: fixed 50M Base TruDi Stairs screen, capped-ROM arm.
+#
+# This is an explicit 50M overlay, not the 12.6M smoke config. It keeps the current
+# shared actor/critic, evaluation, monitor, and media semantics while naming the
+# selected per-joint action-support contract.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  # 4096 envs * 128 rollout steps * 96 iterations.
+  total_transitions: 50331648
+diffusion:
+  action_bounds:
+    rule: rom_capped
+    cap: 2.0

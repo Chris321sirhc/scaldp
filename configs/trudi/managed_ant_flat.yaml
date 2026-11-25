@@ -1,0 +1,37 @@
+# Base TruDi (canonical_reverse_base) on the classic Ant forward run:
+# a flat plane with no terrain generator, no observation-noise suffixes, and its
+# own 48/48/8 contract at 60 Hz (120 Hz sim x decimation 2,
+# unitree_rl_mjlab/src/tasks/classic). No `teacher` key: Base never loads one --
+# on the G1 overlays the key is provenance metadata only.
+task_id: Ant-Flat
+terrain_family: flat
+contract:
+  actor_observation_dim: 48
+  critic_observation_dim: 48
+  action_dim: 8
+  control_frequency_hz: 60
+# The G1 bridged evaluation conditions inherit from shared.yaml whenever an
+# overlay omits the key, and Ant-Flat has no terrain grid or families to run
+# them on -- validate_config refuses any non-empty set. The explicit empty list
+# is the opt-out, and the runner falls back to the plain play evaluation.
+evaluation:
+  conditions: []
+# The live-terrain monitor needs a procedural terrain generator; Ant-Flat trains
+# on a plane and the builder refuses an enabled monitor for it at env-build time
+# (trudi/mjlab.py _apply_monitor_current_config).
+monitor_current:
+  enabled: false
+# Identity action box, stated explicitly. `JointEffortActionCfg(scale=1.0)` maps
+# the tanh [-1, 1] actor straight onto the MJCF ctrl [-1, 1] (gear 150), so
+# b=0, c=1 for every joint IS the task's own box -- the paper-repro ours-arm
+# asserts exactly this (paper-repro/repro/arms/ours.py:89-90). `joints` records
+# the action-vector order the Ant actuator cfg resolves: the eight motors follow
+# leg order, hip then ankle, per leg (verified against the resolved entity
+# target names of unitree_rl_mjlab/src/assets/robots/ant).
+diffusion:
+  action_bounds:
+    b: [0, 0, 0, 0, 0, 0, 0, 0]
+    c: [1, 1, 1, 1, 1, 1, 1, 1]
+    joints: [hip_1, ankle_1, hip_2, ankle_2, hip_3, ankle_3, hip_4, ankle_4]
+
+eval_preflight: configs/trudi/managed_ant_base_intent.yaml

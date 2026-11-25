@@ -1,0 +1,268 @@
+# Matched comparison: the action-matching TruDi student against the four Base TruDi
+# per-terrain runs.
+#
+# WHY THIS FILE EXISTS. The five checkpoints are already comparable as policies --
+# same profile (`canonical_reverse_base`, format_version 3), same budget (250,085,376
+# transitions), same seed (0) -- but the numbers on disk are not comparable as
+# measurements. Each run's in-training `evaluation_<transitions>.json` was produced in
+# its own task, and those records carry neither `task_id` nor `training_seed`, so
+# scripts/summarize_trudi_benchmark.py can neither discover nor validate them. This
+# contract declares one common evaluation task set and re-measures every policy in it.
+#
+# STATUS: RATIFIED 2026-08-26 by Chris, at 20 cells -- four specialist terrains, five
+# policies, no mixed family. `ratified: false` was an interlock, not an oversight:
+# scripts/summarize_trudi_benchmark.py refuses an unratified contract, so no table could
+# exist until the cell set was fixed. It was fixed before the sweep ran, which is the
+# guarantee the flag exists to give. Do not widen the set now; a contract edited after
+# the numbers are seen is the failure this interlock forbids.
+#
+# WHAT IS BORROWED AND WHAT IS NEW. The `protocol:`, `statistics:` and `acceptance:`
+# blocks are the G12 protocol ratified by Chris on 2026-08-14
+# (configs/eval_benchmark.yaml), reused verbatim -- that file's own header says the
+# protocol is meant to be reused by the W4/A3 cell map, and its cell set is what was
+# retired on 2026-08-17. Nothing in configs/eval_benchmark.yaml is edited by this file.
+# New here: the arms, the four families, and the single cross-family condition.
+#
+# WHAT THESE NUMBERS ARE. Not a thesis result and not a method comparison. The
+# action-matching student is a preliminary privileged-observation control under
+# exploratory projected-PPO reward shaping, its `monitor_current` evidence is still
+# missing, and every arm is a single training seed (see `seed_honesty:` below). This
+# contract measures five specific checkpoints under one fixed protocol and says so.
+#
+# THIS IS NOT `eval_unoise_v1`. It does not create, prefigure or partially perform
+# W4 item E12b. That contract is the thesis measurement suite -- ppo_rsl_rl,
+# trudi_student, moe_teacher, dppo, lerobot_bc across four conditions, with
+# `reporting.subsets.minimum_viable` still open -- and its file
+# (`configs/eval_unoise.yaml`) is Chris's ratification act and no agent's. This file
+# declares five existing preliminary checkpoints, ratifies nothing, and produces no
+# thesis number. If Chris reads it as encroaching on E12b, delete it: the plan in
+# docs/plans/W4-matched-student-vs-base-comparison.md reproduces it in full.
+ratified: true
+ratified_on: 2026-08-26
+ratified_by: Chris
+ratification_note: >
+  Chris fixed the cell set on 2026-08-26: the four specialist terrains only, 20 cells,
+  option (a) of docs/plans/W4-matched-student-vs-base-comparison.md section 8. The mixed
+  `Unitree-G1-Rough` family is dropped, so the student never appears on its own training
+  distribution and the table carries no in-distribution calibration row for it. He chose
+  that knowing the cost. The set was fixed before any number of this sweep existed, which
+  is the only thing the interlock was ever protecting.
+
+# ONE SEED. Every arm below declares `training_seeds: [0]`, because every run is seed 0.
+# The summarizer's seed-stratified bootstrap then has a single stratum, and what it
+# reports is NOT what its docstring describes. Read this before reading any interval:
+seed_honesty:
+  strata: 1
+  what_the_ci_is: >
+    The 95% interval is a bootstrap over the 100 episodes of one cell. It is the
+    sampling uncertainty of the mean for THIS checkpoint on THIS terrain under the
+    pinned protocol seeds. That is a real and useful quantity.
+  what_the_ci_is_not: >
+    It carries no between-seed variation, because with one stratum there is none to
+    carry. `_stratified_draw` degenerates to a plain within-cell episode bootstrap.
+    A second training seed of the same algorithm could land anywhere outside it.
+  how_to_read_a_difference: >
+    `excludes_zero` (the `*` in summary.md) means these two CHECKPOINTS differ on this
+    terrain beyond episode noise. It does not mean action matching beats Base TruDi.
+    Any sentence generalizing from a starred row to an algorithm is unsupported by
+    this table, and the table must never be published without this paragraph.
+
+protocol:
+  # Verbatim from configs/eval_benchmark.yaml, ratified 2026-08-14. All five policies
+  # reuse CTrudiMjlabRunner.evaluate, so they are matched by construction. The env is
+  # built from the task id and the pinned terrain seed alone, so the same task id means
+  # the same terrain for every arm.
+  episodes: 100
+  sampler: ode
+  secondary_sampler: sde
+  terrain_seed: 0
+  command_seed: 0
+  terrain_curriculum: false
+  command_space: forward_yaw_only
+  contract: {actor_obs: 285, critic_obs: 300, action: 29, control_hz: 50}
+  checkpoint_policy: final
+  # All five checkpoints are `model_final.pt` at exactly 250,085,376 transitions.
+  # Waves' last in-training evaluation sits at 245,366,784 -- its final-cadence eval is
+  # missing. That is a gap in the on-disk records, not in the checkpoint, and it is one
+  # more reason this comparison re-measures rather than reads.
+
+statistics:
+  bootstrap_samples: 10000
+  bootstrap_seed: 42
+  ci: 0.95
+  unit: episode
+  pooling: seed_stratified
+  pairing: none
+  reference_arm: am_student
+  # Every other arm is differenced against the student, in declaration order. The
+  # summarizer applies one reference arm to every family; it cannot express "difference
+  # against whichever specialist owns this terrain". So on the stairs table,
+  # `base_stairs - am_student` is the comparison and the other three rows are the
+  # foreign-specialist spread that says how much specialization costs off its terrain.
+
+acceptance:
+  gate: none
+  # As in the ratified protocol: report estimates, intervals and differences; do not
+  # gate. Inventing a threshold after seeing the numbers is the move
+  # `checkpoint_policy: final` exists to forbid.
+
+terrains:
+  # Four families, one per Base run. `task` is passed to the evaluator explicitly and no
+  # evaluator may default it.
+  - {family: stairs,       task: Unitree-G1-Stairs}
+  - {family: slopes,       task: Unitree-G1-Slopes}
+  - {family: random_rough, task: Unitree-G1-RandomRough}
+  - {family: waves,        task: Unitree-G1-Waves}
+  # The unfiltered mixed `Unitree-G1-Rough` -- the student's own training task -- is NOT
+  # a family here (Chris, 2026-08-26). Consequence, stated once so no caption has to
+  # rediscover it: every one of the student's four cells is off-task, and the table has
+  # no row where the student is in-distribution. A reader cannot calibrate the student's
+  # transfer cost from this table. Do not add the row back to fix that; ask Chris.
+  # These are the bare (Unoise) ids. Per docs/current/task-mode-axis.md the bare id is
+  # the headline contract and carries Unoise(+-0.1) on all 187 actor scan rays; it is
+  # NOT the noise-free mode. Every one of the five runs trained under a bare id, so
+  # the mode axis is held fixed here and is not part of this comparison.
+
+conditions:
+  - name: cross_family
+    task_key: task
+    policies: all
+    status: active
+    note: >
+      One condition, deliberately NOT the primary one. 16 of the 20 cells evaluate a
+      policy outside the task it trained in, so the whole set is a declared change of
+      environment held constant across every arm -- which is what a condition is. Naming
+      it makes scripts/benchmark_cells.py pass `--transfer` to every cell, which the 16
+      off-task cells require (eval_trudi_mjlab.py refuses a task mismatch without it)
+      and the 4 on-task cells ignore. It also lands the outputs in a
+      `transfer-cross_family/` sibling directory, so these cells can never be mistaken
+      for a headline table.
+      TRAP: with no primary condition declared, benchmark_cells.py reports nothing as
+      pending -- a checkpoint path that does not resolve is silently dropped from the
+      cell list instead of being listed. Check `--count` is 20 before running anything.
+
+policies:
+  # Five arms. `evaluator_mode: trudi` is REQUIRED on every one: benchmark_cells.py
+  # infers the mode from the arm NAME when the key is absent, and its pre-E5 inference
+  # is "trudi if the arm is literally called ctrudi, else reference" -- which would send
+  # all five of these to the PPO evaluator's argument shape.
+  #
+  # All five load through the `ctrudi` checkpoint-family compatibility loader; that is
+  # the loader identity every canonical_reverse_base checkpoint carries, including the
+  # action-matching student's. eval_trudi_mjlab.py hard-codes `"policy": "ctrudi"` into
+  # its report. That field is cosmetic here -- the summarizer identifies an arm by the
+  # output FILENAME, never by that field -- but it is why the JSONs will all say
+  # "ctrudi" inside.
+  am_student:
+    role: preliminary_control
+    evaluator: scripts/eval_trudi_mjlab.py
+    evaluator_mode: trudi
+    granularity: unified          # one policy, evaluated once per family
+    training_seeds: [0]
+    checkpoint: model_final.pt
+    sampler: ode
+    budget: {unit: transitions, value: 250085376}
+    note: >
+      Job 6708830, the resume of the failed 6708749. One canonical-reverse TruDi policy
+      with an oracle-routed PPO teacher action-distance reward; supervision enters
+      through the reward, not a KD loss, and terrain labels are training-only. Ran with
+      ACTION_MATCHING_DISABLE_MONITOR=1, so its `monitor_current` evidence is missing
+      and the SIGABRT root cause is unproven. Preliminary control, not a result.
+      Its training task is the unfiltered mixed `Unitree-G1-Rough`, which CONTAINS the
+      sub-terrains the four specialist families filter for. So all four of its cells are
+      a task-id transfer, not a content transfer: it saw stairs tiles in training. The
+      four Base arms' off-terrain cells ARE content transfer -- they never saw the
+      sub-terrain. Calling both "transfer" without that distinction overstates what the
+      student survives, and every caption must repeat it.
+      `Unitree-G1-Rough` is not evaluated here, so the student has no in-distribution
+      cell at all (Chris, 2026-08-26). Nothing in this table says how much the transfer
+      costs it.
+
+  base_stairs:
+    role: per_terrain_baseline
+    evaluator: scripts/eval_trudi_mjlab.py
+    evaluator_mode: trudi
+    granularity: per_family_checkpoint_evaluated_everywhere
+    training_seeds: [0]
+    checkpoint: model_final.pt
+    sampler: ode
+    budget: {unit: transitions, value: 250085376}
+    trained_in: Unitree-G1-Stairs
+
+  base_slopes:
+    role: per_terrain_baseline
+    evaluator: scripts/eval_trudi_mjlab.py
+    evaluator_mode: trudi
+    granularity: per_family_checkpoint_evaluated_everywhere
+    training_seeds: [0]
+    checkpoint: model_final.pt
+    sampler: ode
+    budget: {unit: transitions, value: 250085376}
+    trained_in: Unitree-G1-Slopes
+
+  base_random_rough:
+    role: per_terrain_baseline
+    evaluator: scripts/eval_trudi_mjlab.py
+    evaluator_mode: trudi
+    granularity: per_family_checkpoint_evaluated_everywhere
+    training_seeds: [0]
+    checkpoint: model_final.pt
+    sampler: ode
+    budget: {unit: transitions, value: 250085376}
+    trained_in: Unitree-G1-RandomRough
+
+  base_waves:
+    role: per_terrain_baseline
+    evaluator: scripts/eval_trudi_mjlab.py
+    evaluator_mode: trudi
+    granularity: per_family_checkpoint_evaluated_everywhere
+    training_seeds: [0]
+    checkpoint: model_final.pt
+    sampler: ode
+    budget: {unit: transitions, value: 250085376}
+    trained_in: Unitree-G1-Waves
+
+evidence:
+  wandb_project: scaldp-eval    # W4-O3, answered by Chris 2026-08-19: one project for
+                                # the suite's evaluation runs. Training runs stay put.
+  metrics_prefix: evaluation
+  clip_key: evaluation/clip
+  video_per_cell: true          # a cell without video in wandb counts as UNFINISHED
+  run_naming: v2                # docs/current/run-naming-convention.md
+  run_contract: w4pre           # the tag inside every run name; marks these preliminary
+  summary_files: [summary.json, summary.csv, summary.md]
+
+reporting:
+  never_merge_conditions: true
+  unpaired_never_labelled_paired: true
+  caption_required: seed_honesty   # the block above travels with every table
+
+# Paths are relative to $LOGS -- `logs/` on the workstation. Every arm names the SAME
+# run directory under all four families: one checkpoint, measured four times. That
+# repetition is the whole design and is not a copy-paste error.
+runs:
+  am_student:
+    stairs:       {0: kit/action_matching_overnight_6708830}
+    slopes:       {0: kit/action_matching_overnight_6708830}
+    random_rough: {0: kit/action_matching_overnight_6708830}
+    waves:        {0: kit/action_matching_overnight_6708830}
+  base_stairs:
+    stairs:       {0: kit/w0e-trudi/stairs}
+    slopes:       {0: kit/w0e-trudi/stairs}
+    random_rough: {0: kit/w0e-trudi/stairs}
+    waves:        {0: kit/w0e-trudi/stairs}
+  base_slopes:
+    stairs:       {0: kit/w0e-trudi/slopes}
+    slopes:       {0: kit/w0e-trudi/slopes}
+    random_rough: {0: kit/w0e-trudi/slopes}
+    waves:        {0: kit/w0e-trudi/slopes}
+  base_random_rough:
+    stairs:       {0: kit/w0e-trudi/random_rough}
+    slopes:       {0: kit/w0e-trudi/random_rough}
+    random_rough: {0: kit/w0e-trudi/random_rough}
+    waves:        {0: kit/w0e-trudi/random_rough}
+  base_waves:
+    stairs:       {0: kit/w0e-trudi/waves}
+    slopes:       {0: kit/w0e-trudi/waves}
+    random_rough: {0: kit/w0e-trudi/waves}
+    waves:        {0: kit/w0e-trudi/waves}

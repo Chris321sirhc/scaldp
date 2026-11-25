@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress brief</title>
+<style>
+:root{
+  --bg:#f7f5f0; --paper:#fffdf8; --ink:#1b1a17; --soft:#4a4740; --faint:#7b776d; --line:#dcd7cc;
+  --kd:#c2410c; --kd-band:rgba(194,65,12,.14); --ct:#6b6a66; --ct-band:rgba(107,106,102,.14);
+  --ph:#fff1c2; --ph-ink:#5c4400;
+  --serif:"Century Schoolbook","C059","New Century Schoolbook","TeX Gyre Schola","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Adwaita Sans","Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15140f; --paper:#1c1b16; --ink:#ece8de; --soft:#c3bdb0; --faint:#8f897c; --line:#37342c;
+    --kd:#fb8a4c; --kd-band:rgba(251,138,76,.18); --ct:#a7a398; --ct-band:rgba(167,163,152,.16);
+    --ph:#3a2f0c; --ph-ink:#f5d77a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15140f; --paper:#1c1b16; --ink:#ece8de; --soft:#c3bdb0; --faint:#8f897c; --line:#37342c;
+  --kd:#fb8a4c; --kd-band:rgba(251,138,76,.18); --ct:#a7a398; --ct-band:rgba(167,163,152,.16);
+  --ph:#3a2f0c; --ph-ink:#f5d77a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-decoration-color:var(--faint);text-underline-offset:2px}
+.num,td.n{font-family:var(--mono);font-size:.9em;font-variant-numeric:tabular-nums}
+code{font-family:var(--mono);font-size:.86em}
+
+/* hero */
+header.hero{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 26px}
+.eyebrow span{margin-right:14px}
+.hero-grid{display:grid;grid-template-columns:auto 1fr;gap:10px 34px;align-items:end}
+.big{font:400 128px/.82 var(--serif);color:var(--kd);letter-spacing:-.03em;margin:0}
+.big small{font-size:.3em;letter-spacing:0;color:var(--soft);margin-left:6px}
+h1{font:400 34px/1.15 var(--serif);margin:0;max-width:22ch}
+.hero-cap{grid-column:1/-1;font-size:14px;color:var(--faint);margin:16px 0 0}
+.tldr{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:t}
+.tldr li{border-top:2px solid var(--ink);padding:10px 0 0;font-size:15px;line-height:1.45;counter-increment:t}
+.tldr li::before{content:counter(t,decimal-leading-zero);display:block;font:600 11px/1 var(--mono);color:var(--faint);margin-bottom:8px}
+.since{margin:22px 0 0;font-size:14px;color:var(--soft)}
+
+/* sections */
+section{padding:40px 0 8px}
+.sh{display:flex;gap:14px;align-items:baseline;margin:0 0 12px}
+.sh .n{font:600 12px/1 var(--mono);color:var(--faint)}
+h2{font:400 27px/1.2 var(--serif);margin:0}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:17px}
+.key{font-family:var(--serif);font-size:19px;line-height:1.45;margin:18px 0 8px;max-width:60ch}
+
+/* spec grid */
+dl.spec{display:grid;grid-template-columns:150px 1fr;gap:0;margin:8px 0 12px;border-top:1px solid var(--line)}
+dl.spec dt,dl.spec dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+dl.spec dt{color:var(--faint);font-weight:600;font-size:13px;letter-spacing:.03em;text-transform:uppercase;padding-top:11px}
+
+/* charts */
+figure{margin:18px 0 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+figcaption{font-size:13.5px;color:var(--faint);margin-top:6px;max-width:80ch}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--soft);margin:4px 0 0}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.legend .k i{background:var(--kd)} .legend .c i{background:var(--ct)}
+svg text{font-family:var(--sans);fill:var(--soft)}
+svg .ct{font:600 13px var(--sans);fill:var(--ink)}
+svg .cs{font-size:12px;fill:var(--faint)}
+svg .tick{font:11px var(--mono);fill:var(--faint)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .band-kd{fill:var(--kd-band)} svg .band-ct{fill:var(--ct-band)}
+svg .ln-kd{fill:none;stroke:var(--kd);stroke-width:2.4}
+svg .ln-ct{fill:none;stroke:var(--ct);stroke-width:2;stroke-dasharray:none}
+svg .pt-kd{fill:var(--kd)} svg .pt-ct{fill:var(--paper);stroke:var(--ct);stroke-width:1.6}
+svg .lab-kd{font:600 12px var(--mono);fill:var(--kd)} svg .lab-ct{font:12px var(--mono);fill:var(--ct)}
+svg .gap{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 2}
+svg .gaplab{font:11px var(--mono);fill:var(--ink)}
+svg .fam{font-size:13px;fill:var(--ink)}
+svg .db{stroke:var(--line);stroke-width:3}
+svg .dlab-kd{font:600 12px var(--mono);fill:var(--kd)} svg .dlab-0{font:12px var(--mono);fill:var(--faint)}
+svg .eta-kd{fill:none;stroke:var(--kd);stroke-width:1.5;opacity:.9}
+svg .eta-ct{fill:none;stroke:var(--ct);stroke-width:1.3;opacity:.9}
+svg .bound{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4}
+svg .boundlab{font:600 12px var(--mono);fill:var(--ink)}
+svg .note{font-size:12px;fill:var(--faint);font-style:italic}
+svg .pt-ex{stroke:var(--ink);stroke-width:2.4}
+svg .hatch{stroke:var(--line);stroke-width:2.5}
+svg .unl{font-size:11px;fill:var(--faint);font-style:italic}
+svg .thr{stroke:var(--faint);stroke-width:1;stroke-dasharray:4 3}
+svg .thrlab{font:11px var(--mono);fill:var(--faint)}
+svg .ahp{fill:var(--faint)}
+.legend .e i{background:var(--ink);width:3px;height:12px;border-radius:0}
+.legend .h i{width:16px;height:11px;border-radius:0;background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 5px);outline:1px solid var(--line)}
+.legend{flex-wrap:wrap}
+ul.pts{margin:16px 0 6px;padding-left:18px;max-width:76ch}
+ul.pts li{margin:0 0 9px}
+/* clips */
+.clips{display:grid;grid-template-columns:96px repeat(3,1fr);gap:6px 8px;align-items:center;margin:6px 0 10px}
+.clips .ch{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-bottom:2px}
+.clips .ch.k{color:var(--kd)}
+.clips .rl{font-size:13.5px;color:var(--ink);line-height:1.25}
+.clips .rl span{display:block;font:11px var(--mono);color:var(--faint)}
+.clips video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:3px;cursor:pointer;outline:2px solid transparent;outline-offset:1px;transition:outline-color .15s}
+.clips video:hover{outline-color:var(--line)}
+.clips .crow{display:contents}
+.clips .playing video{outline-color:var(--kd)}
+.clips .fsep{grid-column:1/-1;height:4px}
+.vw{position:relative;display:block}
+.vw .mag{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border:0;border-radius:4px;background:rgba(0,0,0,.55);color:#fff;font:15px/28px var(--mono);cursor:zoom-in;opacity:.75;padding:0}
+.vw .mag:hover{opacity:1}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,8,8,.96);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px}
+.lb.on{display:flex}
+.lb video{max-width:min(96vw,1600px);max-height:84vh;width:auto;height:auto;border-radius:4px;background:#000}
+.lb .cap{color:#ddd;font:13px var(--mono)}
+.lb .x{position:absolute;top:12px;right:16px;border:0;background:none;color:#fff;font:28px/1 var(--mono);cursor:pointer}
+.tbar{position:sticky;top:0;z-index:20;display:flex;gap:14px;align-items:center;padding:8px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);font-size:13px}
+.tbar .brand{font-family:var(--serif);font-size:18px;white-space:nowrap;color:var(--ink);text-decoration:none}
+.tbar nav{display:flex;gap:12px;overflow-x:auto;flex:1;scrollbar-width:none}
+.tbar nav a{color:var(--faint);text-decoration:none;white-space:nowrap}
+.tbar nav a:hover,.tbar nav a.on{color:var(--ink)}
+.tbar button{font:12px var(--mono);border:1px solid var(--line);background:transparent;color:var(--faint);border-radius:4px;padding:3px 8px;cursor:pointer}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+/* diagram */
+.diagram rect{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+.diagram .st rect{stroke:var(--kd);stroke-width:2}
+.diagram .dh{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;fill:var(--faint)}
+.diagram .dn{font:600 13.5px var(--sans);fill:var(--ink)} .diagram .dn.strong{fill:var(--kd)}
+.diagram .dsub{font-size:12px;fill:var(--faint)}
+.diagram .edge{fill:none;stroke:var(--faint);stroke-width:1.4}
+.diagram .kdedge{stroke:var(--kd);stroke-width:2}
+.diagram .kdl{font:600 12px var(--mono);fill:var(--kd)}
+.diagram .g-st,.diagram .g-sl,.diagram .g-ro,.diagram .g-wa{stroke:var(--paper);stroke-width:2}
+.diagram .g-st{fill:#8f8a7e}.diagram .g-sl{fill:#a9a397}.diagram .g-ro{fill:#7a756a}.diagram .g-wa{fill:#bdb7aa}
+
+/* supports / limits */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:10px 0}
+.two h3{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+.two ul{margin:0;padding-left:18px}
+.two li{margin:0 0 9px;font-size:15px}
+
+/* placeholder */
+.placeholder{background:var(--ph);color:var(--ph-ink);border:2px dashed currentColor;border-radius:6px;padding:18px 20px;margin:12px 0}
+.placeholder strong{font-family:var(--mono);letter-spacing:.04em}
+.placeholder ul{margin:8px 0 0;padding-left:18px}
+
+/* next */
+ol.next{margin:8px 0 18px;padding-left:22px}
+ol.next li{margin:0 0 8px}
+.disc{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:26px 0 6px}
+.ask{border-left:3px solid var(--kd);padding:2px 0 2px 16px;margin:14px 0}
+.ask p{margin:0 0 6px}
+.ask .q{font-family:var(--serif);font-size:18px}
+
+/* details */
+details{border-top:1px solid var(--line);margin:16px 0 0;padding:0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:11px 0;font-size:14px;font-weight:600;color:var(--soft);display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:600 14px var(--mono);color:var(--faint);width:12px}
+details[open] > summary::before{content:"−"}
+summary:hover{color:var(--ink)}
+summary .hint{font-weight:400;color:var(--faint)}
+.dbody{padding:0 0 16px}
+.eng{list-style:none;margin:0;padding:0}
+.eng li{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.eng li:last-child{border-bottom:0}
+.eng b{font-weight:600}
+.eng .why{color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 12px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--faint);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right}
+.tight td{padding:4px 8px}
+ol.src{font-size:13px;color:var(--soft);padding-left:22px}
+ol.src li{margin:0 0 6px}
+ol.src code{word-break:break-all}
+footer{padding:36px 0 60px;font-size:13px;color:var(--faint)}
+.label{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--faint);color:var(--faint);padding:4px 6px;border-radius:3px;margin-left:10px;vertical-align:3px}
+
+/* the one orchestrated motion: the curves draw once on load */
+@media (prefers-reduced-motion:no-preference){
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s cubic-bezier(.3,.6,.2,1) .25s forwards}
+  .ln-ct.draw{animation-delay:.05s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .big{font-size:88px}
+  h1{font-size:26px}
+  .hero-grid{grid-template-columns:1fr}
+  .tldr,.pair,.two{grid-template-columns:1fr}
+  .clips{grid-template-columns:repeat(3,1fr);gap:4px 6px}
+  .clips .corner{display:none}
+  .clips .rl{grid-column:1/-1;padding-top:6px}
+  .clips .rl span{display:inline;margin-left:6px}
+  dl.spec{grid-template-columns:1fr} dl.spec dt{border-bottom:0;padding-bottom:0}
+  .eng li{grid-template-columns:1fr;gap:2px}
+  .tablewrap{overflow-x:auto}
+  figure{overflow-x:auto}
+  .chart.wide{min-width:640px}
+}
+
+@media print{
+  :root{--bg:#fff;--paper:#fff}
+  body{font-size:10.5pt}
+  .wrap{max-width:none;padding:0}
+  header.hero{padding-top:0}
+  .big{font-size:84pt}
+  section{padding:22px 0 4px;break-inside:auto}
+  figure,.ask,.placeholder,dl.spec,.two,table{break-inside:avoid}
+  h2{break-after:avoid}
+  .draw{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}
+  details::details-content{content-visibility:visible;display:block}
+  details > .dbody{display:block!important}
+  summary::before,details[open] > summary::before{content:"";width:0}
+  .clipbox{break-before:page}
+  summary{padding:8px 0 2px;color:var(--ink)}
+  summary .hint{display:none}
+  a{text-decoration:none}
+  .hero-grid{grid-template-columns:auto 1fr}
+  h1{font-size:22pt}
+  .tldr{grid-template-columns:repeat(4,1fr)}
+  .clips{grid-template-columns:90px repeat(3,1fr);gap:4px 6px;max-width:560px}
+  .clips .corner{display:block}
+  .clips .rl{grid-column:auto;padding-top:0;font-size:9pt}
+  .clips .rl span{display:block;margin-left:0}
+  .clips video{outline:0}
+  .vw .mag,.lb,.tbar{display:none!important}
+  .pair,.two{grid-template-columns:1fr 1fr}
+  dl.spec{grid-template-columns:120px 1fr} dl.spec dt{border-bottom:1px solid var(--line);padding-bottom:9px}
+  .eng li{grid-template-columns:170px 1fr;gap:12px}
+}
+@page{margin:16mm 15mm}
+{% if multi_arm %}
+:root{ {% for a in arm_styles if a.variable %}{{ a.variable }}:{{ a.light }};{% endfor %} }
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){ {% for a in arm_styles if a.variable %}{{ a.variable }}:{{ a.dark }};{% endfor %} }}
+:root[data-theme="dark"]{ {% for a in arm_styles if a.variable %}{{ a.variable }}:{{ a.dark }};{% endfor %} }
+{% endif %}</style>
+</head>
+<body>
+<div class="tbar"><a class="brand" href="#top">Meeting report</a><nav id="tnav"></nav><button id="ttheme" title="Toggle light/dark" aria-label="Toggle light or dark theme">◐</button></div>
+<div class="wrap">
+
+<header class="hero" id="top">
+  <p class="eyebrow">{% for e in text.eyebrow %}<span>{{ e }}</span>{% endfor %}</p>
+  <div class="hero-grid">
+    <p class="big num">{{ text.hero_big }}<small>{{ text.hero_small }}</small></p>
+    {% if text.hero_sentence %}<h1>{{ text.hero_sentence }}</h1>
+    {% else %}{{ placeholder("hero sentence", "the one sentence Chris signs off; sidecar key: hero.sentence") }}{% endif %}
+    {% if text.hero_cap %}<p class="hero-cap">{{ text.hero_cap }} <span class="label">Exploratory</span></p>{% endif %}
+  </div>
+  <ol class="tldr">
+    {% for item in tldr %}<li>{{ item|safe }}</li>{% endfor %}
+  </ol>
+  {% if text.since %}<p class="since">{{ text.since }}</p>{% endif %}
+</header>
+
+<section id="problem">
+  <div class="sh"><span class="n">01</span><h2>Problem</h2></div>
+  {% if text.problem %}<p class="lead">{{ text.problem }}</p>
+  {% else %}{{ placeholder("problem lead", "sidecar key: sections.problem") }}{% endif %}
+  {% if text.problem_key %}<p class="key">{{ text.problem_key }}</p>{% endif %}
+</section>
+
+<section id="approach">
+  <div class="sh"><span class="n">02</span><h2>Approach</h2></div>
+  {% if text.approach %}<p>{{ text.approach }}</p>
+  {% else %}{{ placeholder("approach", "sidecar key: sections.approach; the diagram below is versioned with the template") }}{% endif %}
+  <figure><svg viewBox="0 0 900 290" class="chart wide diagram" role="img" aria-label="Four PPO experts feed a router; the router picks the expert for the robot's terrain family and its action becomes the KD target for one diffusion student trained by RL on the mixed grid">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahp"/></marker>
+  </defs>
+  <text x="20" y="20" class="dh">Training only</text>
+  <g class="ex">
+    <rect x="20" y="34" width="160" height="44" rx="4"/><text x="34" y="54" class="dn">PPO expert · stairs</text><text x="34" y="70" class="dsub">one policy per family</text>
+    <rect x="20" y="88" width="160" height="44" rx="4"/><text x="34" y="115" class="dn">PPO expert · slopes</text>
+    <rect x="20" y="142" width="160" height="44" rx="4"/><text x="34" y="169" class="dn">PPO expert · rough</text>
+    <rect x="20" y="196" width="160" height="44" rx="4"/><text x="34" y="223" class="dn">PPO expert · waves</text>
+  </g>
+  <path d="M180,56 C215,56 215,137 238,137" class="edge"/>
+  <path d="M180,110 C215,110 215,137 238,137" class="edge"/>
+  <path d="M180,164 C215,164 215,137 238,137" class="edge"/>
+  <path d="M180,218 C215,218 215,137 238,137" class="edge" marker-end="url(#arr)"/>
+  <g class="rt"><rect x="240" y="104" width="148" height="66" rx="4"/>
+    <text x="254" y="128" class="dn">Router</text><text x="254" y="146" class="dsub">picks the expert by</text><text x="254" y="160" class="dsub">the tile's family label</text></g>
+  <path d="M388,137 L486,137" class="edge kdedge" marker-end="url(#arr)"/>
+  <text x="437" y="128" class="kdl" text-anchor="middle">KD target</text>
+  <text x="437" y="155" class="kdl" text-anchor="middle">× λ</text>
+  <g class="st"><rect x="490" y="92" width="196" height="90" rx="4"/>
+    <text x="504" y="116" class="dn strong">Diffusion student</text><text x="504" y="135" class="dsub">Base TruDi, one policy</text><text x="504" y="151" class="dsub">no expert or label at test time</text><text x="504" y="167" class="dsub">ODE or SDE sampler</text></g>
+  <path d="M686,124 L776,124" class="edge" marker-end="url(#arr)"/>
+  <text x="731" y="116" class="dsub" text-anchor="middle">actions</text>
+  <path d="M776,152 L686,152" class="edge" marker-end="url(#arr)"/>
+  <text x="731" y="170" class="dsub" text-anchor="middle">reward (RL)</text>
+  <g class="grid4" transform="translate(784,82)">
+    <rect x="0" y="0" width="24" height="112" class="g-st"/><rect x="24" y="0" width="24" height="112" class="g-sl"/><rect x="48" y="0" width="24" height="112" class="g-ro"/><rect x="72" y="0" width="24" height="112" class="g-wa"/>
+    <text x="48" y="-8" class="dsub" text-anchor="middle">Go2 mixed grid</text>
+    <text x="48" y="128" class="dsub" text-anchor="middle">4 families × 5 cols</text>
+  </g>
+  <text x="20" y="276" class="dsub">λ = 0 is the control: the same trainer, Base TruDi. λ = 0.01 adds the guided-diffusion KD term (Candidate A).</text>
+</svg></figure>
+  {% if text.engineering %}
+  <details>
+    <summary>Engineering since the last meeting</summary>
+    <div class="dbody">
+    <ul class="eng">
+      {% for item in text.engineering %}<li><b>{{ item.title }}</b><span class="why">{{ item.why }}</span></li>{% endfor %}
+    </ul>
+    </div>
+  </details>
+  {% endif %}
+</section>
+
+<section id="experiment">
+  <div class="sh"><span class="n">03</span><h2>Experiment</h2></div>
+  {% if data.training %}
+  {% set eta_block = data.training.eta.values()|list|first %}
+  <dl class="spec">
+    <dt>Arms</dt><dd>{% for key, arm in data.training.arms.items() %}{{ arm.label }} (λ {{ arm.lambda }}, {{ arm.runs|length }} seed{{ 's' if arm.runs|length > 1 else '' }}){% if not loop.last %} vs {% endif %}{% endfor %}{% for c in data.training.campaigns %}<sup class="fn"><code>{{ c.slug }}</code></sup>{% endfor %}</dd>
+    <dt>Budget</dt><dd class="num">{{ tm(data.training.arms[accent].runs[0].budget_transitions) }} transitions per run · {{ data.training.checkpoints|length }} evaluations{% if data.training.arms[accent].runs[0].run_complete.get('actual_iterations') %}, {{ data.training.arms[accent].runs[0].run_complete.get('actual_iterations') }} iterations{% endif %}</dd>
+    <dt>Held fixed</dt><dd>{{ data.training.families|join(", ") }} families · η bound {{ f2(eta_block.bound) }}{% if data.experts %} · {{ data.experts.rows|length }} stratified rows ({{ data.experts.rows|join(", ") }}){% endif %}</dd>
+    <dt>Headline checkpoint</dt><dd class="num">{{ tm(data.training.checkpoint_T) }} (explicit input; the run set is never resolved)</dd>
+  </dl>
+  {% else %}{{ placeholder("experiment spec", "no --train-campaign given") }}{% endif %}
+  {% if text.what_changed_note %}
+  <details>
+    <summary>What changed against the previous pair</summary>
+    <div class="dbody tablewrap">
+    {{ text.what_changed_note }}
+    </div>
+  </details>
+  {% endif %}
+</section>
+
+<section id="result">
+  <div class="sh"><span class="n">04</span><h2>Result</h2></div>
+  {% if text.key_result %}<p class="key">{{ text.key_result }}</p>
+  {% else %}{{ placeholder("result key line", "one sentence on the ODE vs SDE picture; sidecar key: sections.key_result") }}{% endif %}
+  {% if charts.get('return_ode') %}
+  <figure>
+    <div class="pair">{{ charts.return_ode|safe }}{{ charts.return_sde|safe }}</div>
+    {% if multi_arm %}<div class="legend">{% for a in arm_styles if a.key in data.training.arms %}<span><i style="background:{{ a.color }}"></i>{{ a.label }}</span>{% endfor %}<span>band: ± sd over seeds</span></div>{% else %}<div class="legend"><span class="k"><i></i>{{ data.training.arms[accent].label }}</span><span class="c"><i></i>{{ data.training.arms[plain].label }}</span><span>band: ± sd over seeds</span></div>{% endif %}
+    <figcaption>{{ text.caption_return or (draft.caption_return if draft.caption_return else "") }}</figcaption>
+  </figure>
+  {% endif %}
+  {% if charts.get('families_ode') %}
+  <figure>
+    <div class="pair">{{ charts.families_ode|safe }}{{ charts.families_sde|safe }}</div>
+    <figcaption>{{ text.caption_families or (draft.caption_families if draft.caption_families else "") }}</figcaption>
+  </figure>
+  {% endif %}
+  {% if charts.get('eta') %}
+  <figure>
+    {{ charts.eta|safe }}
+    <figcaption>{{ text.caption_eta or (draft.caption_eta if draft.caption_eta else "") }}</figcaption>
+  </figure>
+  {% endif %}
+
+  {% if data.training %}
+  <details>
+    <summary>Numbers behind the charts <span class="hint">· arm means per checkpoint</span></summary>
+    <div class="dbody tablewrap">
+    <table class="tight">
+      {% if multi_arm %}
+      <tr><th class="n">T (M)</th>{% for sampler in ["ode", "sde"] %}{% for a in arm_styles if a.key in data.training.arms %}<th class="n">{{ sampler.upper() }} {{ a.label }}</th>{% endfor %}{% endfor %}</tr>
+      {% for row in stride_rows %}<tr><td class="n">{{ f1(row.T) }}</td>{% for sampler in ["ode", "sde"] %}{% for a in arm_styles if a.key in data.training.arms %}<td class="n">{{ row.arms[sampler][a.key] }}</td>{% endfor %}{% endfor %}</tr>{% endfor %}
+      {% else %}
+      <tr><th class="n">T (M)</th><th class="n">ODE {{ data.training.arms[accent].label.split(" λ")[0] }}</th><th class="n">ODE {{ data.training.arms[plain].label.split(" λ")[0] }}</th><th class="n">Δ</th><th class="n">SDE {{ data.training.arms[accent].label.split(" λ")[0] }}</th><th class="n">SDE {{ data.training.arms[plain].label.split(" λ")[0] }}</th><th class="n">Δ</th></tr>
+      {% for row in stride_rows %}
+      <tr><td class="n">{{ f1(row.T) }}</td><td class="n">{{ row.ode_0 }}</td><td class="n">{{ row.ode_1 }}</td><td class="n">{{ row.ode_d }}</td><td class="n">{{ row.sde_0 }}</td><td class="n">{{ row.sde_1 }}</td><td class="n">{{ row.sde_d }}</td></tr>
+      {% endfor %}
+      {% endif %}
+    </table>
+    </div>
+  </details>
+  {% endif %}
+</section>
+
+{% if managed %}
+<section id="managed">
+  <div class="sh"><span class="n">M</span><h2>Managed evaluation</h2></div>
+  <p>Verified managed checkpoint grids (every cell passed <code>read_verified_attempt</code>). Each value is the declared-row-weight estimate at the run's final grid checkpoint, with valid / requested episodes. Trial uncertainty only; one training seed per run is not seed robustness. Runs share a column set only when their condition fingerprints match.</p>
+  <dl class="spec">
+    {% for r in managed.runs %}<dt>{{ r.label }}</dt><dd class="num">{{ r.policy_profile }} · {{ r.training.loader }} · seed {{ r.training.training_seed }} · grid {{ r.checkpoints|join(", ") }} transitions · final {{ r.final_transitions }}</dd>{% endfor %}
+  </dl>
+  {% for table in managed.conditions %}
+  <h3>{{ table.condition }} <span class="hint">· {{ table.protocol }} · rows {{ table.rows }}</span></h3>
+  <div class="tablewrap">
+  <table class="tight">
+    <tr><th>Metric</th>{% for label in table.run_labels %}<th class="n">{{ label }}</th>{% endfor %}</tr>
+    {% for line in table.lines %}<tr><td>{{ line.metric }} <span class="hint">{{ line.unit }}</span></td>{% for cell in line.cells %}<td class="n">{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+  </table>
+  </div>
+  {% if table.note %}<p class="hint">{{ table.note }}</p>{% endif %}
+  {% endfor %}
+  <details>
+    <summary>Per row <span class="hint">· final checkpoint, mean [trial CI 95] (valid/requested)</span></summary>
+    <div class="dbody tablewrap">
+    <table class="tight">
+      <tr><th>Run</th><th>Condition</th><th class="n">Row</th>{% for m in managed.metrics %}<th class="n">{{ m }}</th>{% endfor %}</tr>
+      {% for row in managed.per_row %}<tr><td>{{ row.label }}</td><td>{{ row.condition }}</td><td class="n">{{ row.row }}</td>{% for cell in row.cells %}<td class="n">{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+    </table>
+    </div>
+  </details>
+</section>
+{% endif %}
+
+{% if data.experts %}
+<section id="experts">
+  <div class="sh"><span class="n">05</span><h2>Against the experts</h2></div>
+  <p>{{ draft.experts_intro }}<sup class="fn"><code>{{ data.experts.campaign.slug }}</code></sup></p>
+  <figure>
+    <div class="pair">{{ charts.fraction_ode|safe }}{{ charts.fraction_sde|safe }}</div>
+    {% if multi_arm %}<div class="legend">{% for a in arm_styles if a.key in data.experts.arms %}<span><i style="background:{{ a.color }}"></i>{{ a.label }}</span>{% endfor %}<span class="h"><i></i>expert does not solve: no ratio</span></div>{% else %}<div class="legend"><span class="k"><i></i>{{ data.experts.arms[accent].label }}</span><span class="c"><i></i>{{ data.experts.arms[plain].label }}</span><span class="h"><i></i>expert does not solve: no ratio</span></div>{% endif %}
+    <figcaption>{{ text.caption_fraction or (draft.caption_fraction if draft.caption_fraction else "") }}</figcaption>
+  </figure>
+  <figure>
+    <div class="pair">{{ charts.cpe_ode|safe }}{{ charts.cpe_sde|safe }}</div>
+    {% if multi_arm %}<div class="legend">{% for a in arm_styles if a.key in data.experts.arms %}<span><i style="background:{{ a.color }}"></i>{{ a.label }}</span>{% endfor %}<span class="e"><i></i>expert</span><span class="h"><i></i>expert does not solve</span></div>{% else %}<div class="legend"><span class="k"><i></i>KD</span><span class="c"><i></i>control</span><span class="e"><i></i>expert</span><span class="h"><i></i>expert does not solve</span></div>{% endif %}
+    <figcaption>{{ text.caption_cpe or (draft.caption_cpe if draft.caption_cpe else "") }}</figcaption>
+  </figure>
+  {% if text.experts_points %}
+  <ul class="pts">{% for p in text.experts_points %}<li>{{ p }}</li>{% endfor %}</ul>
+  {% else %}{{ placeholder("against-the-experts reading", "3–4 bullets on what the charts say; sidecar key: sections.experts_points") }}{% endif %}
+  <details>
+    <summary>The ceiling rule, unsolved cells, spawn exclusion <span class="hint">· how the hatched cells were picked</span></summary>
+    <div class="dbody tablewrap">
+    <p><b>Rule.</b> {{ data.experts.rule.expert_solving }}. Row groups: {{ draft.row_group_note }}. The rule was fixed before the numbers were read; the sensitivity table is below.</p>
+    {% if unsolved_rows %}
+    <p><b>Raw numbers where the expert does not solve</b> (ODE; return, and spawn-excluded CPE; students mean ± sd over seeds; the expert's CPE sits beside every student CPE).</p>
+    <table class="tight">
+      {% if multi_arm %}
+      <tr><th>family</th><th class="n">rows</th><th class="n">expert</th>{% for a in arm_styles if a.key in data.experts.arms %}<th class="n">{{ a.label }}</th>{% endfor %}</tr>
+      {% for row in unsolved_rows %}<tr><td>{{ row.family }}</td><td class="n">{{ row.rows }}</td><td class="n">{{ row.expert }}</td>{% for a in arm_styles if a.key in data.experts.arms %}<td class="n">{{ row.arms[a.key] }}</td>{% endfor %}</tr>{% endfor %}
+      {% else %}
+      <tr><th>family</th><th class="n">rows</th><th class="n">expert</th><th class="n">{{ data.experts.arms[accent].label.split(" λ")[0] }}</th><th class="n">{{ data.experts.arms[plain].label.split(" λ")[0] }}</th></tr>
+      {% for row in unsolved_rows %}
+      <tr><td>{{ row.family }}</td><td class="n">{{ row.rows }}</td><td class="n">{{ row.expert }}</td><td class="n">{{ row.kd }}</td><td class="n">{{ row.control }}</td></tr>
+      {% endfor %}
+      {% endif %}
+    </table>
+    {% endif %}
+    <p><b>Ceiling-flag sensitivity</b> (cells flagged "expert not solving" per threshold pair)</p>
+    <table class="tight">
+      <tr><th>rule</th><th class="n">flagged</th><th>cells</th></tr>
+      {% for rule, flagged in data.experts.sensitivity.items() %}
+      <tr><td class="num">{{ rule }}</td><td class="n">{{ flagged|length }}</td><td>{{ flagged|join(", ") or "–" }}</td></tr>
+      {% endfor %}
+    </table>
+    <p><b>Spawn exclusion (H-E59).</b> Episodes ending within {{ data.experts.rule.spawn_steps }} steps count as spawn-terminated and are left out of every excluded metric in this section; the defined metrics keep them. Cells with any spawn termination carry * in the charts.</p>
+    <p><b>Protocol.</b> {{ draft.protocol_note }}</p>
+    </div>
+  </details>
+  {% if data.clips %}
+  <details open class="clipbox">
+    <summary>Clips: expert, control and KD on the same tile <span class="hint">· click a clip to play its row in sync</span></summary>
+    <div class="dbody">
+    <div class="clips">
+      <div class="corner"></div><div class="ch">expert</div><div class="ch">control</div><div class="ch k">KD</div>
+      {% for cell in data.clips %}
+      <div class="crow"><div class="rl">{{ cell.label }}<span>{{ "solved" if cell.solved else ("expert not solving" if cell.solved is false else "") }}</span></div>{% for policy in ["expert", "control", "kd"] %}{% if policy in cell.clips %}{% set f = cell.files[policy] %}<video muted loop playsinline preload="none"{% if f.poster %} poster="{{ f.poster }}"{% endif %} aria-label="{{ policy }}, {{ cell.label }}">{% if f.webm %}<source src="{{ f.webm }}" type="video/webm">{% endif %}<source src="{{ f.video }}" type="video/mp4"></video>{% else %}<div></div>{% endif %}{% endfor %}</div>
+      {% endfor %}
+    </div>
+    <figcaption>{{ text.clips_note or draft.clips_note }}</figcaption>
+    </div>
+  </details>
+  {% endif %}
+</section>
+{% endif %}
+
+<section id="eval">
+  <div class="sh"><span class="n">06</span><h2>What it means</h2></div>
+  <div class="two">
+    <div>
+      <h3>Supports</h3>
+      {% if text.supports %}<ul>{% for p in text.supports %}<li>{{ p }}</li>{% endfor %}</ul>
+      {% else %}{{ placeholder("supports", "what the result supports; sidecar key: sections.supports") }}{% endif %}
+    </div>
+    <div>
+      <h3>Does not support</h3>
+      {% if text.does_not_support %}<ul>{% for p in text.does_not_support %}<li>{{ p }}</li>{% endfor %}</ul>
+      {% else %}{{ placeholder("does-not-support", "what the result does not support; sidecar key: sections.does_not_support") }}{% endif %}
+    </div>
+  </div>
+  <details>
+    <summary>Caveats in full <span class="hint">· n, peak picking, status</span></summary>
+    <div class="dbody">
+    {% if text.caveats %}<ul>{% for p in text.caveats %}<li>{{ p }}</li>{% endfor %}</ul>
+    {% else %}{{ placeholder("caveats", "n, peak picking, protocol scope; sidecar key: sections.caveats") }}{% endif %}
+    </div>
+  </details>
+</section>
+
+<section id="viser">
+  <div class="sh"><span class="n">07</span><h2>Qualitative read (Viser)</h2></div>
+  {% if text.viser %}{{ text.viser }}
+  {% else %}{{ placeholder("Chris's Viser observations", "manual slot; sidecar key: sections.viser") }}{% endif %}
+</section>
+
+<section id="next">
+  <div class="sh"><span class="n">08</span><h2>Next steps and questions</h2></div>
+  {% if text.next_steps %}<ol class="next">{% for p in text.next_steps %}<li>{{ p }}</li>{% endfor %}</ol>
+  {% else %}{{ placeholder("next steps", "sidecar key: sections.next_steps") }}{% endif %}
+  <h3 class="disc">For discussion</h3>
+  {% if text.discussion %}
+    {% for item in text.discussion %}
+    <div class="ask"><p class="q">{{ loop.index }}. {{ item.q }}</p><p>{{ item.a }}</p></div>
+    {% endfor %}
+  {% else %}{{ placeholder("discussion questions", "sidecar key: sections.discussion (list of q/a)") }}{% endif %}
+</section>
+
+<details id="sources">
+  <summary>Sources <span class="hint">· every number is a dated snapshot for this meeting; scaldp owns the facts</span></summary>
+  <div class="dbody">
+  <ol class="src">
+    {% if data.training %}{% for c in data.training.campaigns %}<li>Training campaign: <code>{{ c.path }}</code></li>{% endfor %}{% endif %}
+    {% if data.experts %}<li>Stratified eval campaign: <code>{{ data.experts.campaign.path }}</code></li>{% endif %}
+    {% if data.experts %}<li>Expert-ceiling rule: {{ data.experts.rule.expert_solving }}</li>{% endif %}
+    {% if data.training %}{% set eta_key = data.training.eta|list|first %}<li>η source: <code>{{ eta_key }}</code> in each run's <code>metrics.jsonl</code></li>{% endif %}
+    <li>Generated {{ data.meta.generated }} by <code>{{ data.meta.generator }}</code>; parameters: {{ draft.params_note }}</li>
+    {% for s in text.sources_extra %}<li>{{ s }}</li>{% endfor %}
+  </ol>
+  </div>
+</details>
+
+<footer>Snapshot only: numbers here are not maintained; the scaldp reports own the facts. Regenerate with <code>scripts/brief/</code>.</footer>
+</div>
+<script>
+(function(){
+  var m=location.hash.match(/theme=(light|dark)/);
+  if(m)document.documentElement.setAttribute('data-theme',m[1]);
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;opened.push(d);});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+  var rows=document.querySelectorAll('.clips .crow');
+  function stop(r){r.classList.remove('playing');r.querySelectorAll('video').forEach(function(v){v.pause();});}
+  rows.forEach(function(r){
+    r.querySelectorAll('video').forEach(function(v){
+      v.addEventListener('click',function(){
+        if(r.classList.contains('playing')){stop(r);return;}
+        rows.forEach(stop);
+        r.classList.add('playing');
+        r.querySelectorAll('video').forEach(function(w){w.currentTime=0;var p=w.play();if(p&&p.catch)p.catch(function(){});});
+      });
+    });
+  });
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Magnified clip"><button class="x" aria-label="Close">×</button><video controls loop playsinline></video><div class="cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),lv=lb.querySelector('video'),cap=lb.querySelector('.cap');
+  function open(v){
+    lv.innerHTML=v.innerHTML; lv.poster=v.poster||''; lv.load();
+    var t=v.currentTime||0; lv.addEventListener('loadedmetadata',function f(){lv.currentTime=t;lv.removeEventListener('loadedmetadata',f);});
+    cap.textContent=v.getAttribute('aria-label')||''; lb.classList.add('on'); var p=lv.play(); if(p&&p.catch)p.catch(function(){});
+  }
+  function close(){lv.pause();lb.classList.remove('on');}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.querySelectorAll('.clips video').forEach(function(v){
+    var w=document.createElement('span');w.className='vw';v.parentNode.insertBefore(w,v);w.appendChild(v);
+    var b=document.createElement('button');b.className='mag';b.type='button';b.textContent='⤢';b.title='Magnify';b.setAttribute('aria-label','Magnify '+(v.getAttribute('aria-label')||'clip'));
+    b.addEventListener('click',function(e){e.stopPropagation();open(v);});w.appendChild(b);
+    v.addEventListener('dblclick',function(e){e.preventDefault();open(v);});
+  });
+})();
+document.addEventListener('DOMContentLoaded',function(){
+  var nav=document.getElementById('tnav'),links=[];
+  document.querySelectorAll('section[id]').forEach(function(s){
+    var n=s.querySelector('.sh .n'),h=s.querySelector('.sh h2'); if(!h)return;
+    var a=document.createElement('a');a.href='#'+s.id;
+    a.textContent=(n?n.textContent+' ':'')+h.textContent.split(':')[0];nav.appendChild(a);links.push([s,a]);
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(p){p[1].classList.toggle('on',p[0]===e.target);});}});},{rootMargin:'-30% 0px -60% 0px'});
+    links.forEach(function(p){io.observe(p[0]);});
+  }
+  document.getElementById('ttheme').addEventListener('click',function(){
+    var r=document.documentElement,cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    r.setAttribute('data-theme',cur==='dark'?'light':'dark');
+  });
+});
+</script>
+</body>
+</html>

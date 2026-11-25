@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.inference.fixture",
+  "source": "import importlib\nimportlib.import_module(\"..trainers\", \"scaldp.inference\")\n",
+  "rule": "dependency"
+}

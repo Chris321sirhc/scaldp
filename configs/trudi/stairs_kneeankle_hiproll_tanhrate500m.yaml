@@ -1,0 +1,20 @@
+# Base TruDi knee, ankle and hip roll `6946218`, tanh-rate route: 250M -> 500M resume leg (S-T-EXTEND-500M-BOX).
+# Chris ordered the extension on 2026-09-16 so no box arm stops short of 500M.
+#
+# Identical to configs/trudi/stairs_kneeankle_hiproll_tanhrate250m.yaml except for training.total_transitions
+# (250M -> 500M). The box, the route and every other key are unchanged. The launcher pins
+# the same log-determinant, 6.0590307564472035.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 500000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  action_bounds:
+    joints: ["left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint", "left_knee_joint", "left_ankle_pitch_joint", "left_ankle_roll_joint", "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint", "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint", "waist_yaw_joint", "waist_roll_joint", "waist_pitch_joint", "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint", "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"]
+    b: [0.0, 1.5601475834846497, 0.0, 1.338108718395233, 0.7266412377357483, 0.008872020244598433, 0.0, -0.5800903737545012, 0.0, 1.2628812193870544, 0.8294677734375, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    c: [1.0, 2.937323820590973, 1.0, 3.3062296271324154, 2.908151590824127, 1.0088720202445984, 1.0, 1.6071241080760954, 1.0, 3.136540162563324, 2.9796509742736816, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+rewards:
+  action_rate_space: tanh

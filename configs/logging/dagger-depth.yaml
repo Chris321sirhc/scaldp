@@ -1,0 +1,37 @@
+version: 2
+extends: [l0-common]
+semantics:
+  iteration: completed collection/update cycles
+  transitions: cumulative environment transitions
+  dagger/mse: summed squared raw-action error / (12 × valid rows); absent when no valid rows
+  dagger/oracle/valid_fraction: valid collected environment-step rows / all collected rows
+  dagger/oracle/count_{family}: valid route count for each terrain family
+  dagger/oracle/share_{family}: family valid route count / total valid rows; zero when total is zero
+  dagger/teacher/{valid_family}/action_abs_mean: mean raw oracle action magnitude for sampled valid rows
+  dagger/teacher/{valid_family}/action_nominal_exceedance: strict share of raw coordinates with abs(a)>1
+  video: successful scheduled live-video publication only
+  media/clip: final-smoke deployment clip capture/publication event
+  media/clip_attempts: actual clip capture attempts
+  media/clip_written: successfully written and published clips
+  media/clip_failed: actual failed clip attempts
+rows:
+  update:
+    required:
+      - dagger/valid_rows
+      - dagger/update_skipped
+      - dagger/optimizer_steps
+      - dagger/learning_rate
+      - dagger/oracle/valid_fraction
+      - dagger/oracle/invalid_rows
+      - 'dagger/oracle/count_{family}'
+      - 'dagger/oracle/share_{family}'
+    optional:
+      - dagger/mse
+      - 'dagger/teacher/{valid_family}/action_abs_mean'
+      - 'dagger/teacher/{valid_family}/action_nominal_exceedance'
+  video:
+    required: [video]
+  clip:
+    required: [media/clip]
+  clip_status:
+    required: [media/clip_attempts, media/clip_written, media/clip_failed]

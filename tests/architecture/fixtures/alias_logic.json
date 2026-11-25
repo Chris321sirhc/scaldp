@@ -1,0 +1,15 @@
+{
+  "rule": "alias-implementation",
+  "files": {
+    "old.py": "def math(): pass\n"
+  },
+  "manifest": {
+    "compatibility": {
+      "old": {
+        "obligations": [
+          "alias"
+        ]
+      }
+    }
+  }
+}

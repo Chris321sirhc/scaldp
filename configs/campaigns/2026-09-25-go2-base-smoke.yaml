@@ -1,0 +1,33 @@
+# 2026-09-25-go2-base-smoke: the H-E29 Go2 Base TruDi launcher-and-logging smoke.
+#
+# Unitree-Go2-Stairs-G1Cmd (recipe A) through the Phase C campaign path
+# (containers/kit/train.sbatch via submit.sh), on gpu_h100_short, W&B online, so
+# the run name and the W&B keys can be checked against run-naming-convention §4
+# and the logging authority's comparability table. Two iterations of an
+# untrained launcher check, not a run to keep.
+#
+# NOT --smoke. train_trudi_mjlab.py --smoke zeroes evaluation episodes
+# (scripts/train_trudi_mjlab.py:661), which logs eval/episodes: 0 and no
+# return_mean at all; this brief wants the gate keys visible. The smoke shape
+# lives here instead: a 512-transition budget (2 iterations at 2 envs x 128
+# rollout), evaluation and checkpoint every iteration, 2 evaluation episodes.
+# Everything else is configs/trudi/shared.yaml (load_config deep-merges this
+# file over it), plus the Go2 recipe A overlay's own values (contract 234/261/12
+# at 50 Hz, the G1 evaluation condition set, monitor off) -- configs/trudi/go2/
+# is not a kept task default, so a campaign cannot name it as CONFIG directly.
+task_id: Unitree-Go2-Stairs-G1Cmd
+terrain_family: stairs
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+evaluation:
+  conditions: [play_headline, training_bridge, sde_headline]
+  episodes: 2
+monitor_current:
+  enabled: false
+training:
+  total_transitions: 512
+  checkpoint_interval_transitions: 256
+  evaluation_interval_transitions: 256

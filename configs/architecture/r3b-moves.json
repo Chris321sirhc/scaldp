@@ -1,0 +1,5294 @@
+{
+  "version": 1,
+  "roster_algorithm": "R3a __all__ or public top-level definitions/assignments, union consumer imports, all private classes for pickle identity, and exact CLI entrypoints; sorted. Recomputed on current execution tree.",
+  "moves": [
+    {
+      "old_module": "trudi.supervision",
+      "new_module": "scaldp.supervision",
+      "old_path": "src/trudi/supervision/__init__.py",
+      "new_path": "src/scaldp/supervision/__init__.py",
+      "roster": {}
+    },
+    {
+      "old_module": "trudi.supervision.action_matching_config",
+      "new_module": "scaldp.supervision.action_matching_config",
+      "old_path": "src/trudi/supervision/action_matching_config.py",
+      "new_path": "src/scaldp/supervision/action_matching_config.py",
+      "roster": {
+        "ACTION_MATCHING_MODE": [
+          "B0 __all__",
+          "consumer eval/adapters/flat.py:282",
+          "consumer scripts/probes/critic_teacher_probe.py:260",
+          "consumer src/scaldp/checkpoints/action_matching.py:21",
+          "consumer tests/eval/test_adapters_formats.py:23",
+          "consumer tests/trudi/test_action_matching.py:21",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:128",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:178",
+          "consumer trudi/runs/action_matching_runner.py:23"
+        ],
+        "ACTION_MATCHING_OBJECTIVE": [
+          "B0 __all__",
+          "consumer eval/adapters/flat.py:282",
+          "consumer scripts/probes/critic_teacher_probe.py:260",
+          "consumer src/scaldp/checkpoints/action_matching.py:21",
+          "consumer tests/eval/test_adapters_formats.py:23",
+          "consumer tests/trudi/test_action_matching.py:21",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:128",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:178",
+          "consumer trudi/runs/action_matching_runner.py:23"
+        ],
+        "ACTION_MATCHING_TASK_CONTRACTS": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:23",
+          "consumer tests/trudi/test_go2_student.py:22",
+          "consumer tests/trudi/test_task_registry.py:21",
+          "consumer trudi/runs/action_matching_runner.py:23",
+          "consumer trudi/runs/launch_action_matching.py:39"
+        ],
+        "ActionMatchingTaskContract": [
+          "B0 __all__"
+        ],
+        "_finite_number": [
+          "B0 __all__",
+          "consumer trudi/rewards/action_matching.py:13",
+          "consumer trudi/runs/action_matching_runner.py:23",
+          "consumer trudi/trainers/action_matching.py:16"
+        ],
+        "_task_contract_from_spec": [
+          "B0 __all__"
+        ],
+        "action_contract_digest": [
+          "consumer tests/eval/test_adapters_formats.py:23",
+          "consumer tests/trudi/test_action_matching.py:21",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:23"
+        ],
+        "load_action_matching_config": [
+          "B0 __all__",
+          "consumer tests/containers/test_run_identity_smoke_recipes.py:43",
+          "consumer tests/containers/test_run_identity_smoke_recipes.py:80",
+          "consumer tests/trudi/test_action_matching.py:21",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:23",
+          "consumer tests/trudi/test_action_matching_route_wiring.py:30",
+          "consumer tests/trudi/test_action_matching_stairs_slice.py:35",
+          "consumer tests/trudi/test_family_registry.py:113",
+          "consumer tests/trudi/test_go2_student.py:22",
+          "consumer tests/trudi/test_lambda_sweep.py:23",
+          "consumer tests/trudi/test_logging_axes.py:142",
+          "consumer tests/trudi/test_logging_config.py:10",
+          "consumer tests/trudi/test_logging_manifests.py:320",
+          "consumer tests/trudi/test_logging_subsets.py:15",
+          "consumer tests/trudi/test_reward_routes.py:14",
+          "consumer tests/trudi/test_trudi_action_bounds.py:772",
+          "consumer tests/trudi/test_trudi_action_bounds.py:797",
+          "consumer tests/trudi/test_trudi_action_bounds.py:865",
+          "consumer tests/trudi/test_trudi_config.py:19",
+          "consumer trudi/runs/launch_action_matching.py:39"
+        ],
+        "shaping_contract": [
+          "B0 __all__",
+          "consumer src/scaldp/checkpoints/action_matching.py:21",
+          "consumer tests/eval/test_adapters_formats.py:23",
+          "consumer tests/trudi/test_action_matching.py:21",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:23"
+        ],
+        "shaping_contract_digest": [
+          "B0 __all__",
+          "consumer src/scaldp/checkpoints/action_matching.py:21",
+          "consumer tests/eval/test_adapters_formats.py:23",
+          "consumer tests/trudi/test_action_matching.py:21",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:23"
+        ],
+        "validate_shaping_contract": [
+          "B0 __all__",
+          "consumer eval/adapters/flat.py:282",
+          "consumer scripts/probes/critic_teacher_probe.py:260",
+          "consumer src/scaldp/checkpoints/action_matching.py:21",
+          "consumer tests/trudi/test_action_matching.py:21",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:23"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.supervision.config",
+      "new_module": "scaldp.supervision.config",
+      "old_path": "src/trudi/supervision/config.py",
+      "new_path": "src/scaldp/supervision/config.py",
+      "roster": {
+        "Any": [
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "BLOCK": [
+          "B0 __all__",
+          "consumer trudi/config.py:411",
+          "consumer trudi/guided_kd_config.py:4",
+          "consumer trudi/supervision/guided_kd.py:56"
+        ],
+        "DEFAULT_KD_SEED_OFFSET": [
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "ExpertSpec": [
+          "B0 __all__",
+          "consumer tests/trudi/test_gaussian_arm.py:689",
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "GuidedKdSettings": [
+          "B0 __all__",
+          "consumer tests/trudi/test_gaussian_arm.py:61",
+          "consumer trudi/guided_kd_config.py:4",
+          "consumer trudi/supervision/gaussian_kd.py:55",
+          "consumer trudi/supervision/guided_kd.py:56",
+          "consumer trudi/trainers/depth_dagger.py:24"
+        ],
+        "Mapping": [
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "ROUTED_TERRAIN_FAMILY": [
+          "B0 __all__",
+          "consumer trudi/config.py:411",
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "RoutingSpec": [
+          "B0 __all__",
+          "consumer tests/trudi/test_gaussian_arm.py:689",
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "SMOOTHING_RULES": [
+          "B0 __all__",
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "TIMESTEP_DISTRIBUTIONS": [
+          "B0 __all__",
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "TeacherSpec": [
+          "B0 __all__",
+          "consumer tests/trudi/test_gaussian_arm.py:61",
+          "consumer trudi/guided_kd_config.py:4",
+          "consumer trudi/supervision/guided_kd.py:56"
+        ],
+        "_finite": [
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "_int": [
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "_parse_routing": [
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "dataclass": [
+          "consumer trudi/guided_kd_config.py:4"
+        ],
+        "parse_guided_settings": [
+          "B0 __all__",
+          "consumer scripts/candidate_a_teacher_walks.py:33",
+          "consumer scripts/eval_crossing_clips.py:18",
+          "consumer scripts/eval_routed_stratified.py:51",
+          "consumer scripts/probe_expert_disagreement.py:55",
+          "consumer scripts/viewers/trudi.py:207",
+          "consumer tests/trudi/test_depth_teacher.py:77",
+          "consumer tests/trudi/test_gaussian_arm.py:43",
+          "consumer tests/trudi/test_go2_depth_dagger.py:16",
+          "consumer tests/trudi/test_go2_depth_stairs_config.py:12",
+          "consumer tests/trudi/test_p4b_ownership.py:28",
+          "consumer tests/trudi/test_privileged_teacher.py:12",
+          "consumer tests/trudi/test_privileged_teacher.py:396",
+          "consumer tests/trudi/test_privileged_teacher.py:473",
+          "consumer tests/trudi/test_privileged_teacher.py:487",
+          "consumer tests/trudi/test_privileged_train_task.py:165",
+          "consumer tests/trudi/test_supervision_ownership.py:12",
+          "consumer tests/trudi/test_teacher_action_metrics.py:149",
+          "consumer tests/trudi/test_trudi_candidate_a.py:42",
+          "consumer tests/trudi/test_trudi_candidate_a_go2_routing.py:19",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:34",
+          "consumer tests/trudi/test_trudi_eta_bound.py:30",
+          "consumer tests/trudi/test_trudi_guided_distillation.py:591",
+          "consumer trudi/config.py:411",
+          "consumer trudi/config.py:486",
+          "consumer trudi/config.py:553",
+          "consumer trudi/evaluation/depth_adapters.py:28",
+          "consumer trudi/evaluation/depth_adapters.py:95",
+          "consumer trudi/guided_kd_config.py:4",
+          "consumer trudi/runs/environments.py:7",
+          "consumer trudi/runs/launch_depth_dagger.py:206",
+          "consumer trudi/runs/metadata.py:67",
+          "consumer trudi/supervision/guided_kd.py:56",
+          "consumer trudi/trainers/assembly.py:17"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.supervision.denoising_targets",
+      "new_module": "scaldp.supervision.denoising_targets",
+      "old_path": "src/trudi/supervision/denoising_targets.py",
+      "new_path": "src/scaldp/supervision/denoising_targets.py",
+      "roster": {
+        "Callable": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "DenoisingSchedule": [
+          "B0 __all__",
+          "consumer trudi/guided_distillation.py:4",
+          "consumer trudi/supervision/guided_kd.py:49"
+        ],
+        "DenoisingTargets": [
+          "B0 __all__",
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "Real": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "SCHEDULE_MARGIN_RTOL": [
+          "consumer trudi/guided_distillation.py:4",
+          "consumer trudi/trainers/assembly.py:40"
+        ],
+        "ScoreFn": [
+          "B0 __all__",
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "Tensor": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "_reject_requires_grad": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "_require_finite_float": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "_require_float_tensor": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "_require_tensor": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "_same_layout": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "_same_shape": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "_validate_schedule": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "dataclass": [
+          "consumer trudi/guided_distillation.py:4"
+        ],
+        "denoising_losses": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_candidate_a.py:278",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:388",
+          "consumer trudi/guided_distillation.py:4",
+          "consumer trudi/supervision/guided_kd.py:49"
+        ],
+        "make_denoising_targets": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_candidate_a.py:278",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:313",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:388",
+          "consumer trudi/guided_distillation.py:4",
+          "consumer trudi/supervision/guided_kd.py:49"
+        ],
+        "projected_teacher_latent": [
+          "B0 __all__",
+          "consumer tests/test_probe_expert_disagreement.py:27",
+          "consumer tests/trudi/test_gaussian_arm.py:42",
+          "consumer tests/trudi/test_trudi_candidate_a.py:278",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:388",
+          "consumer trudi/guided_distillation.py:4",
+          "consumer trudi/supervision/gaussian_kd.py:54",
+          "consumer trudi/supervision/guided_kd.py:49"
+        ],
+        "snapshot_schedule": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:313",
+          "consumer tests/trudi/test_trudi_eta_bound.py:29",
+          "consumer trudi/guided_distillation.py:4",
+          "consumer trudi/supervision/guided_kd.py:49"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.supervision.depth_teacher",
+      "new_module": "scaldp.supervision.depth_teacher",
+      "old_path": "src/trudi/supervision/depth_teacher.py",
+      "new_path": "src/scaldp/supervision/depth_teacher.py",
+      "roster": {
+        "DepthPpoTeacher": [
+          "B0 __all__",
+          "consumer tests/trudi/test_depth_teacher.py:7",
+          "consumer tests/trudi/test_privileged_teacher.py:209",
+          "consumer trudi/depth_teacher.py:4"
+        ],
+        "Path": [
+          "B0 __all__",
+          "consumer trudi/depth_teacher.py:4"
+        ],
+        "_groups": [
+          "B0 __all__",
+          "consumer trudi/depth_teacher.py:4"
+        ],
+        "depth_policy_schema": [
+          "B0 __all__",
+          "consumer trudi/depth_teacher.py:4"
+        ],
+        "load_depth_model": [
+          "B0 __all__",
+          "consumer trudi/depth_teacher.py:4"
+        ],
+        "load_depth_ppo_teacher": [
+          "B0 __all__",
+          "consumer scripts/go2_teacher_demand.py:92",
+          "consumer tests/scripts/test_depth_viewer.py:22",
+          "consumer tests/scripts/test_go2_teacher_demand_depth.py:64",
+          "consumer tests/trudi/test_depth_teacher.py:7",
+          "consumer trudi/depth_teacher.py:4",
+          "consumer trudi/supervision/guided_kd.py:338"
+        ],
+        "nn": [
+          "B0 __all__",
+          "consumer trudi/depth_teacher.py:4"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.supervision.gaussian_kd",
+      "new_module": "scaldp.supervision.gaussian_kd",
+      "old_path": "src/trudi/supervision/gaussian_kd.py",
+      "new_path": "src/scaldp/supervision/gaussian_kd.py",
+      "roster": {
+        "Any": [
+          "consumer trudi/gaussian_kd.py:4"
+        ],
+        "GaussianActor": [
+          "consumer trudi/gaussian_kd.py:4"
+        ],
+        "GaussianKdLoss": [
+          "B0 __all__",
+          "consumer tests/trudi/test_gaussian_arm.py:41",
+          "consumer tests/trudi/test_kd_rng_resume.py:11",
+          "consumer trudi/gaussian_kd.py:4",
+          "consumer trudi/trainers/assembly.py:19"
+        ],
+        "GuidedKdSettings": [
+          "consumer trudi/gaussian_kd.py:4"
+        ],
+        "Mapping": [
+          "consumer trudi/gaussian_kd.py:4"
+        ],
+        "nn": [
+          "consumer trudi/gaussian_kd.py:4"
+        ],
+        "projected_teacher_latent": [
+          "consumer trudi/gaussian_kd.py:4"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.supervision.guided_kd",
+      "new_module": "scaldp.supervision.guided_kd",
+      "old_path": "src/trudi/supervision/guided_kd.py",
+      "new_path": "src/scaldp/supervision/guided_kd.py",
+      "roster": {
+        "Any": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "BLOCK": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "DenoisingSchedule": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "EvaluationTeacherDistance": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:27",
+          "consumer trudi/evaluation/training.py:439",
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "GuidedKdLoss": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_networks.py:11",
+          "consumer tests/trudi/test_kd_rng_resume.py:12",
+          "consumer tests/trudi/test_supervision_ownership.py:10",
+          "consumer tests/trudi/test_trudi_candidate_a.py:36",
+          "consumer trudi/guided_kd.py:4",
+          "consumer trudi/trainers/assembly.py:18"
+        ],
+        "GuidedKdSettings": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "Mapping": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "Path": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "Sequence": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "TeacherCollectionStats": [
+          "B0 __all__",
+          "consumer tests/logging/harness.py:112",
+          "consumer tests/trudi/test_teacher_action_metrics.py:12",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:27",
+          "consumer trudi/guided_kd.py:4",
+          "consumer trudi/runs/runner.py:191"
+        ],
+        "TeacherGate": [
+          "B0 __all__",
+          "consumer scripts/candidate_a_teacher_walks.py:32",
+          "consumer scripts/probes/smoke_restructured_gate.py:39",
+          "consumer tests/trudi/test_depth_teacher.py:76",
+          "consumer tests/trudi/test_privileged_teacher.py:235",
+          "consumer tests/trudi/test_privileged_teacher.py:265",
+          "consumer tests/trudi/test_privileged_teacher.py:431",
+          "consumer tests/trudi/test_privileged_teacher.py:472",
+          "consumer tests/trudi/test_privileged_teacher.py:486",
+          "consumer tests/trudi/test_privileged_teacher.py:542",
+          "consumer tests/trudi/test_privileged_train_task.py:170",
+          "consumer tests/trudi/test_trudi_candidate_a.py:36",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:27",
+          "consumer tests/trudi/test_trudi_guided_distillation.py:605",
+          "consumer tests/trudi/test_trudi_guided_distillation.py:626",
+          "consumer trudi/guided_kd.py:4",
+          "consumer trudi/runs/runner.py:191",
+          "consumer trudi/trainers/depth_dagger.py:23"
+        ],
+        "TeacherGateError": [
+          "B0 __all__",
+          "consumer tests/trudi/test_depth_teacher.py:76",
+          "consumer tests/trudi/test_go2_depth_dagger.py:15",
+          "consumer tests/trudi/test_privileged_teacher.py:257",
+          "consumer tests/trudi/test_privileged_teacher.py:441",
+          "consumer tests/trudi/test_privileged_teacher.py:452",
+          "consumer tests/trudi/test_privileged_teacher.py:461",
+          "consumer tests/trudi/test_privileged_teacher.py:472",
+          "consumer tests/trudi/test_privileged_teacher.py:486",
+          "consumer tests/trudi/test_privileged_teacher.py:498",
+          "consumer tests/trudi/test_trudi_candidate_a.py:36",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:27",
+          "consumer trudi/guided_kd.py:4",
+          "consumer trudi/trainers/depth_dagger.py:23"
+        ],
+        "_resolve_routed": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "_teacher_std_centre": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "denoising_losses": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "grad_vector": [
+          "B0 __all__",
+          "consumer trudi/guided_kd.py:4",
+          "consumer trudi/trainers/base/engine.py:537"
+        ],
+        "gradient_share_diagnostics": [
+          "B0 __all__",
+          "consumer trudi/guided_kd.py:4",
+          "consumer trudi/trainers/base/engine.py:517"
+        ],
+        "make_denoising_targets": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "nn": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "parse_guided_settings": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "projected_teacher_latent": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "replace": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "resolve_guided_config": [
+          "B0 __all__",
+          "consumer scripts/candidate_a_teacher_walks.py:32",
+          "consumer scripts/probes/smoke_restructured_gate.py:39",
+          "consumer tests/eval/test_adapters_formats.py:73",
+          "consumer tests/scripts/test_go2_depth_eval.py:10",
+          "consumer tests/trudi/test_depth_teacher.py:76",
+          "consumer tests/trudi/test_gaussian_arm.py:643",
+          "consumer tests/trudi/test_go2_depth_dagger.py:15",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:80",
+          "consumer tests/trudi/test_go2_depth_stairs_config.py:75",
+          "consumer tests/trudi/test_lambda_sweep_runtime.py:10",
+          "consumer tests/trudi/test_mixed_depth_geometry.py:13",
+          "consumer tests/trudi/test_privfb_combinations.py:129",
+          "consumer tests/trudi/test_shared_depth_encoder.py:436",
+          "consumer tests/trudi/test_supervision_ownership.py:72",
+          "consumer tests/trudi/test_supervision_ownership.py:89",
+          "consumer tests/trudi/test_teacher_action_metrics.py:209",
+          "consumer tests/trudi/test_trudi_candidate_a.py:36",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:27",
+          "consumer trudi/guided_kd.py:4",
+          "consumer trudi/runs/launch_base.py:48",
+          "consumer trudi/runs/launch_depth_dagger.py:205"
+        ],
+        "sha256": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "snapshot_schedule": [
+          "consumer trudi/guided_kd.py:4"
+        ],
+        "teacher_action_std": [
+          "B0 __all__",
+          "consumer scripts/probe_expert_disagreement.py:54",
+          "consumer tests/trudi/test_supervision_ownership.py:72",
+          "consumer trudi/guided_kd.py:4"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.supervision.manifests",
+      "new_module": "scaldp.supervision.manifests",
+      "old_path": "src/trudi/supervision/manifests.py",
+      "new_path": "src/scaldp/supervision/manifests.py",
+      "roster": {
+        "Any": [
+          "B0 __all__",
+          "consumer trudi/manifests.py:4"
+        ],
+        "CANONICAL_FAMILIES": [
+          "B0 __all__",
+          "consumer eval/protocols/mixed.py:20",
+          "consumer src/scaldp/policies/multihead.py:31",
+          "consumer tests/eval/test_adapters_formats.py:74",
+          "consumer tests/trudi/test_go2_depth_dagger.py:17",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:81",
+          "consumer tests/trudi/test_moe_viewer.py:45",
+          "consumer tests/trudi/test_policy_adapters.py:572",
+          "consumer tests/trudi/test_trudi.py:47",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/supervision/ppo.py:19",
+          "consumer trudi/trainers/depth_dagger.py:25"
+        ],
+        "DEFAULT_TEACHER_MANIFEST": [
+          "B0 __all__",
+          "consumer scripts/ppo_router_demo.py:28",
+          "consumer scripts/retired/probe_play_mode.py:29",
+          "consumer scripts/tools/action_distribution.py:95",
+          "consumer scripts/tools/teacher_inputs.py:40",
+          "consumer scripts/viewers/moe.py:71",
+          "consumer src/scaldp/checkpoints/action_matching.py:19",
+          "consumer tests/trudi/test_go2_student.py:28",
+          "consumer tests/trudi/test_moe_viewer.py:45",
+          "consumer tests/trudi/test_task_registry.py:34",
+          "consumer tests/trudi/test_trudi.py:47",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/runs/metadata.py:15"
+        ],
+        "GO2_TEACHER_MANIFEST": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_stairs_envs.py:40",
+          "consumer tests/trudi/test_go2_student.py:28",
+          "consumer tests/trudi/test_trudi.py:202",
+          "consumer trudi/manifests.py:4"
+        ],
+        "Iterable": [
+          "B0 __all__",
+          "consumer trudi/manifests.py:4"
+        ],
+        "ManifestError": [
+          "B0 __all__",
+          "consumer scripts/ppo_router_demo.py:28",
+          "consumer tests/trudi/test_go2_student.py:28",
+          "consumer tests/trudi/test_task_registry.py:34",
+          "consumer tests/trudi/test_trudi.py:47",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/runs/metadata.py:58"
+        ],
+        "Mapping": [
+          "B0 __all__",
+          "consumer trudi/manifests.py:4"
+        ],
+        "Path": [
+          "B0 __all__",
+          "consumer trudi/manifests.py:4"
+        ],
+        "RETIRED_TEACHER_MANIFEST": [
+          "B0 __all__",
+          "consumer scripts/ppo_router_demo.py:28",
+          "consumer tests/trudi/test_trudi.py:47",
+          "consumer trudi/manifests.py:4"
+        ],
+        "TeacherRecord": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_student.py:28",
+          "consumer trudi/manifests.py:4"
+        ],
+        "_FAMILY_ALIASES": [
+          "B0 __all__",
+          "consumer trudi/manifests.py:4"
+        ],
+        "canonical_family": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:51",
+          "consumer scripts/go2_teacher_demand.py:61",
+          "consumer scripts/ppo_router_demo.py:28",
+          "consumer scripts/retired/probe_play_mode.py:29",
+          "consumer scripts/tools/action_distribution.py:95",
+          "consumer scripts/tools/teacher_inputs.py:40",
+          "consumer scripts/viewers/ppo.py:46",
+          "consumer tests/trudi/test_go2_stairs_envs.py:40",
+          "consumer trudi/manifests.py:4"
+        ],
+        "dataclass": [
+          "B0 __all__",
+          "consumer trudi/manifests.py:4"
+        ],
+        "load_family_set": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi.py:47",
+          "consumer trudi/manifests.py:4"
+        ],
+        "load_manifest": [
+          "B0 __all__",
+          "consumer scripts/ppo_router_demo.py:28",
+          "consumer scripts/viewers/rsl.py:219",
+          "consumer trudi/manifests.py:4"
+        ],
+        "load_teacher_records": [
+          "B0 __all__",
+          "consumer scripts/retired/probe_play_mode.py:29",
+          "consumer scripts/tools/action_distribution.py:95",
+          "consumer scripts/tools/teacher_inputs.py:40",
+          "consumer scripts/viewers/moe.py:71",
+          "consumer src/scaldp/checkpoints/action_matching.py:19",
+          "consumer tests/containers/test_run_identity_smoke_recipes.py:83",
+          "consumer tests/trudi/test_go2_student.py:28",
+          "consumer tests/trudi/test_trudi_candidate_a_go2_routing.py:121",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/runs/metadata.py:15",
+          "consumer trudi/supervision/guided_kd.py:126",
+          "consumer trudi/supervision/ppo.py:19"
+        ],
+        "load_teacher_records_for_robot": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:51",
+          "consumer scripts/go2_teacher_demand.py:61",
+          "consumer scripts/viewers/ppo.py:46",
+          "consumer scripts/viewers/ppo.py:65",
+          "consumer tests/trudi/test_go2_stairs_envs.py:40",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/runs/metadata.py:58"
+        ],
+        "ordered_families": [
+          "B0 __all__",
+          "consumer scripts/record_trudi_action_matching_clip.py:24",
+          "consumer scripts/viewers/moe.py:71",
+          "consumer src/scaldp/checkpoints/action_matching.py:19",
+          "consumer src/scaldp/policies/multihead.py:31",
+          "consumer tests/trudi/test_trudi.py:47",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/supervision/action_matching_config.py:21",
+          "consumer trudi/supervision/config.py:370",
+          "consumer trudi/supervision/ppo.py:19"
+        ],
+        "sha256": [
+          "B0 __all__",
+          "consumer scripts/eval_crossing_clips.py:19",
+          "consumer scripts/eval_routed_stratified.py:52",
+          "consumer scripts/probe_expert_disagreement.py:56",
+          "consumer scripts/render_go2_depth_smoke_preview.py:107",
+          "consumer scripts/render_go2_depth_smoke_preview.py:41",
+          "consumer src/scaldp/checkpoints/action_matching.py:19",
+          "consumer tests/scripts/test_go2_depth_smoke_preview.py:39",
+          "consumer tests/trudi/test_gaussian_arm.py:644",
+          "consumer tests/trudi/test_gaussian_arm.py:769",
+          "consumer tests/trudi/test_go2_depth_dagger.py:17",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:81",
+          "consumer tests/trudi/test_go2_stairs_envs.py:40",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:35",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/supervision/guided_kd.py:57",
+          "consumer trudi/supervision/privileged_teacher.py:115",
+          "consumer trudi/trainers/depth_dagger.py:282"
+        ],
+        "student_family_records": [
+          "B0 __all__",
+          "consumer src/scaldp/checkpoints/action_matching.py:19",
+          "consumer tests/trudi/test_go2_student.py:28",
+          "consumer tests/trudi/test_trudi_candidate_a_go2_routing.py:121",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/supervision/guided_kd.py:126",
+          "consumer trudi/supervision/ppo.py:19"
+        ],
+        "teacher_manifest_for": [
+          "B0 __all__",
+          "consumer scripts/viewers/rsl.py:219",
+          "consumer tests/trudi/test_task_registry.py:523",
+          "consumer tests/trudi/test_task_registry.py:610",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/runs/metadata.py:58"
+        ],
+        "teacher_records": [
+          "B0 __all__",
+          "consumer scripts/ppo_router_demo.py:28",
+          "consumer trudi/manifests.py:4"
+        ],
+        "verify_record": [
+          "B0 __all__",
+          "consumer scripts/retired/probe_play_mode.py:29",
+          "consumer scripts/tools/teacher_inputs.py:40",
+          "consumer scripts/viewers/moe.py:71",
+          "consumer scripts/viewers/ppo.py:65",
+          "consumer scripts/viewers/rsl.py:342",
+          "consumer trudi/manifests.py:4",
+          "consumer trudi/supervision/guided_kd.py:126",
+          "consumer trudi/supervision/ppo.py:19"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.supervision.oracle",
+      "new_module": "scaldp.supervision.oracle",
+      "old_path": "src/trudi/supervision/oracle.py",
+      "new_path": "src/scaldp/supervision/oracle.py",
+      "roster": {
+        "OracleLabelBatch": [
+          "B0 __all__",
+          "consumer src/scaldp/envs/oracle.py:7",
+          "consumer tests/logging/harness.py:9",
+          "consumer tests/trudi/test_routed_stratified.py:18",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:36",
+          "consumer trudi/evaluation/common.py:22",
+          "consumer trudi/oracle.py:4",
+          "consumer trudi/runs/multihead_runner.py:25"
+        ],
+        "OracleTerrainLabels": [
+          "B0 __all__",
+          "consumer eval/protocols/mixed.py:120",
+          "consumer src/scaldp/envs/oracle.py:7",
+          "consumer tests/eval/test_protocols_mixed.py:87",
+          "consumer tests/trudi/test_policy_adapters.py:573",
+          "consumer tests/trudi/test_trudi.py:58",
+          "consumer trudi/oracle.py:4"
+        ],
+        "Sequence": [
+          "B0 __all__",
+          "consumer trudi/oracle.py:4"
+        ],
+        "TerrainColumn": [
+          "B0 __all__",
+          "consumer trudi/oracle.py:4"
+        ],
+        "dataclass": [
+          "B0 __all__",
+          "consumer trudi/oracle.py:4"
+        ],
+        "ordered_families": [
+          "B0 __all__",
+          "consumer trudi/oracle.py:4"
+        ],
+        "route_switches": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi.py:58",
+          "consumer trudi/evaluation/common.py:35",
+          "consumer trudi/oracle.py:4",
+          "consumer trudi/runs/action_matching_runner.py:54",
+          "consumer trudi/runs/multihead_runner.py:25"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.supervision.ppo",
+      "new_module": "scaldp.supervision.ppo",
+      "old_path": "src/trudi/supervision/ppo.py",
+      "new_path": "src/scaldp/supervision/ppo.py",
+      "roster": {
+        "Any": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ],
+        "CANONICAL_FAMILIES": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ],
+        "FrozenPpoTeacher": [
+          "B0 __all__",
+          "consumer eval/adapters/flat.py:42",
+          "consumer tests/eval/test_adapters.py:71",
+          "consumer tests/trudi/test_action_matching.py:51",
+          "consumer tests/trudi/test_depth_teacher.py:51",
+          "consumer tests/trudi/test_trudi.py:80",
+          "consumer trudi/teachers.py:4"
+        ],
+        "Path": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ],
+        "Sequence": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ],
+        "TeacherRouter": [
+          "B0 __all__",
+          "consumer eval/adapters/oracle.py:20",
+          "consumer scripts/eval_routed_stratified.py:188",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:42",
+          "consumer tests/trudi/test_trudi.py:80",
+          "consumer trudi/runs/launch_action_matching.py:53",
+          "consumer trudi/teachers.py:4",
+          "consumer trudi/trainers/multihead.py:28"
+        ],
+        "_ObservationNormalizer": [
+          "B0 __all__",
+          "B0 private class: pickle identity",
+          "consumer trudi/teachers.py:4"
+        ],
+        "_actor_state": [
+          "B0 __all__",
+          "consumer eval/adapters/flat.py:42",
+          "consumer tests/eval/test_flat_normalizer.py:10",
+          "consumer trudi/teachers.py:4"
+        ],
+        "load_ppo_teacher": [
+          "B0 __all__",
+          "consumer scripts/ant_vs_ppo_video.py:27",
+          "consumer scripts/eval_crossing_clips.py:43",
+          "consumer scripts/eval_ppo_reference.py:60",
+          "consumer scripts/eval_routed_stratified.py:188",
+          "consumer scripts/eval_routed_stratified.py:297",
+          "consumer scripts/eval_routed_stratified.py:657",
+          "consumer scripts/go2_teacher_demand.py:76",
+          "consumer scripts/probes/smoke_restructured_gate.py:241",
+          "consumer scripts/record_ppo_comparison.py:182",
+          "consumer scripts/retired/probe_play_mode.py:64",
+          "consumer scripts/tools/action_distribution.py:274",
+          "consumer scripts/tools/action_distribution.py:307",
+          "consumer scripts/tools/teacher_inputs.py:48",
+          "consumer scripts/viewers/ppo.py:118",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:42",
+          "consumer tests/trudi/test_policy_adapters.py:237",
+          "consumer tests/trudi/test_policy_adapters.py:247",
+          "consumer tests/trudi/test_policy_adapters.py:253",
+          "consumer tests/trudi/test_policy_adapters.py:259",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:270",
+          "consumer trudi/evaluation/policy_adapters.py:390",
+          "consumer trudi/runs/launch_action_matching.py:53",
+          "consumer trudi/supervision/guided_kd.py:344",
+          "consumer trudi/supervision/guided_kd.py:358",
+          "consumer trudi/teachers.py:4"
+        ],
+        "load_teacher_manifest": [
+          "B0 __all__",
+          "consumer scripts/probes/critic_teacher_probe.py:333",
+          "consumer scripts/view_ppo_oracle_router.py:98",
+          "consumer tests/trudi/test_trudi.py:80",
+          "consumer trudi/runs/launch_action_matching.py:53",
+          "consumer trudi/runs/launch_multihead.py:50",
+          "consumer trudi/teachers.py:4"
+        ],
+        "load_teacher_records": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ],
+        "nn": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ],
+        "ordered_families": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ],
+        "student_family_records": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ],
+        "teacher_contract_for_task": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ],
+        "verify_record": [
+          "B0 __all__",
+          "consumer trudi/teachers.py:4"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.supervision.privileged_teacher",
+      "new_module": "scaldp.supervision.privileged_teacher",
+      "old_path": "src/trudi/supervision/privileged_teacher.py",
+      "new_path": "src/scaldp/supervision/privileged_teacher.py",
+      "roster": {
+        "GO2_DEPTH_TASK_IDS": [
+          "B0 __all__"
+        ],
+        "PRIVILEGED_ACTION_DIM": [
+          "B0 __all__"
+        ],
+        "PRIVILEGED_ACTOR_ACTIVATION": [
+          "B0 __all__",
+          "consumer tests/trudi/test_privileged_train_task.py:90"
+        ],
+        "PRIVILEGED_ACTOR_HIDDEN_DIMS": [
+          "B0 __all__",
+          "consumer tests/trudi/test_privileged_teacher.py:57",
+          "consumer tests/trudi/test_privileged_train_task.py:139",
+          "consumer tests/trudi/test_privileged_train_task.py:90"
+        ],
+        "PRIVILEGED_CRITIC_OBSERVATION_DIM": [
+          "B0 __all__"
+        ],
+        "PrivilegedPpoTeacher": [
+          "B0 __all__",
+          "consumer tests/trudi/test_privileged_teacher.py:245",
+          "consumer tests/trudi/test_privileged_teacher.py:92",
+          "consumer tests/trudi/test_privileged_train_task.py:171"
+        ],
+        "PrivilegedTeacherContract": [
+          "B0 __all__"
+        ],
+        "STAMP_KEY": [
+          "B0 __all__",
+          "consumer tests/trudi/test_privileged_teacher.py:70"
+        ],
+        "_contract_from_stamp": [
+          "consumer eval/adapters/privileged.py:23"
+        ],
+        "load_privileged_ppo_teacher": [
+          "B0 __all__",
+          "consumer tests/trudi/test_privileged_teacher.py:124",
+          "consumer tests/trudi/test_privileged_teacher.py:136",
+          "consumer tests/trudi/test_privileged_teacher.py:245",
+          "consumer tests/trudi/test_privileged_teacher.py:543",
+          "consumer tests/trudi/test_privileged_teacher.py:92",
+          "consumer tests/trudi/test_privileged_train_task.py:171",
+          "consumer trudi/supervision/guided_kd.py:331"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.rewards",
+      "new_module": "scaldp.rewards",
+      "old_path": "src/trudi/rewards/__init__.py",
+      "new_path": "src/scaldp/rewards/__init__.py",
+      "roster": {}
+    },
+    {
+      "old_module": "trudi.rewards.action_matching",
+      "new_module": "scaldp.rewards.action_matching",
+      "old_path": "src/trudi/rewards/action_matching.py",
+      "new_path": "src/scaldp/rewards/action_matching.py",
+      "roster": {
+        "_huber": [
+          "B0 __all__"
+        ],
+        "action_matching_reward": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching.py:36",
+          "consumer trudi/runs/action_matching_runner.py:43"
+        ],
+        "normalized_action_distance": [
+          "B0 __all__",
+          "consumer scripts/probes/critic_teacher_probe.py:329",
+          "consumer tests/trudi/test_action_matching.py:36",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:34",
+          "consumer tests/trudi/test_critic_teacher_probe.py:173",
+          "consumer tests/trudi/test_trudi_action_bounds.py:827",
+          "consumer trudi/runs/action_matching_runner.py:43",
+          "consumer trudi/supervision/guided_kd.py:904"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.rewards.specs",
+      "new_module": "scaldp.rewards.specs",
+      "old_path": "src/trudi/rewards/specs.py",
+      "new_path": "src/scaldp/rewards/specs.py",
+      "roster": {
+        "RewardRecipe": [
+          "consumer src/scaldp/envs/mixed_recipe.py:177",
+          "consumer src/scaldp/envs/recipe.py:335"
+        ],
+        "apply_action_rate_route": [
+          "B0 __all__",
+          "consumer tests/trudi/test_reward_routes.py:18"
+        ],
+        "config_action_rate_half_widths": [
+          "B0 __all__",
+          "consumer tests/trudi/test_reward_routes.py:18",
+          "consumer trudi/runs/environments.py:25",
+          "consumer trudi/runs/environments.py:67"
+        ],
+        "tanh_action_rate_l2": [
+          "B0 __all__",
+          "consumer tests/trudi/test_reward_routes.py:18"
+        ],
+        "validate_reward_routes": [
+          "B0 __all__",
+          "consumer tests/trudi/test_reward_routes.py:18",
+          "consumer trudi/config.py:549",
+          "consumer trudi/config.py:620",
+          "consumer trudi/supervision/action_matching_config.py:22"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers",
+      "new_module": "scaldp.trainers",
+      "old_path": "src/trudi/trainers/__init__.py",
+      "new_path": "src/scaldp/trainers/__init__.py",
+      "roster": {}
+    },
+    {
+      "old_module": "trudi.trainers.action_matching",
+      "new_module": "scaldp.trainers.action_matching",
+      "old_path": "src/trudi/trainers/action_matching.py",
+      "new_path": "src/scaldp/trainers/action_matching.py",
+      "roster": {
+        "ActionMatchingTrainer": [
+          "B0 __all__",
+          "consumer scripts/probes/critic_teacher_probe.py:265",
+          "consumer src/scaldp/checkpoints/action_matching.py:153",
+          "consumer src/scaldp/checkpoints/action_matching.py:23",
+          "consumer src/scaldp/checkpoints/action_matching.py:96",
+          "consumer tests/trudi/restructure_baseline.py:125",
+          "consumer tests/trudi/test_action_matching.py:30",
+          "consumer tests/trudi/test_term_logging.py:22",
+          "consumer tests/trudi/test_trudi_action_bounds.py:781",
+          "consumer tests/trudi/test_trudi_action_bounds.py:849",
+          "consumer tests/trudi/test_trudi_action_bounds.py:862",
+          "consumer trudi/runs/action_matching_runner.py:39"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.assembly",
+      "new_module": "scaldp.trainers.assembly",
+      "old_path": "src/trudi/trainers/assembly.py",
+      "new_path": "src/scaldp/trainers/assembly.py",
+      "roster": {
+        "assemble_components": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trainer_ownership.py:8",
+          "consumer trudi/trainers/base/engine.py:56"
+        ],
+        "check_eta_bounds_against_guard": [
+          "B0 __all__",
+          "consumer trudi/trainers/base/engine.py:27"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.base",
+      "new_module": "scaldp.trainers.base",
+      "old_path": "src/trudi/trainers/base/__init__.py",
+      "new_path": "src/scaldp/trainers/base/__init__.py",
+      "roster": {
+        "create_base_trainer": [
+          "B0 __all__",
+          "consumer scripts/logging_smoke.py:40",
+          "consumer scripts/probes/smoke_family_registry.py:75",
+          "consumer scripts/probes/smoke_restructured_core.py:37",
+          "consumer scripts/probes/smoke_restructured_gate.py:35",
+          "consumer tests/eval/test_adapters.py:176",
+          "consumer tests/eval/test_depth_adapter_window.py:46",
+          "consumer tests/eval/test_depth_gaussian_adapter.py:159",
+          "consumer tests/eval/test_depth_gaussian_adapter.py:312",
+          "consumer tests/eval/test_depth_gaussian_adapter.py:51",
+          "consumer tests/logging/harness.py:7",
+          "consumer tests/scripts/test_depth_viewer.py:31",
+          "consumer tests/trudi/restructure_baseline.py:118",
+          "consumer tests/trudi/test_depth_temporal_encoder.py:259",
+          "consumer tests/trudi/test_depth_temporal_encoder.py:292",
+          "consumer tests/trudi/test_depth_temporal_encoder.py:314",
+          "consumer tests/trudi/test_depth_window_clip.py:14",
+          "consumer tests/trudi/test_depth_window_eval_load.py:209",
+          "consumer tests/trudi/test_depth_window_eval_load.py:62",
+          "consumer tests/trudi/test_depth_window_storage.py:210",
+          "consumer tests/trudi/test_depth_window_storage.py:531",
+          "consumer tests/trudi/test_depth_window_storage.py:661",
+          "consumer tests/trudi/test_gaussian_arm.py:32",
+          "consumer tests/trudi/test_gaussian_depth.py:186",
+          "consumer tests/trudi/test_go2_depth_checkpoint.py:9",
+          "consumer tests/trudi/test_go2_depth_guided.py:12",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:107",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:136",
+          "consumer tests/trudi/test_go2_depth_stairs_resume.py:7",
+          "consumer tests/trudi/test_go2_depth_window_config.py:68",
+          "consumer tests/trudi/test_lambda_sweep_runtime.py:11",
+          "consumer tests/trudi/test_logging_p1.py:11",
+          "consumer tests/trudi/test_privfb_combinations.py:197",
+          "consumer tests/trudi/test_privileged_teacher.py:540",
+          "consumer tests/trudi/test_supervision_ownership.py:13",
+          "consumer tests/trudi/test_teacher_action_metrics.py:140",
+          "consumer tests/trudi/test_teacher_action_metrics.py:167",
+          "consumer tests/trudi/test_trainer_ownership.py:9",
+          "consumer tests/trudi/test_trudi_base_registry.py:20",
+          "consumer tests/trudi/test_trudi_candidate_a.py:34",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:25",
+          "consumer tests/trudi/test_trudi_forward_profile.py:21",
+          "consumer trudi/base/__init__.py:5",
+          "consumer trudi/runs/runner.py:34",
+          "consumer trudi/trainers/action_matching.py:15"
+        ],
+        "create_base_trainer_from_checkpoint": [
+          "B0 __all__",
+          "consumer scripts/probes/critic_teacher_probe.py:293",
+          "consumer scripts/probes/smoke_family_registry.py:75",
+          "consumer scripts/probes/smoke_restructured_core.py:37",
+          "consumer scripts/probes/smoke_restructured_gate.py:35",
+          "consumer scripts/viewers/trudi.py:254",
+          "consumer tests/trudi/restructure_baseline.py:118",
+          "consumer tests/trudi/test_depth_temporal_encoder.py:259",
+          "consumer tests/trudi/test_depth_temporal_encoder.py:314",
+          "consumer tests/trudi/test_gaussian_depth.py:150",
+          "consumer tests/trudi/test_go2_depth_checkpoint.py:9",
+          "consumer tests/trudi/test_go2_depth_stairs_resume.py:7",
+          "consumer tests/trudi/test_privfb_combinations.py:248",
+          "consumer tests/trudi/test_shared_depth_encoder.py:316",
+          "consumer tests/trudi/test_shared_depth_encoder.py:324",
+          "consumer tests/trudi/test_trudi_base_registry.py:20",
+          "consumer tests/trudi/test_trudi_forward_profile.py:21",
+          "consumer trudi/base/__init__.py:5",
+          "consumer trudi/evaluation/policy_adapters.py:363"
+        ],
+        "get_base_profile": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_base_registry.py:20",
+          "consumer trudi/base/__init__.py:5"
+        ],
+        "validate_base_checkpoint_payload": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_base_registry.py:20",
+          "consumer tests/trudi/test_trudi_forward_profile.py:21",
+          "consumer trudi/base/__init__.py:5"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.base.engine",
+      "new_module": "scaldp.trainers.base.engine",
+      "old_path": "src/trudi/trainers/base/engine.py",
+      "new_path": "src/scaldp/trainers/base/engine.py",
+      "roster": {
+        "BaseTrainer": [
+          "B0 __all__",
+          "consumer eval/adapters/flat.py:130",
+          "consumer tests/trudi/test_trainer_ownership.py:10",
+          "consumer trudi/base/engine.py:5",
+          "consumer trudi/trainers/base/forward.py:10",
+          "consumer trudi/trainers/base/gaussian.py:10",
+          "consumer trudi/trainers/base/reverse.py:10"
+        ],
+        "_finite": [
+          "consumer trudi/base/engine.py:5"
+        ],
+        "check_eta_bounds_against_guard": [
+          "B0 __all__",
+          "consumer trudi/base/engine.py:5"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.base.forward",
+      "new_module": "scaldp.trainers.base.forward",
+      "old_path": "src/trudi/trainers/base/forward.py",
+      "new_path": "src/scaldp/trainers/base/forward.py",
+      "roster": {
+        "ForwardBaseTrainer": [
+          "B0 __all__",
+          "consumer tests/trudi/test_p4b_ownership.py:13",
+          "consumer tests/trudi/test_term_logging.py:25",
+          "consumer tests/trudi/test_trainer_ownership.py:12",
+          "consumer tests/trudi/test_trudi_base_registry.py:33",
+          "consumer tests/trudi/test_trudi_forward_profile.py:22",
+          "consumer trudi/base/forward.py:5",
+          "consumer trudi/trainers/base/registry.py:55"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.base.gaussian",
+      "new_module": "scaldp.trainers.base.gaussian",
+      "old_path": "src/trudi/trainers/base/gaussian.py",
+      "new_path": "src/scaldp/trainers/base/gaussian.py",
+      "roster": {
+        "GaussianReverseTrainer": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trainer_ownership.py:13",
+          "consumer trudi/base/gaussian.py:5",
+          "consumer trudi/trainers/base/registry.py:62"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.base.registry",
+      "new_module": "scaldp.trainers.base.registry",
+      "old_path": "src/trudi/trainers/base/registry.py",
+      "new_path": "src/scaldp/trainers/base/registry.py",
+      "roster": {
+        "BaseProfile": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "CANONICAL_PROFILE": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "DEPTH_TASK_ID": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "DEPTH_TASK_IDS": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "FORWARD_PROFILE": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "GAUSSIAN_PROFILE": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "LEGACY_FORMAT_VERSIONS": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_DEPTH_CAMERA_SHAPE": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_DEPTH_CONTRACT": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_DEPTH_CONTRACT_V1": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_DEPTH_ENCODER": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_DEPTH_PERCEPTION": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_DEPTH_PERCEPTION_V1": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_IDENTITIES": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_PROFILES": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_checkpoint_version": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_create_canonical_trainer": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_create_forward_trainer": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_create_gaussian_trainer": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_create_legacy_trainer": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_max_supported_format_version": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_validate_canonical_config": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_validate_forward_config": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "_validate_gaussian_config": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "checkpoint_action_bounds": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "checkpoint_format_for_config": [
+          "B0 __all__",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "create_base_trainer": [
+          "B0 __all__",
+          "consumer paper-repro/repro/arms/ours.py:104",
+          "consumer tests/eval/test_preflight.py:396",
+          "consumer tests/trudi/test_p4b_ownership.py:12",
+          "consumer trudi/base/registry.py:5",
+          "consumer trudi/trainers/base/__init__.py:10"
+        ],
+        "create_base_trainer_from_checkpoint": [
+          "B0 __all__",
+          "consumer paper-repro/repro/checkpoints.py:55",
+          "consumer trudi/base/registry.py:5",
+          "consumer trudi/trainers/base/__init__.py:10"
+        ],
+        "depth_checkpoint_schemas": [
+          "B0 __all__",
+          "consumer tests/trudi/test_gaussian_depth.py:17",
+          "consumer tests/trudi/test_shared_depth_encoder.py:20",
+          "consumer trudi/base/registry.py:5"
+        ],
+        "get_base_profile": [
+          "B0 __all__",
+          "consumer tests/trudi/restructure_baseline.py:13",
+          "consumer tests/trudi/test_gaussian_arm.py:37",
+          "consumer tests/trudi/test_trudi_base100m_identity_launch.py:19",
+          "consumer tests/trudi/test_trudi_base200m_identity_extend_launch.py:21",
+          "consumer tests/trudi/test_trudi_base500m_identity_extend_launch.py:23",
+          "consumer trudi/base/registry.py:5",
+          "consumer trudi/registry.py:15",
+          "consumer trudi/trainers/base/__init__.py:10"
+        ],
+        "validate_base_checkpoint_payload": [
+          "B0 __all__",
+          "consumer tests/trudi/test_gaussian_depth.py:17",
+          "consumer tests/trudi/test_shared_depth_encoder.py:20",
+          "consumer trudi/base/registry.py:5"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.base.reverse",
+      "new_module": "scaldp.trainers.base.reverse",
+      "old_path": "src/trudi/trainers/base/reverse.py",
+      "new_path": "src/scaldp/trainers/base/reverse.py",
+      "roster": {
+        "ReverseBaseTrainer": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_bounds_resume_warning.py:24",
+          "consumer tests/trudi/test_action_matching.py:198",
+          "consumer tests/trudi/test_logging_authority.py:204",
+          "consumer tests/trudi/test_policy_adapters.py:303",
+          "consumer tests/trudi/test_policy_adapters.py:358",
+          "consumer tests/trudi/test_term_logging.py:26",
+          "consumer tests/trudi/test_trainer_ownership.py:11",
+          "consumer tests/trudi/test_trudi.py:18",
+          "consumer tests/trudi/test_trudi_action_bounds.py:687",
+          "consumer tests/trudi/test_trudi_action_bounds.py:721",
+          "consumer tests/trudi/test_trudi_action_bounds.py:730",
+          "consumer tests/trudi/test_trudi_action_bounds.py:752",
+          "consumer tests/trudi/test_trudi_base_registry.py:17",
+          "consumer tests/trudi/test_trudi_base_registry.py:34",
+          "consumer tests/trudi/test_trudi_config.py:22",
+          "consumer tests/trudi/test_trudi_resume.py:28",
+          "consumer tests/trudi/test_trudi_reverse_base.py:18",
+          "consumer trudi/base/reverse.py:5",
+          "consumer trudi/trainers/base/registry.py:119",
+          "consumer trudi/trainers/base/registry.py:48"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.depth_dagger",
+      "new_module": "scaldp.trainers.depth_dagger",
+      "old_path": "src/trudi/trainers/depth_dagger.py",
+      "new_path": "src/scaldp/trainers/depth_dagger.py",
+      "roster": {
+        "DEPTH_TASK_ID": [
+          "B0 __all__"
+        ],
+        "DepthDaggerRunner": [
+          "B0 __all__",
+          "consumer eval/adapters/depth.py:78",
+          "consumer scripts/go2_depth_smoke_evidence.py:170",
+          "consumer tests/eval/test_adapters_formats.py:68",
+          "consumer tests/trudi/restructure_baseline.py:169",
+          "consumer tests/trudi/test_go2_depth_dagger.py:18",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:77",
+          "consumer tests/trudi/test_shared_depth_encoder.py:409",
+          "consumer tests/trudi/test_shared_depth_encoder.py:435",
+          "consumer tests/trudi/test_shared_depth_encoder.py:456",
+          "consumer trudi/evaluation/depth_adapters.py:213",
+          "consumer trudi/runs/launch_depth_dagger.py:168",
+          "consumer trudi/runs/launch_depth_dagger.py:224",
+          "consumer trudi/runs/launch_depth_dagger.py:246"
+        ],
+        "RoutedDepthTargets": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_dagger.py:18"
+        ],
+        "_CNN_CONFIG": [
+          "B0 __all__"
+        ],
+        "_model_schema": [
+          "consumer tests/trudi/test_shared_depth_encoder.py:392"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.diagnostics",
+      "new_module": "scaldp.trainers.diagnostics",
+      "old_path": "src/trudi/trainers/diagnostics.py",
+      "new_path": "src/scaldp/trainers/diagnostics.py",
+      "roster": {
+        "DiagnosticValueHeads": [
+          "B0 __all__",
+          "consumer trudi/diagnostic_heads.py:5",
+          "consumer trudi/trainers/assembly.py:21"
+        ],
+        "FIT_BATCH": [
+          "consumer trudi/diagnostic_heads.py:5"
+        ],
+        "FIT_STEPS": [
+          "consumer trudi/diagnostic_heads.py:5"
+        ],
+        "GENERATOR_OFFSET": [
+          "consumer trudi/diagnostic_heads.py:5"
+        ],
+        "GRAD_BATCH": [
+          "consumer trudi/diagnostic_heads.py:5"
+        ],
+        "HEAD_WIDTH": [
+          "consumer trudi/diagnostic_heads.py:5"
+        ],
+        "_predict": [
+          "consumer trudi/diagnostic_heads.py:5"
+        ],
+        "_value_mlp": [
+          "consumer trudi/diagnostic_heads.py:5"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.dppo",
+      "new_module": "scaldp.trainers.dppo",
+      "old_path": "src/trudi/trainers/dppo.py",
+      "new_path": "src/scaldp/trainers/dppo.py",
+      "roster": {
+        "DiffusionPPO": [
+          "B0 __all__",
+          "consumer scripts/smoke_dppo_mjlab.py:19",
+          "consumer tests/trudi/test_trudi.py:44"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.interfaces",
+      "new_module": "scaldp.trainers.interfaces",
+      "old_path": "src/trudi/trainers/interfaces.py",
+      "new_path": "src/scaldp/trainers/interfaces.py",
+      "roster": {
+        "Components": [
+          "B0 __all__",
+          "consumer trudi/trainers/assembly.py:24",
+          "consumer trudi/trainers/base/engine.py:25"
+        ],
+        "Objective": [
+          "B0 __all__"
+        ],
+        "ObjectiveResult": [
+          "B0 __all__"
+        ],
+        "Trainer": [
+          "B0 __all__"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.multihead",
+      "new_module": "scaldp.trainers.multihead",
+      "old_path": "src/trudi/trainers/multihead.py",
+      "new_path": "src/scaldp/trainers/multihead.py",
+      "roster": {
+        "MultiTeacherStudentTrainer": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi.py:76",
+          "consumer tests/trudi/test_trudi_reverse_base.py:25",
+          "consumer trudi/runs/multihead_runner.py:29"
+        ],
+        "STUDENT_TRAINER_CHECKPOINT_FORMAT_VERSION": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi.py:76"
+        ],
+        "_finite": [
+          "B0 __all__"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.objectives",
+      "new_module": "scaldp.trainers.objectives",
+      "old_path": "src/trudi/trainers/objectives/__init__.py",
+      "new_path": "src/scaldp/trainers/objectives/__init__.py",
+      "roster": {}
+    },
+    {
+      "old_module": "trudi.trainers.objectives.diffusion",
+      "new_module": "scaldp.trainers.objectives.diffusion",
+      "old_path": "src/trudi/trainers/objectives/diffusion.py",
+      "new_path": "src/scaldp/trainers/objectives/diffusion.py",
+      "roster": {
+        "DiffusionObjective": [
+          "B0 __all__",
+          "consumer trudi/trainers/assembly.py:25"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.objectives.gaussian",
+      "new_module": "scaldp.trainers.objectives.gaussian",
+      "old_path": "src/trudi/trainers/objectives/gaussian.py",
+      "new_path": "src/scaldp/trainers/objectives/gaussian.py",
+      "roster": {
+        "GaussianObjective": [
+          "B0 __all__",
+          "consumer trudi/trainers/assembly.py:26"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.storage",
+      "new_module": "scaldp.trainers.storage",
+      "old_path": "src/trudi/trainers/storage/__init__.py",
+      "new_path": "src/scaldp/trainers/storage/__init__.py",
+      "roster": {}
+    },
+    {
+      "old_module": "trudi.trainers.storage.depth",
+      "new_module": "scaldp.trainers.storage.depth",
+      "old_path": "src/trudi/trainers/storage/depth.py",
+      "new_path": "src/scaldp/trainers/storage/depth.py",
+      "roster": {
+        "DepthGuidedRolloutBatch": [
+          "B0 __all__",
+          "consumer trudi/depth_storage.py:5"
+        ],
+        "DepthGuidedRolloutStorage": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_guided.py:16",
+          "consumer tests/trudi/test_go2_depth_storage.py:8",
+          "consumer tests/trudi/test_trainer_ownership.py:15",
+          "consumer trudi/depth_storage.py:5",
+          "consumer trudi/trainers/assembly.py:23",
+          "consumer trudi/trainers/base/engine.py:14"
+        ],
+        "DepthRolloutBatch": [
+          "B0 __all__",
+          "consumer trudi/depth_storage.py:5"
+        ],
+        "DepthRolloutStorage": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_guided.py:16",
+          "consumer tests/trudi/test_go2_depth_storage.py:8",
+          "consumer tests/trudi/test_trainer_ownership.py:15",
+          "consumer trudi/depth_storage.py:5",
+          "consumer trudi/trainers/assembly.py:23",
+          "consumer trudi/trainers/base/engine.py:14"
+        ],
+        "DepthRoutedGuidedRolloutBatch": [
+          "B0 __all__",
+          "consumer trudi/depth_storage.py:5"
+        ],
+        "DepthRoutedGuidedRolloutStorage": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_storage.py:8",
+          "consumer tests/trudi/test_trainer_ownership.py:15",
+          "consumer trudi/depth_storage.py:5",
+          "consumer trudi/trainers/assembly.py:23",
+          "consumer trudi/trainers/base/engine.py:14"
+        ],
+        "DepthTransport": [
+          "B0 __all__"
+        ],
+        "WindowDepthGuidedRolloutStorage": [
+          "consumer tests/trudi/test_depth_window_storage.py:18",
+          "consumer trudi/trainers/assembly.py:77"
+        ],
+        "WindowDepthRolloutStorage": [
+          "consumer tests/trudi/test_depth_window_storage.py:18",
+          "consumer trudi/trainers/assembly.py:77",
+          "consumer trudi/trainers/base/engine.py:14"
+        ],
+        "WindowDepthRoutedGuidedRolloutStorage": [
+          "consumer trudi/trainers/assembly.py:77"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.storage.rollout",
+      "new_module": "scaldp.trainers.storage.rollout",
+      "old_path": "src/trudi/trainers/storage/rollout.py",
+      "new_path": "src/scaldp/trainers/storage/rollout.py",
+      "roster": {
+        "DiagnosticRolloutBatch": [
+          "B0 __all__",
+          "consumer trudi/storage.py:5"
+        ],
+        "DiagnosticRolloutStorage": [
+          "B0 __all__",
+          "consumer tests/trudi/test_term_logging.py:36",
+          "consumer trudi/storage.py:5",
+          "consumer trudi/trainers/assembly.py:22"
+        ],
+        "GuidedKdRolloutBatch": [
+          "B0 __all__",
+          "consumer trudi/storage.py:5"
+        ],
+        "GuidedKdRolloutStorage": [
+          "B0 __all__",
+          "consumer tests/trudi/test_teacher_action_metrics.py:141",
+          "consumer tests/trudi/test_trudi_candidate_a.py:43",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:38",
+          "consumer trudi/storage.py:5",
+          "consumer trudi/trainers/assembly.py:22"
+        ],
+        "RolloutBatch": [
+          "B0 __all__",
+          "consumer trudi/storage.py:5",
+          "consumer trudi/trainers/storage/depth.py:26"
+        ],
+        "RolloutStorage": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_p1.py:94",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:79",
+          "consumer tests/trudi/test_slim_storage.py:7",
+          "consumer tests/trudi/test_term_logging.py:36",
+          "consumer tests/trudi/test_trainer_ownership.py:14",
+          "consumer tests/trudi/test_trudi.py:66",
+          "consumer tests/trudi/test_trudi_candidate_a.py:43",
+          "consumer tests/trudi/test_trudi_reverse_base.py:17",
+          "consumer trudi/storage.py:5",
+          "consumer trudi/trainers/assembly.py:22",
+          "consumer trudi/trainers/storage/depth.py:26"
+        ],
+        "RoutedGuidedKdRolloutBatch": [
+          "B0 __all__",
+          "consumer trudi/storage.py:5"
+        ],
+        "RoutedGuidedKdRolloutStorage": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:38",
+          "consumer trudi/storage.py:5",
+          "consumer trudi/trainers/assembly.py:22"
+        ],
+        "StudentRolloutBatch": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi.py:66",
+          "consumer trudi/storage.py:5"
+        ],
+        "StudentRolloutStorage": [
+          "B0 __all__",
+          "consumer tests/trudi/test_slim_storage.py:7",
+          "consumer tests/trudi/test_trudi.py:66",
+          "consumer trudi/storage.py:5",
+          "consumer trudi/trainers/multihead.py:23"
+        ],
+        "allocate_guided_columns": [
+          "B0 __all__",
+          "consumer trudi/trainers/storage/depth.py:26"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.trainers.targets",
+      "new_module": "scaldp.trainers.targets",
+      "old_path": "src/trudi/trainers/targets.py",
+      "new_path": "src/scaldp/trainers/targets.py",
+      "roster": {
+        "compute_soft_rollout_targets": [
+          "B0 __all__",
+          "consumer trudi/trainers/base/engine.py:26"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs",
+      "new_module": "scaldp.runs",
+      "old_path": "src/trudi/runs/__init__.py",
+      "new_path": "src/scaldp/runs/__init__.py",
+      "roster": {}
+    },
+    {
+      "old_module": "trudi.runs.action_matching_runner",
+      "new_module": "scaldp.runs.action_matching_runner",
+      "old_path": "src/trudi/runs/action_matching_runner.py",
+      "new_path": "src/scaldp/runs/action_matching_runner.py",
+      "roster": {
+        "ActionMatchingMjlabRunner": [
+          "B0 __all__",
+          "consumer tests/logging/harness.py:108",
+          "consumer tests/trudi/test_action_matching.py:45",
+          "consumer tests/trudi/test_action_matching_route_wiring.py:33",
+          "consumer tests/trudi/test_action_matching_seeded_resume.py:34",
+          "consumer tests/trudi/test_action_matching_stairs_slice.py:40",
+          "consumer tests/trudi/test_clip_snapshot.py:13",
+          "consumer tests/trudi/test_curriculum_audit.py:400",
+          "consumer tests/trudi/test_eval_identity.py:27",
+          "consumer tests/trudi/test_failed_evaluation_evidence.py:18",
+          "consumer tests/trudi/test_go2_student.py:27",
+          "consumer tests/trudi/test_logging_authority.py:578",
+          "consumer tests/trudi/test_logging_axes.py:145",
+          "consumer tests/trudi/test_p6b_ownership.py:40",
+          "consumer tests/trudi/test_run_cleanup.py:10",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:133",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:183",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:91",
+          "consumer tests/trudi/test_trudi_action_bounds.py:889",
+          "consumer trudi/runs/launch_action_matching.py:46"
+        ],
+        "refuse_gridless_g1_machinery": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_ant_contract.py:39"
+        ],
+        "stairs_slice_settings": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_route_wiring.py:33",
+          "consumer tests/trudi/test_action_matching_stairs_slice.py:40",
+          "consumer tests/trudi/test_go2_student.py:27"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.complete",
+      "new_module": "scaldp.runs.complete",
+      "old_path": "src/trudi/runs/complete.py",
+      "new_path": "src/scaldp/runs/complete.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "RUN_COMPLETE_SCHEMAS": [
+          "B0 __all__"
+        ],
+        "RUN_COMPLETE_SCHEMA_V2": [
+          "B0 __all__",
+          "consumer tests/scripts/test_trudi_completion.py:18"
+        ],
+        "completion_marker": [
+          "B0 __all__"
+        ],
+        "count_failed_evaluations": [
+          "B0 __all__"
+        ],
+        "count_written_clips": [
+          "B0 __all__"
+        ],
+        "count_written_evaluations": [
+          "B0 __all__"
+        ],
+        "enforce_complete_run": [
+          "B0 __all__",
+          "consumer tests/scripts/test_trudi_completion.py:338",
+          "consumer tests/scripts/test_trudi_completion.py:390",
+          "consumer tests/trudi/test_go2_depth_checkpoint.py:14",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:9",
+          "consumer trudi/runs/launch_action_matching.py:55",
+          "consumer trudi/runs/launch_base.py:60"
+        ],
+        "evaluations_expected": [
+          "B0 __all__"
+        ],
+        "expected_training_iterations": [
+          "B0 __all__",
+          "consumer trudi/runs/launch_action_matching.py:55",
+          "consumer trudi/runs/launch_base.py:60"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "os": [
+          "B0 __all__"
+        ],
+        "source_commit": [
+          "B0 __all__"
+        ],
+        "write_completion_marker": [
+          "B0 __all__",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:9"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.depth_witness",
+      "new_module": "scaldp.runs.depth_witness",
+      "old_path": "src/trudi/runs/depth_witness.py",
+      "new_path": "src/scaldp/runs/depth_witness.py",
+      "roster": {
+        "FLAG": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_smoke_witness.py:10",
+          "consumer trudi/depth_smoke_witness.py:4"
+        ],
+        "Path": [
+          "B0 __all__",
+          "consumer trudi/depth_smoke_witness.py:4"
+        ],
+        "TASK": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_smoke_witness.py:10",
+          "consumer trudi/depth_smoke_witness.py:4"
+        ],
+        "TASKS": [
+          "B0 __all__",
+          "consumer trudi/depth_smoke_witness.py:4"
+        ],
+        "os": [
+          "B0 __all__",
+          "consumer trudi/depth_smoke_witness.py:4"
+        ],
+        "torch": [
+          "B0 __all__",
+          "consumer trudi/depth_smoke_witness.py:4"
+        ],
+        "write_initial_encoder": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_smoke_witness.py:10",
+          "consumer trudi/depth_smoke_witness.py:4",
+          "consumer trudi/runs/launch_depth_dagger.py:130",
+          "consumer trudi/runs/runner.py:588"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.environments",
+      "new_module": "scaldp.runs.environments",
+      "old_path": "src/trudi/runs/environments.py",
+      "new_path": "src/scaldp/runs/environments.py",
+      "roster": {
+        "build_flat_task_env": [
+          "B0 __all__",
+          "consumer tests/scripts/test_action_logging_metrics.py:20",
+          "consumer tests/trudi/test_environment_composition.py:9",
+          "consumer trudi/evaluation/training.py:39",
+          "consumer trudi/runs/launch_action_matching.py:54"
+        ],
+        "build_mixed_family_env": [
+          "B0 __all__",
+          "consumer scripts/probes/critic_teacher_probe.py:332",
+          "consumer tests/scripts/test_action_logging_metrics.py:20",
+          "consumer tests/trudi/test_go2_student.py:200",
+          "consumer tests/trudi/test_logging_authority.py:935",
+          "consumer trudi/evaluation/monitor.py:17",
+          "consumer trudi/evaluation/training.py:1175",
+          "consumer trudi/evaluation/training.py:40",
+          "consumer trudi/media/video.py:1089",
+          "consumer trudi/media/video.py:935",
+          "consumer trudi/runs/launch_action_matching.py:54",
+          "consumer trudi/runs/launch_multihead.py:46",
+          "consumer trudi/trainers/depth_dagger.py:112"
+        ],
+        "build_mixed_run_env": [
+          "B0 __all__",
+          "consumer tests/trudi/test_mixed_depth_geometry.py:169",
+          "consumer trudi/media/video.py:525"
+        ],
+        "build_routed_mixed_env": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:65",
+          "consumer scripts/probe_expert_disagreement.py:58",
+          "consumer scripts/probes/smoke_restructured_gate.py:47",
+          "consumer scripts/viewers/trudi.py:280",
+          "consumer tests/trudi/test_teacher_action_metrics.py:210",
+          "consumer trudi/evaluation/routed_stratified.py:513"
+        ],
+        "build_run_env": [
+          "B0 __all__",
+          "consumer tests/trudi/test_mixed_depth_geometry.py:169",
+          "consumer trudi/runs/launch_base.py:57"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.identity",
+      "new_module": "scaldp.runs.identity",
+      "old_path": "src/trudi/runs/identity.py",
+      "new_path": "src/scaldp/runs/identity.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "IDENTITY_FILE": [
+          "B0 __all__"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "_CHECKPOINT": [
+          "B0 __all__"
+        ],
+        "_progress": [
+          "B0 __all__"
+        ],
+        "_without_budget": [
+          "B0 __all__"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "latest_checkpoint": [
+          "B0 __all__"
+        ],
+        "os": [
+          "B0 __all__"
+        ],
+        "persist_run": [
+          "B0 __all__",
+          "consumer trudi/runs/launch_action_matching.py:58",
+          "consumer trudi/runs/launch_base.py:66"
+        ],
+        "prepare_run": [
+          "B0 __all__",
+          "consumer trudi/runs/launch_action_matching.py:58",
+          "consumer trudi/runs/launch_base.py:66"
+        ],
+        "re": [
+          "B0 __all__"
+        ],
+        "record_leg_history": [
+          "B0 __all__",
+          "consumer trudi/runs/launch_action_matching.py:58",
+          "consumer trudi/runs/launch_base.py:66"
+        ],
+        "slurm_log_path": [
+          "B0 __all__",
+          "consumer trudi/runs/launch_action_matching.py:58",
+          "consumer trudi/runs/launch_base.py:66"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.lambda_sweep",
+      "new_module": "scaldp.runs.lambda_sweep",
+      "old_path": "src/trudi/runs/lambda_sweep.py",
+      "new_path": "src/scaldp/runs/lambda_sweep.py",
+      "roster": {
+        "ManifestError": [
+          "B0 __all__",
+          "consumer tests/trudi/test_lambda_sweep.py:13"
+        ],
+        "REPO_ROOT": [
+          "consumer tests/trudi/test_lambda_sweep.py:13",
+          "consumer tests/trudi/test_lambda_sweep_runtime.py:9"
+        ],
+        "ResolvedPoint": [
+          "B0 __all__"
+        ],
+        "_UniqueKeyLoader": [
+          "B0 private class: pickle identity"
+        ],
+        "_main": [
+          "historical -m dispatch"
+        ],
+        "build_package": [
+          "B0 __all__",
+          "consumer tests/trudi/test_lambda_sweep.py:13"
+        ],
+        "equivalence_signature": [
+          "B0 __all__",
+          "consumer tests/trudi/test_lambda_sweep.py:13"
+        ],
+        "load_manifest": [
+          "B0 __all__",
+          "consumer tests/trudi/test_lambda_sweep.py:13"
+        ],
+        "resolve_points": [
+          "B0 __all__",
+          "consumer tests/trudi/test_lambda_sweep.py:13",
+          "consumer tests/trudi/test_lambda_sweep_runtime.py:9"
+        ],
+        "validate_manifest": [
+          "B0 __all__",
+          "consumer tests/trudi/test_lambda_sweep.py:13"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.launch",
+      "new_module": "scaldp.runs.launch",
+      "old_path": "src/trudi/runs/launch.py",
+      "new_path": "src/scaldp/runs/launch.py",
+      "roster": {
+        "TRAINING_FAMILIES": [
+          "B0 __all__"
+        ],
+        "family_main": [
+          "B0 __all__",
+          "consumer scripts/train_go2_depth_dagger.py:7",
+          "consumer scripts/train_trudi_action_matching.py:7",
+          "consumer scripts/train_trudi_mjlab.py:7",
+          "consumer scripts/train_trudi_student.py:7"
+        ],
+        "family_module": [
+          "B0 __all__"
+        ],
+        "family_parser": [
+          "B0 __all__",
+          "consumer scripts/train_go2_depth_dagger.py:7",
+          "consumer scripts/train_trudi_action_matching.py:7",
+          "consumer scripts/train_trudi_mjlab.py:7",
+          "consumer scripts/train_trudi_student.py:7"
+        ],
+        "main": [
+          "B0 __all__",
+          "consumer scripts/train.py:7"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.launch_action_matching",
+      "new_module": "scaldp.runs.launch_action_matching",
+      "old_path": "src/trudi/runs/launch_action_matching.py",
+      "new_path": "src/scaldp/runs/launch_action_matching.py",
+      "roster": {
+        "action_rate_route_half_widths": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_route_wiring.py:37"
+        ],
+        "apply_runtime_config_overrides": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching.py:53"
+        ],
+        "checkpoint_wandb_run_id": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching.py:53"
+        ],
+        "main": [
+          "B0 __all__"
+        ],
+        "parser": [
+          "B0 __all__",
+          "consumer tests/scripts/test_trudi_completion.py:12",
+          "consumer tests/trudi/test_logging_manifests.py:339"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.launch_base",
+      "new_module": "scaldp.runs.launch_base",
+      "old_path": "src/trudi/runs/launch_base.py",
+      "new_path": "src/scaldp/runs/launch_base.py",
+      "roster": {
+        "CANONICAL_PROFILE": [
+          "consumer tests/scripts/test_go2_depth_eval.py:28",
+          "consumer tests/trudi/test_go2_depth_contract.py:188",
+          "consumer trudi/runs/lambda_sweep.py:25"
+        ],
+        "D1_PARENT_BASELINE_COMMIT": [
+          "consumer tests/trudi/test_w0d_d1_host.py:17"
+        ],
+        "D1_RANGE": [
+          "consumer tests/trudi/test_w0d_d1_host.py:17"
+        ],
+        "D1_RUN_NAME": [
+          "consumer tests/trudi/test_w0d_d1_host.py:17"
+        ],
+        "D1_SUBMODULE_PIN": [
+          "consumer tests/trudi/test_w0d_d1_host.py:17"
+        ],
+        "D1_TASK": [
+          "consumer tests/trudi/test_w0d_d1_host.py:17"
+        ],
+        "GAUSSIAN_PROFILE": [
+          "consumer tests/trudi/test_lambda_sweep.py:22",
+          "consumer trudi/runs/lambda_sweep.py:25"
+        ],
+        "REPO_ROOT": [
+          "consumer trudi/runs/lambda_sweep.py:25"
+        ],
+        "apply_budget_override": [
+          "B0 __all__",
+          "consumer tests/containers/test_go2_mixed_rerun_campaign.py:203"
+        ],
+        "apply_evaluation_interval_override": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:54"
+        ],
+        "apply_video_override": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:16"
+        ],
+        "build_run_env": [
+          "B0 __all__"
+        ],
+        "capacity_check": [
+          "B0 __all__"
+        ],
+        "depth_smoke_transition_counts": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_contract.py:188"
+        ],
+        "expected_training_iterations": [
+          "B0 __all__",
+          "consumer tests/scripts/test_trudi_completion.py:13"
+        ],
+        "install_stop_handler": [
+          "B0 __all__"
+        ],
+        "load_profile_config": [
+          "B0 __all__",
+          "consumer scripts/tools/box_safety.py:989",
+          "consumer tests/scripts/test_go2_depth_eval.py:28",
+          "consumer tests/scripts/test_trudi_launch_profiles.py:13",
+          "consumer tests/trudi/test_depth_window_clip.py:13",
+          "consumer tests/trudi/test_go2_depth_contract.py:188",
+          "consumer trudi/runs/lambda_sweep.py:25"
+        ],
+        "main": [
+          "B0 __all__"
+        ],
+        "nonnegative_int": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:16"
+        ],
+        "parser": [
+          "B0 __all__",
+          "consumer tests/containers/test_go2_mixed_rerun_campaign.py:203",
+          "consumer tests/scripts/test_base_resume_wandb_guard.py:14",
+          "consumer tests/scripts/test_trudi_completion.py:13",
+          "consumer tests/trudi/test_logging_manifests.py:338",
+          "consumer tests/trudi/test_trudi_video.py:54",
+          "consumer tests/trudi/test_trudi_video.py:63"
+        ],
+        "preflight": [
+          "B0 __all__"
+        ],
+        "profile_slug": [
+          "B0 __all__"
+        ],
+        "require_complete_run": [
+          "B0 __all__",
+          "consumer tests/scripts/test_trudi_completion.py:13"
+        ],
+        "resolve_resume_wandb_id": [
+          "B0 __all__",
+          "consumer tests/scripts/test_base_resume_wandb_guard.py:14"
+        ],
+        "resolve_training_difficulty_range": [
+          "B0 __all__",
+          "consumer tests/trudi/test_w0d_d1_host.py:17"
+        ],
+        "resolve_video_override": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:16"
+        ],
+        "target_minibatches": [
+          "B0 __all__"
+        ],
+        "validate_d1_gate": [
+          "B0 __all__",
+          "consumer tests/trudi/test_w0d_d1_host.py:17"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.launch_depth_dagger",
+      "new_module": "scaldp.runs.launch_depth_dagger",
+      "old_path": "src/trudi/runs/launch_depth_dagger.py",
+      "new_path": "src/scaldp/runs/launch_depth_dagger.py",
+      "roster": {
+        "DepthDaggerEvalFacade": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_logging.py:233"
+        ],
+        "DepthDaggerVideoClock": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_logging.py:233"
+        ],
+        "_requests_training_eval": [
+          "consumer tests/trudi/test_go2_depth_logging.py:134"
+        ],
+        "create_depth_logger": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_logging.py:164"
+        ],
+        "depth_dagger_training_row": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_logging.py:197"
+        ],
+        "main": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_dagger.py:304",
+          "consumer tests/trudi/test_go2_depth_logging.py:145"
+        ],
+        "next_checkpoint_transition": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_logging.py:233"
+        ],
+        "parser": [
+          "B0 __all__"
+        ],
+        "record_final_smoke": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_logging.py:233"
+        ],
+        "resolve_depth_run": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_logging.py:110",
+          "consumer tests/trudi/test_go2_depth_logging.py:128",
+          "consumer tests/trudi/test_go2_depth_logging.py:134",
+          "consumer tests/trudi/test_go2_depth_logging.py:164"
+        ],
+        "save_initial_depth_encoder": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_smoke_witness.py:104"
+        ],
+        "smoke_budget": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_dagger.py:265"
+        ],
+        "stamp_resolved_budget": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_dagger.py:265"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.launch_multihead",
+      "new_module": "scaldp.runs.launch_multihead",
+      "old_path": "src/trudi/runs/launch_multihead.py",
+      "new_path": "src/scaldp/runs/launch_multihead.py",
+      "roster": {
+        "build_env": [
+          "B0 __all__"
+        ],
+        "load_teachers": [
+          "B0 __all__"
+        ],
+        "main": [
+          "B0 __all__"
+        ],
+        "parser": [
+          "B0 __all__"
+        ],
+        "preflight": [
+          "B0 __all__"
+        ],
+        "target_minibatches": [
+          "B0 __all__"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.legs",
+      "new_module": "scaldp.runs.legs",
+      "old_path": "src/trudi/runs/legs.py",
+      "new_path": "src/scaldp/runs/legs.py",
+      "roster": {
+        "ActiveLegError": [
+          "B0 __all__",
+          "consumer tests/scripts/test_run_identity_trainers.py:11",
+          "consumer tests/trudi/test_run_legs.py:11"
+        ],
+        "Any": [
+          "B0 __all__"
+        ],
+        "InconsistentLegError": [
+          "B0 __all__",
+          "consumer tests/trudi/test_run_legs.py:11"
+        ],
+        "Iterator": [
+          "B0 __all__"
+        ],
+        "LEGS_FILE": [
+          "B0 __all__"
+        ],
+        "LOCK_FILE": [
+          "B0 __all__"
+        ],
+        "Literal": [
+          "B0 __all__"
+        ],
+        "NoPendingLegError": [
+          "B0 __all__",
+          "consumer tests/trudi/test_run_legs.py:11"
+        ],
+        "PENDING_FILE": [
+          "B0 __all__"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "SCHEMA_VERSION": [
+          "B0 __all__"
+        ],
+        "TERMINAL_STATES": [
+          "B0 __all__"
+        ],
+        "_append_once": [
+          "B0 __all__"
+        ],
+        "_atomic_json": [
+          "B0 __all__"
+        ],
+        "_close_pending": [
+          "B0 __all__"
+        ],
+        "_locked": [
+          "B0 __all__"
+        ],
+        "_owner_is_proven_dead": [
+          "B0 __all__"
+        ],
+        "_read_legs": [
+          "B0 __all__"
+        ],
+        "_record": [
+          "B0 __all__"
+        ],
+        "contextmanager": [
+          "B0 __all__"
+        ],
+        "fcntl": [
+          "B0 __all__"
+        ],
+        "finish_leg": [
+          "B0 __all__",
+          "consumer tests/scripts/test_run_identity_trainers.py:11",
+          "consumer tests/trudi/test_run_legs.py:11",
+          "consumer trudi/runs/launch_action_matching.py:59",
+          "consumer trudi/runs/launch_base.py:67"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "list_legs": [
+          "B0 __all__",
+          "consumer tests/scripts/test_run_identity_trainers.py:11",
+          "consumer tests/trudi/test_run_legs.py:11",
+          "consumer trudi/runs/launch_action_matching.py:59",
+          "consumer trudi/runs/launch_base.py:67"
+        ],
+        "os": [
+          "B0 __all__"
+        ],
+        "recover_pending_leg": [
+          "B0 __all__",
+          "consumer tests/trudi/test_run_legs.py:11"
+        ],
+        "socket": [
+          "B0 __all__"
+        ],
+        "start_leg": [
+          "B0 __all__",
+          "consumer tests/scripts/test_run_identity_trainers.py:11",
+          "consumer tests/trudi/test_run_legs.py:11",
+          "consumer trudi/runs/launch_action_matching.py:59",
+          "consumer trudi/runs/launch_base.py:67"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.lifecycle",
+      "new_module": "scaldp.runs.lifecycle",
+      "old_path": "src/trudi/runs/lifecycle.py",
+      "new_path": "src/scaldp/runs/lifecycle.py",
+      "roster": {
+        "RunSession": [
+          "B0 __all__",
+          "consumer scripts/probes/smoke_restructured_core.py:44",
+          "consumer tests/trudi/test_run_cleanup.py:8",
+          "consumer tests/trudi/test_run_session.py:8",
+          "consumer trudi/runs/action_matching_runner.py:19",
+          "consumer trudi/runs/launch_action_matching.py:31",
+          "consumer trudi/runs/launch_base.py:40",
+          "consumer trudi/runs/launch_multihead.py:43",
+          "consumer trudi/runs/multihead_runner.py:17",
+          "consumer trudi/runs/runner.py:24"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.logging",
+      "new_module": "scaldp.runs.logging",
+      "old_path": "src/trudi/runs/logging.py",
+      "new_path": "src/scaldp/runs/logging.py",
+      "roster": {
+        "ALIASES": [
+          "B0 __all__"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "_get": [
+          "B0 __all__"
+        ],
+        "_merge": [
+          "B0 __all__"
+        ],
+        "_put": [
+          "B0 __all__"
+        ],
+        "apply_logging_cli": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_config.py:13",
+          "consumer trudi/runs/launch_action_matching.py:56",
+          "consumer trudi/runs/launch_base.py:64"
+        ],
+        "copy": [
+          "B0 __all__"
+        ],
+        "depth_dagger_metadata": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_logging.py:14",
+          "consumer trudi/runs/launch_depth_dagger.py:87"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "math": [
+          "B0 __all__"
+        ],
+        "mirror_row": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_config.py:160",
+          "consumer trudi/runs/telemetry.py:506"
+        ],
+        "resolve_logging": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_config.py:13",
+          "consumer trudi/config.py:164",
+          "consumer trudi/evaluation/depth_adapters.py:68",
+          "consumer trudi/supervision/action_matching_config.py:99"
+        ],
+        "stamp_logging": [
+          "B0 __all__",
+          "consumer trudi/runs/telemetry.py:408"
+        ],
+        "sys": [
+          "B0 __all__"
+        ],
+        "validate_logging": [
+          "B0 __all__"
+        ],
+        "yaml": [
+          "B0 __all__"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.memory_probe",
+      "new_module": "scaldp.runs.memory_probe",
+      "old_path": "src/trudi/runs/memory_probe.py",
+      "new_path": "src/scaldp/runs/memory_probe.py",
+      "roster": {
+        "ENV_FLAG": [
+          "B0 __all__"
+        ],
+        "enabled": [
+          "B0 __all__"
+        ],
+        "log_gpu_memory": [
+          "B0 __all__"
+        ],
+        "log_update_memory": [
+          "B0 __all__",
+          "consumer trudi/evaluation/training.py:12",
+          "consumer trudi/runs/runner.py:12"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.metadata",
+      "new_module": "scaldp.runs.metadata",
+      "old_path": "src/trudi/runs/metadata.py",
+      "new_path": "src/scaldp/runs/metadata.py",
+      "roster": {
+        "_git_commit": [
+          "B0 __all__",
+          "consumer tests/trudi/test_w0d_d1_host.py:26"
+        ],
+        "_recorded_action_bounds": [
+          "B0 __all__"
+        ],
+        "checkpoint_metadata": [
+          "B0 __all__",
+          "consumer src/scaldp/checkpoints/action_matching.py:20",
+          "consumer tests/trudi/test_mixed_depth_geometry.py:136",
+          "consumer tests/trudi/test_mixed_depth_geometry.py:73",
+          "consumer tests/trudi/test_trudi.py:64",
+          "consumer trudi/runs/multihead_runner.py:28",
+          "consumer trudi/runs/runner.py:65"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.multihead_runner",
+      "new_module": "scaldp.runs.multihead_runner",
+      "old_path": "src/trudi/runs/multihead_runner.py",
+      "new_path": "src/scaldp/runs/multihead_runner.py",
+      "roster": {
+        "StudentMjlabRunner": [
+          "B0 __all__",
+          "consumer tests/trudi/test_p6b_ownership.py:41",
+          "consumer tests/trudi/test_trudi.py:72",
+          "consumer trudi/runs/launch_multihead.py:47"
+        ],
+        "oracle_metrics": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi.py:72"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.naming",
+      "new_module": "scaldp.runs.naming",
+      "old_path": "src/trudi/runs/naming.py",
+      "new_path": "src/scaldp/runs/naming.py",
+      "roster": {
+        "KNOWN_ALGOS": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "NOISE_TOKENS": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "PURPOSE_TOKENS": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "ROBOT_PREFIXES": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "TAG_ROBOT": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "UnknownRobotError": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "_ALGO_RE": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "_SEED_RE": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "_SEED_TAIL_RE": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "_TOKEN_RE": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "_UID_RE": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "_UID_TAIL_RE": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "main": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "mode_slug": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "os": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "parse_name": [
+          "B0 __all__",
+          "consumer tests/containers/test_cy_uniform_ppo_campaign.py:11",
+          "consumer tests/containers/test_go2_mixed_rerun_campaign.py:107",
+          "consumer tests/trudi/test_go2_depth_logging.py:13",
+          "consumer tests/trudi/test_go2_mixed_uniform_ppo_env.py:10",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "re": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "recipe_prefix": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_candidate_a_go2_routing.py:20",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "robot_prefix": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "run_name": [
+          "B0 __all__",
+          "consumer scripts/experimental/depth_render_throughput.py:141",
+          "consumer tests/containers/test_cy_uniform_ppo_campaign.py:11",
+          "consumer tests/scripts/test_go2_depth_probe.py:7",
+          "consumer tests/trudi/restructure_baseline.py:20",
+          "consumer tests/trudi/test_go2_depth_logging.py:13",
+          "consumer tests/trudi/test_go2_mixed_uniform_ppo_env.py:10",
+          "consumer trudi/kit_naming.py:4",
+          "consumer trudi/runs/launch_depth_dagger.py:86"
+        ],
+        "run_uid": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4",
+          "consumer trudi/runs/launch_depth_dagger.py:86"
+        ],
+        "sys": [
+          "B0 __all__",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "terrain_slug": [
+          "B0 __all__",
+          "consumer tests/scripts/test_go2_depth_probe.py:7",
+          "consumer tests/trudi/test_trudi_candidate_a_go2_routing.py:20",
+          "consumer trudi/kit_naming.py:4"
+        ],
+        "wandb_fields": [
+          "B0 __all__",
+          "consumer scripts/check_go2_depth_smoke.py:7",
+          "consumer scripts/go2_depth_smoke_evidence.py:7",
+          "consumer tests/containers/test_cy_uniform_ppo_campaign.py:11",
+          "consumer tests/containers/test_kit_naming.py:287",
+          "consumer tests/trudi/restructure_baseline.py:20",
+          "consumer tests/trudi/test_go2_depth_logging.py:13",
+          "consumer tests/trudi/test_go2_mixed_uniform_ppo_env.py:10",
+          "consumer trudi/kit_naming.py:4",
+          "consumer trudi/runs/lambda_sweep.py:32",
+          "consumer trudi/runs/launch_depth_dagger.py:86"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.runner",
+      "new_module": "scaldp.runs.runner",
+      "old_path": "src/trudi/runs/runner.py",
+      "new_path": "src/scaldp/runs/runner.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "CTrudiMjlabRunner": [
+          "B0 __all__",
+          "consumer analysis/gait_probe.py:152",
+          "consumer paper-repro/repro/arms/ours_runner.py:200",
+          "consumer scripts/eval_ppo_reference.py:57",
+          "consumer scripts/eval_routed_stratified.py:66",
+          "consumer scripts/eval_trudi_mjlab.py:26",
+          "consumer scripts/go2_teacher_demand.py:183",
+          "consumer scripts/probe_expert_disagreement.py:59",
+          "consumer scripts/tools/action_distribution.py:556",
+          "consumer scripts/tools/box_safety.py:991",
+          "consumer tests/logging/harness.py:107",
+          "consumer tests/scripts/test_go2_depth_eval.py:249",
+          "consumer tests/trudi/test_curriculum_audit.py:19",
+          "consumer tests/trudi/test_depth_window_storage.py:608",
+          "consumer tests/trudi/test_eval_condition_goldens.py:36",
+          "consumer tests/trudi/test_eval_emit_key_pin.py:12",
+          "consumer tests/trudi/test_eval_identity.py:31",
+          "consumer tests/trudi/test_go2_depth_checkpoint.py:140",
+          "consumer tests/trudi/test_go2_depth_guided.py:18",
+          "consumer tests/trudi/test_go2_depth_smoke_witness.py:105",
+          "consumer tests/trudi/test_logging_authority.py:345",
+          "consumer tests/trudi/test_logging_authority.py:364",
+          "consumer tests/trudi/test_logging_authority.py:528",
+          "consumer tests/trudi/test_logging_axes.py:127",
+          "consumer tests/trudi/test_p6b_ownership.py:39",
+          "consumer tests/trudi/test_privfb_combinations.py:198",
+          "consumer tests/trudi/test_privfb_combinations.py:228",
+          "consumer tests/trudi/test_privileged_teacher.py:290",
+          "consumer tests/trudi/test_privileged_teacher.py:408",
+          "consumer tests/trudi/test_routed_stratified.py:35",
+          "consumer tests/trudi/test_run_cleanup.py:9",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:132",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:182",
+          "consumer tests/trudi/test_run_identity_checkpoints.py:90",
+          "consumer tests/trudi/test_runner_cost_timing.py:8",
+          "consumer tests/trudi/test_trudi.py:63",
+          "consumer tests/trudi/test_trudi_action_bounds.py:220",
+          "consumer tests/trudi/test_trudi_action_bounds.py:240",
+          "consumer tests/trudi/test_trudi_action_bounds.py:256",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:37",
+          "consumer tests/trudi/test_trudi_mjlab_contract.py:26",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:382",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:598",
+          "consumer tests/trudi/test_trudi_video.py:402",
+          "consumer trudi/evaluation/depth_adapters.py:30",
+          "consumer trudi/runs/launch_base.py:58"
+        ],
+        "EVALUATION_MAX_EPISODE_STEPS": [
+          "B0 __all__"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "RunLogger": [
+          "B0 __all__"
+        ],
+        "STRATIFIED_EVALUATION_PROFILE": [
+          "B0 __all__"
+        ],
+        "_evaluation_max_episode_steps": [
+          "B0 __all__"
+        ],
+        "_requested_evaluation_conditions": [
+          "B0 __all__"
+        ],
+        "_scalar_log": [
+          "B0 __all__"
+        ],
+        "assert_joint_order": [
+          "B0 __all__"
+        ],
+        "bump_evaluation_status": [
+          "B0 __all__"
+        ],
+        "checkpoint_format_for_config": [
+          "B0 __all__"
+        ],
+        "checkpoint_metadata": [
+          "B0 __all__"
+        ],
+        "create_base_trainer": [
+          "B0 __all__"
+        ],
+        "depth_checkpoint_schemas": [
+          "B0 __all__"
+        ],
+        "env_joint_order": [
+          "B0 __all__"
+        ],
+        "finished_episode_metrics": [
+          "B0 __all__"
+        ],
+        "gc": [
+          "B0 __all__"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "live_actor_metrics": [
+          "B0 __all__"
+        ],
+        "load_checkpoint": [
+          "B0 __all__"
+        ],
+        "math": [
+          "B0 __all__"
+        ],
+        "note_evaluation_status": [
+          "B0 __all__"
+        ],
+        "os": [
+          "B0 __all__"
+        ],
+        "public_update_metrics": [
+          "B0 __all__"
+        ],
+        "random": [
+          "B0 __all__"
+        ],
+        "record_failed_evaluation": [
+          "B0 __all__"
+        ],
+        "release_cached_memory": [
+          "B0 __all__"
+        ],
+        "resolve_action_bounds": [
+          "B0 __all__"
+        ],
+        "set_logger_axes": [
+          "B0 __all__"
+        ],
+        "subprocess": [
+          "B0 __all__"
+        ],
+        "time": [
+          "B0 __all__"
+        ],
+        "torch": [
+          "B0 __all__"
+        ],
+        "validate_base_checkpoint_payload": [
+          "B0 __all__"
+        ],
+        "verify_g1_reference": [
+          "B0 __all__"
+        ]
+      },
+      "absent_at_b0": {
+        "Callable": {
+          "reference": "ruff F822"
+        },
+        "DEFAULT_EVALUATION_MAX_EPISODE_STEPS": {
+          "reference": "ruff F822"
+        },
+        "DEFAULT_STRATIFIED_ROWS": {
+          "reference": "ruff F822"
+        },
+        "DEFAULT_TEACHER_MANIFEST": {
+          "reference": "ruff F822"
+        },
+        "E3_POSTURE_SNAPSHOT_FIELDS": {
+          "reference": "ruff F822"
+        },
+        "E3_TRAVEL_SNAPSHOT_FIELDS": {
+          "reference": "ruff F822"
+        },
+        "E3_TWIST_SNAPSHOT_FIELDS": {
+          "reference": "ruff F822"
+        },
+        "E3_TWIST_SNAPSHOT_KEY": {
+          "reference": "ruff F822"
+        },
+        "EVALUATION_CONDITION_NAMESPACES": {
+          "reference": "ruff F822"
+        },
+        "EVALUATION_PROFILES": {
+          "reference": "ruff F822"
+        },
+        "EVALUATION_PROFILE_SAMPLERS": {
+          "reference": "ruff F822"
+        },
+        "EVAL_EMIT_DROPPED_CONFIG_CONSTANTS": {
+          "reference": "ruff F822"
+        },
+        "Mapping": {
+          "reference": "ruff F822"
+        },
+        "PLAY_EVALUATION_PROFILES": {
+          "reference": "ruff F822"
+        },
+        "REASON_ZERO_EPISODE": {
+          "reference": "ruff F822"
+        },
+        "ROUTED_POSTHOC_ATTRIBUTE": {
+          "reference": "ruff F822"
+        },
+        "ROUTED_STRATIFIED_PROFILE": {
+          "reference": "ruff F822"
+        },
+        "TRAINING_CURRENT_SIDECAR_SCHEMAS": {
+          "reference": "ruff F822"
+        },
+        "TRAIN_TERRAIN_ROWS": {
+          "reference": "ruff F822"
+        },
+        "TRAVEL_METRIC_DEFINITIONS": {
+          "reference": "ruff F822"
+        },
+        "VIDEO_BURN_IN_EVALUATIONS": {
+          "reference": "ruff F822"
+        },
+        "_consume_e3_snapshot": {
+          "reference": "ruff F822"
+        },
+        "_fallback_condition_metadata": {
+          "reference": "ruff F822"
+        },
+        "_fell_over": {
+          "reference": "ruff F822"
+        },
+        "_git_commit": {
+          "reference": "ruff F822"
+        },
+        "_guided_evaluation_diagnostics": {
+          "reference": "ruff F822"
+        },
+        "_is_guided_evaluation_key": {
+          "reference": "ruff F822"
+        },
+        "_managers": {
+          "reference": "ruff F822"
+        },
+        "_mean_or_none": {
+          "reference": "ruff F822"
+        },
+        "_monitor_terrain_manager": {
+          "reference": "ruff F822"
+        },
+        "_optional_snapshot_fields": {
+          "reference": "ruff F822"
+        },
+        "_posture_mean": {
+          "reference": "ruff F822"
+        },
+        "_recorded_action_bounds": {
+          "reference": "ruff F822"
+        },
+        "_twist_errors": {
+          "reference": "ruff F822"
+        },
+        "allocate_monitor_current_pairs": {
+          "reference": "ruff F822"
+        },
+        "assert_video_artifact": {
+          "reference": "ruff F822"
+        },
+        "assert_video_schedule": {
+          "reference": "ruff F822"
+        },
+        "base_condition_identity": {
+          "reference": "ruff F822"
+        },
+        "cast": {
+          "reference": "ruff F822"
+        },
+        "condition_fingerprint": {
+          "reference": "ruff F822"
+        },
+        "efficiency": {
+          "reference": "ruff F822"
+        },
+        "family_summaries": {
+          "reference": "ruff F822"
+        },
+        "load_teacher_records": {
+          "reference": "ruff F822"
+        },
+        "monitor_current_row_fractions": {
+          "reference": "ruff F822"
+        },
+        "parse_guided_settings": {
+          "reference": "ruff F822"
+        },
+        "promote_condition_metadata": {
+          "reference": "ruff F822"
+        },
+        "publish_evaluation_report": {
+          "reference": "ruff F822"
+        },
+        "publish_final_checkpoint": {
+          "reference": "ruff F822"
+        },
+        "publish_stratified_condition": {
+          "reference": "ruff F822"
+        },
+        "record_media_status": {
+          "reference": "ruff F822"
+        },
+        "resolved_env_facts": {
+          "reference": "ruff F822"
+        },
+        "routed_envs": {
+          "reference": "ruff F822"
+        },
+        "routed_episode_stamps": {
+          "reference": "ruff F822"
+        },
+        "routed_row_metadata": {
+          "reference": "ruff F822"
+        },
+        "routed_row_tile_assignment": {
+          "reference": "ruff F822"
+        },
+        "save_numbered_checkpoint": {
+          "reference": "ruff F822"
+        },
+        "scheduled_video_evaluation_indices": {
+          "reference": "ruff F822"
+        },
+        "select_training_current_terrain": {
+          "reference": "ruff F822"
+        },
+        "snapshot_monitor_current_occupancy": {
+          "reference": "ruff F822"
+        },
+        "straightness": {
+          "reference": "ruff F822"
+        },
+        "stratified_difficulty_band": {
+          "reference": "ruff F822"
+        },
+        "validate_stratified_rows": {
+          "reference": "ruff F822"
+        }
+      }
+    },
+    {
+      "old_module": "trudi.runs.startup",
+      "new_module": "scaldp.runs.startup",
+      "old_path": "src/trudi/runs/startup.py",
+      "new_path": "src/scaldp/runs/startup.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "CLOCK_MODE_OFF": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "CLOCK_MODE_RANDOMIZED": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_seeded_resume.py:44",
+          "consumer tests/trudi/test_trudi_training_start.py:32",
+          "consumer trudi/runs/launch_action_matching.py:60",
+          "consumer trudi/runs/launch_base.py:52"
+        ],
+        "DIAGNOSTICS_KNOB": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_seeded_resume.py:44",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "GUARD_EVIDENCE_FILENAME": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_seeded_resume.py:44"
+        ],
+        "GUARD_REASON": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_seeded_resume.py:44",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "INITIAL_EPISODE_CLOCKS_CONFIG_FIELD": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_seeded_resume.py:44",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "InitialEpisodeClocksError": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_seeded_resume.py:44",
+          "consumer tests/trudi/test_trudi_curriculum_seed.py:43",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "KNOB": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "Mapping": [
+          "B0 __all__"
+        ],
+        "PLACEMENT_ATOL": [
+          "B0 __all__"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "STARTUP_VERSION": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_seeded_resume.py:44",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "StartupCompatibilityError": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_seeded_resume.py:44",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "StartupPostconditionError": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "TWIST_COMMAND_WIDTH": [
+          "B0 __all__"
+        ],
+        "_finite_pair": [
+          "B0 __all__"
+        ],
+        "_floats": [
+          "B0 __all__"
+        ],
+        "_install_first_episode_guard": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "_local_generator": [
+          "B0 __all__"
+        ],
+        "_require": [
+          "B0 __all__"
+        ],
+        "_resolve_underlying": [
+          "B0 __all__"
+        ],
+        "_root_yaw": [
+          "B0 __all__"
+        ],
+        "_same_state": [
+          "B0 __all__"
+        ],
+        "_seed_global_rngs": [
+          "B0 __all__"
+        ],
+        "_startup_seed": [
+          "B0 __all__"
+        ],
+        "_state_snapshot": [
+          "B0 __all__"
+        ],
+        "_validate_interval_layout": [
+          "B0 __all__"
+        ],
+        "_validate_preconditions": [
+          "B0 __all__"
+        ],
+        "_validate_reset_events": [
+          "B0 __all__"
+        ],
+        "apply_curriculum_seed": [
+          "B0 __all__"
+        ],
+        "apply_seeded_startup": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_training_start.py:32"
+        ],
+        "capture_rng_state": [
+          "B0 __all__"
+        ],
+        "hashlib": [
+          "B0 __all__"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "load_curriculum_seed": [
+          "B0 __all__"
+        ],
+        "math": [
+          "B0 __all__"
+        ],
+        "maybe_seeded_startup": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_training_start.py:32",
+          "consumer trudi/runs/action_matching_runner.py:65",
+          "consumer trudi/runs/launch_base.py:52"
+        ],
+        "np": [
+          "B0 __all__"
+        ],
+        "occupancy_assignments": [
+          "B0 __all__"
+        ],
+        "os": [
+          "B0 __all__"
+        ],
+        "random": [
+          "B0 __all__"
+        ],
+        "refuse_clocks_without_resume": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_curriculum_seed.py:43",
+          "consumer trudi/runs/launch_action_matching.py:60",
+          "consumer trudi/runs/launch_base.py:52"
+        ],
+        "restore_rng_state": [
+          "B0 __all__"
+        ],
+        "simulator_override": [
+          "B0 __all__"
+        ],
+        "torch": [
+          "B0 __all__"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.runs.telemetry",
+      "new_module": "scaldp.runs.telemetry",
+      "old_path": "src/trudi/runs/telemetry.py",
+      "new_path": "src/scaldp/runs/telemetry.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "COMPLETENESS_FIELDS": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_authority.py:391",
+          "consumer tests/trudi/test_logging_authority.py:420",
+          "consumer tests/trudi/test_logging_authority.py:690"
+        ],
+        "DIAGNOSTIC_KEYS": [
+          "B0 __all__"
+        ],
+        "DIAGNOSTIC_KEY_PREFIXES": [
+          "B0 __all__"
+        ],
+        "GATE_METRIC_FIELDS": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_authority.py:391",
+          "consumer tests/trudi/test_logging_authority.py:420",
+          "consumer tests/trudi/test_logging_authority.py:690",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:446"
+        ],
+        "OPTIONAL_GATE_FIELDS": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_authority.py:391",
+          "consumer tests/trudi/test_logging_authority.py:690"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "RunLogger": [
+          "B0 __all__",
+          "consumer eval/cli.py:300",
+          "consumer paper-repro/repro/arms/ours_runner.py:201",
+          "consumer scripts/eval_ppo_reference.py:62",
+          "consumer scripts/eval_routed_stratified.py:68",
+          "consumer scripts/eval_trudi_mjlab.py:29",
+          "consumer scripts/tools/action_distribution.py:1016",
+          "consumer scripts/tools/action_distribution.py:1880",
+          "consumer scripts/tools/box_safety.py:992",
+          "consumer tests/eval/test_preflight.py:210",
+          "consumer tests/logging/harness.py:10",
+          "consumer tests/trudi/test_action_bounds_resume_warning.py:28",
+          "consumer tests/trudi/test_logging_authority.py:29",
+          "consumer tests/trudi/test_logging_authority.py:365",
+          "consumer tests/trudi/test_logging_axes.py:14",
+          "consumer tests/trudi/test_logging_config.py:14",
+          "consumer tests/trudi/test_logging_manifests.py:220",
+          "consumer tests/trudi/test_logging_subsets.py:20",
+          "consumer tests/trudi/test_media_emission.py:267",
+          "consumer tests/trudi/test_monitor_current.py:54",
+          "consumer tests/trudi/test_qualitative_media.py:191",
+          "consumer tests/trudi/test_run_provenance.py:10",
+          "consumer trudi/runs/action_matching_runner.py:57",
+          "consumer trudi/runs/launch_depth_dagger.py:103",
+          "consumer trudi/runs/lifecycle.py:39",
+          "consumer trudi/runs/multihead_runner.py:32",
+          "consumer trudi/runs/runner.py:44"
+        ],
+        "Sequence": [
+          "B0 __all__"
+        ],
+        "TASK_CONDITIONAL_FIELDS": [
+          "B0 __all__"
+        ],
+        "TeacherActionStats": [
+          "B0 __all__",
+          "consumer tests/trudi/test_teacher_action_metrics.py:13",
+          "consumer trudi/runs/action_matching_runner.py:57",
+          "consumer trudi/supervision/guided_kd.py:525",
+          "consumer trudi/trainers/depth_dagger.py:174"
+        ],
+        "_TEACHER_UPDATE_KEYS": [
+          "B0 __all__"
+        ],
+        "_fallback_group": [
+          "B0 __all__"
+        ],
+        "_sha256_file": [
+          "B0 __all__"
+        ],
+        "deque": [
+          "B0 __all__"
+        ],
+        "evaluation_gate_view": [
+          "B0 __all__",
+          "consumer eval/publish.py:72",
+          "consumer tests/trudi/test_eval_emit_key_pin.py:13",
+          "consumer tests/trudi/test_logging_authority.py:29",
+          "consumer trudi/evaluation/publish.py:24"
+        ],
+        "finished_episode_metrics": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_p1.py:12",
+          "consumer trudi/runs/action_matching_runner.py:57",
+          "consumer trudi/runs/runner.py:44",
+          "consumer trudi/trainers/depth_dagger.py:174"
+        ],
+        "hashlib": [
+          "B0 __all__"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "live_actor_metrics": [
+          "B0 __all__",
+          "consumer tests/trudi/test_gaussian_arm.py:423",
+          "consumer tests/trudi/test_gaussian_arm.py:444",
+          "consumer tests/trudi/test_logging_p1.py:12",
+          "consumer trudi/runs/action_matching_runner.py:57",
+          "consumer trudi/runs/runner.py:44"
+        ],
+        "os": [
+          "B0 __all__"
+        ],
+        "public_update_key": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_axes.py:14",
+          "consumer tests/trudi/test_logging_p1.py:12",
+          "consumer tests/trudi/test_teacher_action_metrics.py:13",
+          "consumer tests/trudi/test_trudi_eta_bound.py:28"
+        ],
+        "public_update_metrics": [
+          "B0 __all__",
+          "consumer tests/trudi/test_gaussian_arm.py:423",
+          "consumer tests/trudi/test_gaussian_arm.py:444",
+          "consumer tests/trudi/test_logging_p1.py:12",
+          "consumer trudi/runs/action_matching_runner.py:57",
+          "consumer trudi/runs/runner.py:44"
+        ],
+        "run_provenance": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:62",
+          "consumer scripts/eval_routed_stratified.py:68",
+          "consumer scripts/eval_trudi_mjlab.py:29",
+          "consumer tests/trudi/test_run_provenance.py:10",
+          "consumer trudi/runs/launch_action_matching.py:57",
+          "consumer trudi/runs/launch_base.py:65"
+        ],
+        "set_logger_axes": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_axes.py:14",
+          "consumer trudi/evaluation/monitor.py:22",
+          "consumer trudi/evaluation/training.py:55",
+          "consumer trudi/media/schedule.py:26",
+          "consumer trudi/runs/action_matching_runner.py:57",
+          "consumer trudi/runs/runner.py:44"
+        ],
+        "split_metric_namespaces": [
+          "B0 __all__",
+          "consumer tests/trudi/test_curriculum_audit.py:436",
+          "consumer tests/trudi/test_logging_authority.py:29",
+          "consumer tests/trudi/test_trudi_candidate_a.py:44",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:39",
+          "consumer tests/trudi/test_trudi_eta_bound.py:31"
+        ],
+        "sys": [
+          "B0 __all__"
+        ],
+        "write_provenance": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:62",
+          "consumer scripts/eval_routed_stratified.py:68",
+          "consumer scripts/eval_trudi_mjlab.py:29",
+          "consumer tests/trudi/test_run_provenance.py:10",
+          "consumer trudi/runs/launch_action_matching.py:57",
+          "consumer trudi/runs/launch_base.py:65"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.media",
+      "new_module": "scaldp.media",
+      "old_path": "src/trudi/media/__init__.py",
+      "new_path": "src/scaldp/media/__init__.py",
+      "roster": {}
+    },
+    {
+      "old_module": "trudi.media.crossing",
+      "new_module": "scaldp.media.crossing",
+      "old_path": "src/trudi/media/crossing.py",
+      "new_path": "src/scaldp/media/crossing.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "Sequence": [
+          "B0 __all__"
+        ],
+        "capture_clock": [
+          "B0 __all__",
+          "consumer tests/trudi/test_clip_crossing.py:9",
+          "consumer trudi/evaluation/routed_stratified.py:511"
+        ],
+        "crossing_evidence": [
+          "B0 __all__",
+          "consumer tests/trudi/test_clip_crossing.py:9",
+          "consumer trudi/evaluation/routed_stratified.py:511"
+        ],
+        "crossing_route": [
+          "B0 __all__",
+          "consumer tests/trudi/test_clip_crossing.py:9",
+          "consumer trudi/evaluation/routed_stratified.py:511"
+        ],
+        "math": [
+          "B0 __all__"
+        ],
+        "slope_spawn": [
+          "B0 __all__",
+          "consumer tests/trudi/test_clip_crossing.py:9",
+          "consumer trudi/evaluation/routed_stratified.py:511"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.media.schedule",
+      "new_module": "scaldp.media.schedule",
+      "old_path": "src/trudi/media/schedule.py",
+      "new_path": "src/scaldp/media/schedule.py",
+      "roster": {
+        "CLIP_WORKER": [
+          "B0 __all__"
+        ],
+        "CLIP_WORKER_TIMEOUT_SECONDS": [
+          "B0 __all__"
+        ],
+        "VIDEO_BURN_IN_EVALUATIONS": [
+          "B0 __all__"
+        ],
+        "action_matching_clip_output": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:628"
+        ],
+        "action_matching_clip_status": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:601"
+        ],
+        "action_matching_consume_clip_disturbances": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:616"
+        ],
+        "action_matching_record_clip": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:586"
+        ],
+        "action_matching_record_clip_from_snapshot": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:638"
+        ],
+        "action_matching_record_clip_impl": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:624"
+        ],
+        "action_matching_record_clip_variant": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:632"
+        ],
+        "action_matching_record_media_status": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:620"
+        ],
+        "action_matching_remove_clip_outputs": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:611"
+        ],
+        "action_matching_terminate_clip_worker": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:606"
+        ],
+        "assert_video_artifact": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:17",
+          "consumer trudi/runs/launch_base.py:59"
+        ],
+        "assert_video_schedule": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:17",
+          "consumer trudi/runs/launch_base.py:59"
+        ],
+        "base_record_clip": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:814"
+        ],
+        "base_record_clip_variant": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:818"
+        ],
+        "base_record_media_status": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:822"
+        ],
+        "base_record_qualitative_clip": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:836"
+        ],
+        "multihead_record_clip": [
+          "B0 __all__",
+          "consumer trudi/runs/multihead_runner.py:226"
+        ],
+        "scheduled_video_evaluation_indices": [
+          "B0 __all__",
+          "consumer trudi/runs/launch_base.py:59"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.media.training",
+      "new_module": "scaldp.media.training",
+      "old_path": "src/trudi/media/training.py",
+      "new_path": "src/scaldp/media/training.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "DEFAULT_TRAINING_VIDEO_INTERVAL": [
+          "B0 __all__",
+          "consumer tests/trudi/test_training_video.py:12",
+          "consumer trudi/runs/launch_action_matching.py:64",
+          "consumer trudi/runs/launch_base.py:68"
+        ],
+        "DEFAULT_TRAINING_VIDEO_LENGTH": [
+          "B0 __all__",
+          "consumer tests/trudi/test_training_video.py:12",
+          "consumer trudi/runs/launch_action_matching.py:64",
+          "consumer trudi/runs/launch_base.py:68"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "_PUBLICATION_LEDGER": [
+          "B0 __all__"
+        ],
+        "_RECORDER_FILENAME": [
+          "B0 __all__"
+        ],
+        "_read_publication_ledger": [
+          "B0 __all__"
+        ],
+        "_write_publication_ledger": [
+          "B0 __all__"
+        ],
+        "align_training_video_step": [
+          "B0 __all__",
+          "consumer tests/trudi/test_training_video.py:12",
+          "consumer trudi/runs/launch_action_matching.py:64",
+          "consumer trudi/runs/launch_base.py:68",
+          "consumer trudi/runs/launch_depth_dagger.py:259"
+        ],
+        "argparse": [
+          "B0 __all__"
+        ],
+        "attach_training_video": [
+          "B0 __all__",
+          "consumer trudi/trainers/depth_dagger.py:143"
+        ],
+        "bind_training_video": [
+          "B0 __all__",
+          "consumer tests/trudi/test_media_emission.py:10",
+          "consumer trudi/runs/launch_action_matching.py:64",
+          "consumer trudi/runs/launch_base.py:68",
+          "consumer trudi/runs/launch_depth_dagger.py:259"
+        ],
+        "build_training_env": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_media.py:16",
+          "consumer tests/trudi/test_logging_manifests.py:233",
+          "consumer tests/trudi/test_logging_manifests.py:264",
+          "consumer tests/trudi/test_training_video.py:12",
+          "consumer trudi/runs/launch_action_matching.py:64",
+          "consumer trudi/runs/launch_base.py:68"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "os": [
+          "B0 __all__"
+        ],
+        "positive_int": [
+          "B0 __all__",
+          "consumer tests/trudi/test_training_video.py:12",
+          "consumer trudi/runs/launch_action_matching.py:64",
+          "consumer trudi/runs/launch_base.py:68"
+        ],
+        "publish_training_videos": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_manifests.py:233",
+          "consumer tests/trudi/test_media_emission.py:67",
+          "consumer tests/trudi/test_training_video.py:12",
+          "consumer trudi/runs/lifecycle.py:142"
+        ],
+        "re": [
+          "B0 __all__"
+        ],
+        "tempfile": [
+          "B0 __all__"
+        ],
+        "training_video_env_options": [
+          "B0 __all__"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.media.video",
+      "new_module": "scaldp.media.video",
+      "old_path": "src/trudi/media/video.py",
+      "new_path": "src/scaldp/media/video.py",
+      "roster": {
+        "ACTION_MATCHING_CLIP_REMOVED_DISTURBANCES": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_authority.py:818",
+          "consumer trudi/media/schedule.py:11"
+        ],
+        "ACTION_MATCHING_CLIP_RETAINED_DISTURBANCES": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_authority.py:818",
+          "consumer trudi/media/schedule.py:12"
+        ],
+        "Any": [
+          "B0 __all__"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "TRAINING_CURRENT_SIDECAR_SCHEMAS": [
+          "B0 __all__",
+          "consumer trudi/media/schedule.py:15"
+        ],
+        "TRAINING_CURRENT_SIDECAR_SCHEMA_V2": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:19"
+        ],
+        "_DEPLOYMENT_FONT": [
+          "B0 __all__"
+        ],
+        "_available_fall_flag": [
+          "B0 __all__"
+        ],
+        "_burn_deployment_label": [
+          "B0 __all__",
+          "consumer scripts/action_angle_probe.py:275",
+          "consumer scripts/action_angle_probe.py:497",
+          "consumer scripts/action_angle_probe.py:600",
+          "consumer tests/trudi/test_trudi_video.py:19",
+          "consumer trudi/evaluation/routed_stratified.py:514"
+        ],
+        "_first_bool": [
+          "B0 __all__"
+        ],
+        "_patch_large_renderer": [
+          "B0 __all__",
+          "consumer trudi/evaluation/routed_stratified.py:514"
+        ],
+        "_pin_terrain_tiles": [
+          "B0 __all__"
+        ],
+        "_qualitative_media_key": [
+          "B0 __all__"
+        ],
+        "_render_rgb": [
+          "B0 __all__",
+          "consumer scripts/action_angle_probe.py:268",
+          "consumer scripts/action_angle_probe.py:497",
+          "consumer scripts/action_angle_probe.py:600",
+          "consumer trudi/evaluation/routed_stratified.py:514"
+        ],
+        "_training_step_status": [
+          "B0 __all__"
+        ],
+        "action_matching_clip_disturbances_path": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_authority.py:839",
+          "consumer tests/trudi/test_logging_authority.py:879",
+          "consumer trudi/media/schedule.py:17"
+        ],
+        "apply_clean_clip_disturbances": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching.py:52",
+          "consumer tests/trudi/test_logging_authority.py:829",
+          "consumer tests/trudi/test_logging_authority.py:839",
+          "consumer tests/trudi/test_logging_authority.py:936",
+          "consumer tests/trudi/test_logging_manifests.py:307",
+          "consumer tests/trudi/test_media_emission.py:238"
+        ],
+        "build_qualitative_sidecar": [
+          "B0 __all__"
+        ],
+        "build_training_current_sidecar": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:19"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "qualitative_clip_filename": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:805",
+          "consumer scripts/eval_trudi_mjlab.py:30"
+        ],
+        "qualitative_termination_record": [
+          "B0 __all__"
+        ],
+        "record_action_matching_clip": [
+          "B0 __all__",
+          "consumer scripts/record_trudi_action_matching_clip.py:25",
+          "consumer tests/trudi/test_action_matching.py:52",
+          "consumer tests/trudi/test_logging_authority.py:839"
+        ],
+        "record_deployment_clip": [
+          "B0 __all__",
+          "consumer scripts/ant_vs_ppo_video.py:28",
+          "consumer scripts/eval_ppo_reference.py:63",
+          "consumer scripts/eval_trudi_mjlab.py:532",
+          "consumer scripts/render_go2_depth_smoke_preview.py:98",
+          "consumer tests/trudi/test_depth_window_clip.py:12",
+          "consumer tests/trudi/test_go2_depth_media.py:17",
+          "consumer tests/trudi/test_logging_authority.py:254",
+          "consumer tests/trudi/test_trudi_video.py:19",
+          "consumer trudi/media/schedule.py:170",
+          "consumer trudi/runs/launch_depth_dagger.py:172"
+        ],
+        "record_qualitative_clip": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:805",
+          "consumer scripts/eval_trudi_mjlab.py:30",
+          "consumer trudi/media/schedule.py:273"
+        ],
+        "record_student_clip": [
+          "B0 __all__",
+          "consumer trudi/media/schedule.py:650"
+        ],
+        "resolved_difficulty_band": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:19"
+        ],
+        "resolved_disturbance_manifest": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:19"
+        ],
+        "should_render_qualitative_frame": [
+          "B0 __all__"
+        ],
+        "torch": [
+          "B0 __all__"
+        ],
+        "training_current_clip_label": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_video.py:19"
+        ],
+        "write_qualitative_media_manifest": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:805",
+          "consumer scripts/eval_trudi_mjlab.py:30"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation",
+      "new_module": "scaldp.training_eval",
+      "old_path": "src/trudi/evaluation/__init__.py",
+      "new_path": "src/scaldp/training_eval/__init__.py",
+      "roster": {}
+    },
+    {
+      "old_module": "trudi.evaluation.common",
+      "new_module": "scaldp.training_eval.common",
+      "old_path": "src/trudi/evaluation/common.py",
+      "new_path": "src/scaldp/training_eval/common.py",
+      "roster": {
+        "DEFAULT_EVALUATION_MAX_EPISODE_STEPS": [
+          "B0 __all__"
+        ],
+        "STAIRS_SLICE_EPISODES": [
+          "B0 __all__"
+        ],
+        "STAIRS_SLICE_KEYS": [
+          "B0 __all__"
+        ],
+        "STAIRS_SLICE_SCHEMA_VERSION": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_stairs_slice.py:39",
+          "consumer trudi/evaluation/training.py:24"
+        ],
+        "STAIRS_SLICE_TASK_ID": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_stairs_slice.py:39",
+          "consumer tests/trudi/test_go2_student.py:26"
+        ],
+        "_consume_e3_snapshot": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi.py:65",
+          "consumer tests/trudi/test_trudi_eval_conditions.py:27",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:331",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:361",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:367",
+          "consumer trudi/evaluation/monitor.py:12",
+          "consumer trudi/evaluation/training.py:1176",
+          "consumer trudi/evaluation/training.py:27"
+        ],
+        "_evaluation_max_episode_steps": [
+          "B0 __all__",
+          "consumer scripts/probe_expert_disagreement.py:60",
+          "consumer tests/trudi/test_trudi_mjlab_contract.py:27",
+          "consumer trudi/evaluation/training.py:28",
+          "consumer trudi/runs/runner.py:53"
+        ],
+        "_fallback_condition_metadata": [
+          "B0 __all__",
+          "consumer tests/trudi/test_eval_condition_goldens.py:37",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:428",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:438",
+          "consumer trudi/evaluation/training.py:29"
+        ],
+        "_fell_over": [
+          "B0 __all__"
+        ],
+        "_guided_evaluation_diagnostics": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:535",
+          "consumer trudi/evaluation/training.py:30"
+        ],
+        "_is_guided_evaluation_key": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:535",
+          "consumer trudi/evaluation/training.py:31"
+        ],
+        "_managers": [
+          "B0 __all__"
+        ],
+        "_mean_or_none": [
+          "B0 __all__",
+          "consumer trudi/evaluation/monitor.py:13",
+          "consumer trudi/evaluation/training.py:32",
+          "consumer trudi/runs/multihead_runner.py:26"
+        ],
+        "_optional_snapshot_fields": [
+          "B0 __all__"
+        ],
+        "_percentile": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:95"
+        ],
+        "_phase_sentinel": [
+          "B0 __all__",
+          "consumer trudi/evaluation/monitor.py:14",
+          "consumer trudi/evaluation/training.py:33",
+          "consumer trudi/media/schedule.py:16",
+          "consumer trudi/runs/action_matching_runner.py:98"
+        ],
+        "_posture_mean": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_eval_conditions.py:27",
+          "consumer trudi/evaluation/monitor.py:16",
+          "consumer trudi/evaluation/training.py:35"
+        ],
+        "_requested_evaluation_conditions": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_eval_conditions.py:28",
+          "consumer tests/trudi/test_trudi_mjlab_contract.py:202",
+          "consumer trudi/evaluation/training.py:36",
+          "consumer trudi/runs/runner.py:56"
+        ],
+        "_scalar_log": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:56",
+          "consumer trudi/runs/multihead_runner.py:27",
+          "consumer trudi/runs/runner.py:59"
+        ],
+        "_twist_errors": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi.py:65"
+        ],
+        "action_support_record": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_stairs_slice.py:39",
+          "consumer trudi/evaluation/training.py:37"
+        ],
+        "oracle_metrics": [
+          "B0 __all__",
+          "consumer trudi/runs/multihead_runner.py:35"
+        ],
+        "refuse_gridless_g1_machinery": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:101"
+        ],
+        "release_cached_memory": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi.py:227",
+          "consumer trudi/evaluation/training.py:49",
+          "consumer trudi/media/schedule.py:23",
+          "consumer trudi/runs/action_matching_runner.py:56",
+          "consumer trudi/runs/multihead_runner.py:27",
+          "consumer trudi/runs/runner.py:62"
+        ],
+        "select_modal_terrain_tile": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching.py:46",
+          "consumer trudi/media/schedule.py:24"
+        ],
+        "stairs_slice_settings": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:92"
+        ],
+        "stairs_slice_task_for": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_student.py:26"
+        ],
+        "stairs_terrain_identity": [
+          "B0 __all__",
+          "consumer tests/trudi/test_action_matching_stairs_slice.py:39",
+          "consumer tests/trudi/test_eval_identity.py:28",
+          "consumer trudi/evaluation/training.py:56"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.depth_adapters",
+      "new_module": "scaldp.training_eval.depth_adapters",
+      "old_path": "src/trudi/evaluation/depth_adapters.py",
+      "new_path": "src/scaldp/training_eval/depth_adapters.py",
+      "roster": {
+        "Mapping": [
+          "B0 __all__",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "Path": [
+          "B0 __all__",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "ROOT": [
+          "B0 __all__",
+          "consumer tests/trudi/test_depth_schema_source.py:5",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "_groups": [
+          "B0 __all__",
+          "consumer eval/adapters/depth.py:13",
+          "consumer eval/adapters/depth.py:197",
+          "consumer eval/adapters/depth.py:81",
+          "consumer eval/adapters/depth.py:91",
+          "consumer scripts/viewers/depth.py:10",
+          "consumer tests/eval/test_adapters_formats.py:71",
+          "consumer tests/trudi/test_depth_teacher.py:8",
+          "consumer trudi/depth_policy_adapters.py:4",
+          "consumer trudi/supervision/depth_teacher.py:20"
+        ],
+        "_registered_schema_matches": [
+          "consumer eval/adapters/depth.py:140"
+        ],
+        "depth_policy_schema": [
+          "B0 __all__",
+          "consumer eval/adapters/depth.py:91",
+          "consumer scripts/check_go2_depth_smoke.py:149",
+          "consumer scripts/check_go2_depth_smoke.py:226",
+          "consumer scripts/check_go2_depth_smoke.py:274",
+          "consumer scripts/check_go2_depth_stairs_smoke.py:120",
+          "consumer scripts/eval_routed_stratified.py:81",
+          "consumer scripts/render_go2_depth_smoke_preview.py:55",
+          "consumer scripts/render_go2_depth_smoke_preview.py:86",
+          "consumer scripts/viewers/depth.py:10",
+          "consumer tests/eval/test_adapters_real.py:70",
+          "consumer tests/scripts/test_go2_depth_eval.py:230",
+          "consumer tests/scripts/test_go2_depth_eval.py:29",
+          "consumer tests/scripts/test_go2_depth_smoke_check.py:9",
+          "consumer tests/scripts/test_go2_depth_stairs_smoke_check.py:23",
+          "consumer tests/trudi/test_depth_schema_source.py:5",
+          "consumer tests/trudi/test_depth_temporal_encoder.py:260",
+          "consumer tests/trudi/test_depth_temporal_encoder.py:276",
+          "consumer tests/trudi/test_depth_window_eval_load.py:115",
+          "consumer tests/trudi/test_depth_window_eval_load.py:162",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:7",
+          "consumer tests/trudi/test_privfb_combinations.py:239",
+          "consumer tests/trudi/test_privfb_combinations.py:323",
+          "consumer tests/trudi/test_privfb_combinations.py:368",
+          "consumer tests/trudi/test_shared_depth_encoder.py:357",
+          "consumer trudi/depth_policy_adapters.py:4",
+          "consumer trudi/evaluation/policy_adapters.py:329",
+          "consumer trudi/supervision/depth_teacher.py:20"
+        ],
+        "depth_policy_schema_version": [
+          "B0 __all__",
+          "consumer tests/trudi/test_depth_temporal_encoder.py:260",
+          "consumer tests/trudi/test_depth_temporal_encoder.py:276",
+          "consumer trudi/depth_policy_adapters.py:4",
+          "consumer trudi/evaluation/policy_adapters.py:332"
+        ],
+        "load_depth_model": [
+          "B0 __all__",
+          "consumer scripts/check_go2_depth_smoke.py:274",
+          "consumer tests/eval/test_adapters_real.py:70",
+          "consumer tests/trudi/test_depth_window_eval_load.py:115",
+          "consumer tests/trudi/test_depth_window_eval_load.py:162",
+          "consumer tests/trudi/test_privfb_combinations.py:239",
+          "consumer tests/trudi/test_privfb_combinations.py:323",
+          "consumer tests/trudi/test_privfb_combinations.py:368",
+          "consumer tests/trudi/test_shared_depth_encoder.py:357",
+          "consumer trudi/depth_policy_adapters.py:4",
+          "consumer trudi/evaluation/policy_adapters.py:329",
+          "consumer trudi/supervision/depth_teacher.py:20"
+        ],
+        "load_historical_depth_eval_config": [
+          "B0 __all__",
+          "consumer scripts/check_go2_depth_smoke.py:37",
+          "consumer scripts/eval_routed_stratified.py:438",
+          "consumer scripts/render_go2_depth_smoke_preview.py:40",
+          "consumer tests/scripts/test_go2_depth_eval.py:21",
+          "consumer tests/scripts/test_go2_depth_eval.py:29",
+          "consumer tests/scripts/test_go2_depth_eval.py:84",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "logging": [
+          "B0 __all__",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "make_depth_eval_runner": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:438",
+          "consumer tests/scripts/test_go2_depth_eval.py:248",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:156",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "native_depth_checkpoint_stamp": [
+          "B0 __all__",
+          "consumer eval/adapters/depth.py:13",
+          "consumer scripts/check_go2_depth_stairs_smoke.py:8",
+          "consumer scripts/go2_depth_smoke_evidence.py:130",
+          "consumer scripts/probes/smoke_restructured_gate.py:155",
+          "consumer tests/scripts/test_go2_depth_smoke_preview.py:59",
+          "consumer tests/scripts/test_go2_depth_stairs_smoke_check.py:7",
+          "consumer tests/trudi/test_depth_schema_source.py:5",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:7",
+          "consumer tests/trudi/test_privfb_combinations.py:98",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "sha256": [
+          "B0 __all__",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "torch": [
+          "B0 __all__",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "validate_depth_eval_config": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:99",
+          "consumer tests/scripts/test_go2_depth_eval.py:148",
+          "consumer tests/scripts/test_go2_depth_eval.py:44",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ],
+        "yaml": [
+          "B0 __all__",
+          "consumer trudi/depth_policy_adapters.py:4"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.latency",
+      "new_module": "scaldp.training_eval.latency",
+      "old_path": "src/trudi/evaluation/latency.py",
+      "new_path": "src/scaldp/training_eval/latency.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "Callable": [
+          "B0 __all__"
+        ],
+        "latency_report": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:55",
+          "consumer scripts/eval_trudi_mjlab.py:23",
+          "consumer tests/trudi/test_latency.py:4"
+        ],
+        "measure_policy_latency": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:55",
+          "consumer scripts/eval_trudi_mjlab.py:23",
+          "consumer tests/trudi/test_latency.py:4"
+        ],
+        "time": [
+          "B0 __all__"
+        ],
+        "torch": [
+          "B0 __all__"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.legacy_identity",
+      "new_module": "scaldp.training_eval.legacy_identity",
+      "old_path": "src/trudi/evaluation/legacy_identity.py",
+      "new_path": "src/scaldp/training_eval/legacy_identity.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "CONDITION_IDENTITY_FIELDS": [
+          "B0 __all__",
+          "consumer tests/trudi/test_eval_identity.py:18"
+        ],
+        "EPISODE_RULE": [
+          "B0 __all__"
+        ],
+        "FINGERPRINT_EXCLUDED_FIELDS": [
+          "B0 __all__"
+        ],
+        "Mapping": [
+          "B0 __all__"
+        ],
+        "REASON_NO_HORIZON": [
+          "B0 __all__"
+        ],
+        "REASON_NO_LATERAL_COMMAND": [
+          "B0 __all__"
+        ],
+        "REASON_NO_OBSERVATION_MODE": [
+          "B0 __all__",
+          "consumer tests/trudi/test_eval_identity.py:18"
+        ],
+        "REASON_NO_RESOLVED_CONFIG": [
+          "B0 __all__"
+        ],
+        "REASON_NO_TERRAIN_GENERATOR": [
+          "B0 __all__"
+        ],
+        "REASON_UNRESOLVED": [
+          "B0 __all__"
+        ],
+        "REASON_ZERO_EPISODE": [
+          "B0 __all__",
+          "consumer tests/trudi/test_eval_identity.py:18",
+          "consumer trudi/evaluation/training.py:21"
+        ],
+        "_lateral_command": [
+          "B0 __all__"
+        ],
+        "_observation_mode": [
+          "B0 __all__"
+        ],
+        "_proportion": [
+          "B0 __all__"
+        ],
+        "_terrain_grid_shape": [
+          "B0 __all__"
+        ],
+        "base_condition_identity": [
+          "B0 __all__",
+          "consumer eval/publish.py:84",
+          "consumer tests/trudi/test_eval_identity.py:232",
+          "consumer trudi/evaluation/training.py:38"
+        ],
+        "canonical_json": [
+          "B0 __all__"
+        ],
+        "condition_fingerprint": [
+          "B0 __all__",
+          "consumer eval/publish.py:84",
+          "consumer scripts/check_go2_depth_smoke.py:46",
+          "consumer scripts/check_go2_depth_stairs_smoke.py:249",
+          "consumer scripts/eval_routed_stratified.py:142",
+          "consumer tests/eval/test_cli.py:312",
+          "consumer tests/scripts/test_go2_depth_eval.py:9",
+          "consumer tests/scripts/test_go2_depth_smoke_check.py:80",
+          "consumer tests/scripts/test_go2_depth_stairs_smoke_check.py:74",
+          "consumer tests/trudi/restructure_baseline.py:19",
+          "consumer tests/trudi/test_eval_identity.py:18",
+          "consumer tests/trudi/test_logging_manifests.py:419",
+          "consumer trudi/evaluation/training.py:42"
+        ],
+        "condition_identity": [
+          "B0 __all__",
+          "consumer tests/trudi/restructure_baseline.py:19"
+        ],
+        "family_for_subterrain": [
+          "B0 __all__"
+        ],
+        "hashlib": [
+          "B0 __all__"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "resolved_env_facts": [
+          "B0 __all__",
+          "consumer eval/publish.py:84",
+          "consumer tests/trudi/test_eval_identity.py:140",
+          "consumer tests/trudi/test_eval_identity.py:232",
+          "consumer tests/trudi/test_eval_identity.py:249",
+          "consumer trudi/evaluation/training.py:50"
+        ],
+        "student_condition_identity": [
+          "B0 __all__",
+          "consumer tests/trudi/test_eval_identity.py:249",
+          "consumer trudi/evaluation/training.py:58"
+        ],
+        "terrain_identity": [
+          "B0 __all__",
+          "consumer tests/trudi/test_eval_identity.py:18",
+          "consumer trudi/evaluation/common.py:37"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.monitor",
+      "new_module": "scaldp.training_eval.monitor",
+      "old_path": "src/trudi/evaluation/monitor.py",
+      "new_path": "src/scaldp/training_eval/monitor.py",
+      "roster": {
+        "_monitor_terrain_manager": [
+          "B0 __all__"
+        ],
+        "action_matching_monitor_current": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:570"
+        ],
+        "action_matching_monitor_current_impl": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:574"
+        ],
+        "allocate_monitor_current_pairs": [
+          "B0 __all__",
+          "consumer tests/trudi/test_monitor_current.py:53"
+        ],
+        "base_monitor_current": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:549"
+        ],
+        "monitor_current_row_fractions": [
+          "B0 __all__",
+          "consumer tests/trudi/test_monitor_current.py:53"
+        ],
+        "select_training_current_terrain": [
+          "B0 __all__",
+          "consumer tests/trudi/test_go2_depth_media.py:68",
+          "consumer tests/trudi/test_trudi_video.py:18",
+          "consumer trudi/media/schedule.py:25"
+        ],
+        "snapshot_monitor_current_occupancy": [
+          "B0 __all__",
+          "consumer tests/trudi/test_monitor_current.py:53",
+          "consumer tests/trudi/test_trudi_video.py:18",
+          "consumer trudi/media/schedule.py:28"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.policy_adapters",
+      "new_module": "scaldp.training_eval.policy_adapters",
+      "old_path": "src/trudi/evaluation/policy_adapters.py",
+      "new_path": "src/scaldp/training_eval/policy_adapters.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "Callable": [
+          "B0 __all__"
+        ],
+        "LOADERS": [
+          "B0 __all__",
+          "consumer tests/trudi/test_ant_a3_campaign.py:88",
+          "consumer tests/trudi/test_family_registry.py:111",
+          "consumer tests/trudi/test_gaussian_arm.py:44",
+          "consumer tests/trudi/test_policy_adapters.py:23"
+        ],
+        "LoadedPolicy": [
+          "B0 __all__",
+          "consumer tests/trudi/test_policy_adapters.py:23"
+        ],
+        "Mapping": [
+          "B0 __all__"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "PolicyLoader": [
+          "B0 __all__"
+        ],
+        "Tensor": [
+          "B0 __all__"
+        ],
+        "_gate_against_contract": [
+          "B0 __all__"
+        ],
+        "_load_ctrudi": [
+          "B0 __all__"
+        ],
+        "_load_depth_rsl": [
+          "B0 __all__"
+        ],
+        "_load_dppo": [
+          "B0 __all__"
+        ],
+        "_load_lerobot_bc": [
+          "B0 __all__"
+        ],
+        "_load_moe_teacher": [
+          "B0 __all__"
+        ],
+        "_load_ppo_rsl_rl": [
+          "B0 __all__"
+        ],
+        "_load_trudi_gaussian": [
+          "B0 __all__"
+        ],
+        "_load_trudi_student": [
+          "B0 __all__"
+        ],
+        "_resolve_checkpoint": [
+          "B0 __all__"
+        ],
+        "_spec_control_hz": [
+          "B0 __all__"
+        ],
+        "_verified_checkpoint": [
+          "B0 __all__"
+        ],
+        "dataclass": [
+          "B0 __all__"
+        ],
+        "hashlib": [
+          "B0 __all__"
+        ],
+        "load_ctrudi_checkpoint": [
+          "B0 __all__",
+          "consumer scripts/ant_vs_ppo_video.py:26",
+          "consumer scripts/eval_crossing_clips.py:20",
+          "consumer scripts/eval_routed_stratified.py:53",
+          "consumer scripts/eval_trudi_mjlab.py:25",
+          "consumer scripts/probes/smoke_restructured_gate.py:231",
+          "consumer scripts/tools/action_distribution.py:322",
+          "consumer tests/eval/test_adapters_real.py:134",
+          "consumer tests/trudi/test_gaussian_arm.py:507",
+          "consumer tests/trudi/test_trudi_action_bounds.py:694",
+          "consumer tests/trudi/test_trudi_base_registry.py:42"
+        ],
+        "load_go2_depth_policy": [
+          "B0 __all__",
+          "consumer scripts/render_go2_depth_smoke_preview.py:56",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:8"
+        ],
+        "load_policy": [
+          "B0 __all__",
+          "consumer scripts/check_go2_depth_smoke.py:150",
+          "consumer scripts/check_go2_depth_stairs_smoke.py:121",
+          "consumer scripts/eval_ppo_reference.py:238",
+          "consumer scripts/eval_routed_stratified.py:440",
+          "consumer scripts/probes/smoke_restructured_gate.py:112",
+          "consumer tests/scripts/test_go2_depth_eval.py:231",
+          "consumer tests/trudi/test_action_matching.py:50",
+          "consumer tests/trudi/test_gaussian_arm.py:44",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:8",
+          "consumer tests/trudi/test_policy_adapters.py:23"
+        ],
+        "normalized_action_bounds": [
+          "B0 __all__"
+        ],
+        "refuse_unrouted_act": [
+          "B0 __all__",
+          "consumer tests/trudi/test_policy_adapters.py:23"
+        ],
+        "register_loader": [
+          "B0 __all__"
+        ],
+        "sha256": [
+          "B0 __all__",
+          "consumer scripts/eval_trudi_mjlab.py:25",
+          "consumer scripts/viewers/depth.py:40",
+          "consumer tests/eval/test_adapters.py:22",
+          "consumer tests/eval/test_adapters_formats.py:16",
+          "consumer tests/eval/test_adapters_real.py:15",
+          "consumer tests/eval/test_depth_adapter_window.py:47",
+          "consumer tests/eval/test_depth_gaussian_adapter.py:32",
+          "consumer tests/eval/test_depth_gaussian_adapter.py:65",
+          "consumer tests/eval/test_privileged_ppo_adapter.py:27",
+          "consumer tests/trudi/test_depth_teacher.py:42",
+          "consumer tests/trudi/test_depth_window_eval_load.py:63",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:108",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:15",
+          "consumer tests/trudi/test_privfb_combinations.py:240",
+          "consumer tests/trudi/test_privfb_combinations.py:325",
+          "consumer tests/trudi/test_privfb_combinations.py:370",
+          "consumer tests/trudi/test_privfb_combinations.py:99",
+          "consumer tests/trudi/test_privileged_teacher.py:13",
+          "consumer tests/trudi/test_privileged_train_task.py:138",
+          "consumer tests/trudi/test_shared_depth_encoder.py:358",
+          "consumer trudi/evaluation/depth_adapters.py:19"
+        ],
+        "torch_device": [
+          "B0 __all__"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.publish",
+      "new_module": "scaldp.training_eval.publish",
+      "old_path": "src/trudi/evaluation/publish.py",
+      "new_path": "src/scaldp/training_eval/publish.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "EVALUATION_CONDITION_NAMESPACES": [
+          "B0 __all__"
+        ],
+        "EVALUATION_PROFILES": [
+          "B0 __all__"
+        ],
+        "EVAL_EMIT_DROPPED_CONFIG_CONSTANTS": [
+          "B0 __all__"
+        ],
+        "Mapping": [
+          "B0 __all__"
+        ],
+        "Path": [
+          "B0 __all__"
+        ],
+        "STRATIFIED_EVALUATION_PROFILE": [
+          "B0 __all__"
+        ],
+        "bump_evaluation_status": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:49",
+          "consumer trudi/runs/runner.py:43"
+        ],
+        "evaluation_gate_view": [
+          "B0 __all__"
+        ],
+        "json": [
+          "B0 __all__"
+        ],
+        "note_evaluation_status": [
+          "B0 __all__",
+          "consumer tests/trudi/test_logging_axes.py:230",
+          "consumer trudi/runs/action_matching_runner.py:49",
+          "consumer trudi/runs/runner.py:43"
+        ],
+        "promote_condition_metadata": [
+          "B0 __all__",
+          "consumer eval/publish.py:74",
+          "consumer trudi/evaluation/training.py:46",
+          "consumer trudi/runs/action_matching_runner.py:815"
+        ],
+        "publish_evaluation_condition": [
+          "B0 __all__",
+          "consumer eval/publish.py:74",
+          "consumer trudi/runs/action_matching_runner.py:815"
+        ],
+        "publish_evaluation_report": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:61",
+          "consumer scripts/eval_trudi_mjlab.py:28",
+          "consumer trudi/evaluation/training.py:1074",
+          "consumer trudi/evaluation/training.py:47"
+        ],
+        "publish_stratified_condition": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:50",
+          "consumer trudi/evaluation/training.py:48"
+        ],
+        "record_failed_evaluation": [
+          "B0 __all__",
+          "consumer tests/trudi/test_failed_evaluation_evidence.py:24",
+          "consumer tests/trudi/test_logging_axes.py:230",
+          "consumer trudi/runs/action_matching_runner.py:49",
+          "consumer trudi/runs/runner.py:43"
+        ],
+        "record_media_status": [
+          "B0 __all__",
+          "consumer scripts/eval_ppo_reference.py:61",
+          "consumer scripts/eval_trudi_mjlab.py:28",
+          "consumer trudi/media/schedule.py:22",
+          "consumer trudi/runs/launch_depth_dagger.py:171"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.routed_stratified",
+      "new_module": "scaldp.training_eval.routed_stratified",
+      "old_path": "src/trudi/evaluation/routed_stratified.py",
+      "new_path": "src/scaldp/training_eval/routed_stratified.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "CLIP_COMMAND": [
+          "B0 __all__"
+        ],
+        "CLIP_REMOVED_EVENTS": [
+          "B0 __all__",
+          "consumer tests/trudi/test_routed_stratified.py:19"
+        ],
+        "EXPERT_ACTION_MODES": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:54"
+        ],
+        "Mapping": [
+          "B0 __all__"
+        ],
+        "OracleRouterActor": [
+          "B0 __all__",
+          "consumer scripts/eval_crossing_clips.py:21",
+          "consumer scripts/eval_routed_stratified.py:54",
+          "consumer scripts/probe_expert_disagreement.py:57",
+          "consumer tests/trudi/test_routed_stratified.py:19"
+        ],
+        "OracleRouterTrainer": [
+          "B0 __all__",
+          "consumer scripts/eval_crossing_clips.py:21",
+          "consumer scripts/eval_routed_stratified.py:54",
+          "consumer scripts/probe_expert_disagreement.py:57",
+          "consumer tests/trudi/test_routed_stratified.py:19"
+        ],
+        "POSTHOC_ATTRIBUTE": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:54",
+          "consumer scripts/probe_expert_disagreement.py:57",
+          "consumer tests/trudi/test_routed_stratified.py:19",
+          "consumer trudi/evaluation/depth_adapters.py:29",
+          "consumer trudi/evaluation/training.py:22"
+        ],
+        "ROUTED_STRATIFIED_PROFILE": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:54",
+          "consumer tests/trudi/test_routed_stratified.py:19",
+          "consumer trudi/evaluation/training.py:23"
+        ],
+        "STAMP_FIELDS": [
+          "B0 __all__"
+        ],
+        "Sequence": [
+          "B0 __all__"
+        ],
+        "SinglePpoActor": [
+          "B0 __all__",
+          "consumer scripts/eval_crossing_clips.py:42",
+          "consumer scripts/eval_routed_stratified.py:54",
+          "consumer tests/trudi/test_routed_stratified.py:19"
+        ],
+        "SinglePpoTrainer": [
+          "B0 __all__",
+          "consumer scripts/eval_crossing_clips.py:42",
+          "consumer scripts/eval_routed_stratified.py:54",
+          "consumer tests/trudi/test_routed_stratified.py:19",
+          "consumer trudi/evaluation/depth_adapters.py:29"
+        ],
+        "TRAVEL_METRIC_DEFINITIONS": [
+          "B0 __all__"
+        ],
+        "TerrainColumn": [
+          "B0 __all__"
+        ],
+        "_finite": [
+          "B0 __all__"
+        ],
+        "_mean_or_none": [
+          "B0 __all__"
+        ],
+        "_tensor": [
+          "B0 __all__"
+        ],
+        "clip_column": [
+          "B0 __all__",
+          "consumer tests/trudi/test_routed_stratified.py:19"
+        ],
+        "clip_filename": [
+          "B0 __all__",
+          "consumer tests/trudi/test_routed_stratified.py:19"
+        ],
+        "configure_clip_env": [
+          "B0 __all__",
+          "consumer tests/trudi/test_routed_stratified.py:19"
+        ],
+        "efficiency": [
+          "B0 __all__"
+        ],
+        "episode_stamps": [
+          "B0 __all__",
+          "consumer eval/protocols/mixed.py:74",
+          "consumer tests/trudi/test_routed_stratified.py:19",
+          "consumer trudi/evaluation/training.py:52"
+        ],
+        "family_summaries": [
+          "B0 __all__",
+          "consumer trudi/evaluation/training.py:44"
+        ],
+        "json_safe": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:54",
+          "consumer scripts/probe_expert_disagreement.py:57",
+          "consumer tests/trudi/test_routed_stratified.py:19"
+        ],
+        "math": [
+          "B0 __all__"
+        ],
+        "record_matched_clips": [
+          "B0 __all__",
+          "consumer scripts/eval_crossing_clips.py:21",
+          "consumer scripts/eval_routed_stratified.py:54"
+        ],
+        "resolve_sub_terrains": [
+          "B0 __all__"
+        ],
+        "routed_row_metadata": [
+          "B0 __all__",
+          "consumer trudi/evaluation/training.py:53"
+        ],
+        "row_tile_assignment": [
+          "B0 __all__",
+          "consumer eval/protocols/mixed.py:74",
+          "consumer tests/trudi/test_routed_stratified.py:19",
+          "consumer trudi/evaluation/training.py:54"
+        ],
+        "straightness": [
+          "B0 __all__"
+        ],
+        "stratified_difficulty_band": [
+          "B0 __all__"
+        ],
+        "summarize_episodes": [
+          "B0 __all__",
+          "consumer tests/trudi/test_routed_stratified.py:19"
+        ],
+        "torch": [
+          "B0 __all__"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.stratified",
+      "new_module": "scaldp.training_eval.stratified",
+      "old_path": "src/trudi/evaluation/stratified.py",
+      "new_path": "src/scaldp/training_eval/stratified.py",
+      "roster": {
+        "Any": [
+          "B0 __all__"
+        ],
+        "DEFAULT_STRATIFIED_ROWS": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:120",
+          "consumer scripts/eval_routed_stratified.py:67",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27",
+          "consumer trudi/evaluation/training.py:15"
+        ],
+        "DIFFICULTY_INDEPENDENT": [
+          "B0 __all__"
+        ],
+        "DIFFICULTY_PARAMETERS": [
+          "B0 __all__"
+        ],
+        "MIN_COMMANDED_PATH_M": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27"
+        ],
+        "STRATIFIED_EVALUATION_PROFILE": [
+          "B0 __all__",
+          "consumer analysis/gait_probe.py:153",
+          "consumer scripts/eval_ppo_reference.py:58",
+          "consumer scripts/eval_routed_stratified.py:441",
+          "consumer scripts/eval_trudi_mjlab.py:27",
+          "consumer src/scaldp/envs/mjlab.py:14",
+          "consumer src/scaldp/envs/recipe.py:16",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27",
+          "consumer trudi/evaluation/common.py:25",
+          "consumer trudi/evaluation/publish.py:23",
+          "consumer trudi/evaluation/training.py:25",
+          "consumer trudi/runs/runner.py:42"
+        ],
+        "TRAIN_TERRAIN_ROWS": [
+          "B0 __all__",
+          "consumer eval/protocols/native.py:57",
+          "consumer src/scaldp/envs/mjlab.py:14",
+          "consumer src/scaldp/envs/recipe.py:16",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27",
+          "consumer trudi/evaluation/common.py:27",
+          "consumer trudi/evaluation/training.py:26"
+        ],
+        "TRAVEL_METRIC_DEFINITIONS": [
+          "B0 __all__",
+          "consumer src/scaldp/envs/mjlab.py:14",
+          "consumer src/scaldp/envs/recipe.py:16",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27",
+          "consumer trudi/evaluation/common.py:28",
+          "consumer trudi/evaluation/routed_stratified.py:45"
+        ],
+        "_linear": [
+          "B0 __all__"
+        ],
+        "_scalar_fields": [
+          "B0 __all__"
+        ],
+        "efficiency": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27",
+          "consumer trudi/evaluation/routed_stratified.py:45",
+          "consumer trudi/evaluation/training.py:43"
+        ],
+        "math": [
+          "B0 __all__"
+        ],
+        "resolve_sub_terrain": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27"
+        ],
+        "resolve_sub_terrains": [
+          "B0 __all__",
+          "consumer src/scaldp/envs/mjlab.py:14",
+          "consumer src/scaldp/envs/recipe.py:16",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27",
+          "consumer trudi/evaluation/routed_stratified.py:45"
+        ],
+        "straightness": [
+          "B0 __all__",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27",
+          "consumer trudi/evaluation/routed_stratified.py:45",
+          "consumer trudi/evaluation/training.py:57"
+        ],
+        "stratified_difficulty_band": [
+          "B0 __all__",
+          "consumer eval/protocols/mixed.py:23",
+          "consumer eval/protocols/native.py:57",
+          "consumer eval/resolve.py:103",
+          "consumer scripts/check_go2_depth_smoke.py:47",
+          "consumer scripts/check_go2_depth_stairs_smoke.py:250",
+          "consumer src/scaldp/envs/mjlab.py:14",
+          "consumer src/scaldp/envs/recipe.py:16",
+          "consumer tests/scripts/test_go2_depth_smoke_check.py:10",
+          "consumer tests/scripts/test_go2_depth_stairs_smoke_check.py:75",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27",
+          "consumer trudi/evaluation/common.py:36",
+          "consumer trudi/evaluation/routed_stratified.py:45"
+        ],
+        "validate_stratified_rows": [
+          "B0 __all__",
+          "consumer scripts/eval_routed_stratified.py:67",
+          "consumer tests/trudi/test_trudi_stratified_v2.py:27",
+          "consumer trudi/evaluation/training.py:61"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.training",
+      "new_module": "scaldp.training_eval.training",
+      "old_path": "src/trudi/evaluation/training.py",
+      "new_path": "src/scaldp/training_eval/training.py",
+      "roster": {
+        "action_matching_attach_condition_identity": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:555"
+        ],
+        "action_matching_evaluate": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:562"
+        ],
+        "action_matching_evaluate_stairs_slice": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:578"
+        ],
+        "action_matching_evaluate_stairs_slice_impl": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:582"
+        ],
+        "action_matching_log_evaluation_report": [
+          "B0 __all__",
+          "consumer trudi/runs/action_matching_runner.py:566"
+        ],
+        "base_attach_condition_identity": [
+          "B0 __all__",
+          "consumer tests/trudi/test_p6b_ownership.py:13",
+          "consumer trudi/runs/runner.py:519"
+        ],
+        "base_evaluate": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:489"
+        ],
+        "base_evaluate_single": [
+          "B0 __all__",
+          "consumer tests/trudi/test_mixed_depth_geometry.py:198",
+          "consumer trudi/runs/runner.py:533"
+        ],
+        "base_evaluate_stratified": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:503"
+        ],
+        "base_log_evaluation_report": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:797"
+        ],
+        "base_log_stratified_condition": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:803"
+        ],
+        "base_pin_routed_row": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:540"
+        ],
+        "base_promote_condition_metadata": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:810"
+        ],
+        "base_stratified_rows": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:498"
+        ],
+        "base_stratified_rows_from": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:494"
+        ],
+        "base_write_evaluation_report": [
+          "B0 __all__",
+          "consumer trudi/runs/runner.py:544"
+        ],
+        "multihead_evaluate": [
+          "B0 __all__",
+          "consumer trudi/runs/multihead_runner.py:177"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.evaluation.window",
+      "new_module": "scaldp.inference.window",
+      "old_path": "src/trudi/evaluation/window.py",
+      "new_path": "src/scaldp/inference/window.py",
+      "roster": {
+        "HISTORY_STAMP_KEYS": [
+          "B0 __all__"
+        ],
+        "WindowEvalPredictor": [
+          "B0 __all__",
+          "consumer eval/adapters/depth.py:157",
+          "consumer tests/trudi/test_depth_window_clip.py:74",
+          "consumer tests/trudi/test_depth_window_eval_load.py:21",
+          "consumer tests/trudi/test_window_device.py:19",
+          "consumer trudi/evaluation/depth_adapters.py:211",
+          "consumer trudi/evaluation/training.py:459",
+          "consumer trudi/media/video.py:553"
+        ],
+        "window_layout_from_stamp": [
+          "B0 __all__",
+          "consumer eval/adapters/depth.py:157",
+          "consumer tests/trudi/test_depth_window_eval_load.py:21"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.config",
+      "new_module": "scaldp.config",
+      "old_path": "src/trudi/config.py",
+      "new_path": "src/scaldp/config.py",
+      "roster": {
+        "ACTION_VARIANT_TASKS": [
+          "consumer tests/trudi/test_trudi_config.py:7"
+        ],
+        "DEFAULT_QUALITATIVE_LEVEL_ROWS": [
+          "B0 public top-level definition/assignment",
+          "consumer scripts/eval_ppo_reference.py:40",
+          "consumer scripts/eval_trudi_mjlab.py:18"
+        ],
+        "EXPLICIT_MIXED_TASKS": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_go2_depth_contract.py:17"
+        ],
+        "FAMILY_ALLOCATIONS": [
+          "B0 public top-level definition/assignment"
+        ],
+        "G1_TASK_CONTRACT": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_task_registry.py:24"
+        ],
+        "LEGACY_FAMILIES": [
+          "consumer tests/trudi/test_trudi.py:28",
+          "consumer tests/trudi/test_trudi_config.py:7"
+        ],
+        "MODE_SUFFIXES": [
+          "consumer tests/trudi/test_task_registry.py:24",
+          "consumer tests/trudi/test_trudi.py:28",
+          "consumer tests/trudi/test_trudi_config.py:7"
+        ],
+        "NON_G1_TASKS": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_go2_depth_contract.py:17",
+          "consumer tests/trudi/test_go2_depth_stairs_contract.py:6",
+          "consumer tests/trudi/test_task_registry.py:24",
+          "consumer tests/trudi/test_trudi_config.py:7"
+        ],
+        "NON_G1_TASK_CONTRACTS": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_go2_depth_contract.py:17",
+          "consumer tests/trudi/test_task_registry.py:24"
+        ],
+        "PUBLIC_QUALITATIVE_PROFILES": [
+          "B0 public top-level definition/assignment",
+          "consumer scripts/eval_ppo_reference.py:40",
+          "consumer scripts/eval_trudi_mjlab.py:18"
+        ],
+        "QUALITATIVE_MEDIA_KEYS": [
+          "B0 public top-level definition/assignment",
+          "consumer scripts/eval_ppo_reference.py:40",
+          "consumer scripts/eval_trudi_mjlab.py:18",
+          "consumer trudi/media/video.py:1020",
+          "consumer trudi/runs/telemetry.py:586"
+        ],
+        "QUALITATIVE_PROFILES": [
+          "B0 public top-level definition/assignment"
+        ],
+        "ROUTED_MIXED_TASKS": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_go2_depth_contract.py:17",
+          "consumer tests/trudi/test_go2_depth_stairs_contract.py:6"
+        ],
+        "TASKS": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_go2_depth_stairs_contract.py:6",
+          "consumer tests/trudi/test_go2_family_envs.py:39",
+          "consumer tests/trudi/test_go2_stairs_envs.py:39",
+          "consumer tests/trudi/test_task_registry.py:24",
+          "consumer tests/trudi/test_trudi.py:28",
+          "consumer tests/trudi/test_trudi_config.py:7",
+          "consumer trudi/evaluation/common.py:26"
+        ],
+        "TEACHER_FREE_MIXED_DEPTH_TASK": [
+          "B0 public top-level definition/assignment"
+        ],
+        "TERRAIN_FAMILIES": [
+          "consumer tests/trudi/test_trudi.py:28",
+          "consumer tests/trudi/test_trudi_config.py:7"
+        ],
+        "_merge": [
+          "consumer tests/trudi/test_task_registry.py:24",
+          "consumer trudi/evaluation/depth_adapters.py:123",
+          "consumer trudi/evaluation/depth_adapters.py:67"
+        ],
+        "_validate_depth_contract": [
+          "consumer tests/trudi/test_go2_depth_env.py:63",
+          "consumer trudi/evaluation/depth_adapters.py:94"
+        ],
+        "_validate_shared_blocks": [
+          "consumer tests/trudi/test_go2_depth_contract.py:17"
+        ],
+        "default_shared_path": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_privfb_combinations.py:128",
+          "consumer tests/trudi/test_privileged_teacher.py:36",
+          "consumer tests/trudi/test_privileged_train_task.py:155",
+          "consumer tests/trudi/test_task_registry.py:24",
+          "consumer tests/trudi/test_trudi_config.py:7",
+          "consumer trudi/evaluation/depth_adapters.py:123",
+          "consumer trudi/evaluation/depth_adapters.py:67",
+          "consumer trudi/supervision/action_matching_config.py:20"
+        ],
+        "load_artifact_manifest": [
+          "B0 public top-level definition/assignment"
+        ],
+        "load_config": [
+          "B0 public top-level definition/assignment",
+          "consumer scripts/ant_vs_ppo_video.py:25",
+          "consumer scripts/candidate_a_teacher_walks.py:31",
+          "consumer scripts/check_go2_depth_stairs_smoke.py:230",
+          "consumer scripts/check_trudi_seeded_resume.py:35",
+          "consumer scripts/eval_ppo_reference.py:38",
+          "consumer scripts/eval_routed_stratified.py:439",
+          "consumer scripts/go2_teacher_demand.py:60",
+          "consumer scripts/probes/smoke_family_registry.py:80",
+          "consumer scripts/probes/smoke_restructured_core.py:42",
+          "consumer scripts/probes/smoke_restructured_gate.py:37",
+          "consumer scripts/render_go2_depth_smoke_preview.py:39",
+          "consumer scripts/tools/action_distribution.py:94",
+          "consumer scripts/tools/teacher_inputs.py:46",
+          "consumer tests/containers/test_go2_depth_window_memsmoke_campaign.py:18",
+          "consumer tests/containers/test_go2_mixed_rerun_campaign.py:184",
+          "consumer tests/containers/test_run_identity_smoke_recipes.py:46",
+          "consumer tests/eval/test_adapters.py:175",
+          "consumer tests/eval/test_adapters_formats.py:72",
+          "consumer tests/eval/test_depth_gaussian_adapter.py:227",
+          "consumer tests/eval/test_depth_gaussian_adapter.py:52",
+          "consumer tests/eval/test_preflight.py:23",
+          "consumer tests/logging/harness.py:8",
+          "consumer tests/scripts/test_depth_viewer.py:32",
+          "consumer tests/scripts/test_go2_depth_eval.py:8",
+          "consumer tests/scripts/test_go2_depth_smoke_preview.py:58",
+          "consumer tests/scripts/test_go2_teacher_demand_depth.py:15",
+          "consumer tests/trudi/test_action_bounds_resume_warning.py:27",
+          "consumer tests/trudi/test_box_arms_extend_500m.py:19",
+          "consumer tests/trudi/test_box_arms_extend_500m.py:57",
+          "consumer tests/trudi/test_box_test_launcher.py:230",
+          "consumer tests/trudi/test_box_test_launcher.py:240",
+          "consumer tests/trudi/test_depth_schema_source.py:30",
+          "consumer tests/trudi/test_depth_teacher.py:75",
+          "consumer tests/trudi/test_derive_teacher_box.py:102",
+          "consumer tests/trudi/test_derive_teacher_box.py:176",
+          "consumer tests/trudi/test_derive_teacher_box.py:334",
+          "consumer tests/trudi/test_envside_box.py:68",
+          "consumer tests/trudi/test_family_registry.py:112",
+          "consumer tests/trudi/test_gaussian_arm.py:319",
+          "consumer tests/trudi/test_gaussian_arm.py:443",
+          "consumer tests/trudi/test_gaussian_arm.py:464",
+          "consumer tests/trudi/test_gaussian_arm.py:506",
+          "consumer tests/trudi/test_gaussian_arm.py:623",
+          "consumer tests/trudi/test_gaussian_arm.py:745",
+          "consumer tests/trudi/test_gaussian_depth.py:87",
+          "consumer tests/trudi/test_gaussian_depth.py:99",
+          "consumer tests/trudi/test_go2_depth_contract.py:17",
+          "consumer tests/trudi/test_go2_depth_dagger.py:14",
+          "consumer tests/trudi/test_go2_depth_guided.py:13",
+          "consumer tests/trudi/test_go2_depth_policy_adapters.py:6",
+          "consumer tests/trudi/test_go2_depth_stairs_config.py:11",
+          "consumer tests/trudi/test_go2_depth_stairs_contract.py:6",
+          "consumer tests/trudi/test_go2_depth_stairs_resume.py:8",
+          "consumer tests/trudi/test_go2_depth_window_config.py:15",
+          "consumer tests/trudi/test_lambda_sweep.py:12",
+          "consumer tests/trudi/test_logging_authority.py:175",
+          "consumer tests/trudi/test_logging_config.py:9",
+          "consumer tests/trudi/test_logging_manifests.py:319",
+          "consumer tests/trudi/test_logging_manifests.py:332",
+          "consumer tests/trudi/test_logging_subsets.py:18",
+          "consumer tests/trudi/test_mixed_depth_geometry.py:11",
+          "consumer tests/trudi/test_observation_specs.py:19",
+          "consumer tests/trudi/test_policy_adapters.py:309",
+          "consumer tests/trudi/test_policy_adapters.py:364",
+          "consumer tests/trudi/test_privfb_combinations.py:128",
+          "consumer tests/trudi/test_privfb_combinations.py:262",
+          "consumer tests/trudi/test_privfb_combinations.py:270",
+          "consumer tests/trudi/test_privileged_teacher.py:165",
+          "consumer tests/trudi/test_privileged_teacher.py:189",
+          "consumer tests/trudi/test_privileged_teacher.py:36",
+          "consumer tests/trudi/test_privileged_teacher.py:604",
+          "consumer tests/trudi/test_privileged_teacher.py:618",
+          "consumer tests/trudi/test_privileged_train_task.py:155",
+          "consumer tests/trudi/test_privileged_train_task.py:164",
+          "consumer tests/trudi/test_reward_routes.py:17",
+          "consumer tests/trudi/test_shared_depth_encoder.py:240",
+          "consumer tests/trudi/test_shared_depth_encoder.py:259",
+          "consumer tests/trudi/test_shared_depth_encoder.py:276",
+          "consumer tests/trudi/test_shared_depth_encoder.py:391",
+          "consumer tests/trudi/test_shared_depth_encoder.py:434",
+          "consumer tests/trudi/test_term_logging.py:27",
+          "consumer tests/trudi/test_trudi.py:28",
+          "consumer tests/trudi/test_trudi_action_bounds.py:675",
+          "consumer tests/trudi/test_trudi_base100m_identity_launch.py:79",
+          "consumer tests/trudi/test_trudi_base200m_identity_extend_launch.py:90",
+          "consumer tests/trudi/test_trudi_base500m_identity_extend_launch.py:92",
+          "consumer tests/trudi/test_trudi_base_registry.py:35",
+          "consumer tests/trudi/test_trudi_candidate_a.py:35",
+          "consumer tests/trudi/test_trudi_candidate_a_go2_routing.py:18",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:26",
+          "consumer tests/trudi/test_trudi_config.py:7",
+          "consumer tests/trudi/test_trudi_eta_bound.py:26",
+          "consumer tests/trudi/test_trudi_forward_profile.py:18",
+          "consumer tests/trudi/test_trudi_guided_distillation.py:590",
+          "consumer tests/trudi/test_trudi_mjlab_contract.py:201",
+          "consumer tests/trudi/test_trudi_resume.py:35",
+          "consumer tests/trudi/test_trudi_reverse_base.py:14",
+          "consumer tests/trudi/test_w0j_extend_500m.py:18",
+          "consumer tests/trudi/test_w0j_extend_500m.py:71",
+          "consumer trudi/runs/launch_base.py:47",
+          "consumer trudi/runs/launch_depth_dagger.py:204"
+        ],
+        "load_student_config": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_family_registry.py:112",
+          "consumer tests/trudi/test_reward_routes.py:17",
+          "consumer tests/trudi/test_trudi.py:28",
+          "consumer tests/trudi/test_trudi_reverse_base.py:14",
+          "consumer trudi/runs/launch_multihead.py:45"
+        ],
+        "qualitative_profile_spec": [
+          "B0 public top-level definition/assignment",
+          "consumer src/scaldp/envs/recipe.py:325",
+          "consumer tests/trudi/test_logging_authority.py:817",
+          "consumer tests/trudi/test_task_registry.py:24"
+        ],
+        "sha256": [
+          "B0 public top-level definition/assignment",
+          "consumer scripts/eval_ppo_reference.py:38",
+          "consumer scripts/go2_teacher_demand.py:60",
+          "consumer scripts/tools/action_distribution.py:94",
+          "consumer trudi/runs/launch_base.py:980"
+        ],
+        "validate_config": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_go2_depth_contract.py:17",
+          "consumer tests/trudi/test_go2_depth_guided.py:13",
+          "consumer tests/trudi/test_go2_depth_stairs_contract.py:6",
+          "consumer tests/trudi/test_lambda_sweep.py:12",
+          "consumer tests/trudi/test_mixed_depth_geometry.py:11",
+          "consumer tests/trudi/test_observation_specs.py:19",
+          "consumer tests/trudi/test_privileged_teacher.py:165",
+          "consumer tests/trudi/test_routed_stratified.py:260",
+          "consumer tests/trudi/test_shared_depth_encoder.py:276",
+          "consumer tests/trudi/test_trudi.py:28",
+          "consumer tests/trudi/test_trudi_candidate_a_go2_routing.py:18",
+          "consumer tests/trudi/test_trudi_candidate_a_routing.py:193",
+          "consumer tests/trudi/test_trudi_config.py:7",
+          "consumer tests/trudi/test_trudi_eta_bound.py:26",
+          "consumer tests/trudi/test_trudi_reverse_base.py:172",
+          "consumer trudi/runs/launch_base.py:47",
+          "consumer trudi/trainers/depth_dagger.py:303"
+        ],
+        "validate_monitor_current": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_monitor_current.py:50",
+          "consumer trudi/runs/launch_base.py:47"
+        ],
+        "validate_student_config": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_reward_routes.py:17",
+          "consumer tests/trudi/test_trudi.py:28"
+        ],
+        "verify_artifacts": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_trudi.py:28",
+          "consumer tests/trudi/test_trudi_config.py:7"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.tasks",
+      "new_module": "scaldp.tasks",
+      "old_path": "src/trudi/tasks.py",
+      "new_path": "src/scaldp/tasks.py",
+      "roster": {
+        "ACTION_VARIANT_TASKS": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_go2_teacher_box.py:257",
+          "consumer trudi/config.py:14"
+        ],
+        "GO2_G1CMD_FAMILIES": [
+          "B0 public top-level definition/assignment"
+        ],
+        "LEGACY_FAMILIES": [
+          "B0 public top-level definition/assignment",
+          "consumer trudi/config.py:14"
+        ],
+        "MODE_SUFFIXES": [
+          "B0 public top-level definition/assignment",
+          "consumer trudi/config.py:14"
+        ],
+        "ROBOT_SPECS": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/restructure_baseline.py:21",
+          "consumer tests/trudi/test_go2_stairs_envs.py:47",
+          "consumer tests/trudi/test_go2_student.py:39",
+          "consumer tests/trudi/test_task_registry.py:37",
+          "consumer trudi/evaluation/common.py:24"
+        ],
+        "RobotSpec": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_task_registry.py:37"
+        ],
+        "TASK_SPECS": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/containers/test_go2_privileged_teacher_smoke_campaign.py:107",
+          "consumer tests/trudi/restructure_baseline.py:21",
+          "consumer tests/trudi/test_depth_schema_source.py:10",
+          "consumer tests/trudi/test_family_registry.py:10",
+          "consumer tests/trudi/test_go2_depth_contract.py:20",
+          "consumer tests/trudi/test_go2_depth_stairs_contract.py:7",
+          "consumer tests/trudi/test_go2_stairs_envs.py:47",
+          "consumer tests/trudi/test_go2_student.py:39",
+          "consumer tests/trudi/test_task_registry.py:37",
+          "consumer trudi/config.py:14",
+          "consumer trudi/registry.py:16",
+          "consumer trudi/supervision/action_matching_config.py:23"
+        ],
+        "TERRAIN_FAMILIES": [
+          "B0 public top-level definition/assignment",
+          "consumer trudi/config.py:14"
+        ],
+        "TaskSpec": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_task_registry.py:37",
+          "consumer trudi/registry.py:16",
+          "consumer trudi/supervision/action_matching_config.py:23"
+        ],
+        "get_robot_spec": [
+          "B0 public top-level definition/assignment",
+          "consumer analysis/gait_probe.py:42",
+          "consumer src/scaldp/envs/mixed_recipe.py:41",
+          "consumer tests/trudi/test_go2_stairs_envs.py:47",
+          "consumer tests/trudi/test_go2_teacher_box.py:33",
+          "consumer tests/trudi/test_go2_union_teacher_box.py:23",
+          "consumer tests/trudi/test_task_registry.py:37",
+          "consumer trudi/evaluation/common.py:32",
+          "consumer trudi/supervision/manifests.py:93",
+          "consumer trudi/supervision/ppo.py:88"
+        ],
+        "get_task_spec": [
+          "B0 public top-level definition/assignment",
+          "consumer eval/adapters/common.py:66",
+          "consumer eval/adapters/oracle.py:65",
+          "consumer eval/adapters/privileged.py:22",
+          "consumer eval/preflight.py:54",
+          "consumer eval/protocols/native.py:215",
+          "consumer eval/protocols/native.py:56",
+          "consumer eval/protocols/native.py:91",
+          "consumer scripts/eval_ppo_reference.py:59",
+          "consumer scripts/eval_routed_stratified.py:121",
+          "consumer scripts/eval_trudi_mjlab.py:66",
+          "consumer scripts/go2_teacher_demand.py:139",
+          "consumer scripts/probes/critic_teacher_probe.py:286",
+          "consumer scripts/probes/smoke_family_registry.py:40",
+          "consumer scripts/viewers/depth.py:53",
+          "consumer scripts/viewers/ppo.py:36",
+          "consumer scripts/viewers/ppo.py:47",
+          "consumer scripts/viewers/rsl.py:220",
+          "consumer scripts/viewers/trudi.py:220",
+          "consumer src/scaldp/envs/mjlab.py:31",
+          "consumer src/scaldp/envs/recipe.py:120",
+          "consumer src/scaldp/envs/recipe.py:265",
+          "consumer src/scaldp/observations/extract.py:48",
+          "consumer src/scaldp/observations/extract.py:75",
+          "consumer tests/containers/test_go2_privileged_teacher_smoke_campaign.py:107",
+          "consumer tests/eval/test_adapters_formats.py:103",
+          "consumer tests/eval/test_core_resolve.py:105",
+          "consumer tests/eval/test_core_resolve.py:154",
+          "consumer tests/trudi/test_eval_condition_goldens.py:38",
+          "consumer tests/trudi/test_eval_identity.py:32",
+          "consumer tests/trudi/test_go2_depth_env.py:64",
+          "consumer tests/trudi/test_go2_depth_guided.py:374",
+          "consumer tests/trudi/test_go2_depth_stairs_contract.py:7",
+          "consumer tests/trudi/test_go2_depth_stairs_env.py:103",
+          "consumer tests/trudi/test_go2_family_envs.py:40",
+          "consumer tests/trudi/test_go2_stairs_envs.py:47",
+          "consumer tests/trudi/test_go2_teacher_box.py:33",
+          "consumer tests/trudi/test_privileged_teacher.py:514",
+          "consumer tests/trudi/test_task_registry.py:37",
+          "consumer tests/trudi/test_trudi_candidate_a_go2_routing.py:22",
+          "consumer tests/trudi/test_trudi_mjlab_contract.py:28",
+          "consumer tests/trudi/test_viewer_robot_aliases.py:14",
+          "consumer trudi/config.py:14",
+          "consumer trudi/evaluation/common.py:33",
+          "consumer trudi/evaluation/depth_adapters.py:96",
+          "consumer trudi/registry.py:16",
+          "consumer trudi/runs/lambda_sweep.py:31",
+          "consumer trudi/runs/launch_base.py:50",
+          "consumer trudi/runs/metadata.py:59",
+          "consumer trudi/runs/runner.py:123",
+          "consumer trudi/runs/startup.py:361",
+          "consumer trudi/supervision/manifests.py:223",
+          "consumer trudi/trainers/assembly.py:20"
+        ],
+        "overlay_directory": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_task_registry.py:37"
+        ],
+        "teacher_contract_for_task": [
+          "B0 public top-level definition/assignment",
+          "consumer scripts/eval_routed_stratified.py:187",
+          "consumer scripts/eval_routed_stratified.py:296",
+          "consumer scripts/probes/smoke_restructured_gate.py:242",
+          "consumer scripts/viewers/ppo.py:117",
+          "consumer tests/trudi/test_go2_stairs_envs.py:47",
+          "consumer tests/trudi/test_task_registry.py:37",
+          "consumer tests/trudi/test_viewer_robot_aliases.py:14",
+          "consumer trudi/evaluation/policy_adapters.py:391",
+          "consumer trudi/supervision/guided_kd.py:357",
+          "consumer trudi/supervision/ppo.py:26"
+        ]
+      }
+    },
+    {
+      "old_module": "trudi.registry",
+      "new_module": "scaldp.registry",
+      "old_path": "src/trudi/registry.py",
+      "new_path": "src/scaldp/registry.py",
+      "roster": {
+        "FAMILIES": [
+          "B0 public top-level definition/assignment",
+          "consumer scripts/probes/smoke_family_registry.py:38",
+          "consumer tests/trudi/test_family_registry.py:9",
+          "consumer tests/trudi/test_policy_ownership.py:9"
+        ],
+        "FamilyDescriptor": [
+          "B0 public top-level definition/assignment"
+        ],
+        "FamilySpec": [
+          "B0 public top-level definition/assignment"
+        ],
+        "ObservationSpec": [
+          "B0 public top-level definition/assignment"
+        ],
+        "SymbolRef": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_family_registry.py:9"
+        ],
+        "list_families": [
+          "B0 public top-level definition/assignment"
+        ],
+        "main": [
+          "B0 public top-level definition/assignment"
+        ],
+        "resolve_family": [
+          "B0 public top-level definition/assignment",
+          "consumer tests/trudi/test_family_registry.py:9",
+          "consumer tests/trudi/test_mixed_depth_geometry.py:12"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Paired depth twin; actor-input metadata selects the flat normalizer.
+extends: final_go2_depth_mixed_trudi_zero_kd.yaml
+task_id: Unitree-Go2-Rough-G1Cmd-Depth
+observations:
+  streams:
+    proprio:
+      group: actor
+    depth:
+      group: camera
+    privileged:
+      group: critic
+  history_semantics:
+    order: oldest_first
+    reset: repeat_first
+    side: trainer
+  inputs:
+    actor:
+    - proprio
+    critic:
+    - privileged
+eval_preflight: configs/trudi/managed_go2_blind_mixed_trudi_intent.yaml
+managed_checkpoint_grid:
+  intent: configs/trudi/managed_go2_blind_mixed_trudi_intent.yaml

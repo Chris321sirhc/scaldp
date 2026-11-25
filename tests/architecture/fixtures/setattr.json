@@ -1,0 +1,7 @@
+{
+  "rule": "dynamic-access",
+  "files": {
+    "client.py": "setattr(actor, \"sample\", replacement)\n"
+  },
+  "manifest": {}
+}

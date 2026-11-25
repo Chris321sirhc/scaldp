@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "artifact_root": "artifacts/go2_teachers",
+  "status": {
+    "state": "ratified",
+    "note": "Ratified by Chris on 2026-09-25: the cell 4 / seed 1 row. Selection history (H-E29, 2026-09-25): chosen by the control plane's rule -- highest clipped play_headline/return_mean over the three recipe A seeds of the 2026-09-25 fixed-protocol evaluation, the like-for-like comparison against the tanh-bounded diffusion actor. Slopes, rough and waves ratified by Chris on 2026-09-29 (H-E45, hub brief BI): slopes seed 2, rough seed 0, waves seed 1 of KIT array 7353279, chosen by the same rule on the 2026-09-29 fixed-protocol evaluation (campaign 2026-09-29-go2-expert-eval, KIT 7364301). Each row's evaluation.caveat records what the evaluation showed about the rule on that family.",
+    "recorded_on": "2026-09-29"
+  },
+  "source": {
+    "campaign": "KIT array 7172636_[0-5], the H-E24 Go2 PPO baselines",
+    "report": "docs/reports/2026-09-25-go2-ppo-baselines/README.md",
+    "provenance": "docs/reports/2026-09-25-go2-ppo-baselines/provenance.md",
+    "tree": "$HOME/scaldp-go2-ppo = git archive of scaldp 31056e0 + unitree_rl_mjlab b8b78ba",
+    "run_dir": "logs/kit/2026-09-24-go2-ppo-baselines/run/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4 (workstation, gitignored)",
+    "note": "Binaries are gitignored per /artifacts/; this manifest is the versioned record."
+  },
+  "trainer": {
+    "runner": "rsl_rl OnPolicyRunner (mjlab MjlabOnPolicyRunner)",
+    "algorithm": "PPO",
+    "wandb_project": "mjlab",
+    "iterations": 10000,
+    "num_envs": 4096,
+    "rollout_steps_per_env_per_iteration": 24
+  },
+  "contract": {
+    "actor_observation_dim": 234,
+    "critic_observation_dim": 261,
+    "action_dim": 12,
+    "control_frequency_hz": 50,
+    "verified_on": "2026-09-25",
+    "verified_how": "the checkpoint's own weight shapes (first actor layer 512x234, output 12) and trudi.tasks.ROBOT_SPECS['go2'].teacher_contract (234, 12); dims measured in the image at registration (H-E27 Phase D)",
+    "control_frequency_hz_verified_how": "decimation 4 x timestep 0.005 s = 0.02 s = 50 Hz, the measured Go2 contract (H-E27 Phase D)"
+  },
+  "noise_model": {
+    "variant": "unoise",
+    "observation_term": "height_scan",
+    "actor_noise": {
+      "operation": "add",
+      "n_min": -0.1,
+      "n_max": 0.1
+    },
+    "critic_noise": null,
+    "note": "Recipe A bare id (Unitree-Go2-Stairs-G1Cmd), the G1 headline Unoise(-0.1, 0.1) on height_scan; -Clean is the noise-free reference."
+  },
+  "loading": {
+    "teacher_path": "loads unchanged via trudi/teachers.py load_ppo_teacher",
+    "state_dict_key": "actor_state_dict",
+    "actor_prefix": "",
+    "normalizer_prefix": "obs_normalizer.",
+    "verified_on": "2026-09-25",
+    "note": "rsl_rl >= 4 layout (mlp network name), the _actor_state second branch."
+  },
+  "specialists": {
+    "go2_stairs_g1cmd": {
+      "terrain_family": "go2_stairs_g1cmd",
+      "task_id_as_trained": "Unitree-Go2-Stairs-G1Cmd",
+      "experiment_name": "go2_velocity",
+      "seed": 1,
+      "iterations": 10000,
+      "transitions": 983040000,
+      "checkpoint": {
+        "path": "go2_stairs_g1cmd/model_9999.pt",
+        "sha256": "2e3ff3b9265731ce20cf450a3d44e8c26c6afdb5f4d6a7f3e6ca0541d78ceecb"
+      },
+      "training_run": {
+        "kit_job": "7172636_4",
+        "run_name": "go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4",
+        "wandb_run": "kpvjysvq",
+        "node": "uc3n080"
+      },
+      "evaluation": {
+        "protocol": "C-TruDi fixed evaluation, 100 episodes per condition, --stratified",
+        "records": {
+          "clipped": "logs/eval/go2/go2-stairs-g1cmd-cell4-s1-model_9999-clip1.json",
+          "unclipped": "logs/eval/go2/go2-stairs-g1cmd-cell4-s1-model_9999.json"
+        },
+        "play_headline/return_mean_clipped": 51.644142150878906,
+        "play_headline/return_mean_unclipped": 52.355770111083984,
+        "caveat": "The raw teacher output runs away on the fixed-difficulty protocol (diverged: true, raw max |a| up to 415 across the three seeds); under --clip 1.0 the applied actions are bounded to +/-1 and saturate that clip in every step. The clipped numbers are the like-for-like comparison against the tanh-bounded diffusion actor.",
+        "selection_rule": "Highest clipped play_headline/return_mean of cells 3-5: 51.397 / 51.644 / 51.392 (spread 0.25). This supersedes the same day's unclipped pick (cell 3, seed 0), which the unclipped rule ranked 52.615 / 52.356 / 52.240."
+      }
+    },
+    "go2_slopes_g1cmd": {
+      "terrain_family": "go2_slopes_g1cmd",
+      "task_id_as_trained": "Unitree-Go2-Slopes-G1Cmd",
+      "experiment_name": "go2_velocity",
+      "seed": 2,
+      "iterations": 10000,
+      "transitions": 983040000,
+      "checkpoint": {
+        "path": "go2_slopes_g1cmd/model_9999.pt",
+        "sha256": "bef6eda9ad0f931b07cbb13196ffd358304aa1ba1962e0969b02cb0f612f9cb0"
+      },
+      "training_run": {
+        "kit_job": "7353279_2",
+        "run_name": "go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2",
+        "wandb_run": "drxn7nlq",
+        "node": "uc2n906",
+        "campaign": "2026-09-28-go2-family-experts",
+        "report": "docs/reports/2026-09-28-go2-family-envs/README.md",
+        "tree": "$HOME/scaldp-go2-family-experts = git archive of scaldp cb92c41 + submodules"
+      },
+      "evaluation": {
+        "protocol": "C-TruDi fixed evaluation, 100 episodes per condition, --stratified (campaign 2026-09-29-go2-expert-eval, KIT array 7364301, tree $HOME/scaldp-go2-routed-canda = git archive of scaldp e1ea30e + submodules)",
+        "records": {
+          "clipped": "/pfs/work9/workspace/scratch/ka_jg5338-scaldp/scaldp-logs/2026-09-29-go2-expert-eval (KIT workspace scratch)/go2-slopes-g1cmd-job7353279-2-s2-model_9999-clip1.json",
+          "unclipped": "/pfs/work9/workspace/scratch/ka_jg5338-scaldp/scaldp-logs/2026-09-29-go2-expert-eval (KIT workspace scratch)/go2-slopes-g1cmd-job7353279-2-s2-model_9999.json"
+        },
+        "play_headline/return_mean_clipped": 44.67936706542969,
+        "play_headline/return_mean_unclipped": 41.61149597167969,
+        "caveat": "Clean pick: no episode ends early; the clipped seeds span 1.28 against an sd of about 6.5. The unclipped rule would pick seed 1 (43.391).",
+        "selection_rule": "Highest clipped play_headline/return_mean over seeds 0-2 of KIT 7353279 (the stairs rule, H-E29): 43.401 / 44.140 / 44.679. Ratified by Chris 2026-09-29."
+      }
+    },
+    "go2_rough_g1cmd": {
+      "terrain_family": "go2_rough_g1cmd",
+      "task_id_as_trained": "Unitree-Go2-RandomRough-G1Cmd",
+      "experiment_name": "go2_velocity",
+      "seed": 0,
+      "iterations": 10000,
+      "transitions": 983040000,
+      "checkpoint": {
+        "path": "go2_rough_g1cmd/model_9999.pt",
+        "sha256": "a995735670ca7c0829bdbe3c5e0938e3f21263b142234ce602a9043fca20407c"
+      },
+      "training_run": {
+        "kit_job": "7353279_3",
+        "run_name": "go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3",
+        "wandb_run": "98u37xeo",
+        "node": "uc2n906",
+        "campaign": "2026-09-28-go2-family-experts",
+        "report": "docs/reports/2026-09-28-go2-family-envs/README.md",
+        "tree": "$HOME/scaldp-go2-family-experts = git archive of scaldp cb92c41 + submodules"
+      },
+      "evaluation": {
+        "protocol": "C-TruDi fixed evaluation, 100 episodes per condition, --stratified (campaign 2026-09-29-go2-expert-eval, KIT array 7364301, tree $HOME/scaldp-go2-routed-canda = git archive of scaldp e1ea30e + submodules)",
+        "records": {
+          "clipped": "/pfs/work9/workspace/scratch/ka_jg5338-scaldp/scaldp-logs/2026-09-29-go2-expert-eval (KIT workspace scratch)/go2-rough-g1cmd-job7353279-3-s0-model_9999-clip1.json",
+          "unclipped": "/pfs/work9/workspace/scratch/ka_jg5338-scaldp/scaldp-logs/2026-09-29-go2-expert-eval (KIT workspace scratch)/go2-rough-g1cmd-job7353279-3-s0-model_9999.json"
+        },
+        "play_headline/return_mean_clipped": 27.821741104125977,
+        "play_headline/return_mean_unclipped": 55.2310676574707,
+        "caveat": "The +/-1 clip breaks the rough experts: 59-72 of 100 episodes terminate clipped against 2-7 unclipped, and the return halves (about 25 against 56). The clipped seeds span 5.9 against an sd of about 18, so the pick is close to noise; the unclipped rule would pick seed 1 (56.187 +/- 3.083). The routed Candidate A run bounds its actor with the H-E32 box, not +/-1.",
+        "selection_rule": "Highest clipped play_headline/return_mean over seeds 0-2 of KIT 7353279 (the stairs rule, H-E29): 27.822 / 21.950 / 25.549. Ratified by Chris 2026-09-29."
+      }
+    },
+    "go2_waves_g1cmd": {
+      "terrain_family": "go2_waves_g1cmd",
+      "task_id_as_trained": "Unitree-Go2-Waves-G1Cmd",
+      "experiment_name": "go2_velocity",
+      "seed": 1,
+      "iterations": 10000,
+      "transitions": 983040000,
+      "checkpoint": {
+        "path": "go2_waves_g1cmd/model_9999.pt",
+        "sha256": "81a0738ee02fcdee045a7c7066e6d95c6306580acb160d7fceda11e135a34437"
+      },
+      "training_run": {
+        "kit_job": "7353279_7",
+        "run_name": "go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7",
+        "wandb_run": "69u8toyk",
+        "node": "uc2n908",
+        "campaign": "2026-09-28-go2-family-experts",
+        "report": "docs/reports/2026-09-28-go2-family-envs/README.md",
+        "tree": "$HOME/scaldp-go2-family-experts = git archive of scaldp cb92c41 + submodules"
+      },
+      "evaluation": {
+        "protocol": "C-TruDi fixed evaluation, 100 episodes per condition, --stratified (campaign 2026-09-29-go2-expert-eval, KIT array 7364301, tree $HOME/scaldp-go2-routed-canda = git archive of scaldp e1ea30e + submodules)",
+        "records": {
+          "clipped": "/pfs/work9/workspace/scratch/ka_jg5338-scaldp/scaldp-logs/2026-09-29-go2-expert-eval (KIT workspace scratch)/go2-waves-g1cmd-job7353279-7-s1-model_9999-clip1.json",
+          "unclipped": "/pfs/work9/workspace/scratch/ka_jg5338-scaldp/scaldp-logs/2026-09-29-go2-expert-eval (KIT workspace scratch)/go2-waves-g1cmd-job7353279-7-s1-model_9999.json"
+        },
+        "play_headline/return_mean_clipped": 25.154382705688477,
+        "play_headline/return_mean_unclipped": 32.283363342285156,
+        "caveat": "34-36 of 100 play_headline episodes end at step 1-2 on every seed, clipped or not, on the same env ids (0, 2, 4, 5, 6, 13, 14, 16, ...): an artifact of the fixed-protocol waves play grid (5x5, terrain seed 0), not of the policies. It sets the sd near 27. Excluding those episodes the clipped rule would pick seed 0 (40.68 against 40.17 and 37.46).",
+        "selection_rule": "Highest clipped play_headline/return_mean over seeds 0-2 of KIT 7353279 (the stairs rule, H-E29): 24.596 / 25.154 / 23.365. Ratified by Chris 2026-09-29."
+      }
+    }
+  }
+}

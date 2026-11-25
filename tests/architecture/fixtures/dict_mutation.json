@@ -1,0 +1,6 @@
+{
+  "rule": "foreign-mutation",
+  "files": {
+    "client.py": "actor.__dict__[\"sample\"] = replacement\n"
+  }
+}

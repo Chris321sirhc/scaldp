@@ -1,0 +1,24 @@
+# Base TruDi overlay for Go2 Stairs recipe C (the upstream Go2 rough recipe,
+# H-E27 Phase D): commands, the stepped command curriculum, start level 5 and
+# all Go2 rewards stay upstream; only the terrain mix is restricted to stairs.
+# Contract is the MEASURED one (build+reset in the image: 234/261/12 at 50 Hz).
+#
+# NO bridged evaluation conditions: recipe C keeps the omnidirectional command
+# ranges, which break the lateral-0 contract the G1 conditions assert. It
+# evaluates through the play env only until an evaluation protocol for recipe C
+# exists (parked node; the explicit empty list is the opt-out).
+task_id: Unitree-Go2-Stairs
+terrain_family: stairs
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+evaluation:
+  conditions: []
+# The live-terrain monitor has never been measured on a Go2 mount; no TruDi
+# run is part of Phase D. Opt in explicitly when H-E28 scopes the Go2 student.
+monitor_current:
+  enabled: false
+# No `teacher` key: ROBOT_SPECS["go2"].teacher_manifest is None until H-E24
+# trains the Go2 teachers; Base never loads one anyway.

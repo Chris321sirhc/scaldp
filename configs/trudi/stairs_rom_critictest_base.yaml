@@ -1,0 +1,23 @@
+# TEST ONLY, NOT A CAMPAIGN ARM. Critic-range investigation, comparator cell.
+# Plan: docs/plans/ctrlrange-critic-range.md.
+#
+# CELL 4 — THE KNOWN-GOOD ARM ON THE SAME INSTRUMENT. `rom` passed its tanh-route smoke
+# 6923093 on all seven criteria, so its safety-tool numbers are the reference the four
+# ctrlrange cells are read against. Without it a ctrlrange boundary fraction is a number
+# with nothing to compare to. Source overlay: configs/campaigns/2026-09-14-box-arms-250m-rom-tanhrate.yaml,
+# unchanged except for the explicit network block. log-det 39.422677237722475.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 250000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  action_bounds:
+    rule: rom
+rewards:
+  action_rate_space: tanh
+network:
+  critic_support: [-60.0, 80.0]
+  critic_atoms: 151

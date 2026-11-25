@@ -1,0 +1,42 @@
+# Same resolved student config as the v2 initial leg; only the budget grows.
+task_id: Unitree-Go2-Stairs-G1Cmd
+algorithm_profile: canonical_reverse_base
+teacher_manifest: configs/go2_teachers/artifacts.json
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+action_matching:
+  distance: huber
+  delta: 0.25
+  lambda: 1.0
+  lambda_schedule: constant
+  dt: 0.02
+  representation: post_tanh_pre_action_scale
+  projection: clamp_raw_teacher_mean
+terrain:
+  num_rows: 10
+  num_cols: 20
+  seed: 0
+  difficulty_range: [0.0, 1.0]
+  restrict_to_teacher_subterrains: true
+student:
+  families: [stairs]
+training:
+  rollout_steps: 16
+  total_transitions: 16640
+  checkpoint_interval_transitions: 128
+  evaluation_interval_transitions: 32768
+  minibatches: 1
+  video_every_n_evaluations: 0
+evaluation:
+  episodes: 0
+  terrain_levels_curriculum: false
+  stairs_slice:
+    enabled: false
+    replaces_mixed: false
+    task_id: Unitree-Go2-Stairs-G1Cmd
+    episodes: 2
+monitor_current:
+  enabled: false

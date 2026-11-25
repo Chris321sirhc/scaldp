@@ -1,0 +1,47 @@
+--- /dev/null	2026-08-28 12:00:00.000000000 +0200
++++ b/config/env/mjlab.yaml	2026-08-28 12:00:00.000000000 +0200
+@@ -0,0 +1,44 @@
++# mjlab env group, added by paper-repro (patches/0003-mjlab-env-config.patch).
++#
++# `envs.py::make_envs` grew an `elif cfg.env.type == "mjlab"` branch in patch 0002,
++# but no config could select it, so `reference.py` refused the whole backend and all
++# five Ant-Flat reference cells of campaign 6726574 died on that refusal. This file
++# is the missing half.
++#
++# Modelled on config/env/mjx_dmc.yaml and config/env/isaaclab.yaml. Every key here is
++# read somewhere: `type` and `name` by make_envs, `asymmetric_obs` by the trainer at
++# reppo_dime_rev_kl.py, `max_episode_steps` and `partial_reset` by make_envs, and
++# `vmin`/`vmax` by hyperparameters via ${env.vmin}.
++#
++# The defaults below describe Ant-Flat, the only mjlab task in the repro registry.
++# `reference.py` overrides name, vmin and vmax per task, so this file's values are a
++# working default rather than a second source of truth for them.
++type: mjlab
++name: Ant-Flat
++
++# null: the wrapper reports the task's own max_episode_length, and make_envs leaves
++# it alone for this backend. Do not set 1000 here as the DMC config does; mjlab
++# tasks set their own episode length in the task config.
++max_episode_steps: null
++reward_scaling: 1.0
++
++# Ant genuinely terminates on root height, unlike every DMC task.
++terminate: true
++
++# Ant-Flat is (48, 48): actor and critic see the same observation. A task with a
++# privileged critic group must set this true, or the trainer feeds the actor
++# observation to the critic and the asymmetry is silently discarded.
++asymmetric_observation: false
++asymmetric_obs: false
++
++use_tuned_reward: false
++use_domain_randomization: false
++use_push_randomization: false
++partial_reset: false
++
++# MEASURED on our arm, not taken from upstream, which ships no Ant config. The
++# provenance is in paper-repro/repro/tasks.toml under [Ant-Flat]; these two must
++# stay in step with it, and reference.py passes the registry's values explicitly so
++# a drift here cannot change a run.
++vmin: -5.0
++vmax: 15.0

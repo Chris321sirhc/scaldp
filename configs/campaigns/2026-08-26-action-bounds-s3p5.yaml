@@ -1,0 +1,28 @@
+# W-0f arm s3p5: Slopes identity plus exactly one key, `diffusion.action_bounds: 3.5`.
+# Differs from 2026-08-26-action-bounds-s1.yaml in exactly that one number; shared.yaml gains no
+# key and every other run in the estate resolves unchanged. Pre-registration and gate:
+# docs/plans/W0f-action-bounds-for-base-trudi.md.
+#
+# Derivation (docs/stale/action-distribution-study.md sections 3 and 8b): the experts'
+# knee p99 raw action is 3.33 and max_abs_action is 7.56 -- the [-1, 1] clip removes
+# roughly 70% of the knee travel the policy asks for -- and clipping a healthy PPO
+# expert to +-1 drives fall_rate from 0.00-0.09 to 0.78-1.00 (section 8b's
+# clipped-expert table). Upstream TruDi ships action_bounds 3.0 on its two Franka
+# manipulation tasks (hyperparams.py:475,487) -- corroboration from a different task
+# family, recorded, not the source of the value.
+#
+# Entropy consequence (plan section 3): the density correction -n*log(s) shifts the
+# regulated entropy target, so target_entropy goes 116 -> 79.67 inside the actor
+# (29*4.0 - 29*ln(3.5)). entropy_start and entropy_target_mult in this config are
+# untouched; the correction is applied in the actor, not by moving config constants.
+#
+# Reward offset (plan section 5.7): the trajectory log-prob carries -n*log(s), so
+# shaped rewards gain +gamma*alpha*n*log(s) = +0.36/step at alpha=0.01, ~36 return
+# units through the bootstrap. Interior to the shared critic_support [-60.0, 80.0]
+# with ~42 units of headroom, and INCOMPATIBLE with the P5 archive support
+# [-10.0, 10.0] -- do not compose this arm with configs/campaigns/2026-08-24-p5-support-archive.yaml.
+task_id: Unitree-G1-Slopes
+terrain_family: slopes
+teacher: slopes
+diffusion:
+  action_bounds: 3.5

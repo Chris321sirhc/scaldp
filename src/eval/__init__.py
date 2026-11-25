@@ -1,0 +1,1 @@
+"""Native preflight compatibility namespace."""

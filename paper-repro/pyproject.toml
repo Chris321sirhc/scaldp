@@ -1,0 +1,45 @@
+[project]
+name = "paper-repro"
+version = "0.1.0"
+description = "Two-arm TruDi reproduction: upstream reference vs our trudi/ on the paper's own environments."
+requires-python = "==3.11.*"
+
+# P1 probe: can one environment hold both stacks? The DMC half comes from the upstream
+# archive's `dmc` extra (vendor/trudi-b564c531/pyproject.toml); the mjlab half mirrors
+# containers/pyproject.toml. If this cannot resolve, the fallback is profiles/{dmc,mjlab}/.
+dependencies = [
+    # --- upstream core (archive pyproject, [project.dependencies]) ---
+    "hydra-core>=1.3.2",
+    "matplotlib>=3.10.0",
+    "numpy<2.0",
+    "optax>=0.2.4",
+    "tyro>=0.9.25",
+    "wandb>=0.20.1",
+    "inflection>=0.5.1",
+    "tqdm>=4.66.4",
+    # --- upstream dmc extra, minus the ManiSkill/SAPIEN half we do not run ---
+    "brax>=0.12.1",
+    "distrax>=0.1.5",
+    "flax>=0.10.3",
+    "jax[cuda12]==0.5.2",
+    "playground",
+    "rliable>=1.2.0",
+    "tensordict>=0.8.3",
+    "torch==2.7.1",
+    "torchinfo>=1.8.0",
+    # --- mjlab half (mirrors containers/pyproject.toml) ---
+    "mjlab==1.2.0",
+    "mujoco-warp==3.5.0",
+    "mujoco==3.5.0",
+    "scipy",
+    "warp-lang==1.12.0",
+    "moviepy>=1.0.3",
+    "imageio-ffmpeg>=0.6.0",
+    "patchelf>=0.19.1.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+playground = { git = "https://github.com/younggyoseo/mujoco_playground", rev = "1699a6d3d9996f2e8391791d55c2d91eccbe33ba" }

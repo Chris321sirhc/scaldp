@@ -1,0 +1,79 @@
+{
+  "task_id": "Unitree-Go2-Waves-G1Cmd-FwdScan",
+  "task_id_as_trained": "Unitree-Go2-Waves-G1Cmd-FwdScan",
+  "checkpoint_sha256": "caae500baf4094fffb9147c06de326558bd750282ef3c16ab855031e3c428564",
+  "condition": "play_headline",
+  "episodes": 100,
+  "mode": "raw",
+  "clip": null,
+  "per_joint": [
+    {
+      "joint": "FL_hip_joint",
+      "p1": -1.2541801929473877,
+      "p99": 0.6110931038856506
+    },
+    {
+      "joint": "FL_thigh_joint",
+      "p1": -1.7694246768951416,
+      "p99": 1.5369718074798584
+    },
+    {
+      "joint": "FL_calf_joint",
+      "p1": -1.807982087135315,
+      "p99": 2.7306599617004395
+    },
+    {
+      "joint": "FR_hip_joint",
+      "p1": -0.6150882840156555,
+      "p99": 1.2523186206817627
+    },
+    {
+      "joint": "FR_thigh_joint",
+      "p1": -1.7601615190505981,
+      "p99": 1.4379146099090576
+    },
+    {
+      "joint": "FR_calf_joint",
+      "p1": -1.8672089576721191,
+      "p99": 2.6679491996765137
+    },
+    {
+      "joint": "RL_hip_joint",
+      "p1": -1.174137830734253,
+      "p99": 0.6307012438774109
+    },
+    {
+      "joint": "RL_thigh_joint",
+      "p1": -1.5802468061447144,
+      "p99": 1.762015461921692
+    },
+    {
+      "joint": "RL_calf_joint",
+      "p1": -1.573660135269165,
+      "p99": 2.8702735900878906
+    },
+    {
+      "joint": "RR_hip_joint",
+      "p1": -0.5653042793273926,
+      "p99": 1.2641830444335938
+    },
+    {
+      "joint": "RR_thigh_joint",
+      "p1": -1.5728082656860352,
+      "p99": 1.786312222480774
+    },
+    {
+      "joint": "RR_calf_joint",
+      "p1": -1.859375238418579,
+      "p99": 2.925935745239258
+    }
+  ],
+  "source_report": {
+    "path": "/home/chris/projects/uni/thesis/scaldp/logs/herdr-scratch/final-launch/box/waves/play_headline.json",
+    "sha256": "891162842851f653a34d608217597cd7a0f71adcaf0776df500785f1025433dd"
+  },
+  "archive_note": "Exact signed p1/p99 and rollout identity; raw actions and episode details remain in experiment storage.",
+  "teacher_normalization": null,
+  "teacher_manifest_sha256": "9a64afacf6f3a777fd0816181b2e1d5b6a59458cc4de30b1d6adf34dc0b8c1d4",
+  "measurement_config_sha256": "5f06edc816f59b4b1cf3bf7abc941af6d339557daa4ffdf17381a9de68671cb7"
+}

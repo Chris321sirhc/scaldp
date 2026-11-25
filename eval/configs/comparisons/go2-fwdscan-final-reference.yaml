@@ -1,0 +1,51 @@
+{
+  "schema": "eval-spec/v1",
+  "id": "go2-fwdscan-final-reference",
+  "suite": {
+    "path": "../suites/go2-fwdscan-final-v1.yaml",
+    "sha256": "a4ae75495429230d23efbe23b493e437090072408ee8893dcbb527a0e033c864"
+  },
+  "policies": {
+    "fwdscan_oracle": {
+      "loader": "oracle_ppo",
+      "observation_profile": "scan",
+      "checkpoint": {
+        "path": "../disagreement/fwdscan-oracle.json",
+        "sha256": "58117677ec2aa8e642c2467392b0b0b9d50fa5266a4365d4e5dcf7d28d3f4d1e"
+      },
+      "sampling": "deterministic_mean",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Stairs-G1Cmd-FwdScan",
+        "training_seed": 1,
+        "transitions": 500072448,
+        "source": {
+          "path": "../../../configs/go2_teachers/fwdscan/artifacts.json",
+          "sha256": "9a64afacf6f3a777fd0816181b2e1d5b6a59458cc4de30b1d6adf34dc0b8c1d4"
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "policies": [
+        "fwdscan_oracle"
+      ],
+      "conditions": [
+        "mixed",
+        "stairs",
+        "slopes",
+        "rough",
+        "waves"
+      ]
+    }
+  ],
+  "comparisons": [],
+  "runtime": {
+    "parent_commit": "fe8294b7cb6f55a39f773c36609a7e848aa6bea3",
+    "env_commit": "5a44d26bd288d61a62e639821fbebb80450d4137",
+    "image_digest": "sha256:884d534d52e46287cb127eb7b3063dfbaa1c4f4ce8d7e6c7852e2489c1c3091b"
+  },
+  "publication": {
+    "mode": "disk_only"
+  }
+}

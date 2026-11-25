@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.config",
+  "source": "from scaldp.envs.mjlab import build_mjlab_env\n",
+  "rule": "dependency"
+}

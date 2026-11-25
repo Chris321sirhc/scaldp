@@ -1,0 +1,56 @@
+# H-E21 guided diffusion (Candidate A) on Go2 recipe A stairs, KD lambda 0.01.
+# Chris, 2026-09-27: "Yes, the guided diffusion is paramount"; first Go2 run is
+# lambda 0.01 plus a no-KD control, 131M transitions, one seed, reported before anything more.
+# Shape follows configs/trudi/candidate_a_ant_flat_kd.yaml; the Go2 differences:
+# - bare task Unitree-Go2-Stairs-G1Cmd with the H-E32 teacherbox applied policy-side
+#   (configs/campaigns/derived/go2_stairs_g1cmd_teacher_box_2026-09-25.json), because the
+#   guided KD path maps teacher actions through the actor's own box (b, c) and checks the
+#   env's joint_pos scale/offset against the teacher's units;
+# - the tanh action-rate route every non-identity box uses (W3d section 3);
+# - teacher: the ratified Go2 manifest teacher, cell 4 / seed 1, sha256 2e3ff3b9..., passed with --teacher.
+# The KD run and the no-KD control differ only in lambda.
+task_id: Unitree-Go2-Stairs-G1Cmd
+terrain_family: stairs
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+training:
+  total_transitions: 131072000
+  checkpoint_interval_transitions: 13107200
+  evaluation_interval_transitions: 13107200
+evaluation:
+  conditions: []
+monitor_current:
+  enabled: false
+rewards:
+  action_rate_space: tanh
+diffusion:
+  action_bounds:
+    joints: ['FL_hip_joint', 'FL_thigh_joint', 'FL_calf_joint', 'FR_hip_joint', 'FR_thigh_joint', 'FR_calf_joint', 'RL_hip_joint', 'RL_thigh_joint', 'RL_calf_joint', 'RR_hip_joint', 'RR_thigh_joint', 'RR_calf_joint']
+    b: [-0.20992396473884578, -0.19983908534049988, 0.5624608993530273, 0.2533541142940521, -0.06497666239738464, 0.7354152202606201, -0.23379679918289187, 0.26201680302619934, 0.5899597704410553, 0.2605562448501587, 0.09376007318496704, 0.5884183645248413]
+    c: [1.2099239647388458, 1.5954302489757537, 2.4353214263916017, 1.253354114294052, 1.4630018174648285, 2.4118058681488037, 1.2337967991828918, 1.6121868908405304, 2.2182651817798615, 1.2605562448501586, 1.637597143650055, 2.180444264411926]
+guided_distillation:
+  lambda: 0.01
+  timestep_distribution: uniform
+  delta: 0.02
+  smoothing_std: teacher_std_centre
+  eta_min: 1.0e-4
+  a_min: 0.5
+  kd_seed_offset: 7919
+  diagnostics_every: 10
+  teacher:
+    path: null
+    sha256: null
+    family: stairs
+    observation_dim: 234
+    action_dim: 12
+    action_term: joint_pos
+    action_scale: [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+    action_offset: [-0.1, 0.9, -1.8, 0.1, 0.9, -1.8, -0.1, 0.9, -1.8, 0.1, 0.9, -1.8]   # the Go2 default pose, read from the live joint_pos term
+    joint_order: ['FL_hip_joint', 'FL_thigh_joint', 'FL_calf_joint', 'FR_hip_joint', 'FR_thigh_joint', 'FR_calf_joint', 'RL_hip_joint', 'RL_thigh_joint', 'RL_calf_joint', 'RR_hip_joint', 'RR_thigh_joint', 'RR_calf_joint']
+  evaluation:
+    sde_pass: true
+    teacher_action_distance: true
+    huber_delta: 0.25

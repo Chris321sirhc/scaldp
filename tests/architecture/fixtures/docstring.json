@@ -1,0 +1,11 @@
+{
+  "rule": "docstring",
+  "files": {
+    "policy.py": "__all__ = []\n"
+  },
+  "manifest": {
+    "documented": [
+      "policy.py"
+    ]
+  }
+}

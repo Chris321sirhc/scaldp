@@ -1,0 +1,73 @@
+# Follow-up campaign C2 — iterated correction (+ C3 history-student arm), Phase 4.
+# STATUS: SKELETON — ratified: false. Inert until the user sets ratified: true.
+# Prepared 2026-07-16 from Findings 2/3 of docs/continuous/loco-p32-intermediate-findings.md.
+# C2 tests whether round-1's safety-biased label distribution (73/80 pre-fall
+# collection episodes) was the binding constraint: the round-2 collection base
+# (the corrected DP) survives 0.34-0.98, so teacher labels now cover locomotion
+# states. C3 is the pre-declared student-side arm: same data, longer observation
+# history. All comparisons are paired on the O5 evaluation seeds. P3.2 stays
+# closed; this is a new campaign with its own record.
+campaign: loco_followup_c2_iterated_correction
+prepared_on: 2026-07-16
+ratified: false
+extends: configs/eval_o5.yaml            # + amendment A1 (nas=1 everywhere DP acts)
+motivation: docs/continuous/loco-p32-intermediate-findings.md#finding-3
+
+correction_rounds:
+  base_policy_round2: logs/dp/dp_loco_corrected/train/checkpoints/last/pretrained_model
+                                          # hash 8f7d6330... — verify on-cluster before launch
+  episodes_per_cell: 20                   # per round, 4 terrains, as round 1
+  seed_start_round2: 50000                # disjoint from eval (30000+) and round 1 (40000+)
+  seed_start_round3: 60000
+  teachers: as_o5_correction_block        # per-terrain O5 teachers, unchanged
+  assembly:                               # same pre-declared rule as A1
+    fall_episode_handling: prefall_trim
+    trim_ticks_before_fall: 25
+    min_episode_len_after_trim: 8
+    balance: complete_deterministic_episode_replication
+    offline_ratio: 0.5                    # offline cells vs ALL correction rounds pooled
+  finetune: {steps: 20000, lr: 5.0e-5, batch: 64, seed: 42}  # nav/round-1 recipe
+  stop_rule: >
+    Round 3 is launched only if round 2's paired survival-time delta vs round 1
+    (same 100 O5 seeds/cell) is positive with the bootstrap 95% CI excluding
+    zero in at least 3 of 5 cells. Otherwise C2 ends at round 2.
+
+c3_history_student_arm:
+  dataset: lerobot_dp/loco_corrected      # the round-1 view, unchanged (isolates the
+                                          # architecture variable from the data variable)
+  train_from: scratch                     # not a fine-tune; full 60k-step recipe as P3.1
+  n_obs_steps: 8                          # was 2; horizon 16 accommodates it. The exact
+                                          # value is the one pre-declared knob — fix at
+                                          # ratification if 8 is not the chosen value.
+  inference: {n_action_steps: 1}          # per A1
+
+evaluation:
+  protocol: as_c1                         # extended recorder incl. traversal metrics
+                                          # (requires C1 ratified + landed first)
+  paired_seed_start: 30000
+  paired_seeds_per_cell: 100
+  out_roots:
+    round2: logs/loco_dp_eval_c2r2
+    round3: logs/loco_dp_eval_c2r3
+    c3: logs/loco_dp_eval_c3
+  acceptance:
+    gates: as_o5                          # unchanged O5 thresholds, reported per cell
+    traversal_metric_reported_non_gating: true
+    note: >
+      Improvement claims rest on the paired CIs vs round 1 and vs each other;
+      the O5 gate is reported for continuity, not re-litigated for P3.2.
+
+cost_note:
+  # Per round: collection 4 x 1-2 h + assembly (login node) + 25 min fine-tune
+  # + eval wave ~5 h wall => ~1.5 days. C3: ~1-2 h train + one eval wave,
+  # parallel to C2. Fits days 18-25 of the endgame window.
+
+evidence:
+  wandb: per_new_policy_run               # each fine-tune/retrain gets its own run;
+                                          # evidence-continuation via scripts/loco_eval_wandb.py
+  summary_files: [summary.json, summary.csv]
+  local_and_scratch: true
+  evacuation: promote each round's reviewed artifacts incrementally (endgame C0)
+
+# Filled only after execution.
+runs: {}

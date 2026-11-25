@@ -1,0 +1,30 @@
+# Parent-side dependency manifest for the unitree_rl_mjlab container.
+#
+# This is NOT part of the submodule. It mirrors the submodule's setup.py
+# dependencies (mjlab==1.2.0, mujoco-warp==3.5.0) so that uv can produce a
+# fully-pinned uv.lock for reproducible container builds, while the submodule
+# itself stays byte-for-byte upstream. The submodule's own `src` package is
+# made importable at runtime via PYTHONPATH (see Containerfile), not installed.
+[project]
+name = "unitree-rl-mjlab-container"
+version = "0.0.0"
+description = "Container dependency manifest for the unitree_rl_mjlab submodule."
+requires-python = "==3.11.*"
+dependencies = [
+    "mjlab==1.2.0",
+    "mujoco-warp==3.5.0",
+    # mujoco-warp 3.5.0 references mjENBL_MULTICCD; neither mjlab nor mujoco-warp
+    # cap `mujoco`, so uv would pull the latest (3.9.0), which dropped that enum.
+    # Pin to the mujoco released the same day as mujoco-warp 3.5.0 (2026-02-13).
+    "mujoco==3.5.0",
+    # Undeclared runtime dependency of mjlab 1.2.0 (mjlab/terrains imports scipy).
+    "scipy",
+    # mjlab 1.2.0 uses warp.context.runtime.driver_version, deprecated and removed
+    # in warp-lang 1.13+. Pin to the warp-lang released alongside mjlab 1.2.0.
+    "warp-lang==1.12.0",
+]
+
+[tool.uv]
+# Aggregator only — there is no package to build/install for this project,
+# so `uv sync` installs the dependencies and nothing else.
+package = false

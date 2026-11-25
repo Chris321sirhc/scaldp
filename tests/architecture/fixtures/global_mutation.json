@@ -1,0 +1,7 @@
+{
+  "rule": "foreign-mutation",
+  "files": {
+    "client.py": "import trudi.diffusion as policy_module\npolicy_module.sample = replacement\n"
+  },
+  "manifest": {}
+}

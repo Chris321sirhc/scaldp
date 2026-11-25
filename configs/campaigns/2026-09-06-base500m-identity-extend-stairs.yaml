@@ -1,0 +1,15 @@
+# Current-code Base TruDi 500M identity extension: Unitree-G1-Stairs.
+# Continues the 6756957 cell from its 200M-extension final via the extension
+# launcher's --resume; the shared config supplies the canonical reverse profile
+# (checkpoint format v3), fixed rollout/evaluation cadence, and the 4096-capacity
+# preflight contract. Only the budget moves: 200M -> 500M.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 500000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  # Explicit default box: a = 0 + 1*tanh(x), sum(log c) = 0.0.
+  action_bounds: 1.0

@@ -1,0 +1,40 @@
+# Parent-side dependency manifest for the LeRobot / DiffusionPolicy (DP-half)
+# container. SEPARATE from the sim container (containers/pyproject.toml) on
+# purpose: lerobot forces torch 2.10 while the sim pins torch 2.12
+# (mjlab/mujoco-warp) — an irreconcilable pin, decision P0.3 ISOLATE. The `.npz`
+# collection dump is the neutral seam between the two images.
+#
+# This image is the cluster-native home for the DP half: assembly + validation of
+# the .npz intermediate now (scripts/{assemble,validate}_lerobot.py, CPU-only),
+# and Phase-3 DiffusionPolicy training later (GPU).
+#
+# torch/torchvision are pulled from the CUDA 12.6 wheel index (matches the sim
+# base image's CUDA 12.6.3) so the baked uv.lock carries GPU wheels: the
+# Containerfile runs `uv sync --locked` with no backend flag, so the CUDA choice
+# must live here, not on the build command line.
+[project]
+name = "lerobot-dp-container"
+version = "0.0.0"
+description = "Container dependency manifest for the LeRobot / DiffusionPolicy (DP) half."
+requires-python = "==3.11.*"
+dependencies = [
+    # Version validated in the P0.3 seam spike + G11 Phase-1 assembly/validation.
+    "lerobot==0.4.4",
+    # lerobot 0.4.4 resolves to these; pin them from the CUDA index (see sources)
+    # so the image is GPU-capable for Phase-3 DP training.
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+]
+
+[tool.uv]
+# Aggregator only — no package to build/install; `uv sync` installs deps only.
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }

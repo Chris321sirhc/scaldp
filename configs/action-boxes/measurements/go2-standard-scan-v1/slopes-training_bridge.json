@@ -1,0 +1,76 @@
+{
+  "task_id": "Unitree-Go2-Slopes-G1Cmd",
+  "task_id_as_trained": "Unitree-Go2-Slopes-G1Cmd",
+  "checkpoint_sha256": "bef6eda9ad0f931b07cbb13196ffd358304aa1ba1962e0969b02cb0f612f9cb0",
+  "condition": "training_bridge",
+  "episodes": 100,
+  "mode": "raw",
+  "clip": null,
+  "per_joint": [
+    {
+      "joint": "FL_hip_joint",
+      "p1": -1.1802763938903809,
+      "p99": 0.5094920992851257
+    },
+    {
+      "joint": "FL_thigh_joint",
+      "p1": -1.0554859638214111,
+      "p99": 0.9444396495819092
+    },
+    {
+      "joint": "FL_calf_joint",
+      "p1": -0.8476772308349609,
+      "p99": 1.9214017391204834
+    },
+    {
+      "joint": "FR_hip_joint",
+      "p1": -0.475400447845459,
+      "p99": 1.1301465034484863
+    },
+    {
+      "joint": "FR_thigh_joint",
+      "p1": -1.041960597038269,
+      "p99": 0.8330252766609192
+    },
+    {
+      "joint": "FR_calf_joint",
+      "p1": -0.6447587609291077,
+      "p99": 2.0262081623077393
+    },
+    {
+      "joint": "RL_hip_joint",
+      "p1": -1.1770188808441162,
+      "p99": 0.4518555700778961
+    },
+    {
+      "joint": "RL_thigh_joint",
+      "p1": -0.8632305860519409,
+      "p99": 1.3157938718795776
+    },
+    {
+      "joint": "RL_calf_joint",
+      "p1": -0.7662029266357422,
+      "p99": 2.0223581790924072
+    },
+    {
+      "joint": "RR_hip_joint",
+      "p1": -0.4492705464363098,
+      "p99": 1.1985174417495728
+    },
+    {
+      "joint": "RR_thigh_joint",
+      "p1": -0.8693080544471741,
+      "p99": 1.2730766534805298
+    },
+    {
+      "joint": "RR_calf_joint",
+      "p1": -0.8009470701217651,
+      "p99": 2.095355749130249
+    }
+  ],
+  "source_report": {
+    "path": "logs/action-distribution/2026-09-30-go2-slopes-teacher/training_bridge.json",
+    "sha256": "0840cd657ed7fe195bcf75d4464839f77d0b821ab9c8bf18d4768f00d9636e5c"
+  },
+  "archive_note": "Exact signed p1/p99 and rollout identity extracted from the hash-verified original report; raw action stream and episode details are not duplicated."
+}

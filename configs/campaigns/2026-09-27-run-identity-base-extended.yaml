@@ -1,0 +1,19 @@
+# Same resolved run-identity Base config as the initial leg; only the budget grows.
+task_id: Unitree-Go2-Stairs-G1Cmd
+terrain_family: stairs
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+evaluation:
+  conditions: [play_headline, training_bridge, sde_headline]
+  episodes: 0
+monitor_current:
+  enabled: false
+training:
+  rollout_steps: 16
+  total_transitions: 16640
+  checkpoint_interval_transitions: 128
+  evaluation_interval_transitions: 32768
+  video_every_n_evaluations: 0

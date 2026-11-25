@@ -1,0 +1,5 @@
+task_id: Unitree-G1-Slopes
+terrain_family: slopes
+teacher: slopes
+diffusion:
+  action_bounds: 1.0

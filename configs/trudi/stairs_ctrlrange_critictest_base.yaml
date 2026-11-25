@@ -1,0 +1,29 @@
+# TEST ONLY, NOT A CAMPAIGN ARM. Critic-range investigation for the `ctrlrange` box.
+# Plan: docs/plans/ctrlrange-critic-range.md. Chris reopened the lane 2026-09-20 after
+# the raw-route smoke 6922445 died at iteration 2.
+#
+# Source overlay: configs/campaigns/2026-09-14-box-arms-250m-ctrlrange-tanhrate.yaml. This file differs from
+# it in exactly one block, `network`, and shortens the budget so a stray full launch is
+# obvious. Arm, route, log-determinant and entropy target are untouched:
+# sum_j log c_j = 64.22421364374877, entropy target 51.77578635625123.
+#
+# CELL 0 — BASELINE. shared.yaml's own support, reproduced explicitly so the reference
+# cell states its support instead of inheriting it. Local 4-iteration evidence on a 4070
+# read a max boundary fraction of 0.00037 here, which already clears criterion 6; this
+# cell asks whether that survives 4096 envs.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 250000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  action_bounds:
+    rule: ctrlrange
+    headroom: 4.0
+rewards:
+  action_rate_space: tanh
+network:
+  critic_support: [-60.0, 80.0]
+  critic_atoms: 151

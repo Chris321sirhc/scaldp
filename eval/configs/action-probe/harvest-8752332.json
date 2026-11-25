@@ -1,0 +1,8 @@
+{
+  "schema": "f13-harvest/v1",
+  "array_id": 8752332,
+  "manifest": "harvest-8752332.sha256",
+  "manifest_sha256": "07e879f6c7723251b2dfcc7c5390c8a5322910d87a9d4862501acfb781bfbadb",
+  "spec": "kit-production-spec.json",
+  "spec_sha256": "beeb0272b3d8d223edffeb130da5919d64f381b295dbf36bcbf8c07ab649681c"
+}

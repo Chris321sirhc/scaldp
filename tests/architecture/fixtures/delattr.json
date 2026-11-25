@@ -1,0 +1,7 @@
+{
+  "rule": "dynamic-access",
+  "files": {
+    "client.py": "delattr(adapter, \"step\")\n"
+  },
+  "manifest": {}
+}

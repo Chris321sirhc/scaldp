@@ -1,0 +1,62 @@
+# KIT smoke for configs/trudi/candidate_a_go2_mixed_kd.yaml (H-E47): unchanged except the smoke shape
+# (4 iterations of 64 envs x 16 steps, one minibatch, evaluations every 2048 transitions
+# over 40 episodes, so every one of the 20 grid columns gets two robots).
+# H-E47 (hub ADR 2026-09-30): carries its config's eta bound, [1e-4, 1.25], and a_min 0.8.
+# H-E54 (2026-09-30): carries its config's union box, go2_mixed_g1cmd_teacher_box_union_2026-09-30.json.
+task_id: Unitree-Go2-Rough-G1Cmd
+terrain_family: mixed
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+terrain:
+  num_rows: 10
+  num_cols: 20
+  seed: 0
+  difficulty_range: [0.0, 1.0]
+  restrict_to_teacher_subterrains: true
+  family_allocation: uniform
+training:
+  rollout_steps: 16
+  total_transitions: 4096
+  checkpoint_interval_transitions: 2048
+  evaluation_interval_transitions: 2048
+  minibatches: 1
+  video_every_n_evaluations: 0
+evaluation:
+  conditions: []
+  episodes: 40
+monitor_current:
+  enabled: false
+rewards:
+  action_rate_space: tanh
+diffusion:
+  action_bounds:
+    joints: ['FL_hip_joint', 'FL_thigh_joint', 'FL_calf_joint', 'FR_hip_joint', 'FR_thigh_joint', 'FR_calf_joint', 'RL_hip_joint', 'RL_thigh_joint', 'RL_calf_joint', 'RR_hip_joint', 'RR_thigh_joint', 'RR_calf_joint']
+    b: [-0.34683483839035034, -0.17175859212875366, 0.5443105697631836, 0.2972342371940613, -0.16971725225448608, 0.5559191107749939, -0.3345818519592285, 0.21386975049972534, 0.8150317668914797, 0.3797329068183899, 0.20826232433319092, 0.5824235677719116]
+    c: [1.4509638667106628, 2.5158792614936827, 3.4400553703308105, 1.5350011706352233, 2.4756298422813416, 3.332238233089447, 1.497442650794983, 2.6878166079521177, 3.3684445858001713, 1.524922502040863, 2.5464049100875856, 3.5939165353775024]
+  eta_max_fraction: 0.2
+  eta_min: 1.0e-4
+guided_distillation:
+  lambda: 0.01
+  timestep_distribution: uniform
+  delta: 0.02
+  smoothing_std: teacher_std_centre
+  eta_min: 1.0e-4
+  a_min: 0.8
+  kd_seed_offset: 7919
+  diagnostics_every: 10
+  teacher:
+    manifest: configs/go2_teachers/artifacts.json
+    families: [stairs, slopes, rough, waves]
+    observation_dim: 234
+    action_dim: 12
+    action_term: joint_pos
+    action_scale: [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+    action_offset: [-0.1, 0.9, -1.8, 0.1, 0.9, -1.8, -0.1, 0.9, -1.8, 0.1, 0.9, -1.8]   # the Go2 default pose, read from the live joint_pos term
+    joint_order: ['FL_hip_joint', 'FL_thigh_joint', 'FL_calf_joint', 'FR_hip_joint', 'FR_thigh_joint', 'FR_calf_joint', 'RL_hip_joint', 'RL_thigh_joint', 'RL_calf_joint', 'RR_hip_joint', 'RR_thigh_joint', 'RR_calf_joint']
+  evaluation:
+    sde_pass: true
+    teacher_action_distance: true
+    huber_delta: 0.25

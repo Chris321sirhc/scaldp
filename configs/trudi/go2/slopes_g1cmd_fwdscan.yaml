@@ -1,0 +1,12 @@
+# Fixed-protocol H-E45 selection on the forward-scan PPO actor.
+task_id: Unitree-Go2-Slopes-G1Cmd-FwdScan
+terrain_family: slopes
+contract:
+  actor_observation_dim: 388
+  critic_observation_dim: 415
+  action_dim: 12
+  control_frequency_hz: 50
+evaluation:
+  conditions: [play_headline, training_bridge, sde_headline]
+monitor_current:
+  enabled: false

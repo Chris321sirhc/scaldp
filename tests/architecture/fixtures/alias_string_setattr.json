@@ -1,0 +1,22 @@
+{
+  "files": {
+    "client.py": "monkeypatch.setattr(\"trudi.diffusion.DiffusionActor\", object())\n"
+  },
+  "manifest": {
+    "alias_scan": [
+      "*.py"
+    ],
+    "compatibility": {
+      "trudi.diffusion": {
+        "obligations": [
+          "alias",
+          "pickle-alias"
+        ],
+        "historical_tests": [
+          "client.py"
+        ]
+      }
+    }
+  },
+  "rule": "alias-patch"
+}

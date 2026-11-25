@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Workstation runtime adapter: preserves the launcher's binds/env/command.
+set -euo pipefail
+[[ "${LOCAL_PROBE_ACTIVE:-}" == 1 && -z "${SLURM_JOB_ID:-}${SLURM_ARRAY_JOB_ID:-}${SLURM_JOBID:-}" ]] || { echo 'local runtime adapter refuses non-probe or Slurm use' >&2; exit 2; }
+[[ "$1" == exec ]] || exit 2; shift
+args=(run --rm -i --device nvidia.com/gpu=all --security-opt label=disable
+      --env CUDA_VISIBLE_DEVICES=0 --env MUJOCO_GL=egl
+      --env LOCAL_PROBE_ACTIVE=1 --env LOCAL_PROBE_NUM_ENVS="$LOCAL_PROBE_NUM_ENVS"
+      --env LOCAL_PROBE_SITE="$LOCAL_PROBE_SITE" --env LOCAL_PROBE_IMAGE_ID="$LOCAL_PROBE_IMAGE_ID"
+      --volume "$LOCAL_PROBE_EVIDENCE:/launch-evidence"
+      --volume "$LOCAL_PROBE_ROOT:/launch-probe:ro")
+while (($#)); do
+  case "$1" in
+    --nv) shift ;;
+    --env) args+=(--env "$2"); shift 2 ;;
+    --bind) args+=(--volume "$2"); shift 2 ;;
+    --pwd) args+=(--workdir "$2"); shift 2 ;;
+    *) shift; break ;; # SIF is represented by the explicitly selected local image.
+  esac
+done
+if [[ "${1:-}" == python && "${2:-}" == scripts/train.py ]]; then
+  shift 2
+  set -- python /launch-probe/env-start.py "$@"
+fi
+exec "${LOCAL_PROBE_PODMAN:?missing probe runtime}" "${args[@]}" "${LAUNCH_LOCAL_IMAGE:?select the built site image}" "$@"

@@ -1,0 +1,109 @@
+# G11 Navigation Stage-1 v2 — pre-registered remediation campaign (authorized 2026-07-14).
+#
+# This is a NEW campaign identity. P3.3 (configs/nav_stage1.yaml) is immutable and
+# serves as the control; nothing in this file reinterprets it. Authorization: user
+# decision O6/D3 after the failure analysis (docs/continuous/nav-stage1-failure-analysis.md).
+# The acceptance RULE is unchanged from v1; the evaluation protocol adopts the
+# ratified O5 seed count (100) so the gate estimate is not luck-dominated.
+campaign: nav_stage1_v2
+authorized_on: 2026-07-14
+control: configs/nav_stage1.yaml            # P3.3, retained immutable
+
+# --- The single pre-declared intervention -------------------------------------
+intervention:
+  name: filter_failure_episode_correction_labels
+  hypothesis: >
+    The corrected policy's obstacle falls are caused by unexecutable teacher
+    "recovery" labels recorded in the correction episodes where the DP itself
+    failed (P3.3: seeds 20005/20013/20017, fell_over/base_contact, label spikes to
+    ||a||=14.5, the dataset's largest label-executed divergences). Removing those
+    episodes from the correction slice removes the precarious-state -> larger-command
+    feedback loop, so the v2 corrected policy retains the collision improvement
+    (0 collisions among P3.3's 44 surviving episodes) without the fall regression.
+  rule: >
+    At assembly, drop every correction episode whose termination_reason is not
+    time_out. No label capping, no frame truncation, no other data change. The
+    offline dataset, offline DP checkpoint, teacher, and walker are byte-identical
+    to P3.3.
+  fallbacks_pre_registered:                  # NOT part of v2; a v3 would need new authorization
+    - neutralize_reset_frame (drop frame-0 labels or zero-hold first tick)
+    - clip_velocity_command_to_teacher_envelope
+
+# --- Correction collection (new; protocol-integrity fix, not the intervention) --
+# P3.3's correction reused evaluation seeds (the recorded provenance caveat). v2
+# re-collects with disjoint seeds as every register/roadmap note already mandates.
+# Fail-fast enforcement: CORRECTION_SEED_START (sbatch) + required --seed (collector).
+correction:
+  episodes_per_terrain: 20                   # collected; failure episodes dropped at assembly
+  seed_start: 10042                          # disjoint from evaluation range by construction
+  dp_checkpoint: offline_final               # same P3.3 offline DP acts during collection
+  balance: complete_deterministic_episode_replication
+
+# --- Corrected training (identical recipe to P3.3) ------------------------------
+corrected_training:
+  initialize_from: offline_training_final    # the P3.3 offline checkpoint, unchanged
+  batch_size: 64
+  learning_rate: 0.00005
+  seed: 42
+  steps: 20000
+  save_freq: 5000
+
+# --- Evaluation (unchanged rule; O5-ratified 100-seed protocol) ------------------
+evaluation:
+  modes: [teacher, offline_dp, corrected_dp]  # all three re-run at n=100 for pairing
+  terrains: [flat, obstacles]
+  paired_seed_start: 20000                    # first 50 seeds coincide with P3.3's for
+                                              # direct per-seed comparison to the control
+  paired_seeds_per_terrain: 100               # ratified O5 D1 (v1 used 50)
+  episode_length_s: 12
+  goal_threshold_m: 0.5
+  heading_threshold_deg: 30
+  bootstrap_samples: 10000
+  wandb:
+    project: scaldp-dp
+    continuation_mode: online
+    video_terrain: obstacles
+    videos_per_policy_run: 1
+    checkpoint_label: final
+  acceptance:                                 # UNCHANGED from v1
+    corrected_goal_success_relative_to_teacher: 0.90
+    max_safety_rate_increase_pp: 5
+
+# Bounded campaign: one collection + one fine-tune + one evaluation wave. If the
+# gate fails again, v2 is reported as a second negative result; no tuning loop.
+# Filled only after execution; code/config readiness is not a run result.
+runs:
+  correction_job_ids: {flat: 14107418, obstacles: 14107419}
+  correction_executed_seed_start: 10042
+  correction_seed_overlaps_evaluation: false
+  correction_failure_episodes_dropped:
+    flat: []
+    obstacles: [{seed: 10046, reason: fell_over}, {seed: 10050, reason: base_contact},
+                {seed: 10056, reason: base_contact}]
+  corrected_dataset: /p/KIT_WORKSPACE//JSC_USER_PLACEHOLDER/scaldp-datasets/lerobot_nav_stage1/nav_stage1_v2_corrected  # 4,800 frames / 80 episodes / offline ratio 0.500
+  corrected_training_job_id: 14107441   # 20k steps, 00:27:42, final loss 0.002
+  corrected_checkpoint: /p/KIT_WORKSPACE//JSC_USER_PLACEHOLDER/scaldp-dp-outputs/nav_stage1_v2_corrected/train/checkpoints/last/pretrained_model
+  wandb_run_ids:
+    corrected_training: innnc0er        # owns the v2 gate + evidence; jy3p1l3o (v1
+                                        # offline) left untouched as immutable control
+  evaluation_job_ids:
+    teacher_flat: 14107442
+    teacher_obstacles: 14107444
+    offline_dp_flat: 14107443
+    offline_dp_obstacles: 14107445
+    corrected_dp_flat: 14107491
+    corrected_dp_obstacles: 14107492
+  evaluation_summary: /p/KIT_WORKSPACE//JSC_USER_PLACEHOLDER/scaldp-logs/nav_stage1_v2_eval/summary.json
+  artifact_hashes:
+    offline_dp: 57fcc6ba199c756eac5c50a3f0752893f573423eebd101c2f3cbf1d0387d317e
+    corrected_dp_v2: ec00de84eaab67902b6bb6ac4fca68da306c3d3d201ee86e5356a028562ae879
+    walker: 86953b80b2996e86b3422f291835699cc69362dde944db40da9df93c07400944
+  terrain_gates: {flat: true, obstacles: false}
+  # Obstacles failed BOTH safety gates at n=100 with CIs excluding zero:
+  # corrected fall 0.07 vs allowed 0.06 (diff vs teacher +0.06, CI [0.01, 0.12]);
+  # corrected leg collision 0.11 vs allowed 0.06 (diff +0.10, CI [0.04, 0.17]).
+  # Goal success passed both terrains (flat 0.99, obstacles 0.89 >= 0.819).
+  # v2-corrected is also worse than the offline control on both obstacle safety
+  # metrics (offline fall 0.04 / leg 0.06), indicting the correction procedure
+  # itself rather than only the failure-episode labels the filter removed.
+  stage1_accepted: false

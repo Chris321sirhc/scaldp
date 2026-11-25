@@ -1,0 +1,3 @@
+task_id: Unitree-G1-RandomRough
+terrain_family: rough
+teacher: rough

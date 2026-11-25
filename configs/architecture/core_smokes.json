@@ -1,0 +1,4 @@
+{
+  "scan-base": {"task": "Unitree-G1-Stairs", "config": "configs/trudi/stairs.yaml"},
+  "go2-depth": {"task": "Unitree-Go2-Stairs-G1Cmd-Depth", "config": "configs/trudi/candidate_a_go2_depth_stairs_kd001.yaml"}
+}

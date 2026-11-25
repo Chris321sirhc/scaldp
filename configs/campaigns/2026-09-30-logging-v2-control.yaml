@@ -1,0 +1,145 @@
+# C4 bounded Go2 logging sign-off, VIDEO_EVERY=0.
+task_id: Unitree-Go2-Rough-G1Cmd
+terrain_family: mixed
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+terrain:
+  num_rows: 10
+  num_cols: 20
+  seed: 0
+  difficulty_range:
+  - 0.0
+  - 1.0
+  restrict_to_teacher_subterrains: true
+  family_allocation: uniform
+training:
+  total_transitions: 3072
+  rollout_steps: 16
+  epochs: 1
+  minibatches: 1
+evaluation:
+  conditions: &id001 []
+  episodes: 1
+monitor_current:
+  enabled: false
+rewards:
+  action_rate_space: tanh
+diffusion:
+  action_bounds:
+    joints:
+    - FL_hip_joint
+    - FL_thigh_joint
+    - FL_calf_joint
+    - FR_hip_joint
+    - FR_thigh_joint
+    - FR_calf_joint
+    - RL_hip_joint
+    - RL_thigh_joint
+    - RL_calf_joint
+    - RR_hip_joint
+    - RR_thigh_joint
+    - RR_calf_joint
+    b:
+    - -0.20992396473884578
+    - -0.19983908534049988
+    - 0.5624608993530273
+    - 0.2533541142940521
+    - -0.06497666239738464
+    - 0.7354152202606201
+    - -0.23379679918289187
+    - 0.26201680302619934
+    - 0.5899597704410553
+    - 0.2605562448501587
+    - 0.09376007318496704
+    - 0.5884183645248413
+    c:
+    - 1.2099239647388458
+    - 1.5954302489757537
+    - 2.4353214263916017
+    - 1.253354114294052
+    - 1.4630018174648285
+    - 2.4118058681488037
+    - 1.2337967991828918
+    - 1.6121868908405304
+    - 2.2182651817798615
+    - 1.2605562448501586
+    - 1.637597143650055
+    - 2.180444264411926
+  eta_max_fraction: 0.2
+  eta_min: 0.0001
+guided_distillation:
+  lambda: 0.0
+  timestep_distribution: uniform
+  delta: 0.02
+  smoothing_std: teacher_std_centre
+  eta_min: 0.0001
+  a_min: 0.8
+  kd_seed_offset: 7919
+  diagnostics_every: 1
+  teacher:
+    manifest: configs/go2_teachers/artifacts.json
+    families:
+    - stairs
+    - slopes
+    - rough
+    - waves
+    observation_dim: 234
+    action_dim: 12
+    action_term: joint_pos
+    action_scale:
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    action_offset:
+    - -0.1
+    - 0.9
+    - -1.8
+    - 0.1
+    - 0.9
+    - -1.8
+    - -0.1
+    - 0.9
+    - -1.8
+    - 0.1
+    - 0.9
+    - -1.8
+    joint_order:
+    - FL_hip_joint
+    - FL_thigh_joint
+    - FL_calf_joint
+    - FR_hip_joint
+    - FR_thigh_joint
+    - FR_calf_joint
+    - RL_hip_joint
+    - RL_thigh_joint
+    - RL_calf_joint
+    - RR_hip_joint
+    - RR_thigh_joint
+    - RR_calf_joint
+  evaluation:
+    sde_pass: true
+    teacher_action_distance: true
+    huber_delta: 0.25
+logging:
+  eval:
+    interval_transitions: 1024
+    episodes: 1
+    conditions: *id001
+  checkpoint:
+    interval_transitions: 1024
+  video:
+    enabled: false
+  clip:
+    every_n_evaluations: 0

@@ -1,0 +1,28 @@
+# Arm registry for the preregistered TruDi-vs-PPO Ant-Flat campaign
+# (docs/reports/2026-09-19-ant-vs-ppo/prereg.md, hub ADR 2026-09-19).
+#
+# Consumed by scripts/eval_ppo_reference.py --arm: the contract's
+# protocol.contract block is what the E2 loader gates the policy against, and
+# the policies: block declares how each arm's checkpoint loads. The PPO arm is
+# NOT loaded through this file -- it uses the evaluator's --checkpoint path,
+# whose FrozenPpoTeacher gate and action-health counters predate it; its
+# (48, 8) gate resolves from the trudi overlay's own contract block.
+#
+# WHY THE action_bounds LINE. The `ctrudi` loader refuses a checkpoint whose
+# box disagrees with the spec's (W-0f/W-0g). The Ant box IS the identity box --
+# b=0, c=1 for all eight joints, the task's own JointEffortActionCfg(scale=1.0)
+# mapping -- and the checkpoint payload records it in the resolver's collapsed
+# scalar form (1.0), which is what the spec must declare. The per-joint spelling
+# in configs/trudi/ant_flat.yaml normalizes to the same box.
+protocol:
+  task: Ant-Flat
+  contract:
+    actor_obs: 48
+    action: 8
+    control_hz: 60
+policies:
+  trudi:
+    loader: ctrudi
+    control_hz: 60
+    task_id: Ant-Flat
+    action_bounds: 1.0

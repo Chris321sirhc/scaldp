@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.fixture.__init__",
+  "source": "import sys\nsys.path.insert(0, \"native\")\n",
+  "rule": "initializer-effect"
+}

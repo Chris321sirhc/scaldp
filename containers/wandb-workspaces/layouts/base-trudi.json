@@ -1,0 +1,228 @@
+{
+  "schema": "wandb-workspace-layout",
+  "version": 1,
+  "name": "base-trudi",
+  "presentation_only": true,
+  "sections": [
+    {
+      "id": "rewards",
+      "title": "Rewards",
+      "panels": [
+        {
+          "id": "reward-terms",
+          "title": "Reward terms",
+          "layout": { "x": 0, "y": 0, "w": 12, "h": 6 },
+          "series": [
+            {
+              "match": "prefix",
+              "key": "Episode_Reward/",
+              "contextual": false
+            },
+            {
+              "match": "prefix",
+              "key": "env/Metrics/",
+              "contextual": false,
+              "note": "Reward-side environment terms only."
+            }
+          ]
+        },
+        {
+          "id": "return-and-loss-context",
+          "title": "Return and loss context",
+          "layout": { "x": 12, "y": 0, "w": 12, "h": 6 },
+          "series": [
+            { "match": "exact", "key": "episode_return_mean", "contextual": false },
+            { "match": "exact", "key": "episode_return_std", "contextual": false },
+            { "match": "exact", "key": "actor_loss", "contextual": true },
+            { "match": "exact", "key": "critic_loss", "contextual": true },
+            { "match": "exact", "key": "auxiliary_loss", "contextual": true }
+          ],
+          "note": "Losses provide training context, not quality scores."
+        }
+      ]
+    },
+    {
+      "id": "behaviour",
+      "title": "Behaviour",
+      "panels": [
+        {
+          "id": "survival-and-rollout",
+          "title": "Survival and rollout",
+          "layout": { "x": 0, "y": 0, "w": 12, "h": 6 },
+          "comparison_scope": "training",
+          "series": [
+            { "match": "exact", "key": "episode_length_mean", "contextual": false },
+            { "match": "exact", "key": "episode_length_max", "contextual": false },
+            { "match": "exact", "key": "terminated_fraction", "contextual": false },
+            { "match": "exact", "key": "episodes_finished", "contextual": true },
+            { "match": "prefix", "key": "env/Metrics/", "contextual": true },
+            { "match": "exact", "key": "train/transitions", "contextual": true },
+            { "match": "exact", "key": "policy_entropy", "contextual": true }
+          ],
+          "excludes": [
+            { "match": "prefix", "key": "evaluation/" }
+          ]
+        },
+        {
+          "id": "command-tracking",
+          "title": "Command tracking",
+          "layout": { "x": 12, "y": 0, "w": 12, "h": 6 },
+          "series": [
+            { "match": "prefix", "key": "env/Metrics/", "contextual": false },
+            { "match": "prefix", "key": "Episode_Reward/", "contextual": true },
+            { "match": "exact", "key": "policy_entropy", "contextual": true }
+          ],
+          "excludes": [
+            { "match": "prefix", "key": "evaluation/" }
+          ]
+        }
+      ],
+      "note": "Training episode metrics remain separate from evaluation/* curves."
+    },
+    {
+      "id": "curriculum",
+      "title": "Curriculum",
+      "panels": [
+        {
+          "id": "gate-checks",
+          "title": "Gate checks",
+          "layout": { "x": 0, "y": 0, "w": 12, "h": 6 },
+          "series": [
+            { "match": "prefix", "key": "curriculum_audit/", "contextual": false },
+            { "match": "exact", "key": "train/transitions", "contextual": true }
+          ]
+        },
+        {
+          "id": "terrain-occupancy",
+          "title": "Terrain occupancy",
+          "layout": { "x": 12, "y": 0, "w": 12, "h": 6 },
+          "series": [
+            { "match": "prefix", "key": "env/Curriculum/terrain_levels", "contextual": false },
+            { "match": "prefix", "key": "terrain_", "contextual": false },
+            { "match": "prefix", "key": "curriculum_audit/row_before", "contextual": true },
+            { "match": "prefix", "key": "curriculum_audit/row_after", "contextual": true }
+          ]
+        }
+      ],
+      "note": "The curriculum_audit/* prefix includes replay_consistency, resets, move_up, move_down, terrain_maximum, row_before*, and row_after*."
+    },
+    {
+      "id": "diffusion-internals",
+      "title": "Diffusion internals",
+      "panels": [
+        {
+          "id": "trust-region",
+          "title": "Trust region",
+          "layout": { "x": 0, "y": 0, "w": 12, "h": 6 },
+          "series": [
+            { "match": "exact", "key": "reverse_kl", "contextual": false },
+            { "match": "exact", "key": "reverse_kl_max", "contextual": true },
+            { "match": "exact", "key": "kl_violation_fraction", "contextual": false },
+            { "match": "exact", "key": "trust_region_multiplier", "contextual": false },
+            { "match": "exact", "key": "entropy_temperature", "contextual": false }
+          ]
+        },
+        {
+          "id": "critic-and-duals",
+          "title": "Critic and duals",
+          "layout": { "x": 12, "y": 0, "w": 12, "h": 6 },
+          "series": [
+            { "match": "exact", "key": "return_target_min", "contextual": false },
+            { "match": "exact", "key": "return_target_max", "contextual": false },
+            { "match": "exact", "key": "return_target_mean", "contextual": false },
+            { "match": "exact", "key": "mean_q", "contextual": false },
+            { "match": "exact", "key": "critic_boundary_fraction", "contextual": true },
+            { "match": "exact", "key": "policy_entropy", "contextual": true },
+            { "match": "exact", "key": "actor_loss", "contextual": true },
+            { "match": "exact", "key": "critic_loss", "contextual": true },
+            { "match": "exact", "key": "auxiliary_loss", "contextual": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "Evaluation",
+      "panels": [
+        {
+          "id": "fixed-spread-headline",
+          "title": "Fixed-spread headline",
+          "layout": { "x": 0, "y": 0, "w": 12, "h": 6 },
+          "comparison_scope": "evaluation",
+          "series": [
+            { "match": "prefix", "key": "evaluation/", "contextual": false }
+          ],
+          "excludes": [
+            { "match": "exact", "key": "evaluation/clip" }
+          ],
+          "required_keys": [
+            "evaluation/return_mean",
+            "evaluation/return_std",
+            "evaluation/episode_length_mean",
+            "evaluation/episode_length_max",
+            "evaluation/fall_rate",
+            "evaluation/velocity_tracking_error_mean",
+            "evaluation/velocity_tracking_error_yaw_mean"
+          ]
+        },
+        {
+          "id": "evaluation-trajectory",
+          "title": "Evaluation trajectory",
+          "layout": { "x": 12, "y": 0, "w": 12, "h": 6 },
+          "comparison_scope": "evaluation",
+          "series": [
+            { "match": "prefix", "key": "evaluation/", "contextual": false }
+          ],
+          "excludes": [
+            { "match": "exact", "key": "evaluation/clip" }
+          ]
+        }
+      ],
+      "note": "Keep evaluation/* scalar metrics separate from training episode metrics. evaluation/clip is media, not a scalar evaluation panel."
+    },
+    {
+      "id": "media",
+      "title": "Media",
+      "panels": [
+        {
+          "id": "training-rollout",
+          "title": "Training rollout",
+          "layout": { "x": 0, "y": 0, "w": 12, "h": 6 },
+          "media_product": "training rollout under the training sampler and active curriculum",
+          "series": [
+            { "match": "exact", "key": "media/train_rollout", "contextual": false }
+          ]
+        },
+        {
+          "id": "qualitative-clean",
+          "title": "Qualitative clean",
+          "layout": { "x": 12, "y": 0, "w": 12, "h": 6 },
+          "media_product": "controlled qualitative clean-level table",
+          "series": [
+            { "match": "prefix", "key": "media/qualitative_clean_level", "contextual": false }
+          ]
+        },
+        {
+          "id": "qualitative-stress",
+          "title": "Qualitative stress",
+          "layout": { "x": 0, "y": 6, "w": 12, "h": 6 },
+          "media_product": "separate task-default disturbance view",
+          "series": [
+            { "match": "prefix", "key": "media/qualitative_stress_level", "contextual": false }
+          ]
+        },
+        {
+          "id": "historical-evaluation-clips",
+          "title": "Historical evaluation clips",
+          "layout": { "x": 12, "y": 6, "w": 12, "h": 6 },
+          "media_product": "training-current clip at evaluation points; media/clip, with the historical evaluation/clip alias",
+          "series": [
+            { "match": "exact", "key": "media/clip", "contextual": false },
+            { "match": "exact", "key": "evaluation/clip", "contextual": true }
+          ]
+        }
+      ],
+      "note": "The three products media/train_rollout, media/qualitative_clean_level, and media/qualitative_stress_level remain distinct. media/clip is the ratified clip key; evaluation/clip is its historical alias, carried by runs before the retirement (docs/plans/clip-key-retirement.md). Neither is a qualitative product."
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+# The task registry. One block per task; adding a task is a block, not code.
+#
+# Every DMC task shares one config. The reference has a single config/env/mjx_dmc.yaml
+# (vmin 0, vmax 150, 1000-step episodes) and its per-task override table,
+# src/torchrl/env_hyperparams.py, covers HumanoidBench, IsaacLab and two manipulation
+# envs but NO DMC task. So these values are upstream's, not choices of ours.
+#
+# num_envs, num_steps and gamma come from Table 5 of arXiv:2606.15260, the per-benchmark
+# table. Where Table 3 disagrees (2048-4096 envs, 256 critic bins), Table 5 and the
+# upstream YAML win, because those produced the figures.
+#
+# `campaign_default = true` marks Chris's selection of 2026-08-27, a spread across the
+# suite. The launcher takes a task list, so running all 21 is a launch-time choice.
+#
+# `total_steps` is the paper's budget (Table 5, DMC row). `campaign_steps` is what WE
+# run: 15M, Chris's call on 2026-08-27, on the grounds that every task here is far easier
+# than Unitree G1. The paper's number stays in the table so the deviation is visible and
+# reversible rather than overwritten. Register entry D4.
+#
+# `paper_anchor` records the Figure 8 y-axis ceiling. That is what the AXIS allows, never
+# a published score: the paper prints no per-task numbers anywhere.
+
+[PendulumSwingup]
+backend      = "mjx"
+upstream_env = "PendulumSwingup"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 PendulumSwingup; axis ceiling 800"
+campaign_default = false
+
+[AcrobotSwingup]
+backend      = "mjx"
+upstream_env = "AcrobotSwingup"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 AcrobotSwingup; axis ceiling 300"
+campaign_default = false
+
+[AcrobotSwingupSparse]
+backend      = "mjx"
+upstream_env = "AcrobotSwingupSparse"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 AcrobotSwingupSparse; axis ceiling 60"
+campaign_default = false
+
+[BallInCup]
+backend      = "mjx"
+upstream_env = "BallInCup"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 BallInCup; axis ceiling 1000"
+campaign_default = true
+
+[CartpoleBalance]
+backend      = "mjx"
+upstream_env = "CartpoleBalance"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 CartpoleBalance; axis ceiling 1000"
+campaign_default = true
+
+[CartpoleBalanceSparse]
+backend      = "mjx"
+upstream_env = "CartpoleBalanceSparse"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 CartpoleBalanceSparse; axis ceiling 1000"
+campaign_default = false
+
+[CartpoleSwingup]
+backend      = "mjx"
+upstream_env = "CartpoleSwingup"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 CartpoleSwingup; axis ceiling 800"
+campaign_default = false
+
+[CartpoleSwingupSparse]
+backend      = "mjx"
+upstream_env = "CartpoleSwingupSparse"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 CartpoleSwingupSparse; axis ceiling 800"
+campaign_default = false
+
+[CheetahRun]
+backend      = "mjx"
+upstream_env = "CheetahRun"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 CheetahRun; axis ceiling 800"
+campaign_default = true
+
+[FingerSpin]
+backend      = "mjx"
+upstream_env = "FingerSpin"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 FingerSpin; axis ceiling 1000"
+campaign_default = true
+
+[FingerTurnEasy]
+backend      = "mjx"
+upstream_env = "FingerTurnEasy"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 FingerTurnEasy; axis ceiling 1000"
+campaign_default = false
+
+[FingerTurnHard]
+backend      = "mjx"
+upstream_env = "FingerTurnHard"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 FingerTurnHard; axis ceiling 800"
+campaign_default = false
+
+[FishSwim]
+backend      = "mjx"
+upstream_env = "FishSwim"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 FishSwim; axis ceiling 600"
+campaign_default = false
+
+[HopperHop]
+backend      = "mjx"
+upstream_env = "HopperHop"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 HopperHop; axis ceiling 400"
+campaign_default = true
+
+[HopperStand]
+backend      = "mjx"
+upstream_env = "HopperStand"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 HopperStand; axis ceiling 800"
+campaign_default = false
+
+[ReacherEasy]
+backend      = "mjx"
+upstream_env = "ReacherEasy"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 ReacherEasy; axis ceiling 1000"
+campaign_default = true
+
+[ReacherHard]
+backend      = "mjx"
+upstream_env = "ReacherHard"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 ReacherHard; axis ceiling 1000"
+campaign_default = false
+
+[WalkerRun]
+backend      = "mjx"
+upstream_env = "WalkerRun"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 WalkerRun; axis ceiling 800"
+campaign_default = true
+
+[WalkerWalk]
+backend      = "mjx"
+upstream_env = "WalkerWalk"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 WalkerWalk; axis ceiling 1000"
+campaign_default = false
+
+[WalkerStand]
+backend      = "mjx"
+upstream_env = "WalkerStand"
+suite        = "dmc"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+vmin         = 0
+vmax         = 150
+paper_anchor = "Fig. 8 WalkerStand; axis ceiling 1000"
+campaign_default = false
+
+[Ant-Flat]
+backend      = "mjlab"
+upstream_env = "Ant-Flat"
+suite        = "mjlab-classic"
+total_steps  = 50_000_000
+campaign_steps = 15_000_000
+num_envs     = 1024
+num_steps    = 128
+gamma        = 0.99
+# MEASURED, not taken from upstream: the reference ships no Ant config. A pilot of our
+# arm (400k steps, 256 envs) put the TD targets in [-1.8, +0.8] with zero mass on the end
+# atoms. This is roughly 3x that span each way, leaving room for a trained policy whose
+# per-step reward rises toward the ~0.027 the reward weights allow. `critic_boundary_fraction`
+# in the run log is the check: if it leaves 0.000, the support is too narrow.
+vmin         = -5.0
+vmax         = 15.0
+paper_anchor = "none"
+campaign_default = true

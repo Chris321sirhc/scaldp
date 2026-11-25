@@ -1,0 +1,520 @@
+{
+  "robot": "Go2",
+  "task_id": "Unitree-Go2-Rough-G1Cmd",
+  "requested_iterations": [
+    100,
+    200,
+    300,
+    500,
+    750,
+    1000,
+    1500,
+    2500,
+    4000,
+    6000,
+    8000,
+    9999
+  ],
+  "missing_iterations": [
+    750
+  ],
+  "missing_policy": "Iteration 750 does not exist (checkpoints every 100 iterations; the orchestrator's spec erred); the lane's recommended default, leave the gap, was applied.",
+  "transitions_per_iteration": 98304,
+  "transition_convention": "(zero-based iteration+1)*98304",
+  "spawn_steps": 2,
+  "min_commanded_path": 0.001,
+  "cells": [
+    {
+      "cell": 0,
+      "family": "stairs",
+      "checkpoints": [
+        {
+          "iteration": 100,
+          "transitions": 9928704,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_100.pt",
+          "exists": true,
+          "sha256": "e3b4a2321115285d0c0cc3bfa8c0005721ecddb23081c886294f0a81118d28af",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_100.pt"
+        },
+        {
+          "iteration": 200,
+          "transitions": 19759104,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_200.pt",
+          "exists": true,
+          "sha256": "38d6fd1c6cf6db6c38e141d72fd93a72afe6aa01b3d93b138bfedeeb37e44f85",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_200.pt"
+        },
+        {
+          "iteration": 300,
+          "transitions": 29589504,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_300.pt",
+          "exists": true,
+          "sha256": "295b2841ec34132e004ac957ba321b53e1b081dc5dab66986f1083f367841a3f",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_300.pt"
+        }
+      ]
+    },
+    {
+      "cell": 1,
+      "family": "stairs",
+      "checkpoints": [
+        {
+          "iteration": 500,
+          "transitions": 49250304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_500.pt",
+          "exists": true,
+          "sha256": "0f731935f96d5b690d69241179af636f2656875bff95d3192af29c5fcecf730c",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_500.pt"
+        },
+        {
+          "iteration": 1000,
+          "transitions": 98402304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_1000.pt",
+          "exists": true,
+          "sha256": "d89ee8b3a34bebfa946e372094e18bab6942e0e54288742741de2a31c4f25a64",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_1000.pt"
+        },
+        {
+          "iteration": 1500,
+          "transitions": 147554304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_1500.pt",
+          "exists": true,
+          "sha256": "2e799839c59b54c0cfc069c3d0bed8122516826103cf6305c26fa983ddfa72b4",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_1500.pt"
+        }
+      ]
+    },
+    {
+      "cell": 2,
+      "family": "stairs",
+      "checkpoints": [
+        {
+          "iteration": 2500,
+          "transitions": 245858304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_2500.pt",
+          "exists": true,
+          "sha256": "12f078407cd2804cfc68b6d7ce42da6dac74689b6c5f6730a4fe74b1edc322fa",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_2500.pt"
+        },
+        {
+          "iteration": 4000,
+          "transitions": 393314304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_4000.pt",
+          "exists": true,
+          "sha256": "ae3c328514de84b6a5946cf0509ae9e27abf04ee2f662443e15289790fd44055",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_4000.pt"
+        },
+        {
+          "iteration": 6000,
+          "transitions": 589922304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_6000.pt",
+          "exists": true,
+          "sha256": "63de41b079ab974012e7956bbd291139498444beb4319af777d135e494299b35",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_6000.pt"
+        }
+      ]
+    },
+    {
+      "cell": 3,
+      "family": "stairs",
+      "checkpoints": [
+        {
+          "iteration": 8000,
+          "transitions": 786530304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_8000.pt",
+          "exists": true,
+          "sha256": "64b5ba4090fa64e166ce0a31f390492c129d012ceb1991cb0dc3116b0a31d0e6",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_8000.pt"
+        },
+        {
+          "iteration": 9999,
+          "transitions": 983040000,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_9999.pt",
+          "exists": true,
+          "sha256": "2e3ff3b9265731ce20cf450a3d44e8c26c6afdb5f4d6a7f3e6ca0541d78ceecb",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/2026-09-25_02-41-18_go2.g1cmd.ppo-stairs-uniformnoise-s1-job7172636-4/model_9999.pt"
+        }
+      ]
+    },
+    {
+      "cell": 4,
+      "family": "slopes",
+      "checkpoints": [
+        {
+          "iteration": 100,
+          "transitions": 9928704,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_100.pt",
+          "exists": true,
+          "sha256": "1a61581df1d62aa46ac37a0247e4afdec7a032f1df76f3587fc247adedebd229",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_100.pt"
+        },
+        {
+          "iteration": 200,
+          "transitions": 19759104,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_200.pt",
+          "exists": true,
+          "sha256": "8989655226df6dcc52713cde9a2068f77e3251238381cce42adaf22b80ee6f65",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_200.pt"
+        },
+        {
+          "iteration": 300,
+          "transitions": 29589504,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_300.pt",
+          "exists": true,
+          "sha256": "5335118dbd0d61369f98e758f8bf5dedd1e4f4c492f38a1b70a273d36c17866b",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_300.pt"
+        }
+      ]
+    },
+    {
+      "cell": 5,
+      "family": "slopes",
+      "checkpoints": [
+        {
+          "iteration": 500,
+          "transitions": 49250304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_500.pt",
+          "exists": true,
+          "sha256": "c1a269628710d9d587cd05af10346720561b1c0d7df5d61734b0b8de851f1c21",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_500.pt"
+        },
+        {
+          "iteration": 1000,
+          "transitions": 98402304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_1000.pt",
+          "exists": true,
+          "sha256": "872b502ab6a27e78ee0dd323f5cdd9ecc6c7d2e15dc9cb56c68d905f1327c1d4",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_1000.pt"
+        },
+        {
+          "iteration": 1500,
+          "transitions": 147554304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_1500.pt",
+          "exists": true,
+          "sha256": "06f7762266880353946c1f785324bfb9d24956fc7954577f49404e69a0ba083a",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_1500.pt"
+        }
+      ]
+    },
+    {
+      "cell": 6,
+      "family": "slopes",
+      "checkpoints": [
+        {
+          "iteration": 2500,
+          "transitions": 245858304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_2500.pt",
+          "exists": true,
+          "sha256": "ea1d999d354e329cfd7077dd50e8e2f6129ce5b19b89fc7fb1930f9d3e220298",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_2500.pt"
+        },
+        {
+          "iteration": 4000,
+          "transitions": 393314304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_4000.pt",
+          "exists": true,
+          "sha256": "cbde63c4d602e9cfd344cc32b4eeb3e1998c09cfd5eea71bd0a48212a4e581d3",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_4000.pt"
+        },
+        {
+          "iteration": 6000,
+          "transitions": 589922304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_6000.pt",
+          "exists": true,
+          "sha256": "547d707984eff1a685a49756b4dcbb4afcba9817eba8803be1ea71483d7330b1",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_6000.pt"
+        }
+      ]
+    },
+    {
+      "cell": 7,
+      "family": "slopes",
+      "checkpoints": [
+        {
+          "iteration": 8000,
+          "transitions": 786530304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_8000.pt",
+          "exists": true,
+          "sha256": "2c6d3e6e9ecaba5749f535229322586887878ac00e56cf252ad357e5277caf06",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_8000.pt"
+        },
+        {
+          "iteration": 9999,
+          "transitions": 983040000,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_9999.pt",
+          "exists": true,
+          "sha256": "bef6eda9ad0f931b07cbb13196ffd358304aa1ba1962e0969b02cb0f612f9cb0",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-slopes-uniformnoise-s2-job7353279-2/model_9999.pt"
+        }
+      ]
+    },
+    {
+      "cell": 8,
+      "family": "rough",
+      "checkpoints": [
+        {
+          "iteration": 100,
+          "transitions": 9928704,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_100.pt",
+          "exists": true,
+          "sha256": "2ac21a06e6b5be6616dac53ba3c23ef98e2775276544a0d4b34830890549d89f",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_100.pt"
+        },
+        {
+          "iteration": 200,
+          "transitions": 19759104,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_200.pt",
+          "exists": true,
+          "sha256": "d1847d5042d4e2f55754071344f1edf4f918acb35d299c7d062de607a0806a39",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_200.pt"
+        },
+        {
+          "iteration": 300,
+          "transitions": 29589504,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_300.pt",
+          "exists": true,
+          "sha256": "7ed65a2ed8061bc7511b680039e7964fe811c1fd82bb193a43ff80ce8cba2755",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_300.pt"
+        }
+      ]
+    },
+    {
+      "cell": 9,
+      "family": "rough",
+      "checkpoints": [
+        {
+          "iteration": 500,
+          "transitions": 49250304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_500.pt",
+          "exists": true,
+          "sha256": "d11ab37d403b57b342d854030d6cb940623fdc516273ebe79f53d2ff06da6438",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_500.pt"
+        },
+        {
+          "iteration": 1000,
+          "transitions": 98402304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_1000.pt",
+          "exists": true,
+          "sha256": "1f3d6fa7ba3939b646ee5b77ce8b3b92151d5fa1311ff8e9c39753b060fe842a",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_1000.pt"
+        },
+        {
+          "iteration": 1500,
+          "transitions": 147554304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_1500.pt",
+          "exists": true,
+          "sha256": "2e380ee1e0419ca15c9df314a90c1825277e32e3949cbc0e05348c6c28c3fca6",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_1500.pt"
+        }
+      ]
+    },
+    {
+      "cell": 10,
+      "family": "rough",
+      "checkpoints": [
+        {
+          "iteration": 2500,
+          "transitions": 245858304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_2500.pt",
+          "exists": true,
+          "sha256": "81ba4d28e8efbde602d5254c17e05fbf9a4a7e835c1070104640c3c3b25d5675",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_2500.pt"
+        },
+        {
+          "iteration": 4000,
+          "transitions": 393314304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_4000.pt",
+          "exists": true,
+          "sha256": "52338576b2833e75e847660ef8a76ebf7f06a8a7cae8ad80e8df10b900543e37",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_4000.pt"
+        },
+        {
+          "iteration": 6000,
+          "transitions": 589922304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_6000.pt",
+          "exists": true,
+          "sha256": "53e797a18896695d11020c03ad4f1dc269f3971c6b50ea25b8c26f4907283600",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_6000.pt"
+        }
+      ]
+    },
+    {
+      "cell": 11,
+      "family": "rough",
+      "checkpoints": [
+        {
+          "iteration": 8000,
+          "transitions": 786530304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_8000.pt",
+          "exists": true,
+          "sha256": "bced40ec005d3ceddde696d30e750a8e489871c271867bc8636d697b6c9319e2",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_8000.pt"
+        },
+        {
+          "iteration": 9999,
+          "transitions": 983040000,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_9999.pt",
+          "exists": true,
+          "sha256": "a995735670ca7c0829bdbe3c5e0938e3f21263b142234ce602a9043fca20407c",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-rough-uniformnoise-s0-job7353279-3/model_9999.pt"
+        }
+      ]
+    },
+    {
+      "cell": 12,
+      "family": "waves",
+      "checkpoints": [
+        {
+          "iteration": 100,
+          "transitions": 9928704,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_100.pt",
+          "exists": true,
+          "sha256": "1a7fa69b53bbf18818e54bb02bf27f5133cc4a7eafd733e5ad806d1798bcee8a",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_100.pt"
+        },
+        {
+          "iteration": 200,
+          "transitions": 19759104,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_200.pt",
+          "exists": true,
+          "sha256": "6ad2ba7c913199881ff5549446f717c503ef73934dc299e1d00f0877ecffe04c",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_200.pt"
+        },
+        {
+          "iteration": 300,
+          "transitions": 29589504,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_300.pt",
+          "exists": true,
+          "sha256": "71b098780c3faa14ab21a3eeae8e34945a65bd7acafe55b948bbf524774e678a",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_300.pt"
+        }
+      ]
+    },
+    {
+      "cell": 13,
+      "family": "waves",
+      "checkpoints": [
+        {
+          "iteration": 500,
+          "transitions": 49250304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_500.pt",
+          "exists": true,
+          "sha256": "6cba97f3242745f35a79c732b561916b90f79fba67f761ad3dfb1a9f2bad4e14",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_500.pt"
+        },
+        {
+          "iteration": 1000,
+          "transitions": 98402304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_1000.pt",
+          "exists": true,
+          "sha256": "7be9a050c5f509c0a8c245df33dad0f98a82ae1a9a1b1689f80518340d8874d7",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_1000.pt"
+        },
+        {
+          "iteration": 1500,
+          "transitions": 147554304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_1500.pt",
+          "exists": true,
+          "sha256": "4b76b0ead550b84d0b45d14e201dc3fe35aaf72c61234f22ce600b32abdca6eb",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_1500.pt"
+        }
+      ]
+    },
+    {
+      "cell": 14,
+      "family": "waves",
+      "checkpoints": [
+        {
+          "iteration": 2500,
+          "transitions": 245858304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_2500.pt",
+          "exists": true,
+          "sha256": "e96d92561cebdea2ad238c99d148f22b723e16ff13a8e418e9d6803e83379298",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_2500.pt"
+        },
+        {
+          "iteration": 4000,
+          "transitions": 393314304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_4000.pt",
+          "exists": true,
+          "sha256": "80d356812055f27343452a6d5031a1a8613d9aaf4c2976c903e8904dff5137f8",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_4000.pt"
+        },
+        {
+          "iteration": 6000,
+          "transitions": 589922304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_6000.pt",
+          "exists": true,
+          "sha256": "7b44217f2c4882ffb290858e49746ad5e553f14a3a0287519e7716345167996b",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_6000.pt"
+        }
+      ]
+    },
+    {
+      "cell": 15,
+      "family": "waves",
+      "checkpoints": [
+        {
+          "iteration": 8000,
+          "transitions": 786530304,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_8000.pt",
+          "exists": true,
+          "sha256": "b5a3bd6fdbbc5aab1c55977e11d8d3fe6172f97435c958f77c47b59c1b3c76e9",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_8000.pt"
+        },
+        {
+          "iteration": 9999,
+          "transitions": 983040000,
+          "path": "/KIT_WORKSPACE/work9/workspace/KIT_WORKSPACE/-scaldp/scaldp-logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_9999.pt",
+          "exists": true,
+          "sha256": "81a0738ee02fcdee045a7c7066e6d95c6306580acb160d7fceda11e135a34437",
+          "requested": true,
+          "container_path": "/workspace/logs/rsl_rl/go2_velocity/go2.g1cmd.ppo-waves-uniformnoise-s1-job7353279-7/model_9999.pt"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+# REPPO (Relative Entropy PPO) config for safe_rl on our G1 *plain* velocity tasks.
+# REPPO is on-policy but reward-only (no cost machinery): a max-entropy actor with a
+# twin distributional (HL-Gauss) Q-critic + target networks. Passed to our repo-owned
+# driver via `--config`; the driver already whitelists REPPO
+# (scripts/train_safe_mjlab.py::ON_POLICY_ALGORITHMS).
+#
+#   python scripts/train_safe_mjlab.py Unitree-G1-Flat \
+#     --config configs/safe_rl/reppo.yaml --num_envs 4096
+#
+# Schema mirrors scripts/train_safe_mjlab.py::load_train_cfg:
+#   `algorithm` -> kwargs to safe_rl.algorithms.REPPO
+#   `policy`    -> kwargs to safe_rl.modules.REPPOActorCritic
+#                  (num_actor_obs / num_critic_obs / num_actions injected by the runner)
+#   `runner`    -> OnPolicyRunner fields + experiment_name / max_iterations
+# Run on the PLAIN velocity tasks (Unitree-G1-Flat/Rough/Pyramid/Inverted-Pyramid),
+# NOT the -Safe variants: REPPO has no cost head.
+#
+# Values ALIGNED TO THE OFFICIAL REPPO reference config (viper_svg/reppo), mapped onto
+# this port's kwarg names. Our first two smokes (14089182/14089193) diverged because our
+# initial guesses were far from the reference — chiefly `tau` (see below), the dual
+# inits, and the batch shape. Reference->ours mapping recorded inline.
+
+algorithm:
+  class_name: REPPO
+  # --- on-policy core ---
+  num_learning_epochs: 4          # ref num_epochs: 4
+  num_mini_batches: 128           # ref num_mini_batches: 128 (was 8 — far too few)
+  gamma: 0.99                     # ref gamma
+  lam: 0.95                       # ref lmbda
+  learning_rate: 3.0e-4           # ref lr
+  critic_learning_rate: null      # defaults to learning_rate when null
+  max_grad_norm: 0.5              # ref max_grad_norm: 0.5 (was 1.0)
+  desired_kl: 0.1                 # ref kl_bound: 0.1
+  normalize_advantage_per_mini_batch: false
+  # --- REPPO max-entropy machinery (adaptive temperature / KL duals) ---
+  alpha_lr: 3.0e-4                # ref has no separate dual lr; keep the actor lr
+  target_entropy: -0.5            # PER-DIM (reppo.py does target_entropy*num_actions).
+                                  # ref ent_target_mult: 0.5 -> -0.5*action_dim.
+  init_alpha_temp: 0.01           # ref ent_start: 0.01 (was 0.1)
+  init_alpha_kl: 0.01             # ref kl_start: 0.01 (was 0.1)
+  tau: 1.0                        # ref polyak: 1.0 -> target fully tracks online each
+                                  # update (soft_update: target=(1-tau)*target+tau*param).
+                                  # Our old 0.005 left the target actor/critic ~frozen at
+                                  # random init, so the soft-Q lambda-targets bootstrapped
+                                  # off garbage — the prime suspect for the divergence.
+  rnd_cfg: null
+  symmetry_cfg: null
+
+policy:
+  class_name: REPPOActorCritic
+  actor_type: gaussian
+  critic_type: distributional     # this port's distributional critic uses HL-Gauss
+                                  # embedding (reppo.py::_hlgauss_embed) == ref hl_gauss: true
+  num_critics: 2
+  actor_obs_normalization: true   # ref use_actor_norm: true
+  critic_obs_normalization: true  # ref use_critic_norm: true
+  actor_kwargs:
+    hidden_dims: [512, 512, 512]  # ref actor_hidden_dim 512 x num_actor_layers 3
+    activation: elu
+    init_noise_std: 1.0           # ref exploration_noise_max/min: 1.0
+    noise_std_type: scalar
+  critic_kwargs:
+    # Distributional Q over [v_min, v_max] with num_atoms bins (HL-Gauss targets).
+    num_atoms: 151                # ref num_bins: 151
+    v_min: -60.0                  # ref vmin/vmax are env-specific; bracketed from the PPO
+    v_max: 80.0                   # Flat baseline (return ~36 converged, ~-11 early).
+    network_type: mlp
+    network_kwargs:
+      hidden_dims: [512, 512, 512]  # ref critic_hidden_dim: 512
+      activation: elu
+
+runner:
+  experiment_name: g1_velocity        # plain velocity (non-Safe); lands in logs/safe_rl/g1_velocity/
+  max_iterations: 300                 # NOT 1500. With num_steps_per_env=128 each iter is
+                                      # 128*4096=524k env steps, so 300 iters ~= 157M steps
+                                      # -- matched to the PPO baseline's sample budget
+                                      # (1500*24*4096 ~= 147M) for a fair comparison, and
+                                      # ~3x the REPPO reference's 50M. Also keeps wallclock
+                                      # under the 6h cap (~12s/iter on Flat).
+  num_steps_per_env: 128              # ref num_steps: 128 (was 24)
+  save_interval: 100
+  empirical_normalization: false
+  logger: tensorboard                 # launcher overrides to wandb
+  wandb_project: safe_rl
+  run_name: ""

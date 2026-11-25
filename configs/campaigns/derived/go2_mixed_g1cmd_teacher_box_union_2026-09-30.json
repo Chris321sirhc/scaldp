@@ -1,0 +1,113 @@
+{
+  "action_bounds": {
+    "b": [
+      -0.34683483839035034,
+      -0.17175859212875366,
+      0.5443105697631836,
+      0.2972342371940613,
+      -0.16971725225448608,
+      0.5559191107749939,
+      -0.3345818519592285,
+      0.21386975049972534,
+      0.8150317668914797,
+      0.3797329068183899,
+      0.20826232433319092,
+      0.5824235677719116
+    ],
+    "c": [
+      1.4509638667106628,
+      2.5158792614936827,
+      3.4400553703308105,
+      1.5350011706352233,
+      2.4756298422813416,
+      3.332238233089447,
+      1.497442650794983,
+      2.6878166079521177,
+      3.3684445858001713,
+      1.524922502040863,
+      2.5464049100875856,
+      3.5939165353775024
+    ],
+    "joints": [
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint"
+    ]
+  },
+  "log_det": 10.311815916045688,
+  "demand": {
+    "FL_hip_joint": [
+      -1.383237600326538,
+      0.6895679235458374
+    ],
+    "FL_thigh_joint": [
+      -1.9688152074813843,
+      1.625298023223877
+    ],
+    "FL_calf_joint": [
+      -1.9128718376159668,
+      3.001492977142334
+    ],
+    "FR_hip_joint": [
+      -0.7991951704025269,
+      1.3936636447906494
+    ],
+    "FR_thigh_joint": [
+      -1.9380242824554443,
+      1.5985897779464722
+    ],
+    "FR_calf_joint": [
+      -1.8242510557174683,
+      2.936089277267456
+    ],
+    "RL_hip_joint": [
+      -1.4041837453842163,
+      0.7350200414657593
+    ],
+    "RL_thigh_joint": [
+      -1.7059992551803589,
+      2.1337387561798096
+    ],
+    "RL_calf_joint": [
+      -1.5910000801086426,
+      3.2210636138916016
+    ],
+    "RR_hip_joint": [
+      -0.7094974517822266,
+      1.4689632654190063
+    ],
+    "RR_thigh_joint": [
+      -1.6105983257293701,
+      2.027122974395752
+    ],
+    "RR_calf_joint": [
+      -1.9846596717834473,
+      3.1495068073272705
+    ]
+  },
+  "rule": {
+    "margin": 0.2,
+    "floor": 1.0,
+    "cap": "ctrlrange",
+    "pool": "min p1, max p99"
+  },
+  "measurements": {
+    "logs/action-distribution/2026-09-25-go2-stairs-teacher/play_headline.json": "975fc31859a075b97e441c0f800adbbf78d54d5d7b92d3bbd660fcaa9003c404",
+    "logs/action-distribution/2026-09-25-go2-stairs-teacher/training_bridge.json": "93eda18cdd7c593add5568a0edf1fe9668fd20430c7e29fd7070d8c29ef20ff8",
+    "logs/action-distribution/2026-09-30-go2-slopes-teacher/play_headline.json": "b0f009ce2517a6ede7f7d6f0cd8d7378c17e0a2205d8cb3c5059d5ef321437f0",
+    "logs/action-distribution/2026-09-30-go2-slopes-teacher/training_bridge.json": "0840cd657ed7fe195bcf75d4464839f77d0b821ab9c8bf18d4768f00d9636e5c",
+    "logs/action-distribution/2026-09-30-go2-rough-teacher/play_headline.json": "c155c42f393d79bb2b358101aafa68fd14f6b14e2b3aadc532029e4963dbb415",
+    "logs/action-distribution/2026-09-30-go2-rough-teacher/training_bridge.json": "f507a5999fe6681ddf17a872da341d3610bda28b2c1239f964ae14fffd8029ca",
+    "logs/action-distribution/2026-09-30-go2-waves-teacher/play_headline.json": "6754363286320ff1d01d4ed907cafc0a14805f57e440d331c8ec9110b9d67286",
+    "logs/action-distribution/2026-09-30-go2-waves-teacher/training_bridge.json": "46d89fcc86d7e926cedbeabee37752ba0118311ac5c03f25e5d25bffd83a9577"
+  }
+}

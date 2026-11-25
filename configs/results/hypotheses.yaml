@@ -1,0 +1,417 @@
+schema_version: results-hypotheses/v1
+wording_source: planning/research/2026-10-12-problem-statement-review.md#A2
+hypotheses:
+  - id: H1
+    wording: Knowledge distillation consolidates multiple expert policies into a single policy more effectively than training from the Base (λ = 0) control, measured by sample efficiency and final performance.
+    test: loss − Base, per student. 3 contrasts per cell (loss λ 0.005 / 0.01 / 0.02 against the Base arm).
+    family: H1 scoped
+  - id: H1a
+    wording: The benefit grows the more the experts differ from each other.
+    test: Expert disagreement vs KD gain (H1a.2), strict ordering headline; single-terrain vs four-terrain (H1a.1) supports it.
+    family: null
+  - id: H1b
+    wording: The benefit is larger when the expert signal enters as a teacher loss on the policy than as a teacher reward penalty.
+    test: loss − reward, per student. 9 contrasts per cell (3 loss λ × 3 reward λ 0.1 / 1 / 10).
+    family: H1b scoped
+  - id: H2
+    wording: A diffusion student (TruDi) consolidates the experts better than a Gaussian student.
+    test: "loss: TruDi − Gaussian. 9 contrasts per cell (3 × 3 loss λ)."
+    family: H2 scoped
+verdict_rule:
+  interval: [ci95_low, ci95_high]
+  classes:
+    - id: supported
+      when: all_above_zero
+      display: supported
+      legend: "Every contrast interval in this row lies above zero. The row names its declared weights or fixed-weight sweep."
+    - id: against
+      when: all_below_zero
+      display: against
+      legend: "Every contrast interval in this row lies below zero: the data contradict the hypothesis direction."
+    - id: inconclusive
+      when: none_clear_zero
+      display: mixed
+      legend: "Every interval includes zero: no direction is established."
+    - id: mixed
+      when: otherwise
+      display: mixed
+      legend: "Intervals disagree: some clear zero in one direction, others include zero or point the other way."
+  not_answerable:
+    display: pending
+    legend: The comparison needs a result that does not exist yet; the row names it.
+  not_in_scope:
+    display: not in scope
+    legend: Every condition of this question lies outside the scope.
+questions:
+- question: H1 scoped / gaussian
+  contrast: loss − Base; fixed-weight sweep
+  family: H1 scoped
+  student: gaussian
+  metrics:
+  - task_return_v1
+  - travel_v1/command_progress_efficiency
+- question: H1 scoped / trudi
+  contrast: loss − Base; fixed-weight sweep
+  family: H1 scoped
+  student: trudi
+  metrics:
+  - task_return_v1
+  - travel_v1/command_progress_efficiency
+- question: H1b scoped / gaussian
+  contrast: loss − reward; fixed-weight sweep
+  family: H1b scoped
+  student: gaussian
+  metrics:
+  - task_return_v1
+  - travel_v1/command_progress_efficiency
+- question: H1b scoped / trudi
+  contrast: loss − reward; fixed-weight sweep
+  family: H1b scoped
+  student: trudi
+  metrics:
+  - task_return_v1
+  - travel_v1/command_progress_efficiency
+- question: H2 scoped / trudi
+  contrast: "loss: TruDi − Gaussian; fixed-weight sweep"
+  family: H2 scoped
+  student: trudi
+  metrics:
+  - task_return_v1
+  - travel_v1/command_progress_efficiency
+- question: H1 headline mixed
+  contrast: "TruDi: loss − Base; Gaussian: loss − Base"
+  computed: headline-h1
+  metrics:
+  - task_return_v1
+- question: H1 sample efficiency
+  contrast: first observed teacher-threshold crossing
+  computed: sample-efficiency
+  metrics:
+  - task_return_v1
+- question: H1b selected weights
+  contrast: loss − reward at separately selected weights
+  computed: headline-h1b
+  metrics:
+  - task_return_v1
+- question: H2 headline mixed
+  contrast: "loss: TruDi − Gaussian"
+  computed: headline-h2
+  metrics:
+  - task_return_v1
+- question: H1a.1
+  contrast: single-terrain versus four-terrain training
+  computed: h1a
+  metrics:
+  - task_return_v1
+- question: H1a.2
+  contrast: expert disagreement versus family teacher-loss gain (four-terrain and single-terrain training); rank rule in disagreement.yaml
+  computed: h1a2
+  metrics:
+  - task_return_v1
+- question: teacher-vs-student
+  contrast: matched final-suite student − teacher
+  computed: teacher
+  metrics:
+  - task_return_v1
+- question: forward-vs-older scan
+  contrast: matched budget/protocol all-seed expert contrast
+  status: forward-vs-older-scan
+  metrics:
+  - task_return_v1
+- question: H1 combined classes
+  contrast: student-specific loss − Base
+  declared: true
+  conditions: stairs/slopes/rough
+  direction: student-specific split
+  effect_range: see scoped rows
+  interval_summary: no pooled student-class interval
+  verdict: inconclusive
+  evidence: planning/research/2026-10-12-problem-statement-review.md:H1 KD vs scratch
+agreement_classes:
+  - {nr: up, cpe: up, label: both up, class: supported}
+  - {nr: down, cpe: down, label: both down, class: against}
+  - {nr: up, cpe: down, label: "NR up, CPE down", class: mixed}
+  - {nr: down, cpe: up, label: "NR down, CPE up", class: mixed}
+  - {nr: flat, cpe: flat, label: both flat, class: flat}
+  - {nr: flat, cpe: any, label: NR flat, class: flat}
+  - {nr: any, cpe: flat, label: CPE flat, class: flat}
+# Tiered hypothesis page (H-R13; Chris 2026-11-02: A1 headline word per cell,
+# B1 one 2x2 per student, C fill the cells). Read by
+# src/scaldp/reporting/results/combined.py, never by the analyses. Each panel
+# names which cells exist; a cell without data states its reason.
+grid:
+  schema_version: results-grid/v1
+  scopes: [full, no-slopes]
+  metrics: [task_return_v1, travel_v1/command_progress_efficiency]
+  panels:
+    - id: H1
+      title: Teacher loss against Base (λ = 0)
+      hypothesis: H1
+      students: [trudi, gaussian]
+      headline: {question: H1 headline mixed, comparison: "{student} KD − scratch", conditions: headline}
+      sweep: {family: H1 scoped}
+    - id: H1a
+      title: Expert disagreement against teacher-loss gain
+      hypothesis: H1a
+      students: [trudi, gaussian]
+      headline: {question: H1a.2, comparison: "{student}: disagreement against gain", conditions: all, source: hypothesis-answers}
+      not_computed:
+        travel_v1/command_progress_efficiency: The disagreement gain is declared on native return only.
+      caveats:
+        - Strict ordering headlines H1a; the retained Spearman threshold verdict is shown beside it.
+        - Descriptive family ranks, not an inferential test; seed intervals do not enter either ordering rule.
+    - id: H1a-single
+      title: Four-terrain against single-terrain training
+      hypothesis: H1a
+      students: [trudi, gaussian]
+      # {arm} is filled from selector.arms; the first arm and view are the default.
+      headline: {question: H1a.1, comparison: "{student} {arm}: four-terrain − single-terrain", conditions: all}
+      selector:
+        # Source of this panel's layout. It replaces the tiered-build lane's unratified proposal.
+        decided:
+          by: Chris
+          date: '2026-11-03'
+          quote: >-
+            Then we go with 1. I like 2. as an additional finding and 3 as well.
+            Could this not be a selector-based result?
+          summary: >-
+            Default is the teacher-loss pooled word with the per-terrain words under
+            it; an arm selector and a view selector switch this panel only.
+        # Arm labels are the ratified ARM_PROSE words (analysis/results/labels.py).
+        arms:
+          - {arm: kd}
+          - {arm: zero, note: additional finding}
+          - {arm: am}
+        views:
+          - {view: pooled, label: pooled word}
+          - {view: terrain, label: one cell per terrain}
+        # verdict_rule over one terrain's own H1a.1 interval, in H1a's words.
+        terrain_words: {supported: four wins, against: single wins, inconclusive: even}
+      caveats:
+        - >-
+          The pooled word applies verdict_rule to H1a.1 (four-terrain − single-terrain,
+          selected λ) over every family condition in the scope; each terrain word
+          applies it to that terrain's interval alone. Above zero means four-terrain
+          training scored higher.
+        - >-
+          Equal total budget, not equal per-family budget (selection.yaml H1a.1 caveat).
+    - id: H1b
+      title: Teacher loss against teacher reward
+      hypothesis: H1b
+      students: [trudi, gaussian]
+      headline: {question: H1b selected weights, comparison: "{student} KD − AM", conditions: headline}
+      sweep: {family: H1b scoped}
+    - id: H2
+      title: TruDi against Gaussian, teacher loss
+      hypothesis: H2
+      students: [trudi]
+      headline: {question: H2 headline mixed, comparison: "TruDi KD − Gaussian KD", conditions: headline}
+      sweep: {family: H2 scoped}
+    - id: teacher-vs-student
+      title: Student against the routed teacher
+      students: [trudi, gaussian]
+      headline: {question: teacher-vs-student, comparison: "{student} kd − routed teacher", conditions: headline}
+    - id: depth-vs-blind
+      title: Depth against blind students
+      students: [trudi, gaussian]
+      paired:
+        contrast: depth − blind, one paired seed per variant, no interval
+        twins:
+          - {student: gaussian, arm: zero, lambda: 0, seed: 2, depth_run_id: go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s2-job16783128-23, blind_run_id: go2-depth.g1cmd.ablation-blind.trudi-base-mixed-uniformnoise-s2-job17061922-0}
+          - {student: gaussian, arm: kd, lambda: 0.02, seed: 1, depth_run_id: go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job16783128-31, blind_run_id: go2-depth.g1cmd.ablation-blind.trudi-base-mixed-uniformnoise-s1-job17061922-1}
+          - {student: gaussian, arm: am, lambda: 10, seed: 0, depth_run_id: go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s0-job16783128-39, blind_run_id: go2-depth.g1cmd.ablation-blind.trudi-action-matching-mixed-uniformnoise-s0-job17061922-2}
+          - {student: trudi, arm: zero, lambda: 0, seed: 1, depth_run_id: go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job7840267-1, blind_run_id: go2-depth.g1cmd.ablation-blind.trudi-base-mixed-uniformnoise-s1-job17061923-3}
+          - {student: trudi, arm: kd, lambda: 0.02, seed: 1, depth_run_id: go2-depth.g1cmd.trudi-base-mixed-uniformnoise-s1-job7840267-10, blind_run_id: go2-depth.g1cmd.ablation-blind.trudi-base-mixed-uniformnoise-s1-job17061923-4}
+          - {student: trudi, arm: am, lambda: 10, seed: 0, depth_run_id: go2-depth.g1cmd.trudi-action-matching-mixed-uniformnoise-s0-job16806748-18, blind_run_id: go2-depth.g1cmd.ablation-blind.trudi-action-matching-mixed-uniformnoise-s0-job17061923-5}
+  # Saved evaluations shown as-is after the hypothesis grids. No statistic,
+  # no verdict; the page records each file's sha256 in its manifest.
+  supplements:
+    # kind: scope-table shows saved rows of one published scope CSV per scope, read
+    # through the folder's manifest hash; no statistic, no new verdict (lane
+    # results-thesis-coverage, 2026-11-05: every results item the thesis cites gets a
+    # tier-1 entry; overleaf-thesis Ch5/Ch6).
+    - id: h1-sample-efficiency
+      kind: scope-table
+      hypothesis: H1
+      title: Sample efficiency (80% of teacher)
+      as_of: '2026-11-05'
+      attributed_to: results_verdicts (H1 sample efficiency) and results_threshold_crossings
+      table: hypothesis-answers
+      where: {question: [H1 sample efficiency, H1 combined classes]}
+      columns:
+        - {column: question, label: Question}
+        - {column: contrast, label: Contrast}
+        - {column: conditions, label: Condition}
+        - {column: verdict, label: Saved word}
+        - {column: evidence, label: Evidence}
+      anchor: sec-detail
+      caveats:
+        - >-
+          Earlier crossing of the KD arm's seed-IQM return curve supports H1; later is against;
+          ties and unordered censoring are inconclusive. Read at checkpoint-grid points, no
+          interpolation, no crossing-time interval (thesis Ch5 Metrics).
+        - "H1 combined classes: a split between the two student classes is reported as inconclusive (Ch5)."
+    - id: h1-crossings
+      kind: scope-table
+      hypothesis: H1
+      title: Crossings per group
+      as_of: '2026-11-05'
+      attributed_to: results_threshold_crossings (group-summaries)
+      table: group-summaries
+      where: {headline: ['True']}
+      columns:
+        - {column: group, label: Group}
+        - {column: threshold, label: Threshold, format: ".2f"}
+        - {column: iqm_return_curve_crossing_transitions, label: Seed-IQM crossing (transitions)}
+        - {column: iqm_return_curve_censored, label: IQM curve censored}
+        - {column: seed_crossing_transitions, label: Per-seed crossings}
+        - {column: censored_seeds, label: Censored seeds}
+        - {column: summary_window, label: Window}
+      anchor: sec-detail
+      caveats:
+        - The 70% and 90% sensitivity thresholds are on the scope pages.
+    - id: h1a-disagreement
+      kind: scope-table
+      hypothesis: H1a
+      title: Disagreement against KD gain
+      as_of: '2026-11-05'
+      attributed_to: results_verdicts (H1a.2, rank rule configs/results/disagreement.yaml)
+      table: hypothesis-answers
+      where: {question: [H1a.2, H1a.2 single-terrain]}
+      columns:
+        - {column: question, label: Question}
+        - {column: contrast, label: Contrast}
+        - {column: conditions, label: Families}
+        - {column: strict_verdict, label: Strict ordering}
+        - {column: spearman_verdict, label: "Spearman ρ rule"}
+        - {column: rho, label: "ρ", format: ".2f"}
+        - {column: interval_summary, label: Points}
+        - {column: caveat, label: Caveat}
+      anchor: sec-hypotheses
+      caveats:
+        - >-
+          The headline word applies strict ordering: every pair with larger D_f must have
+          larger gain (rho = 1 for untied families); the reverse ordering is against.
+          The retained Spearman rule (rho >= 0.8 supported, <= -0.8 against) is a second column.
+    - id: h1a-points
+      kind: scope-table
+      hypothesis: H1a
+      title: Disagreement points
+      as_of: '2026-11-05'
+      attributed_to: results_verdicts (h1a2-points)
+      table: h1a2-points
+      where: {}
+      columns:
+        - {column: question, label: Question}
+        - {column: student, label: Student}
+        - {column: family, label: Family}
+        - {column: disagreement, label: D_f, format: ".4f"}
+        - {column: estimate, label: KD gain, format: ".2f"}
+        - {column: ci95_low, label: CI low, format: ".2f"}
+        - {column: ci95_high, label: CI high, format: ".2f"}
+      anchor: sec-hypotheses
+      caveats:
+        - "KD gain = teacher loss at the declared weight − Base (λ = 0) on the family's own condition."
+    - id: h2-interaction
+      kind: scope-table
+      hypothesis: H2
+      title: "Interaction (T-KD − T-0) − (G-KD − G-0)"
+      as_of: '2026-11-05'
+      attributed_to: results_contrasts (fixed-weight-interactions)
+      table: fixed-weight-interactions
+      where: {}
+      columns:
+        - {column: condition, label: Condition}
+        - {column: trudi_weight, label: TruDi λ}
+        - {column: gaussian_weight, label: Gaussian λ}
+        - {column: estimate, label: Estimate, format: ".2f"}
+        - {column: ci95_low, label: CI low, format: ".2f"}
+        - {column: ci95_high, label: CI high, format: ".2f"}
+        - {column: multiplicity, label: Multiplicity}
+      anchor: sec-detail
+      caveats:
+        - Supporting analysis, not a hypothesis verdict (thesis Ch5). Unadjusted exploratory intervals.
+    - id: wall-clock
+      kind: scope-table
+      title: Wall clock
+      as_of: '2026-11-05'
+      attributed_to: results_telemetry (compute)
+      table: compute
+      where: {}
+      columns:
+        - {column: student, label: Student}
+        - {column: arm, label: Arm}
+        - {column: weight, label: λ}
+        - {column: seed, label: Seed}
+        - {column: gpu, label: GPU}
+        - {column: transitions, label: Transitions}
+        - {column: component_seconds, label: Collection + learning (s), format: ".0f"}
+      anchor: sec-appendix
+      caveats:
+        - Component seconds omit queue, evaluation, idle and whole-job time; GPU and site differ by student.
+    - id: owner-results
+      kind: scope-table
+      title: DMC parity and Ant-Flat
+      as_of: '2026-11-05'
+      attributed_to: results_inventory (configs/results/owner-results.yaml)
+      table: owner-results
+      where: {}
+      columns:
+        - {column: group, label: Group}
+        - {column: result, label: Result}
+        - {column: ours, label: Ours}
+        - {column: reference, label: Reference}
+        - {column: gap, label: Gap}
+        - {column: status, label: Status}
+        - {column: reading, label: Reading}
+        - {column: scope, label: Protocol}
+        - {column: source, label: Owner line}
+      anchor: sec-owner-results
+      caveats:
+        - Owner verdicts outside the run table; each keeps its own protocol and uncertainty.
+        - Both scopes carry the same rows; the scope split does not apply to them.
+    - id: slopes-teacher-update
+      title: Slopes teacher update (H-E186)
+      as_of: '2026-11-03'
+      attributed_to: Chris, via the hub controller (note 1 to lane tiered-build)
+      source_dir: logs/kit/2026-11-03-slopes-progress-eval-fixed/job8255334
+      files:
+        - {label: "current slopes teacher (7822394_5, seed 2)", action_clip: "clip 1", path: teacher-s2-clip1.json}
+        - {label: "current slopes teacher (7822394_5, seed 2)", action_clip: unclipped, path: teacher-s2-unclipped.json}
+        - {label: "progress-curriculum fix (8108307, seed 0)", action_clip: "clip 1", path: progress-s0-clip1.json}
+        - {label: "progress-curriculum fix (8108307, seed 0)", action_clip: unclipped, path: progress-s0-unclipped.json}
+      caveats:
+        - One new seed against the selected best-of-3 teacher.
+        - 100 episodes per condition; no interval.
+        - The students on this page were trained with the old slopes teacher.
+        - Seeds 1 and 2 are queued (KIT 8255335).
+    # kind: contrast-table renders one owner contrast CSV as-is (scan-comparison
+    # lane, H-R13 v1.3). source_dir is hub-relative; the loader reads the CSV at
+    # build time and records both files' sha256 in the combined manifest.
+    - id: scan-comparison
+      kind: contrast-table
+      title: "Expert teachers: forward scan against standard scan"
+      as_of: '2026-11-03'
+      attributed_to: scan-cohort owner report (H-E193), asked for by Chris 2026-11-03
+      source_dir: planning/reports/2026-10-28-scan-cohort/evidence
+      table: {label: near-budget expert comparison, path: nearbudget-comparison.csv}
+      evidence: {label: admission and input manifest, path: nearbudget-comparison.json}
+      owner_report: planning/reports/2026-10-28-scan-cohort/report.md
+      difference: forward minus older
+      metrics:
+        - {metric: task_return_v1, label: Native return, format: ".1f"}
+        - {metric: command_progress_efficiency, label: Command-progress efficiency, format: ".3f"}
+      equal_row: equal-row
+      caveats:
+        - >-
+          The comparison is a cohort seed IQM over training seeds 0/1/2, not the routed
+          best seeds (s1/s2/s1/s0) behind the teacher reference on this page.
+        - The older selected bundles were 983M transitions and clip-selected.
+        - The comparison's clip mode is not stated in its result section.
+        - >-
+          Near-budget (the older cohort has 0.28% more training), not an exact
+          equal-budget causal effect of the scan.
+      note: >-
+        Arm-vs-arm student comparisons are unaffected (every arm uses the same experts);
+        student-vs-teacher and teacher-quality claims inherit this, slopes most
+        (hub threats item H-W34).

@@ -1,0 +1,18 @@
+{
+  "files": {},
+  "manifest": {
+    "cycle_reductions": [
+      {
+        "reference_key": "cycle:x",
+        "members": [],
+        "reason": "fixture"
+      },
+      {
+        "reference_key": "cycle:x",
+        "members": [],
+        "reason": "fixture"
+      }
+    ]
+  },
+  "rule": "duplicate-cycle-reduction"
+}

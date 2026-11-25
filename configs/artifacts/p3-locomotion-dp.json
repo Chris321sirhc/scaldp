@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "bundle_id": "p3-locomotion-dp-20260712",
+  "description": "P3.1 final DiffusionPolicy checkpoint, consumed assembled dataset, offline W&B identity, and selected P3.2 control evidence.",
+  "thesis_critical": true,
+  "run_ids": ["P3", "P3.2"],
+  "job_ids": ["14103386", "14107736", "14107737", "14107738", "14107739", "14107740", "14107741", "14107742", "14107743", "14107744", "14107745", "14109276", "14109277", "14109740", "14109741", "14109742", "14109743", "14109744", "14109745", "14109746", "14109747", "14109748", "14109749", "14109750", "14109751", "14109752", "14109753", "14109754", "14109755", "14109756", "14109757", "14109758", "14109759"],
+  "wandb_run_ids": ["yyhymw9p"],
+  "config_references": ["configs/experts.yaml", "configs/eval_o5.yaml", "configs/eval_o5_amendment_nas1.yaml"],
+  "components": [
+    {"path": "scaldp-dp-outputs/dp_merged_locomotion/train/checkpoints/last", "required": true},
+    {"path": "scaldp-dp-outputs/dp_merged_locomotion/train/wandb", "required": true, "include": ["**/run-*.wandb", "**/wandb-metadata.json", "**/wandb-summary.json"]},
+    {"path": "scaldp-datasets/lerobot_dp/merged_locomotion", "required": true},
+    {"path": "scaldp-logs/loco_dp_eval", "required": true, "include": ["**/*.json", "**/*.csv", "videos/flat_blind/offline_dp/*.mp4", "videos/flat_blind/expert/*.mp4"]},
+    {"path": "scaldp-logs/loco_dp_probe_nas1", "required": true, "include": ["**/*.json", "**/*.csv", "videos/flat_blind/offline_dp/*.mp4"]},
+    {"path": "scaldp-logs/loco_dp_eval_nas1", "required": true, "include": ["**/*.json", "**/*.csv", "seeds30000/videos/flat_blind/offline_dp/*.mp4"]}
+  ]
+}

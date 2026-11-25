@@ -1,0 +1,7 @@
+{
+  "rule": "hierarchy",
+  "files": {
+    "client.py": "trainer.actor.forward_score.depth_encoder\n"
+  },
+  "manifest": {}
+}

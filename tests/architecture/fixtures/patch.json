@@ -1,0 +1,7 @@
+{
+  "rule": "patch",
+  "files": {
+    "client.py": "from unittest.mock import patch as p\np.object(actor, \"sample\")\n"
+  },
+  "manifest": {}
+}

@@ -1,0 +1,17 @@
+# W-0g current-code paired smoke: the explicit identity Base TruDi arm.
+#
+# This is a no-op action box: a = 0 + 1*tanh(x), the same support the current
+# implementation used before W-0g. The key is written deliberately rather than
+# omitted, so the control is a named contract and the launcher can verify its
+# expected sum(log c) = 0.0 beside the rom_capped arm.
+#
+# Keep the task and fixed smoke budget byte-for-byte aligned with
+# stairs_w0g_smoke.yaml. The only arm difference is diffusion.action_bounds.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 12582912
+diffusion:
+  # Explicit identity/no-op box; do not replace this with an absent default.
+  action_bounds: 1.0

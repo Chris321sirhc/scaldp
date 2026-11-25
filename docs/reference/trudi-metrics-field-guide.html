@@ -1,0 +1,1070 @@
+<title>TruDi Telemetry Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+
+<style>
+  :root {
+    --bg:        #eaeeed;
+    --surface:   #ffffff;
+    --surface-2: #f2f5f4;
+    --ink:       #111614;
+    --ink-2:     #33403c;
+    --muted:     #5c6a66;
+    --rule:      #cfd8d5;
+    --rule-soft: #e0e7e5;
+    --accent:    #0e6f66;
+    --accent-bg: #dfeeec;
+    --bound:     #8f5406;
+    --bound-bg:  #f6ebda;
+    --fail:      #9c1f1f;
+    --fail-bg:   #f6e3e3;
+    --pass:      #2b6535;
+    --pass-bg:   #e2eee3;
+
+    --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --f-body:    "Source Serif 4", Georgia, "Times New Roman", serif;
+    --f-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --measure: 68ch;
+    --wide: 1080px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0c1110;
+      --surface:   #141a19;
+      --surface-2: #1a2220;
+      --ink:       #e7ecea;
+      --ink-2:     #c3cecb;
+      --muted:     #8b9a96;
+      --rule:      #2b3634;
+      --rule-soft: #202927;
+      --accent:    #52d4c2;
+      --accent-bg: #14302c;
+      --bound:     #e0a24a;
+      --bound-bg:  #33270f;
+      --fail:      #e88585;
+      --fail-bg:   #351c1c;
+      --pass:      #77c67f;
+      --pass-bg:   #172c1a;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:        #0c1110;
+    --surface:   #141a19;
+    --surface-2: #1a2220;
+    --ink:       #e7ecea;
+    --ink-2:     #c3cecb;
+    --muted:     #8b9a96;
+    --rule:      #2b3634;
+    --rule-soft: #202927;
+    --accent:    #52d4c2;
+    --accent-bg: #14302c;
+    --bound:     #e0a24a;
+    --bound-bg:  #33270f;
+    --fail:      #e88585;
+    --fail-bg:   #351c1c;
+    --pass:      #77c67f;
+    --pass-bg:   #172c1a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 17px;
+    line-height: 1.62;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  @media (min-width: 1140px) {
+    .shell {
+      max-width: 1320px;
+      grid-template-columns: 210px minmax(0, 1fr);
+      column-gap: 56px;
+    }
+  }
+
+  /* ---------- section rail ---------- */
+  .rail { display: none; }
+
+  @media (min-width: 1140px) {
+    .rail {
+      display: block;
+      position: sticky;
+      top: 0;
+      align-self: start;
+      padding: 120px 0 40px;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+  }
+
+  .rail-title {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+
+  .rail ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .rail a {
+    font-family: var(--f-mono);
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--muted);
+    text-decoration: none;
+    border-left: 2px solid var(--rule-soft);
+    padding-left: 11px;
+    display: block;
+  }
+
+  .rail a:hover, .rail a:focus-visible {
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  /* ---------- flow ---------- */
+  main { min-width: 0; }
+
+  .flow > * { max-width: var(--measure); }
+  .flow > .bleed { max-width: 100%; }
+
+  /* ---------- masthead ---------- */
+  header.masthead {
+    padding: 104px 0 0;
+    max-width: 100%;
+  }
+
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 20px;
+  }
+
+  h1 {
+    font-family: var(--f-display);
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-size: clamp(40px, 6.4vw, 68px);
+    line-height: 1.0;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+    margin: 0 0 22px;
+    max-width: 16ch;
+  }
+
+  .standfirst {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 58ch;
+    margin: 0 0 36px;
+  }
+
+  .runbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 44px;
+  }
+
+  .runbar div {
+    padding: 14px 26px 14px 0;
+    margin-right: 26px;
+    border-right: 1px solid var(--rule-soft);
+  }
+
+  .runbar div:last-child { border-right: 0; }
+
+  .runbar dt {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 5px;
+  }
+
+  .runbar dd {
+    font-family: var(--f-mono);
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- headings ---------- */
+  h2 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(26px, 3.3vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 76px 0 6px;
+    padding-top: 26px;
+    border-top: 2px solid var(--ink);
+    max-width: var(--measure);
+  }
+
+  h2 .grp {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.22;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    margin: 44px 0 10px;
+  }
+
+  h4 {
+    font-family: var(--f-mono);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 32px 0 10px;
+  }
+
+  p { margin: 0 0 18px; }
+
+  .lede {
+    font-size: 18.5px;
+    color: var(--ink-2);
+    margin-bottom: 26px;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  strong { font-weight: 600; color: var(--ink); }
+  em { font-style: italic; }
+
+  code, .m {
+    font-family: var(--f-mono);
+    font-size: 0.855em;
+    background: var(--surface-2);
+    padding: 0.1em 0.34em;
+    border-radius: 3px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  ul, ol { margin: 0 0 18px; padding-left: 1.15em; }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--muted); }
+
+  /* ---------- verdict ---------- */
+  .verdict {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--pass);
+    padding: 26px 30px;
+    margin: 0 0 20px;
+    max-width: 100%;
+  }
+
+  .verdict-head {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--pass);
+    margin: 0 0 12px;
+  }
+
+  .verdict p { margin: 0 0 12px; }
+  .verdict p:last-child { margin: 0; }
+
+  /* ---------- tables ---------- */
+  .tw {
+    overflow-x: auto;
+    margin: 0 0 12px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    max-width: 100%;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--f-mono);
+    font-size: 12.6px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 13px 16px 11px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: 0; }
+  td.n, th.n { text-align: right; }
+  td.w { font-family: var(--f-body); font-size: 15px; white-space: normal; min-width: 20ch; }
+  .dim { color: var(--muted); }
+
+  .tag {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .tag.pass { background: var(--pass-bg); color: var(--pass); }
+  .tag.fail { background: var(--fail-bg); color: var(--fail); }
+  .tag.watch { background: var(--bound-bg); color: var(--bound); }
+  .tag.flat { background: var(--accent-bg); color: var(--accent); }
+
+  .tnote {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0 0 34px;
+    max-width: var(--measure);
+  }
+
+  /* ---------- metric card ---------- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 22px 26px;
+    margin: 0 0 14px;
+    max-width: 100%;
+  }
+
+  .card-name {
+    font-family: var(--f-mono);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 10px;
+    word-break: break-word;
+    white-space: normal;
+  }
+
+  .card p { margin: 0 0 10px; font-size: 16px; }
+  .card p:last-child { margin: 0; }
+
+  .card dl {
+    margin: 14px 0 0;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 7px 16px;
+    align-items: baseline;
+  }
+
+  .card dt {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .card dd {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.5;
+    min-width: 0;
+  }
+
+  .card dt.wk { color: var(--bound); }
+
+  /* ---------- callouts ---------- */
+  .note {
+    border-left: 3px solid var(--bound);
+    background: var(--bound-bg);
+    padding: 18px 22px;
+    margin: 0 0 22px;
+    font-size: 16px;
+    max-width: var(--measure);
+  }
+  .note p:last-child { margin: 0; }
+  .note .lbl {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bound);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .note.correction { border-left-color: var(--fail); background: var(--fail-bg); }
+  .note.correction .lbl { color: var(--fail); }
+
+  /* ---------- timeline ---------- */
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    border-left: 2px solid var(--rule);
+    max-width: var(--measure);
+  }
+
+  .timeline li {
+    position: relative;
+    padding: 0 0 26px 26px;
+    margin: 0;
+  }
+
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+
+  .timeline li:last-child { padding-bottom: 0; }
+
+  .tl-when {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tl-what { font-weight: 600; }
+
+  /* ---------- ordered procedure ---------- */
+  ol.proc { counter-reset: step; list-style: none; padding: 0; margin: 0 0 22px; }
+  ol.proc > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 42px;
+    margin-bottom: 18px;
+  }
+  ol.proc > li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-bg);
+    padding: 2px 7px;
+    border-radius: 2px;
+  }
+
+  footer {
+    margin-top: 84px;
+    padding-top: 26px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 100%;
+  }
+  footer p { margin: 0 0 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="shell">
+
+  <nav class="rail" aria-label="Sections">
+    <p class="rail-title">Contents</p>
+    <ol>
+      <li><a href="#verdict">The verdict</a></li>
+      <li><a href="#groups">Four writers</a></li>
+      <li><a href="#trust">A · Trust region</a></li>
+      <li><a href="#critic">B · Critic</a></li>
+      <li><a href="#rollout">C · Rollout</a></li>
+      <li><a href="#curriculum">D · Curriculum</a></li>
+      <li><a href="#eval">E · Evaluation</a></li>
+      <li><a href="#transition">The transition</a></li>
+      <li><a href="#procedure">Reading procedure</a></li>
+      <li><a href="#tuning">Tuning</a></li>
+      <li><a href="#gaps">Known gaps</a></li>
+    </ol>
+  </nav>
+
+  <main class="flow">
+
+    <header class="masthead">
+      <p class="eyebrow">Base TruDi · canonical_reverse_base · W-0e P7</p>
+      <h1>How to read a TruDi training run</h1>
+      <p class="standfirst">Every metric the trainer logs, what it is actually measuring, what it may legitimately be compared against, and which knob it argues for — worked through the two campaign runs that finished on 2026&#8209;08&#8209;25.</p>
+
+      <dl class="runbar">
+        <div><dt>Stairs</dt><dd>6625085 · csm2x9h1</dd></div>
+        <div><dt>Slopes</dt><dd>6625086 · s0xwwdgk</dd></div>
+        <div><dt>Budget</dt><dd>250 085 376</dd></div>
+        <div><dt>Envs / seed</dt><dd>4096 · 0</dd></div>
+        <div><dt>Iterations</dt><dd>477</dd></div>
+        <div><dt>Wall clock</dt><dd>5.1 h each</dd></div>
+      </dl>
+    </header>
+
+    <h2 id="verdict"><span class="grp">Start here</span>The gate passed on both terrains</h2>
+
+    <p class="lede">The gate was pre-registered in <code>docs/stale/W0e-P7-four-terrain-campaign.md</code> before any number existed. It is reproduced here as written, not restated after the fact.</p>
+
+    <div class="verdict">
+      <p class="verdict-head">Validity · primary · secondary — all pass</p>
+      <p><strong>Base TruDi walks at a real budget.</strong> Both finished terrains promoted through the curriculum and both cleared the survival threshold with room to spare. Every Base TruDi failure measurement on record was taken at a budget where the answer could not yet exist.</p>
+      <p>What this does <em>not</em> license, per the gate: any claim that Base TruDi matches the supplied experts, and any cross-algorithm comparison. Different trainer, different budget, different objective.</p>
+    </div>
+
+    <div class="tw bleed">
+      <table>
+        <caption>Gate evaluation — the three pre-registered checks</caption>
+        <thead>
+          <tr><th>Check</th><th>Threshold</th><th class="n">Stairs</th><th class="n">Slopes</th><th>Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Validity precondition<br><span class="dim">replay_consistency == resets</span></td>
+            <td>equal, every iteration</td>
+            <td class="n">477 / 477</td>
+            <td class="n">477 / 477</td>
+            <td><span class="tag pass">Valid</span></td>
+          </tr>
+          <tr>
+            <td>Primary, binary<br><span class="dim">move_up_count</span></td>
+            <td>&gt; 0</td>
+            <td class="n">33 104</td>
+            <td class="n">18 301</td>
+            <td><span class="tag pass">Pass</span></td>
+          </tr>
+          <tr>
+            <td>Secondary, binary<br><span class="dim">final eval episode_length_mean</span></td>
+            <td>&gt; 500 of 1000</td>
+            <td class="n">943.1</td>
+            <td class="n">974.3</td>
+            <td><span class="tag pass">Pass</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">Prior Base TruDi runs produced <strong>0</strong> promotions across 163 248 / 178 963 / 193 262 / 209 394 resets. Both runs also carry the full metric panel and rollout media in W&amp;B — 25 and 23 evaluation clips respectively — so the run-evidence rule is satisfied at source.</p>
+
+    <div class="tw bleed">
+      <table>
+        <caption>Final evaluation contract — 100 episodes, curriculum off, ODE sampler</caption>
+        <thead>
+          <tr><th>Metric</th><th class="n">Stairs</th><th class="n">Slopes</th><th class="n">B1 @ 12.6M</th><th class="w">Reading</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>return_mean ± std</td><td class="n">+45.30 ± 13.11</td><td class="n">+44.47 ± 10.19</td><td class="n dim">−4.09 ± 0.48</td><td class="w">Sign flip. The −4.0 termination penalty no longer dominates the return.</td></tr>
+          <tr><td>episode_length_mean</td><td class="n">943.1</td><td class="n">974.3</td><td class="n dim">88.2</td><td class="w">Of a 1000-step cap. Roughly 10.7× and 11.0× B1.</td></tr>
+          <tr><td>episode_length_max</td><td class="n">1000</td><td class="n">1000</td><td class="n dim">183</td><td class="w">The cap is now reachable.</td></tr>
+          <tr><td>fall_rate</td><td class="n">0.13</td><td class="n">0.10</td><td class="n dim">1.00</td><td class="w">No longer saturated, so it can rank policies again.</td></tr>
+          <tr><td>velocity_tracking_error_mean</td><td class="n">0.426</td><td class="n">0.433</td><td class="n dim">0.520</td><td class="w">The non-saturating discriminator E3 was added for.</td></tr>
+          <tr><td>…_yaw_mean</td><td class="n">0.297</td><td class="n">0.288</td><td class="n dim">1.236</td><td class="w">The largest relative gain of any evaluation metric: 4.2×.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">B1 (<code>6600950</code>, wandb <code>z8y0qcde</code>) is the 12 582 912-transition Slopes run at 2048 envs. It is shown as the before-picture only — different budget and different environment count, so it is a reference point, not a controlled arm.</p>
+
+    <h2 id="groups"><span class="grp">Orientation</span>Four code paths write these metrics, and they are not equally trustworthy</h2>
+
+    <p class="lede">Everything under <code>train/</code> in W&amp;B comes from one <code>metrics</code> dict per learner iteration, but it is assembled from four different places with four different meanings. Mixing them is the main way to misread a run.</p>
+
+    <div class="tw bleed">
+      <table>
+        <caption>Where each metric group is written</caption>
+        <thead>
+          <tr><th>Group</th><th>Written by</th><th class="w">What it can tell you</th><th class="w">What it cannot</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A · Trust region</strong><br><span class="dim">reverse_kl, α, β…</span></td>
+            <td><code>diffusion.py:285</code> → <code>engine.py:256</code></td>
+            <td class="w">Whether the algorithm's constraint machinery is live and binding.</td>
+            <td class="w">Whether the robot walks. A perfectly healthy trust region sat on top of B1's total failure.</td>
+          </tr>
+          <tr>
+            <td><strong>B · Critic</strong><br><span class="dim">critic_loss, return_target_*</span></td>
+            <td><code>engine.py:187–207</code></td>
+            <td class="w">Whether the value function's support is sized for the returns it actually sees.</td>
+            <td class="w">Policy quality. Distributional CE is not comparable to a scalar value loss.</td>
+          </tr>
+          <tr>
+            <td><strong>C · Rollout</strong><br><span class="dim">episode_*, env/*</span></td>
+            <td><code>runner.py:362–367</code></td>
+            <td class="w">What the behaviour actually did, under the SDE sampler with the curriculum <em>on</em>.</td>
+            <td class="w">Deployment behaviour. Different sampler, and the terrain moves underneath the numbers.</td>
+          </tr>
+          <tr>
+            <td><strong>D · Curriculum</strong><br><span class="dim">curriculum_audit/*</span></td>
+            <td>opt-in audit hook</td>
+            <td class="w">Whether the policy earned harder terrain. Carries its own validity precondition.</td>
+            <td class="w">Anything, if <code>replay_consistency ≠ resets</code>. Check that first or the whole group is void.</td>
+          </tr>
+          <tr>
+            <td><strong>E · Evaluation</strong><br><span class="dim">evaluation/*</span></td>
+            <td><code>runner.py:485</code></td>
+            <td class="w">The contract. Fixed seed, curriculum off, ODE sampler, one episode per env. These are the numbers the thesis quotes.</td>
+            <td class="w">Anything at 5M cadence — it is a sampled series, not continuous.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="trust"><span class="grp">Group A</span>The trust region</h2>
+
+    <p class="lede">This is the group that tells you the <em>algorithm</em> is running correctly, and it is independent of whether the policy is any good. Read it first when something looks wrong, and ignore it when you want to know whether the robot walks.</p>
+
+    <div class="card">
+      <p class="card-name">reverse_kl</p>
+      <p>Mean per-state trajectory KL between the current actor and the Polyak reference, <strong>summed across all 8 denoising steps</strong>. The pre-repair metric of the same name averaged over steps instead, which made it ~8× smaller and is why it never once fired across 2043 iterations.</p>
+      <dl>
+        <dt>Compare to</dt><dd><code>kl_bound: 0.1</code>. Directly — that is the whole point of the repair.</dd>
+        <dt>Stairs</dt><dd>0.100 → 0.193 final; min 0.064, max 2.043; 73 of 477 iterations above 0.15</dd>
+        <dt>Slopes</dt><dd>0.099 → 0.103 final; min 0.083, max 0.408; 15 of 477 above 0.15</dd>
+        <dt class="wk">Watch for</dt><dd>A flat line well under the bound means the constraint is decorative and you are running unconstrained DPPO. Sustained excursions above ~2× the bound mean the dual has lost control.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">reverse_kl_max</p>
+      <p>The worst single state in the minibatch. Its <em>ratio</em> to <code>reverse_kl</code> is the real signal: it says how much of the divergence lives in a tail the mean is hiding.</p>
+      <dl>
+        <dt>Compare to</dt><dd><code>reverse_kl</code> in the same row, not to the bound.</dd>
+        <dt>Stairs</dt><dd>0.31 → 4.49 final; peak 23.19</dd>
+        <dt>Slopes</dt><dd>0.31 → 8.36 final; peak 23.52</dd>
+        <dt class="wk">Watch for</dt><dd>Both runs end with a tail 23× and 81× the mean and walk fine, so a large ratio is not by itself a fault. It becomes one if <code>reverse_kl</code> follows it upward.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">kl_violation_fraction</p>
+      <p>Share of states where <code>kl ≥ kl_bound</code>. On a violating state Eq. 19 <strong>replaces</strong> the reward term rather than penalising it — those states contribute <code>kl·β</code> and nothing else.</p>
+      <dl>
+        <dt>Healthy band</dt><dd>Roughly 0.1–0.6. Slopes held 0.167–0.977, mean near 0.4.</dd>
+        <dt class="wk">Watch for</dt><dd><strong>Both ends are failure modes.</strong> Pinned at 0.0 and the constraint never fires. Pinned at 1.0 and <code>−Q</code> never enters the loss at all: the policy is optimising divergence with the reward invisible. Stairs spent 13 iterations above 0.9; brief spikes are survivable, a plateau is not.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">trust_region_multiplier <span class="dim">(β)</span></p>
+      <p>The Lagrange dual on the KL constraint. It rises while the mean KL exceeds the bound and decays when it does not.</p>
+      <dl>
+        <dt>Stairs</dt><dd>0.0101 → peak <strong>0.186</strong> at iteration 126 (66.1M) → 0.0208 final</dd>
+        <dt>Slopes</dt><dd>0.0100 → peak 0.0144 at iteration 156 (81.8M) → 0.0060 final</dd>
+        <dt class="wk">Watch for</dt><dd>β's peak is a good marker for where the policy was changing fastest. On both runs it peaks inside the walking transition and settles afterwards. An 18× peak like Stairs' is the dual doing its job, not an instability.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">entropy_temperature <span class="dim">(α)</span></p>
+      <p>The entropy dual, the coefficient on <code>log_probs</code> in the actor objective. It moves on <code>(target_entropy + entropy)</code>, where <code>target_entropy = action_dim × entropy_target_mult = 29 × 4.0 = 116</code>.</p>
+      <dl>
+        <dt>Stairs</dt><dd>8.6e−3 → min <strong>9.3e−7</strong> at iteration 86 (45.1M) → 1.13e−4 final</dd>
+        <dt>Slopes</dt><dd>8.6e−3 → min 2.3e−6 at iteration 78 (40.9M) → 1.27e−4 final</dd>
+        <dt class="wk">Watch for</dt><dd>The <strong>recovery</strong>, not the collapse. α falls four orders of magnitude, bottoms out just before the policy learns to stand, then climbs back two orders and holds flat for the last 300 iterations. That U-shape is what a healthy run looks like here.</dd>
+      </dl>
+    </div>
+
+    <div class="note correction">
+      <span class="lbl">Correction to what I told you earlier</span>
+      <p>In my previous message I read α's collapse off B1 and said the entropy target was effectively unreachable, so the dual could never do anything but collapse. <strong>That was wrong, and it matters for how you read the trace.</strong> B1 simply stopped at 48 iterations — one tenth of the way to the turning point. Both 250M runs show α bottoming out and then recovering by more than two orders of magnitude, right as the policy starts walking. The dual is not stuck; a short run just cannot see it move.</p>
+    </div>
+
+    <div class="card">
+      <p class="card-name">policy_entropy</p>
+      <p>Added in commit <code>aabfc62</code>. <code>−log π</code> from the behaviour actor on next states (<code>engine.py:187</code>). Note this is a <em>different</em> quantity from the <code>entropy</code> the α dual actually consumes — see <a href="#gaps">Known gaps</a>.</p>
+      <dl>
+        <dt>Both runs</dt><dd>−15.1 → peak ≈ 0 near iteration 20 → down to ≈ −65 → settles at <strong>−48.2</strong> and stays there for the last 300 iterations</dd>
+        <dt class="wk">Watch for</dt><dd>The flat −48 plateau is the signature of a converged policy. Both terrains land on the same value independently, which is a good sign the plateau is a property of the objective and not of the terrain.</dd>
+      </dl>
+    </div>
+
+    <h2 id="critic"><span class="grp">Group B</span>The critic</h2>
+
+    <div class="card">
+      <p class="card-name">critic_loss</p>
+      <p><strong>Categorical cross-entropy over 151 atoms</strong>, not MSE. Its absolute value carries almost no information about policy quality.</p>
+      <dl>
+        <dt>Compare to</dt><dd><code>ln(151) = 5.02</code>, the uniform-distribution value. Never to PPO's <code>Loss/value_function</code> — different loss, different units.</dd>
+        <dt>Both runs</dt><dd>1.93 → 1.44 by iteration 10, then flat to the end. It did not move through the walking transition at all.</dd>
+        <dt class="wk">Watch for</dt><dd>Nothing, most of the time. A critic loss that is flat while everything else changes is the normal case here, not a stall.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">return_target_min / max / mean</p>
+      <p>The measured soft-TD(λ) target range, added in <code>aabfc62</code> precisely because <code>critic_boundary_fraction</code> cannot detect a support that is too <em>wide</em>. <strong>This is the most actionable metric in group B.</strong></p>
+      <dl>
+        <dt>Compare to</dt><dd><code>critic_support: [-60, 80]</code>.</dd>
+        <dt>Extremes over 477 iters</dt><dd>Stairs [−11.34, +12.57], Slopes [−11.48, +12.63] — and both extremes come from iteration 1 with an untrained critic.</dd>
+        <dt>Steady state</dt><dd>Roughly <strong>[−6.7, +4.6]</strong> over the last 200 iterations of both runs.</dd>
+        <dt class="wk">Watch for</dt><dd>The configured support is about 12× the steady-state range. Roughly 12 of 151 atoms carry signal; the value distribution is coarse everywhere it matters.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">critic_boundary_fraction</p>
+      <p>Share of return targets sitting at the <em>edge</em> of the support. Above <code>critic_boundary_restart_threshold: 0.01</code> the trainer doubles the support and restarts from transition zero.</p>
+      <dl>
+        <dt>Both runs</dt><dd><strong>0.0 on all 954 iterations.</strong> The guard never fired and, at this support width, never will.</dd>
+        <dt class="wk">Watch for</dt><dd>Do not read 0.0 as "the support is fine". It is a one-sided guard: it detects too-narrow and is blind to too-wide, which is the failure we actually have. Read <code>return_target_*</code> instead.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">mean_q</p>
+      <p>Also from <code>aabfc62</code>. The mean next-state Q on the independently drawn action — the reward half of the actor objective, which <code>actor_loss</code> alone hides.</p>
+      <dl>
+        <dt>Stairs</dt><dd>+9.42 (untrained critic) → −5.58 by iteration 10 → crosses back above 0 at iteration 157 (82.3M) → +3.43 final</dd>
+        <dt>Slopes</dt><dd>+9.42 → −5.72 → crosses 0 at iteration 132 (69.2M) → +3.07 final</dd>
+        <dt class="wk">Watch for</dt><dd><strong>The zero crossing from below is the single best early predictor of the walking transition.</strong> It leads <code>terminated_fraction &lt; 0.5</code> by a handful of iterations on both runs. Ignore the high opening value — that is an uninitialised critic, not optimism.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">auxiliary_loss</p>
+      <p>Next-state feature prediction, weighted by <code>aux_loss_mult: 1.0</code>. A representation-collapse alarm, not a performance number.</p>
+      <dl>
+        <dt>Both runs</dt><dd>0.063 → 0.030 at the bottom → back up to 0.054–0.061 once walking</dd>
+        <dt class="wk">Watch for</dt><dd>A fast slide toward 0 is the bad case — it means the encoder found a constant. Rising while the policy improves, as here, is fine: richer behaviour is harder to predict.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">actor_loss</p>
+      <p>A <code>where</code> over two branches with different units — <code>kl·β</code> on violating states, <code>−Q + α·log π</code> elsewhere. Mixed units, no fixed scale.</p>
+      <dl>
+        <dt class="wk">Watch for</dt><dd><strong>Do not use it as a progress signal.</strong> Across a run that succeeds it spans −3.01 to +4.32 with no monotone trend. It is not PPO's surrogate and it is not comparable across runs. <code>mean_q</code> is the number you actually want.</dd>
+      </dl>
+    </div>
+
+    <h2 id="rollout"><span class="grp">Group C</span>Rollout behaviour</h2>
+
+    <p class="lede">SDE sampler, curriculum <strong>on</strong>. These say what happened during collection, on whatever terrain row the policy had climbed to at that moment — which is why they must never be read across a run without also reading <code>terrain_levels</code>.</p>
+
+    <div class="tw bleed">
+      <table>
+        <caption>Rollout metrics through the transition — Stairs, 6625085</caption>
+        <thead>
+          <tr><th class="n">iter</th><th class="n">trans</th><th class="n">ep_len</th><th class="n">ep_ret</th><th class="n">term_frac</th><th class="n">mean_q</th><th class="n">move_up</th><th class="n">lvl</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="n">1</td><td class="n">0.5M</td><td class="n">61.3</td><td class="n">−8.10</td><td class="n">1.000</td><td class="n">+9.42</td><td class="n">0</td><td class="n">0.709</td></tr>
+          <tr><td class="n">20</td><td class="n">10.5M</td><td class="n">63.7</td><td class="n">−7.27</td><td class="n">1.000</td><td class="n">−5.58</td><td class="n">0</td><td class="n">0.000</td></tr>
+          <tr><td class="n">60</td><td class="n">31.5M</td><td class="n">94.9</td><td class="n">−4.87</td><td class="n">1.000</td><td class="n">−3.05</td><td class="n">0</td><td class="n">0.000</td></tr>
+          <tr><td class="n">100</td><td class="n">52.4M</td><td class="n">170.9</td><td class="n">−5.19</td><td class="n">1.000</td><td class="n">−2.18</td><td class="n">0</td><td class="n">0.000</td></tr>
+          <tr><td class="n">143</td><td class="n">75.0M</td><td class="n">363</td><td class="n">—</td><td class="n">—</td><td class="n">−1.55</td><td class="n"><strong>&gt;0</strong></td><td class="n">0.000</td></tr>
+          <tr><td class="n">160</td><td class="n">83.9M</td><td class="n">693.3</td><td class="n">+3.75</td><td class="n">0.571</td><td class="n">+0.25</td><td class="n">0</td><td class="n">0.001</td></tr>
+          <tr><td class="n">180</td><td class="n">94.4M</td><td class="n">842.8</td><td class="n">+9.42</td><td class="n">0.320</td><td class="n">+0.64</td><td class="n">8</td><td class="n">0.008</td></tr>
+          <tr><td class="n">240</td><td class="n">125.8M</td><td class="n">972.0</td><td class="n">+30.27</td><td class="n">0.069</td><td class="n">+2.60</td><td class="n">77</td><td class="n">0.223</td></tr>
+          <tr><td class="n">360</td><td class="n">188.7M</td><td class="n">979.9</td><td class="n">+37.32</td><td class="n">0.051</td><td class="n">+3.28</td><td class="n">146</td><td class="n">0.551</td></tr>
+          <tr><td class="n">477</td><td class="n">250.1M</td><td class="n">973.7</td><td class="n">+38.62</td><td class="n">0.056</td><td class="n">+3.43</td><td class="n">130</td><td class="n">0.704</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">Read this table top to bottom once and the shape of the run is obvious: nothing at all happens for 100 iterations, then everything happens between iterations 140 and 240. <code>move_up</code> and <code>lvl</code> are per-iteration counts, so they fluctuate; the totals are in the gate table.</p>
+
+    <h4>The four you actually read</h4>
+    <ul>
+      <li><code>terminated_fraction</code> — share of finished episodes that ended in a termination rather than a timeout. <strong>1.000 means not one episode in the iteration survived to the cap.</strong> B1 held 1.000 for its entire life. Watch for the first value below 1.0; on Stairs that was iteration 86, at 45.1M.</li>
+      <li><code>episode_length_mean</code> — the headline behaviour number, but it moves for two reasons at once (better policy, easier terrain). Cross-check against <code>lvl</code>.</li>
+      <li><code>episode_return_mean</code> — dominated by the −4.0 termination penalty while the policy falls. The sign flip from −8.1 to +38.6 is the clearest single summary of the run.</li>
+      <li><code>episodes_finished</code> — a denominator, not a result. It climbs to ~8800 per iteration while the policy is falling fastest, then <em>drops</em> to ~500 as episodes get longer. A falling count is good news here.</li>
+    </ul>
+
+    <h4>The env/ subtree</h4>
+    <p>mjlab's own 16 reward terms and its metrics, averaged per step over the rollout. The weights are byte-identical to the ones the supplied specialists trained under, so a term looking wrong is far more likely to be a policy problem than a config problem.</p>
+
+    <div class="note">
+      <span class="lbl">The trap that caught us at 12.6M</span>
+      <p><code>env/Metrics/twist/error_vel_xy</code> got <em>worse</em> across B1 while <code>Episode_Reward/track_linear_velocity</code> tripled. Both are true: the reward term is exp-kernel shaped, and the curriculum had collapsed to row 0, which changes the command distribution underneath the metric. <strong>Never read <code>error_vel_xy</code> across a run whose <code>terrain_levels</code> moved.</strong> Use the evaluation contract's <code>velocity_tracking_error_mean</code> instead — it is measured on fixed terrain with a fixed seed.</p>
+    </div>
+
+    <h2 id="curriculum"><span class="grp">Group D</span>The curriculum audit</h2>
+
+    <p class="lede">The opt-in audit hook, and the group that carries the gate's primary discriminator. It has a validity precondition that must be checked before any of its numbers mean anything.</p>
+
+    <div class="card">
+      <p class="card-name">replay_consistency vs resets</p>
+      <p>The precondition. If these differ, the audit is observing a different reset stream than the trainer, and every curriculum number in the run is void — not suspect, void.</p>
+      <dl>
+        <dt>Both runs</dt><dd>Equal on all 477 iterations. <span class="tag pass">Valid</span></dd>
+        <dt class="wk">Watch for</dt><dd>Check this <em>first</em>, before looking at <code>move_up</code>. It is cheap and it invalidates everything downstream.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">move_up / move_down</p>
+      <p>Promotions and demotions on the 10-row terrain grid, counted per iteration. <code>move_up &gt; 0</code> is the gate's primary, binary discriminator.</p>
+      <dl>
+        <dt>Stairs</dt><dd>First promotion at iteration <strong>143 (75.0M)</strong>. Total 33 104 up, 686 621 down.</dd>
+        <dt>Slopes</dt><dd>First promotion at iteration <strong>108 (56.6M)</strong>. Total 18 301 up, 655 050 down.</dd>
+        <dt class="wk">Watch for</dt><dd>Demotions stay an order of magnitude above promotions even in a healthy run, because every fall demotes. The ratio is not the signal; the existence of promotions is.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">env/Curriculum/terrain_levels</p>
+      <p>Mean occupied row of the grid. <code>curriculum_audit/terrain_maximum</code> reports the ceiling: 10.</p>
+      <dl>
+        <dt>Both runs</dt><dd>Start ≈0.71 (spawn distribution), collapse to 0.000 within 5 iterations, hold there for ~140 iterations, then climb.</dd>
+        <dt>Final</dt><dd>Stairs <strong>0.704</strong>, Slopes <strong>0.169</strong></dd>
+        <dt class="wk">Watch for</dt><dd>The early collapse to zero is normal and not a fault — it is what a falling policy does. The number to interpret is where it ends. Both runs walk reliably but on rows 0–1 of 10, so <strong>survival came before difficulty</strong>, and difficulty is the open question these runs raise rather than answer.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-name">row_before / row_after, row_*_mean</p>
+      <p>Occupancy histograms across the grid immediately before and after each reset batch, plus their means. The per-iteration difference is the demotion pressure in one number.</p>
+      <dl>
+        <dt>Stairs, final</dt><dd>before_mean 0.727 → after_mean 0.667; occupancy reaches row 5</dd>
+        <dt>Slopes, final</dt><dd>before_mean 0.193 → after_mean 0.157; occupancy reaches row 3</dd>
+        <dt class="wk">Watch for</dt><dd>RandomRough is a documented special case — its <code>function</code> opens <code>del difficulty  # Unused.</code>, so its <code>terrain_levels</code> is meaningless. Treat the rough run as a control, not a discriminator, when it lands.</dd>
+      </dl>
+    </div>
+
+    <h2 id="eval"><span class="grp">Group E</span>The evaluation contract</h2>
+
+    <p class="lede">Curriculum <strong>off</strong>, fixed <code>terrain_seed</code>, ODE deployment sampler, 100 episodes with exactly one per environment. Every 5M transitions; clips every second evaluation. These are the only numbers that go in the thesis.</p>
+
+    <p>The gate deliberately pairs a training-time quantity (<code>move_up</code>) with an evaluation-time one (<code>episode_length_mean</code>) because they ask different questions. Promotion says the policy climbed the curriculum. Evaluation says it survives the <em>full</em> terrain spread it was not necessarily trained up to. They are allowed to disagree, and the disagreement is informative.</p>
+
+    <div class="tw bleed">
+      <table>
+        <caption>Evaluation series — every fifth point, both runs</caption>
+        <thead>
+          <tr><th class="n">trans</th><th class="n">stairs ret</th><th class="n">stairs len</th><th class="n">stairs fall</th><th class="n">slopes ret</th><th class="n">slopes len</th><th class="n">slopes fall</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="n">5.2M</td><td class="n">−6.71</td><td class="n">63.7</td><td class="n">1.00</td><td class="n">−7.11</td><td class="n">64.4</td><td class="n">1.00</td></tr>
+          <tr><td class="n">30.4M</td><td class="n">−2.98</td><td class="n">183.7</td><td class="n">1.00</td><td class="n">−3.73</td><td class="n">155.1</td><td class="n">1.00</td></tr>
+          <tr><td class="n">55.1M</td><td class="n">−4.28</td><td class="n">249.6</td><td class="n">1.00</td><td class="n">−1.49</td><td class="n">409.8</td><td class="n">1.00</td></tr>
+          <tr><td class="n">70.3M</td><td class="n">+1.14</td><td class="n">472.9</td><td class="n">0.94</td><td class="n">+12.60</td><td class="n">782.5</td><td class="n">0.46</td></tr>
+          <tr><td class="n">80.2M</td><td class="n">+15.22</td><td class="n">821.7</td><td class="n">0.48</td><td class="n">+18.96</td><td class="n">852.6</td><td class="n">0.27</td></tr>
+          <tr><td class="n">105.4M</td><td class="n">+27.39</td><td class="n">814.9</td><td class="n">0.40</td><td class="n">+32.36</td><td class="n">883.7</td><td class="n">0.24</td></tr>
+          <tr><td class="n">130.0M</td><td class="n">+35.37</td><td class="n">874.8</td><td class="n">0.29</td><td class="n">+36.35</td><td class="n">916.3</td><td class="n">0.25</td></tr>
+          <tr><td class="n">155.2M</td><td class="n">+42.28</td><td class="n">944.9</td><td class="n">0.14</td><td class="n">+42.53</td><td class="n">940.6</td><td class="n">0.16</td></tr>
+          <tr><td class="n">180.4M</td><td class="n">+46.25</td><td class="n">967.0</td><td class="n">0.08</td><td class="n">+41.31</td><td class="n">933.7</td><td class="n">0.15</td></tr>
+          <tr><td class="n">205.5M</td><td class="n">+44.22</td><td class="n">933.6</td><td class="n">0.19</td><td class="n">+41.88</td><td class="n">943.8</td><td class="n">0.16</td></tr>
+          <tr><td class="n">230.2M</td><td class="n">+46.29</td><td class="n">970.6</td><td class="n">0.10</td><td class="n">+43.51</td><td class="n">972.9</td><td class="n">0.07</td></tr>
+          <tr><td class="n">250.1M</td><td class="n">+45.30</td><td class="n">943.1</td><td class="n">0.13</td><td class="n">+44.47</td><td class="n">974.3</td><td class="n">0.10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">Both curves flatten around 160–180M and then oscillate. The last 90M of budget bought roughly nothing on either terrain — see the tuning section.</p>
+
+    <h4>Two things about this group that are easy to get wrong</h4>
+    <ul>
+      <li><strong>Saturation kills a metric's ability to rank.</strong> At B1's budget <code>fall_rate</code> and <code>terminated_fraction</code> were both pinned at 1.00, so neither could distinguish two failing policies. That is exactly why E3 added <code>velocity_tracking_error_mean</code> and <code>_yaw_mean</code>. Now that <code>fall_rate</code> sits at 0.10–0.13 it discriminates again — but expect it to saturate at the <em>other</em> end eventually.</li>
+      <li><strong><code>return_std</code> is not noise, it is spread across terrain.</strong> It grows from 0.5 to 13 as the policy improves, because a policy that sometimes reaches the cap and sometimes falls has genuinely bimodal returns. Rising std alongside rising mean is expected. <code>episodes_detail</code> holds the per-episode record so you can put a confidence interval on any of this after the fact.</li>
+      <li><code>base_contact_rate</code> is deliberately absent (D26). This environment has no torso contact sensing — it terminates on <code>time_out</code> and <code>fell_over</code> only. <code>fall_rate</code> covers the failure mode.</li>
+    </ul>
+
+    <h2 id="transition"><span class="grp">The sequence</span>What the walking transition looks like from inside</h2>
+
+    <p class="lede">Both runs pass through the same ordered sequence of internal events. This is a real sequence, and knowing the order lets you tell at 60M whether a run is on track — instead of waiting five hours to find out.</p>
+
+    <ol class="timeline">
+      <li>
+        <span class="tl-when">Iter 1–10 · 0.5–5M</span>
+        <span class="tl-what">The critic finds its scale.</span> <code>mean_q</code> falls from its uninitialised +9.4 to about −5.5. <code>critic_loss</code> settles at 1.44 and then never moves again. <code>terrain_levels</code> collapses from 0.71 to 0.000.
+      </li>
+      <li>
+        <span class="tl-when">Iter 10–80 · 5–42M</span>
+        <span class="tl-what">The long flat stretch.</span> Episode length creeps from 64 to ~140, <code>terminated_fraction</code> stays at exactly 1.000, no promotions. <strong>This is the entire window B1 ever measured.</strong> α drives down four orders of magnitude toward its floor.
+      </li>
+      <li>
+        <span class="tl-when">Iter 78–93 · 41–49M</span>
+        <span class="tl-what">α bottoms out and the first episode survives.</span> Stairs: α min 9.3e−7 at iteration 86, and the same iteration produces the first <code>terminated_fraction &lt; 1.0</code>. Slopes: α min at 78, first survival at 93.
+      </li>
+      <li>
+        <span class="tl-when">Iter 108–143 · 57–75M</span>
+        <span class="tl-what">First promotion.</span> Slopes at 108, Stairs at 143. β peaks in this window on both runs — Stairs at 0.186, an 18× excursion.
+      </li>
+      <li>
+        <span class="tl-when">Iter 134–164 · 70–86M</span>
+        <span class="tl-what">The knee.</span> <code>terminated_fraction</code> crosses below 0.5, <code>mean_q</code> crosses back above 0, and episode length goes from ~350 to ~760 in just over 20 iterations. Evaluation <code>return_mean</code> flips positive here.
+      </li>
+      <li>
+        <span class="tl-when">Iter 163–215 · 86–113M</span>
+        <span class="tl-what">Consolidation.</span> <code>terminated_fraction</code> below 0.10. α recovers two orders of magnitude and flattens; <code>policy_entropy</code> settles on −48.2 and stays.
+      </li>
+      <li>
+        <span class="tl-when">Iter 300–477 · 157–250M</span>
+        <span class="tl-what">Plateau.</span> Evaluation metrics oscillate without trend. The remaining movement is in <code>terrain_levels</code> on Stairs (0.48 → 0.70) and nothing at all on Slopes (0.165 → 0.169).
+      </li>
+    </ol>
+
+    <div class="note">
+      <span class="lbl">The practical consequence</span>
+      <p>A Base TruDi run that has not produced <code>terminated_fraction &lt; 1.0</code> by roughly 50M transitions is not yet informative about anything. Below ~45M, every metric in every group looks identical between a run that will succeed and a run that will fail. <strong>That is the whole reason five hypotheses got ruled out on evidence that could not have supported them.</strong></p>
+    </div>
+
+    <h2 id="procedure"><span class="grp">In practice</span>Reading procedure</h2>
+
+    <p class="lede">In this order. Each step can invalidate the ones after it, which is why the order matters more than the content.</p>
+
+    <ol class="proc">
+      <li><strong>Did the job reach its budget?</strong> A truncated task is a failure, not a partial pass. Check <code>train/transitions</code> against <code>total_transitions</code> and the sacct exit code. A <code>1:0</code> from a gate is a verdict, not a crash.</li>
+      <li><strong>Validity precondition.</strong> <code>curriculum_audit/replay_consistency == curriculum_audit/resets</code>, every iteration. If not, stop — group D is void and the primary gate cannot be evaluated.</li>
+      <li><strong>Primary gate.</strong> <code>move_up &gt; 0</code> anywhere in the run. Binary.</li>
+      <li><strong>Secondary gate.</strong> Final <code>evaluation/episode_length_mean &gt; 500</code>. Binary.</li>
+      <li><strong>Sanity-check the algorithm.</strong> <code>reverse_kl</code> near <code>kl_bound</code>, and <code>kl_violation_fraction</code> off both 0.0 and 1.0. If the trust region was inert, the run's mechanism story is void even if the gate passed.</li>
+      <li><strong>Locate the knee.</strong> Find the first <code>terminated_fraction &lt; 1.0</code> and the <code>mean_q</code> zero crossing. These tell you whether the budget was adequate or barely adequate.</li>
+      <li><strong>Then, and only then, the reported-not-gating numbers.</strong> <code>fall_rate</code>, final <code>terrain_level_mean</code>, <code>row_after</code> occupancy, <code>policy_entropy</code>, <code>return_target_*</code>, α, and the per-term <code>Episode_Reward/*</code> decomposition.</li>
+      <li><strong>Confirm evidence at source.</strong> Metrics <em>and</em> media, in W&amp;B, via <code>scripts/verify_wandb_evidence.py</code> — never off a sync's own success message. Both of these runs carry their clips.</li>
+    </ol>
+
+    <h2 id="tuning"><span class="grp">Knobs</span>What to change, ranked by evidence</h2>
+
+    <div class="tw bleed">
+      <table>
+        <caption>Tuning candidates, strongest evidence first</caption>
+        <thead>
+          <tr><th>Knob</th><th>Now</th><th>Suggested</th><th class="w">Evidence and caveat</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>total_transitions</strong></td>
+            <td class="n">250M</td>
+            <td class="n">150M</td>
+            <td class="w"><span class="tag pass">Settled</span> Both runs flatten by 160–180M; the last 90M bought nothing measurable. Cutting to 150M costs ~2 h per task and loses almost no result. The 250M figure was chosen when nobody knew where the knee was — now we do.</td>
+          </tr>
+          <tr>
+            <td><strong>critic_support</strong></td>
+            <td class="n">[−60, 80]</td>
+            <td class="n">[−15, 15]</td>
+            <td class="w"><span class="tag watch">Test first</span> Steady-state targets sit in [−5.1, +4.5]; the guard read 0.0 for all 954 iterations. <strong>The caveat matters:</strong> job <code>6616460</code> tested the archive's [−10, 10] and gave a <em>shorter</em> episode length — but that was measured at 24 iterations, in the regime we now know proves nothing. That comparison needs redoing past the knee before acting on it.</td>
+          </tr>
+          <tr>
+            <td><strong>evaluation_interval</strong></td>
+            <td class="n">5M</td>
+            <td class="n">5M</td>
+            <td class="w"><span class="tag flat">Keep</span> 50 evaluation points resolved the knee cleanly. Coarser would have missed it; Slopes drops from fall_rate 1.00 to 0.46 inside three evaluation points, Stairs from 1.00 to 0.48 inside five.</td>
+          </tr>
+          <tr>
+            <td><strong>kl_bound</strong></td>
+            <td class="n">0.1</td>
+            <td class="n">0.1</td>
+            <td class="w"><span class="tag flat">Keep</span> <code>reverse_kl</code> tracked it for 954 iterations across two terrains and the policy still moved far enough to learn to walk. Nothing here argues for changing it.</td>
+          </tr>
+          <tr>
+            <td><strong>entropy_target_mult</strong></td>
+            <td class="n">4.0</td>
+            <td class="n">4.0</td>
+            <td class="w"><span class="tag flat">Keep — for now</span> α's U-shape shows the dual working. But its input is unlogged (see below), so any change to this knob would currently be flown blind. Fix the logging before touching it.</td>
+          </tr>
+          <tr>
+            <td><strong>num_envs</strong></td>
+            <td class="n">4096</td>
+            <td class="n">4096</td>
+            <td class="w"><span class="tag flat">Keep</span> 48.2 GB of 95.8 at the capacity probe, ~38 s/iteration, 5.1 h for the full budget. Half the card is free but the run is not throughput-bound at a scale that matters.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The open question these runs raise</h3>
+    <p>Both policies walk and both stay on rows 0–1 of a 10-row grid — Stairs ends at 0.704, Slopes at 0.169. So the honest statement is <strong>survival before difficulty</strong>: Base TruDi at 250M learns to stay upright across the terrain spread, and has barely started climbing it.</p>
+    <p>Whether that gap is a budget question, a curriculum-pacing question, or something about the objective is not answerable from these two runs, and the gate explicitly does not license reading it against PPO's trajectory. The rough and waves runs are still going; rough is a control by construction, not a discriminator.</p>
+
+    <h2 id="gaps"><span class="grp">Housekeeping</span>Two known gaps</h2>
+
+    <h3>Two actor metrics are still computed and discarded</h3>
+    <p><code>trajectory_dime_loss</code> returns seven metrics (<code>diffusion.py:413</code>). <code>engine.py:256–260</code> reads five. <code>actor_reward</code> — the Q on the differentiable denoised action, the actual reward term of Eq. 17 — and <code>entropy</code> are dropped on the floor.</p>
+    <p><code>entropy</code> is the one that matters: it is the quantity the α dual consumes, and α moved by four orders of magnitude in both of these runs with its driver invisible. <code>policy_entropy</code> is not a substitute — that is <code>−log π</code> from the behaviour actor on next states, a related but different quantity. This is the same class of gap that commit <code>aabfc62</code> closed for three other metrics, and it is a five-line change in <code>engine.py</code>.</p>
+
+    <h3>The plan document and the launched budget disagree</h3>
+    <p>The outcome table in <code>W0e-P7-four-terrain-campaign.md</code> says 300M in two rows; the runs were launched and completed at 250M. It changes nothing about this verdict — both gate halves passed, and the row that mentions 300M is the no-promotion row, which did not trigger. Worth reconciling in the plan before the write-up quotes either number.</p>
+
+    <footer>
+      <p><strong>Provenance.</strong> All figures read from the W&amp;B API on 2026-08-25: runs <code>csm2x9h1</code> (Unitree-G1-Stairs, job 6625085) and <code>s0xwwdgk</code> (Unitree-G1-Slopes, job 6625086), entity <code>chrismitschmiss</code>, project <code>mjlab</code>, 477 sampled history rows each. B1 comparison figures from <code>artifacts/w0e-b1/6600950/</code> and wandb <code>z8y0qcde</code>.</p>
+      <p><strong>Still running at time of writing.</strong> <code>lkh0cogf</code> (rough, 6625087) and <code>bl0kh55j</code> (waves, 6625088). Neither is included in any number on this page.</p>
+      <p><strong>Code references</strong> are against the working tree at <code>9728ffe</code>: <code>trudi/diffusion.py</code>, <code>trudi/base/engine.py</code>, <code>trudi/base/reverse.py</code>, <code>trudi/runner.py</code>, <code>trudi/telemetry.py</code>.</p>
+    </footer>
+
+  </main>
+</div>

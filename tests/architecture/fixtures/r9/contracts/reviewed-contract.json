@@ -1,0 +1,1364 @@
+{
+  "allow_concerns": {
+    "config": [
+      "tasks",
+      "actions",
+      "observations",
+      "checkpoints",
+      "envs",
+      "rewards",
+      "config_guided",
+      "config_logging",
+      "config_action_boxes"
+    ],
+    "tasks": [],
+    "registry": [
+      "tasks"
+    ],
+    "resources": [],
+    "provenance": [],
+    "actions": [
+      "tasks",
+      "observations"
+    ],
+    "observations": [
+      "tasks"
+    ],
+    "policies": [
+      "actions",
+      "observations",
+      "checkpoints",
+      "tasks"
+    ],
+    "checkpoints": [
+      "actions",
+      "observations",
+      "policies",
+      "config",
+      "envs",
+      "config_action_matching",
+      "tasks"
+    ],
+    "inference": [
+      "checkpoints",
+      "policies",
+      "observations",
+      "actions",
+      "tasks",
+      "envs",
+      "config_guided",
+      "config_action_matching"
+    ],
+    "envs": [
+      "actions",
+      "observations",
+      "tasks",
+      "config",
+      "rewards",
+      "config_guided"
+    ],
+    "supervision": [
+      "inference",
+      "observations",
+      "actions",
+      "policies",
+      "checkpoints",
+      "tasks",
+      "envs",
+      "config",
+      "rewards",
+      "config_guided"
+    ],
+    "rewards": [
+      "inference",
+      "observations",
+      "actions",
+      "supervision",
+      "tasks",
+      "config_action_matching"
+    ],
+    "trainers": [
+      "policies",
+      "observations",
+      "actions",
+      "checkpoints",
+      "supervision",
+      "inference",
+      "tasks",
+      "envs",
+      "rewards",
+      "config",
+      "config_guided",
+      "config_action_matching"
+    ],
+    "runs": [
+      "config",
+      "tasks",
+      "registry",
+      "resources",
+      "provenance",
+      "actions",
+      "observations",
+      "policies",
+      "checkpoints",
+      "inference",
+      "envs",
+      "supervision",
+      "rewards",
+      "trainers",
+      "training_eval",
+      "media",
+      "eval",
+      "config_guided",
+      "config_action_matching",
+      "config_logging"
+    ],
+    "training_eval": [
+      "config",
+      "tasks",
+      "resources",
+      "provenance",
+      "actions",
+      "observations",
+      "policies",
+      "checkpoints",
+      "inference",
+      "envs",
+      "supervision",
+      "rewards",
+      "trainers",
+      "runs",
+      "media",
+      "config_guided",
+      "config_logging"
+    ],
+    "media": [
+      "config",
+      "tasks",
+      "resources",
+      "provenance",
+      "actions",
+      "observations",
+      "policies",
+      "checkpoints",
+      "inference",
+      "envs",
+      "runs",
+      "training_eval"
+    ],
+    "eval": [
+      "inference",
+      "envs",
+      "actions",
+      "observations",
+      "policies",
+      "checkpoints",
+      "tasks",
+      "config",
+      "training_eval",
+      "supervision",
+      "runs",
+      "serving",
+      "media",
+      "config_guided"
+    ],
+    "analysis": [
+      "tasks"
+    ],
+    "playback": [
+      "inference",
+      "envs",
+      "tasks",
+      "actions",
+      "observations",
+      "policies",
+      "checkpoints",
+      "media",
+      "config_guided"
+    ],
+    "data": [
+      "config",
+      "tasks",
+      "resources",
+      "provenance",
+      "envs",
+      "inference",
+      "observations",
+      "actions",
+      "serving"
+    ],
+    "serving": [
+      "observations",
+      "actions"
+    ],
+    "reporting": [
+      "analysis"
+    ],
+    "tooling": [
+      "actions",
+      "runs",
+      "checkpoints",
+      "trainers",
+      "config",
+      "envs",
+      "media",
+      "supervision",
+      "training_eval",
+      "tasks",
+      "observations",
+      "policies",
+      "inference",
+      "resources",
+      "provenance"
+    ],
+    "config_guided": [
+      "checkpoints",
+      "tasks"
+    ],
+    "config_action_matching": [
+      "config",
+      "tasks",
+      "rewards",
+      "actions",
+      "config_logging",
+      "config_action_boxes"
+    ],
+    "config_logging": [],
+    "cli": [
+      "analysis",
+      "eval",
+      "tasks"
+    ],
+    "config_action_boxes": [
+      "actions",
+      "tasks",
+      "resources"
+    ]
+  },
+  "deny_rules": [
+    {
+      "from": "scaldp.config",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.policies",
+        "scaldp.inference",
+        "scaldp.supervision",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_action_matching",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.tasks",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.actions",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.registry",
+      "deny": [
+        "scaldp.config",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.actions",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.resources",
+      "deny": [
+        "scaldp.config",
+        "scaldp.tasks",
+        "scaldp.registry",
+        "scaldp.provenance",
+        "scaldp.actions",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.provenance",
+      "deny": [
+        "scaldp.config",
+        "scaldp.tasks",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.actions",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.actions",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.provenance",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.observations",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.actions",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.policies",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.checkpoints",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.provenance",
+        "scaldp.inference",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.inference",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.envs",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.supervision",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.supervision",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.rewards",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.envs",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.trainers",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.runs",
+      "deny": [
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.training_eval",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_action_matching",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.media",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.eval",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.provenance",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.analysis",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.provenance",
+        "scaldp.actions",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "mjlab",
+        "mujoco",
+        "src.tasks",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.playback",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.data",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.serving",
+      "deny": [
+        "scaldp.config",
+        "scaldp.tasks",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.reporting",
+      "deny": [
+        "scaldp.config",
+        "scaldp.tasks",
+        "scaldp.registry",
+        "scaldp.provenance",
+        "scaldp.actions",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.tooling",
+        "scripts",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.tooling",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.rewards",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.eval.saved_results",
+      "deny": [
+        "scaldp.eval.runner",
+        "scaldp.runs",
+        "scaldp.trainers"
+      ]
+    },
+    {
+      "from": "scaldp.eval.diagnostics.disagreement_metrics",
+      "deny": [
+        "scaldp.eval.runner",
+        "scaldp.eval.diagnostics.gait",
+        "scaldp.eval.diagnostics.expert_disagreement",
+        "mjlab",
+        "src.tasks",
+        "scaldp.runs"
+      ]
+    },
+    {
+      "from": "scaldp.config_guided",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.actions",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "mjlab",
+        "mujoco",
+        "src.tasks",
+        "torch",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.config_action_matching",
+      "deny": [
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "mjlab",
+        "mujoco",
+        "src.tasks",
+        "torch",
+        "scaldp.config_guided",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.config_logging",
+      "deny": [
+        "scaldp.config",
+        "scaldp.tasks",
+        "scaldp.registry",
+        "scaldp.provenance",
+        "scaldp.actions",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.eval",
+        "scaldp.analysis",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "mjlab",
+        "mujoco",
+        "src.tasks",
+        "torch",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.cli"
+      ]
+    },
+    {
+      "from": "scaldp.cli",
+      "deny": [
+        "scaldp.config",
+        "scaldp.registry",
+        "scaldp.resources",
+        "scaldp.provenance",
+        "scaldp.actions",
+        "scaldp.observations",
+        "scaldp.policies",
+        "scaldp.checkpoints",
+        "scaldp.inference",
+        "scaldp.envs",
+        "scaldp.supervision",
+        "scaldp.rewards",
+        "scaldp.trainers",
+        "scaldp.runs",
+        "scaldp.training_eval",
+        "scaldp.media",
+        "scaldp.playback",
+        "scaldp.data",
+        "scaldp.serving",
+        "scaldp.reporting",
+        "scaldp.tooling",
+        "scripts",
+        "mjlab",
+        "mujoco",
+        "src.tasks",
+        "torch",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging"
+      ]
+    }
+  ],
+  "carve_outs": [
+    {
+      "id": "H-E185-source",
+      "decision": "H-E185",
+      "source": "scaldp.playback.run",
+      "targets": [
+        "scaldp.eval.protocols.spawn.SPAWN_RULE"
+      ],
+      "scopes": [
+        "<module>"
+      ],
+      "owner": "scaldp.eval.protocols.spawn",
+      "test": "tests.scripts.test_playback_visuals"
+    },
+    {
+      "id": "H-E185-reset",
+      "decision": "H-E185",
+      "source": "scaldp.playback.visuals",
+      "targets": [
+        "scaldp.eval.protocols.spawn.EveryResetWavesSpawnLift"
+      ],
+      "scopes": [
+        "<module>"
+      ],
+      "owner": "scaldp.eval.protocols.spawn",
+      "test": "tests.scripts.test_playback_visuals"
+    },
+    {
+      "id": "V001",
+      "decision": "C1",
+      "source": "scaldp.analysis.adapters.managed",
+      "targets": [
+        "scaldp.eval.saved_results.read_verified_attempt"
+      ],
+      "scopes": [
+        "read_managed_attempt_source"
+      ],
+      "owner": "scaldp.eval.saved_results",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V007",
+      "decision": "C2",
+      "source": "scaldp.checkpoints.base",
+      "targets": [
+        "scaldp.inference.loading.build_checkpoint_actor"
+      ],
+      "scopes": [
+        "load_checkpoint_payload"
+      ],
+      "owner": "scaldp.inference.loading",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V009",
+      "decision": "C2",
+      "source": "scaldp.checkpoints.source",
+      "targets": [
+        "scaldp.inference.contracts.FileRef"
+      ],
+      "scopes": [
+        "<module>"
+      ],
+      "owner": "scaldp.inference.contracts",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V021",
+      "decision": "C2",
+      "source": "scaldp.inference.adapters.native",
+      "targets": [
+        "scaldp.eval.protocols.native.actor_observation_signature",
+        "scaldp.eval.protocols.native.describe_config"
+      ],
+      "scopes": [
+        "<module>"
+      ],
+      "owner": "scaldp.eval.protocols.native",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V022",
+      "decision": "C2",
+      "source": "scaldp.inference.adapters.privileged",
+      "targets": [
+        "scaldp.eval.protocols.native.describe_config",
+        "scaldp.eval.protocols.native.actor_observation_signature",
+        "scaldp.eval.protocols.native.policy_observation_signature"
+      ],
+      "scopes": [
+        "construct"
+      ],
+      "owner": "scaldp.eval.protocols.native",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V026",
+      "decision": "R8",
+      "source": "scaldp.playback.adapters.ppo",
+      "targets": [
+        "scaldp.supervision.manifests.canonical_family",
+        "scaldp.supervision.manifests.load_teacher_records_for_robot"
+      ],
+      "scopes": [
+        "specialist_record"
+      ],
+      "owner": "scaldp.supervision.manifests",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V027",
+      "decision": "R8",
+      "source": "scaldp.playback.adapters.ppo",
+      "targets": [
+        "scaldp.supervision.manifests.load_teacher_records_for_robot",
+        "scaldp.supervision.manifests.verify_record"
+      ],
+      "scopes": [
+        "_resolve_checkpoint"
+      ],
+      "owner": "scaldp.supervision.manifests",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V028",
+      "decision": "R8",
+      "source": "scaldp.playback.adapters.rsl",
+      "targets": [
+        "scaldp.supervision.manifests.load_manifest",
+        "scaldp.supervision.manifests.teacher_manifest_for"
+      ],
+      "scopes": [
+        "_spec_podman_args"
+      ],
+      "owner": "scaldp.supervision.manifests",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V029",
+      "decision": "R8",
+      "source": "scaldp.playback.adapters.rsl",
+      "targets": [
+        "scaldp.supervision.manifests.verify_record"
+      ],
+      "scopes": [
+        "_main_alias"
+      ],
+      "owner": "scaldp.supervision.manifests",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V032",
+      "decision": "R8",
+      "source": "scaldp.playback.ppo_router_demo",
+      "targets": [
+        "scaldp.supervision.manifests.DEFAULT_TEACHER_MANIFEST",
+        "scaldp.supervision.manifests.RETIRED_TEACHER_MANIFEST",
+        "scaldp.supervision.manifests.ManifestError",
+        "scaldp.supervision.manifests.canonical_family",
+        "scaldp.supervision.manifests.load_manifest",
+        "scaldp.supervision.manifests.teacher_records"
+      ],
+      "scopes": [
+        "<module>"
+      ],
+      "owner": "scaldp.supervision.manifests",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    },
+    {
+      "id": "V033",
+      "decision": "H-E154",
+      "source": "scaldp.reporting.thesis.synthetic",
+      "targets": [
+        "scaldp.eval.identity.build_trial_identity",
+        "scaldp.eval.interfaces.EpisodeRecord",
+        "scaldp.eval.interfaces.RunOutcome",
+        "scaldp.eval.results.ResultWriter",
+        "scaldp.eval.saved_results.digest",
+        "scaldp.eval.saved_results.saved_trial"
+      ],
+      "scopes": [
+        "<module>"
+      ],
+      "owner": "scaldp.eval.results",
+      "test": "tests.architecture.test_r9_final_rules.FinalRules.test_exact_carve_outs"
+    }
+  ],
+  "pure_imports": [
+    {
+      "from": "scaldp.config",
+      "target": "scaldp",
+      "allow": [
+        "scaldp.tasks",
+        "scaldp.actions.bounds",
+        "scaldp.observations.specs",
+        "scaldp.checkpoints.contracts",
+        "scaldp.envs.terrain",
+        "scaldp.envs.mixed_recipe",
+        "scaldp.rewards.specs",
+        "scaldp.config_guided",
+        "scaldp.config_action_matching",
+        "scaldp.config_logging",
+        "scaldp.config_action_boxes"
+      ]
+    },
+    {
+      "from": "scaldp.checkpoints",
+      "target": "scaldp.envs",
+      "allow": [
+        "scaldp.envs.terrain"
+      ]
+    },
+    {
+      "from": "scaldp.config_guided",
+      "target": "scaldp",
+      "allow": [
+        "scaldp.checkpoints.contracts",
+        "scaldp.tasks"
+      ]
+    },
+    {
+      "from": "scaldp.config_action_matching",
+      "target": "scaldp",
+      "allow": [
+        "scaldp.config",
+        "scaldp.tasks",
+        "scaldp.rewards.specs",
+        "scaldp.actions.projection",
+        "scaldp.config_logging",
+        "scaldp.config_action_boxes"
+      ]
+    },
+    {
+      "from": "scaldp.config_logging",
+      "target": "scaldp",
+      "allow": [
+        "scaldp.resources"
+      ]
+    },
+    {
+      "from": "scaldp.cli",
+      "target": "scaldp",
+      "allow": [
+        "scaldp.analysis",
+        "scaldp.eval",
+        "scaldp.tasks"
+      ]
+    },
+    {
+      "from": "scaldp.checkpoints",
+      "target": "scaldp.tasks",
+      "allow": [
+        "scaldp.tasks.CANONICAL_FAMILIES",
+        "scaldp.tasks.FAMILY_ALIASES",
+        "scaldp.tasks.canonical_family",
+        "scaldp.tasks.ordered_families"
+      ]
+    },
+    {
+      "from": "scaldp.config_action_boxes",
+      "target": "scaldp",
+      "allow": [
+        "scaldp.actions.bounds",
+        "scaldp.tasks",
+        "scaldp.resources"
+      ]
+    }
+  ],
+  "contract_consumers": [
+    {
+      "target": "scaldp.config_guided",
+      "sources": [
+        "scaldp.config",
+        "scaldp.envs.builders",
+        "scaldp.eval.diagnostics.candidate_a_teacher_walks",
+        "scaldp.eval.diagnostics.expert_disagreement",
+        "scaldp.inference.loading",
+        "scaldp.playback.adapters.trudi",
+        "scaldp.runs.depth_dagger",
+        "scaldp.runs.launch_depth_dagger",
+        "scaldp.runs.metadata",
+        "scaldp.supervision.gaussian_kd",
+        "scaldp.supervision.guided_kd",
+        "scaldp.trainers.assembly",
+        "scaldp.training_eval.depth_adapters",
+        "scaldp.training_eval.eval_crossing_clips",
+        "scaldp.training_eval.eval_routed_stratified"
+      ]
+    },
+    {
+      "target": "scaldp.config_action_matching",
+      "sources": [
+        "scaldp.checkpoints.action_matching_codec",
+        "scaldp.inference.adapters.flat",
+        "scaldp.inference.loading",
+        "scaldp.rewards.action_matching",
+        "scaldp.runs.action_matching_checkpoint",
+        "scaldp.runs.action_matching_runner",
+        "scaldp.runs.launch_action_matching",
+        "scaldp.trainers.action_matching"
+      ]
+    },
+    {
+      "target": "scaldp.config_logging",
+      "sources": [
+        "scaldp.config",
+        "scaldp.config_action_matching",
+        "scaldp.runs.launch_action_matching",
+        "scaldp.runs.launch_base",
+        "scaldp.runs.logging",
+        "scaldp.runs.logging_contract",
+        "scaldp.training_eval.depth_adapters"
+      ]
+    },
+    {
+      "target": "scaldp.config_action_boxes",
+      "sources": [
+        "scaldp.config",
+        "scaldp.config_action_matching"
+      ]
+    }
+  ],
+  "scoped_imports": [
+    {
+      "from": "scaldp.cli.gait_probe",
+      "target": "scaldp.eval",
+      "scopes": [
+        "record"
+      ]
+    }
+  ],
+  "external_imports": [
+    {
+      "from": "scaldp.cli",
+      "allow": [
+        "__future__",
+        "argparse",
+        "json",
+        "pathlib",
+        "typing",
+        "numpy"
+      ]
+    }
+  ]
+}

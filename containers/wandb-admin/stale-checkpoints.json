@@ -1,0 +1,97 @@
+{
+  "_comment": [
+    "Stale training checkpoints on the christopher-gabrian wandb entity.",
+    "Chris approved the deletion on 2026-08-20. NOTHING IS EXECUTED BY DEFAULT:",
+    "wandb_admin.prune reads this with --plan and still requires --confirm.",
+    "Scope is checkpoints ONLY. mode=files with keep=0 per glob, so metrics,",
+    "config.yaml, wandb-summary.json, requirements.txt and every media/videos/*",
+    "clip stay exactly as they are. No run is deleted, so no run loses its",
+    "metric panel or its video and the standing evidence rule holds throughout.",
+    "The mjlab checkpoints are duplicated on cluster scratch; the 2024 runs",
+    "(Go2, rl-loco, panda) predate the thesis entirely.",
+    "Checkpoint upload stopped on its own after 2026-07-11 -- every run created",
+    "from 2026-07-12 onward carries none -- so this is a one-off, not a sweep",
+    "that has to be repeated.",
+    "One checkpoint-shaped file is deliberately NOT covered: scaldp-dp's `exported/policy.onnx` (0.2 MB). The globs are anchored at the run root so they cannot reach into subdirectories, and 0.2 MB does not justify a fourth tier. Delete it by hand if it ever matters."
+  ],
+  "entity": "christopher-gabrian",
+  "quota_bytes": 5000000000,
+  "tiers": {
+    "1_checkpoints_pt": {
+      "title": "Tier 1 \u2014 model_*.pt",
+      "action": "delete every model_*.pt; metrics, config, summary and video are untouched",
+      "prune": {
+        "mode": "files",
+        "glob": "model_*.pt",
+        "keep": 0,
+        "strategy": "newest"
+      },
+      "runs": {
+        "mjlab/ua9vaiw6": "2026-07-02_23-07-22_inverted-pyramid-ppo-lateral0 | 2026-07-03 | finished | 16 file(s) | 122.0 MB",
+        "mjlab/f49rh4ds": "2026-07-02_23-07-22_pyramid-ppo-lateral0 | 2026-07-03 | finished | 16 file(s) | 122.0 MB",
+        "mjlab/raeanmhq": "2026-07-02_23-07-22_rough-ppo-lateral0 | 2026-07-03 | finished | 16 file(s) | 122.0 MB",
+        "mjlab/qgd0pu7u": "2026-07-02_00-22-53_rough-demo | 2026-07-02 | finished | 16 file(s) | 122.0 MB",
+        "mjlab/jcku3da0": "2026-07-02_00-22-53_pyramid-demo | 2026-07-02 | finished | 16 file(s) | 122.0 MB",
+        "mjlab/17boazcn": "2026-07-02_00-22-53_inverted-pyramid-demo | 2026-07-02 | finished | 16 file(s) | 122.0 MB",
+        "mjlab/ilp0plwi": "2026-07-10_12-49-13_nav-obstacles-ppo | 2026-07-10 | finished | 41 file(s) | 113.1 MB",
+        "mjlab/dkeqafnf": "2026-07-10_16-23-14_rough-blind-ppo | 2026-07-11 | finished | 16 file(s) | 85.2 MB",
+        "mjlab/nefsygx6": "2026-07-02_23-07-22_flat-ppo-lateral0 | 2026-07-03 | finished | 16 file(s) | 85.2 MB",
+        "mjlab/8w06z2sv": "2026-07-02_00-22-53_flat-demo | 2026-07-02 | finished | 16 file(s) | 85.2 MB",
+        "UnitreeGo2FlatEnvCfg_TRAIN/3elzuux4": "no-base_lin_vel | 2024-08-09 | crashed | 41 file(s) | 39.9 MB",
+        "UnitreeGo2FlatEnvCfg_TRAIN/mys23646": "no-base_lin_vel | 2024-08-09 | crashed | 22 file(s) | 21.4 MB",
+        "UnitreeGo2FlatEnvCfg_TRAIN/6z9njd01": "no-base_lin_vel-64 | 2024-08-08 | failed | 15 file(s) | 14.7 MB",
+        "UnitreeGo2FlatEnvCfg_TRAIN/ancgjqqt": "no-base_lin_vel | 2024-08-09 | failed | 15 file(s) | 14.6 MB",
+        "mjlab/r0ep6k32": "2026-07-10_12-03-50_nav-flat-ppo | 2026-07-10 | finished | 31 file(s) | 13.9 MB",
+        "mjlab/w02atyt7": "2026-06-25_14-26-08 | 2026-06-25 | finished | 2 file(s) | 10.6 MB",
+        "rl-loco/gfki7nel": "rl-loco5 | 2024-06-11 | crashed | 7 file(s) | 6.9 MB",
+        "rl-loco/2y5nxpwp": "rl-loco4 | 2024-06-04 | crashed | 7 file(s) | 6.9 MB",
+        "rl-loco/6xbyqte4": "rl-loco3 | 2024-06-03 | crashed | 7 file(s) | 6.9 MB",
+        "UnitreeGo2FlatEnvCfg_TRAIN/u61k3w3t": "no-base_lin_vel-4096 | 2024-08-09 | crashed | 3 file(s) | 2.9 MB",
+        "UnitreeGo2FlatEnvCfg_TRAIN/76mxsget": "no-base_lin_vel | 2024-08-09 | crashed | 1 file(s) | 1.0 MB",
+        "rl-loco/l5li0inv": "rl-loco2 | 2024-06-03 | crashed | 1 file(s) | 1.0 MB",
+        "rl-loco/2wk6j6vm": "rl-locotest | 2024-06-03 | crashed | 1 file(s) | 1.0 MB"
+      }
+    },
+    "2_checkpoints_onnx": {
+      "title": "Tier 2 \u2014 policy.onnx",
+      "action": "delete every policy.onnx export",
+      "prune": {
+        "mode": "files",
+        "glob": "policy.onnx",
+        "keep": 0,
+        "strategy": "newest"
+      },
+      "runs": {
+        "mjlab/ua9vaiw6": "2026-07-02_23-07-22_inverted-pyramid-ppo-lateral0 | 2026-07-03 | finished | 1 file(s) | 1.3 MB",
+        "mjlab/17boazcn": "2026-07-02_00-22-53_inverted-pyramid-demo | 2026-07-02 | finished | 1 file(s) | 1.3 MB",
+        "mjlab/f49rh4ds": "2026-07-02_23-07-22_pyramid-ppo-lateral0 | 2026-07-03 | finished | 1 file(s) | 1.3 MB",
+        "mjlab/raeanmhq": "2026-07-02_23-07-22_rough-ppo-lateral0 | 2026-07-03 | finished | 1 file(s) | 1.3 MB",
+        "mjlab/jcku3da0": "2026-07-02_00-22-53_pyramid-demo | 2026-07-02 | finished | 1 file(s) | 1.3 MB",
+        "mjlab/qgd0pu7u": "2026-07-02_00-22-53_rough-demo | 2026-07-02 | finished | 1 file(s) | 1.3 MB",
+        "mjlab/nefsygx6": "2026-07-02_23-07-22_flat-ppo-lateral0 | 2026-07-03 | finished | 1 file(s) | 0.9 MB",
+        "mjlab/dkeqafnf": "2026-07-10_16-23-14_rough-blind-ppo | 2026-07-11 | finished | 1 file(s) | 0.9 MB",
+        "mjlab/8w06z2sv": "2026-07-02_00-22-53_flat-demo | 2026-07-02 | finished | 1 file(s) | 0.9 MB",
+        "mjlab/w02atyt7": "2026-06-25_14-26-08 | 2026-06-25 | finished | 1 file(s) | 0.9 MB",
+        "mjlab/kix17w4l": "2026-07-10_22-51-51_nav-obstacles-blindrough | 2026-07-11 | finished | 1 file(s) | 0.6 MB",
+        "mjlab/ys1qa7x1": "2026-07-10_20-29-29_nav-obstacles-ppo-postsync | 2026-07-11 | finished | 1 file(s) | 0.6 MB",
+        "mjlab/ilp0plwi": "2026-07-10_12-49-13_nav-obstacles-ppo | 2026-07-10 | finished | 1 file(s) | 0.5 MB",
+        "mjlab/jhpfkj6o": "2026-07-10_20-29-43_nav-flat-ppo-postsync | 2026-07-11 | finished | 1 file(s) | 0.1 MB",
+        "mjlab/r0ep6k32": "2026-07-10_12-03-50_nav-flat-ppo | 2026-07-10 | finished | 1 file(s) | 0.1 MB"
+      }
+    },
+    "3_checkpoints_zip": {
+      "title": "Tier 3 \u2014 model.zip",
+      "action": "delete every model.zip (stable-baselines-era archive)",
+      "prune": {
+        "mode": "files",
+        "glob": "model.zip",
+        "keep": 0,
+        "strategy": "newest"
+      },
+      "runs": {
+        "panda-pick-and-place/9q1vrais": "ppo-2024-07-17_20-53-43 | 2024-07-17 | finished | 1 file(s) | 0.2 MB",
+        "panda-pick-and-place-v3/ld55qd1m": "ppo-regiment-2024-07-19_21-29-48 | 2024-07-19 | failed | 1 file(s) | 0.2 MB"
+      }
+    }
+  }
+}

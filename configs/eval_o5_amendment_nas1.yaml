@@ -1,0 +1,99 @@
+# O5 amendment A1 — per-step inference for the P3.2 correction phase.
+# STATUS: RATIFIED by user 2026-07-15 (option (a) of the post-probe decision,
+# presented with cost estimate 40–120 GPU-h and the latency-framing obligation).
+# Prepared 2026-07-15 after the chunking probe
+# (jobs 14109276/77): n_action_steps=1 on the same offline checkpoint tripled
+# paired survival time (flat +4.63 s CI [+2.25,+7.35]; rough +5.59 s CI
+# [+3.52,+7.86]) but survival stayed 0.10/0.05 — chunked execution is a
+# confirmed contributor, and the offline BC policy remains deficient per-step.
+# This amendment exists so the pre-declared privileged correction (O3/D6) is
+# collected on a base that visits recoverable states (~7 s mean) instead of a
+# ~2.5 s always-falling base. It becomes effective only when `ratified: true`
+# is set by the user; until then configs/eval_o5.yaml governs unchanged.
+ratified: true
+ratified_on: 2026-07-15
+amends: configs/eval_o5.yaml
+probe_evidence: logs/loco_dp_probe_nas1    # 20 paired seeds/cell, 2 cells
+
+changes:
+  protocol.inference.n_action_steps: 1     # was 8; applies to (i) offline-DP
+                                           # correction rollouts, (ii) corrected-DP
+                                           # evaluation, (iii) the offline-DP
+                                           # control re-run below. Expert cells are
+                                           # unaffected (no DP inference) and are
+                                           # NOT re-run.
+
+required_additions:
+  offline_control_rerun: true              # the offline control must be re-evaluated
+                                           # under n_action_steps=1 on the full O5
+                                           # protocol (5 cells x 100 paired seeds from
+                                           # 30000) so corrected-vs-offline is a
+                                           # same-regime paired comparison; the
+                                           # chunked wave (14107736-45) remains
+                                           # reported as the chunking-effect evidence.
+
+reporting_obligations:
+  - The thesis reports the execution-regime finding explicitly; per-tick
+    diffusion at ~0.68 s/call (A100, 100 DDPM steps) is not real-time
+    deployable, and deployment latency is framed as a separate problem.
+  - The chunked offline wave, the probe, and all nas1 runs cite the same
+    dp artifact hash; any checkpoint change voids this amendment.
+  - num_inference_steps stays at the trained value (100); any DDIM/step
+    reduction to cut latency is a separate pre-declared change, not part of A1.
+
+cost_note:
+  # ~0.68 s/diffusion call => up to ~1000 calls per surviving 20 s episode.
+  # Corrected eval worst case ~19 h/cell at 100 seeds -> split jobs (e.g. 4x25
+  # seeds/cell) under the 6 h cap. Offline-control re-run cheaper (~7 s mean
+  # survival -> ~7 h/cell worst case). Correction collection (20 eps/cell,
+  # seeds 40000+) is minor by comparison.
+
+correction_assembly:                # pre-declared by user 2026-07-15, BEFORE any
+                                    # correction data was inspected (collection
+                                    # jobs 14109806-09 still queued at ratification)
+  fall_episode_handling: prefall_trim
+  trim_ticks_before_fall: 25        # 0.5 s at 50 Hz, removed from the end of every
+                                    # episode terminating in fell_over; time_out
+                                    # episodes are kept whole. Rationale: the
+                                    # Stage-1 v2 diagnosis showed labels in
+                                    # already-falling states are harmful, while a
+                                    # whole-episode filter would discard ~90% of
+                                    # locomotion correction episodes.
+  min_episode_len_after_trim: 8     # collector min_episode_len applies post-trim
+
+# Filled only after execution; code/config readiness is not a run result.
+runs:
+  offline_control_rerun:
+    jobs: "14109740-14109759"          # 5 cells x 4 shards of 25 seeds, all 0:0
+    completed: 2026-07-15
+    results: logs/loco_dp_eval_nas1    # shards merged at analysis time
+    artifact_hash_prefix: "518371ef"
+    survival: {flat_blind: 0.23, rough_blind: 0.09, rough_privileged: 0.19,
+               pyramid_privileged: 0.06, inverted_privileged: 0.15}
+    # paired vs chunked wave (same seeds): Δ survival time +2.85..+8.35 s,
+    # bootstrap 95% CIs all exclude zero (see .agent/cluster-run-ledger.md 2026-07-15)
+  correction_collection:
+    jobs: "14109806-14109809"          # flat/rough/pyramid/inverted, all 0:0
+    completed: 2026-07-15
+    results: logs/loco_correction      # 80 episodes, seeds 40000+
+    # declared trim keeps all 80 episodes and 32135/33960 ticks (95%)
+  corrected_finetune:
+    job: 14110192                      # COMPLETED 0:0, 25 min, 20k steps @ 5e-5
+    completed: 2026-07-16
+    dataset: lerobot_dp/loco_corrected # 302509 frames / 590 eps / offline ratio 0.500
+    pretrained_sha256_prefix: "518371ef"  # A1 artifact verified before launch
+    checkpoint: scaldp-dp-outputs/dp_loco_corrected/train/checkpoints/last/pretrained_model
+    wandb_run: i4wfsgbd                # scaldp-dp; synced online 2026-07-16
+  corrected_eval:
+    jobs: "14110202-14110221"          # 5 cells x 4 shards of 25 seeds, all 0:0
+    completed: 2026-07-16
+    results: logs/loco_dp_eval_corrected  # + summary.{json,csv} (scripts/summarize_loco_eval.py)
+    artifact_hash_prefix: "8f7d6330"
+    survival: {flat_blind: 0.98, rough_blind: 0.48, rough_privileged: 0.46,
+               pyramid_privileged: 0.34, inverted_privileged: 0.35}
+    # O5 gate: flat_blind PASSES all four checks; the other four cells fail
+    # survival+fall (tracking and base-contact pass everywhere) -> o5_accepted: false.
+    # Paired vs offline_control_rerun (same regime, 100 seeds): Δ survival
+    # +0.20..+0.75, Δ survival time +4.62..+8.92 s, all bootstrap 95% CIs
+    # exclude zero. W&B evidence attached to yyhymw9p (offline) + i4wfsgbd
+    # (corrected) via scripts/loco_eval_wandb.py, 2026-07-16.

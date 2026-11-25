@@ -1,0 +1,10 @@
+# Token mapping for run renaming (docs/reference/run-naming-convention.md §4.1)
+# Configurable for H-R10 ratifications; defaults to the active convention.
+version: 1
+arms:
+  zero: trudi-base
+  kd: trudi-base
+  am: trudi-action-matching
+students:
+  trudi: trudi
+  gaussian: gaussian

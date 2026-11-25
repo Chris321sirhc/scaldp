@@ -1,0 +1,37 @@
+# Base TruDi four-terrain campaign, seed 0 — Unitree-G1-Slopes at 250M transitions.
+#
+# Exactly one key differs from configs/trudi/slopes.yaml: training.total_transitions.
+# trudi.config.load_config deep-merges this file over configs/trudi/shared.yaml, so
+# shared.yaml keeps its 50,000,000 and every other run in the estate resolves byte for
+# byte as it did before. Same pattern as the P5 support overlays (commit d607eba).
+#
+# WHY 250M AND NOT UPSTREAM'S 300M. Upstream launched G1 at 300,000,000
+# (artifacts/trudi/trudi.zip, trudi/experiments/isaaclab_reppo_dime_for_kl.yaml:32), and
+# the measured rates below clear it. Chris chose 250M on 2026-08-24 for a reason that is
+# not wall clock: the video cadence. trudi/runner.py records a clip only when
+# (transitions // evaluation_interval) % video_every_n_evaluations == 0, and shared.yaml
+# sets those to 5,000,000 and 2. A budget therefore has to end on an EVEN evaluation
+# index or the trained policy's own clip is never recorded. 250M ends on index 50 and
+# 300M on 60; 275M ends on 55 and silently drops the final clip.
+#
+# ONE BUDGET FOR ALL FOUR TERRAINS. Four tasks that ran different budgets cannot be
+# compared across terrains, which is most of the point of running four.
+#
+# MEASURED, NOT PROJECTED. 250M at 4096 envs x 128 rollout steps is 477 iterations.
+# Per-terrain seconds per iteration at exactly that shape, iteration 2 of a two-iteration
+# probe on dev_gpu_h100 so warp's JIT is out of the number:
+#
+#   stairs 29.55 (job 6622230)   slopes 30.41 (6622231)
+#   rough  28.99 (6622232)       waves  31.72 (6622233)
+#
+# Unitree-G1-Slopes is 30.41 s/iteration (job 6622231). The four bounded audits at 2048 envs on
+# A100 had put RandomRough 1.23x above Slopes; at 4096 on H100 it is the FASTEST of the
+# four and Waves is the slowest. The old ratio does not transfer — do not reuse it.
+#
+# Waves is the binding arm: 477 x 31.72 s of training plus 50 evaluations and 25 clips is
+# 5.90 h against the 8 h wall, margin 2.10 h.
+task_id: Unitree-G1-Slopes
+terrain_family: slopes
+teacher: slopes
+training:
+  total_transitions: 250000000

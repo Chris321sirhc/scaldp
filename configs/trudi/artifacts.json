@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "status": {
+    "state": "retired",
+    "retired_on": "2026-08-18",
+    "retired_by": "Chris (decision D27)",
+    "superseded_by": "configs/karam_specialists/artifacts.json",
+    "reason": "wave_transfer.zip is stale. The supervisor supplied a newer specialist set (artifacts/karam_specialists, retrieved 2026-08-17) trained under the bare Unoise headline contract, with task_id_as_trained recorded per specialist. Where the two sets disagree, the newer set governs; these checkpoints are not a teacher source for any wave.",
+    "task_id_dispute": "SETTLED in favour of this manifest: the teachers below name the -Noisy ids because they were fine-tuned on the v1 FFS scan. tests/test_ppo_router_demo.py was corrected to match on 2026-08-18. The dispute is now historical -- the set is retired either way.",
+    "still_referenced_by": "trudi/teachers.py, scripts/ppo_router_demo.py and the PV1-PV3 viser/recording scripts still resolve teachers here. Repointing them at karam_specialists is a separate, unauthorized implementation item."
+  },
+  "artifact_root": "artifacts/trudi",
+  "archives": {
+    "trudi.zip": {
+      "path": "trudi.zip",
+      "sha256": "b148b2c6a9ce368e3a31c1cf7168a3935f1173f4e725677125bf2482b46f0246",
+      "source": "user-supplied archive",
+      "git_commit": "b564c531575be7149a88a31f520f798bd32b3118"
+    },
+    "wave_transfer.zip": {
+      "path": "wave_transfer.zip",
+      "sha256": "a376a9e0b21af2ca71b93aedaee8bb56afaaa28ce38a6af0a2860d8779838630",
+      "source": "user-supplied archive"
+    }
+  },
+  "contract": {
+    "actor_observation_dim": 285,
+    "critic_observation_dim": 300,
+    "action_dim": 29,
+    "control_frequency_hz": 50
+  },
+  "noise_model": {
+    "variant": "v1",
+    "confirmed_on": "2026-08-13",
+    "confirmed_by": "supervisor, relayed by Chris",
+    "note": "Each teacher's task_id names the -Noisy variant because these checkpoints were fine-tuned on the FFS-reconstructor scan, not the clean one. Evaluating them on the clean task feeds a distribution they never saw across 187 of the 285 observation dimensions, and both variants are 285-dim so the shape contract cannot catch it. configs/trudi/*.yaml keep the CLEAN ids: those files describe the training campaign, for which clean remains the generic-Unoise condition. See docs/current/eval-suite-gaps.md G1."
+  },
+  "teachers": {
+    "stairs": {
+      "task_id": "Unitree-G1-Stairs-Noisy",
+      "path": "wave_transfer/ckpt_stairs_ft_v1/model_17400.pt",
+      "sha256": "b2296af0bf238a64088a76c112f11611eea52c27b2920e6eea78967f34ffebb4",
+      "source": "user-supplied wave_transfer.zip",
+      "actor_observation_dim": 285,
+      "critic_observation_dim": 300,
+      "action_dim": 29,
+      "role": "routed_ppo_teacher"
+    },
+    "slopes": {
+      "task_id": "Unitree-G1-Slopes-Noisy",
+      "path": "wave_transfer/ckpt_slopes_ft_v1/model_16998.pt",
+      "sha256": "6ec55de7d3b0cdbfddab97df1cbbc94aa882cf358436aba2338f371154b84db9",
+      "source": "user-supplied wave_transfer.zip",
+      "actor_observation_dim": 285,
+      "critic_observation_dim": 300,
+      "action_dim": 29,
+      "role": "routed_ppo_teacher"
+    },
+    "rough": {
+      "task_id": "Unitree-G1-RandomRough-Noisy",
+      "path": "wave_transfer/ckpt_roughonly_ft_v1/model_19998.pt",
+      "sha256": "89033a00b2e79f5eff2997fa216c384dfa932b26337df978fe50238d1b9ddb39",
+      "source": "user-supplied wave_transfer.zip",
+      "actor_observation_dim": 285,
+      "critic_observation_dim": 300,
+      "action_dim": 29,
+      "role": "routed_ppo_teacher"
+    },
+    "waves": {
+      "task_id": "Unitree-G1-Waves-Noisy",
+      "path": "wave_transfer/ckpt_waves_ft_v1/model_19998.pt",
+      "sha256": "66903ca27e9ac0085fb5da19a862685f201aade84e9903c26edd4c325061927e",
+      "source": "user-supplied wave_transfer.zip",
+      "actor_observation_dim": 285,
+      "critic_observation_dim": 300,
+      "action_dim": 29,
+      "role": "routed_ppo_teacher"
+    }
+  },
+  "references": {
+    "teacher_v2": {
+      "path": "wave_transfer/ckpt_teacher_v2/model_9999.pt",
+      "sha256": "56a552f1cecc56023a1e257f17c5f334f8d0a99bc7e0a34517ed26166eb5b855",
+      "source": "user-supplied wave_transfer.zip",
+      "actor_observation_dim": 285,
+      "critic_observation_dim": 300,
+      "action_dim": 29,
+      "role": "reference_baseline_not_routed"
+    }
+  }
+}

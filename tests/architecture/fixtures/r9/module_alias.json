@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.inference.fixture",
+  "source": "import importlib as il\nil.import_module(\"scaldp.trainers\")\n",
+  "rule": "dependency"
+}

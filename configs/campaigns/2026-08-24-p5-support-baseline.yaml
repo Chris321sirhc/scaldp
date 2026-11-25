@@ -1,0 +1,16 @@
+# W-0e P5 arm 1 (baseline): Slopes with the critic support we have been running.
+#
+# This file exists so the P5 pair differs in ONE number. `configs/trudi/slopes.yaml`
+# stays the shipped default and `configs/trudi/shared.yaml` is not edited, so the
+# resolved config of every other run is unchanged. The two P5 arms both load an
+# overlay through the same `load_config` merge path, and the only key that differs
+# between them is `network.critic_support`.
+#
+# [-60.0, 80.0] over 151 atoms is 0.93 return units per atom. No document in the
+# estate justifies it; measured discounted targets run -7 to +2. That is the whole
+# reason arm 2 exists. See docs/plans/W0e-P5-critic-support.md.
+task_id: Unitree-G1-Slopes
+terrain_family: slopes
+teacher: slopes
+network:
+  critic_support: [-60.0, 80.0]

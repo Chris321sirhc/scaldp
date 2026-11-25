@@ -1,0 +1,65 @@
+# G11 Phase 2 — navigation depth-collection experts.
+#
+# Companion to configs/experts.yaml (locomotion). These are trained HIGH-LEVEL nav
+# policies (goal + proprio [+ privileged scan] -> velocity command) running over a
+# frozen low-level velocity walker. The Phase-2 recorder collects
+# (depth, goal+proprio state, expert action) from each so a depth diffusion policy
+# can replace the privileged nav stack.
+#
+# O2 action target (resolved 2026-07-13): build both in order. Navigation Stage 1
+# collects the HIGH-LEVEL target (the 3-D command emitted at 5 Hz). After Stage 1
+# is accepted, Stage 2 collects depth+goal/proprio -> 29-D joint targets at every
+# 50 Hz low-level tick. That path is `scripts/retired/collect_nav_stage2.py`; reading one
+# low-level action from each 5 Hz env.step remains invalid (roadmap P3.3/P3.4).
+#
+# Nav runs at decimation 40 -> ~5 Hz (vs locomotion's 50 Hz); the recorder derives
+# fps from the env step_dt automatically.
+#
+# `low_level_policy_path` MUST match the walker each high-level policy was trained
+# with (set via G1_VELOCITY_POLICY_PATH at env-build time) or the nav policy acts
+# out-of-distribution. Paths are container-relative to /workspace/unitree_rl_mjlab
+# (the logs/ bind), as in experts.yaml.
+#
+# Collect (per expert; cluster) — historical: the JUWELS collector is retired into
+# containers/retired/juwels/ and KIT collection is a parked node:
+#   EXPERT_TASK=<nav_task> TASK_FAMILY=navigation TERRAIN=<terrain> \
+#   ACTION_TARGET=high_level STATE_GROUP=state \
+#   G1_VELOCITY_POLICY_PATH=<low_level_policy_path> \
+#   CHECKPOINT=<high_level_checkpoint> NUM_EPISODES=20 \
+#   sbatch --job-name=navcollect-<tag> containers/juwels-collect.sbatch   # retired
+
+seed: 42
+action_target: high_level      # This file drives Stage 1; Stage 2 has its own gated collector
+fps: 5                          # nav: 200 Hz physics, decimation 40 -> 5 Hz control
+
+experts:
+  - tag: nav_flat
+    nav_task: Unitree-G1-Nav-Flat
+    terrain: flat
+    loader: mjlab
+    high_level_checkpoint: logs/rsl_rl/g1_navigation/2026-07-10_20-29-43_nav-flat-ppo-postsync/model_1499.pt
+    low_level_policy_path: logs/rsl_rl/g1_velocity/2026-07-02_23-07-22_flat-ppo-lateral0
+
+  - tag: nav_obstacles_flat
+    nav_task: Unitree-G1-Nav-Obstacles
+    terrain: obstacles
+    loader: mjlab
+    high_level_checkpoint: logs/rsl_rl/g1_navigation_obstacles/2026-07-10_20-29-29_nav-obstacles-ppo-postsync/model_1999.pt
+    low_level_policy_path: logs/rsl_rl/g1_velocity/2026-07-02_23-07-22_flat-ppo-lateral0
+
+  - tag: nav_obstacles_blindrough
+    nav_task: Unitree-G1-Nav-Obstacles
+    terrain: obstacles
+    loader: mjlab
+    high_level_checkpoint: logs/rsl_rl/g1_navigation_obstacles/2026-07-10_22-51-51_nav-obstacles-blindrough/model_1999.pt
+    low_level_policy_path: logs/rsl_rl/g1_velocity/2026-07-10_16-23-14_rough-blind-ppo
+
+  # Follow-on (needs the safe_rl dual-format high-level loader; N5 P3O run timed out
+  # but saves every 50 iters, so a late model_*.pt is usable). Fill the exact ckpt
+  # when wiring the safe loader.
+  - tag: nav_obstacles_p3o_safe
+    nav_task: Unitree-G1-Nav-Obstacles-Safe-Collision
+    terrain: obstacles
+    loader: safe
+    high_level_checkpoint: logs/safe_rl/g1_navigation_obstacles_safe/2026-07-11_13-30-25_nav-obstacles-p3o-collision/model_1999.pt
+    low_level_policy_path: logs/rsl_rl/g1_velocity/2026-07-10_16-23-14_rough-blind-ppo

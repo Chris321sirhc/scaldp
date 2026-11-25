@@ -1,0 +1,13 @@
+# Current-code Base TruDi 100M identity launch: Unitree-G1-Stairs.
+# The shared config supplies the canonical reverse profile (checkpoint format v3),
+# fixed rollout/evaluation cadence, and the 4096-capacity preflight contract.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 100000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  # Explicit default box: a = 0 + 1*tanh(x), sum(log c) = 0.0.
+  action_bounds: 1.0

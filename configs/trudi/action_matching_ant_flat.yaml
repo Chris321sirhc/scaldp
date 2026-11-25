@@ -1,0 +1,52 @@
+# Action-matching TruDi student on Ant-Flat (hub arm A3, S-T-ANT-AM-CONTRACT).
+# The same canonical-reverse Base student as configs/trudi/action_matching_student.yaml,
+# distilled from ONE frozen Ant PPO teacher supplied at launch via --teacher.
+# Every departure from the G1 overlay's values is forced by the task and named below.
+# Nothing else moved: same loss, same delta, same lambda, same projection, same
+# representation.
+task_id: Ant-Flat                   # FORCED: second allowed action-matching task
+algorithm_profile: canonical_reverse_base
+# FORCED: no G1 specialist manifest. The single Ant teacher is a bare RSL-RL
+# checkpoint named by --teacher; its sha256 is hashed from the file itself into
+# every checkpoint's shaping contract.
+teacher_manifest: null
+teacher:
+  family: flat                      # FORCED: one task, one teacher, no terrain families
+contract:                           # FORCED: Ant-Flat is 48/48/8 at 60 Hz (120 Hz sim x
+  actor_observation_dim: 48         # decimation 2). The critic vector EQUALS the actor
+  critic_observation_dim: 48        # vector (same 11 observation terms) -- this is not a
+  action_dim: 8                     # 48-actor/48-privileged split.
+  control_frequency_hz: 60
+action_matching:
+  distance: huber
+  delta: 0.25
+  lambda: 1.0
+  lambda_schedule: constant
+  dt: 0.016666666666666666          # FORCED: 1/60, the task's own step; the G1 lock is 0.02
+  representation: post_tanh_pre_action_scale
+  projection: clamp_raw_teacher_mean
+# FORCED: no terrain block. The G1 overlay carries the mixed-grid terrain config; a
+# gridless task has no grid, no rows and no difficulty axis, and the runner refuses
+# every piece of G1 terrain machinery (stairs slice, monitor, clips).
+student:
+  families: [flat]
+evaluation:
+  episodes: 100
+  conditions: []                    # FORCED: the G1 bridged conditions need a terrain
+                                    # grid; the runner's own task-only evaluation stands
+                                    # in (same opt-out as configs/trudi/ant_flat.yaml).
+  stairs_slice:
+    enabled: false                  # FORCED: there is no G1 stairs task to slice
+monitor_current:
+  enabled: false                    # FORCED: the monitor reads a 10x20 G1 terrain grid
+# Identity action box, stated explicitly. `JointEffortActionCfg(scale=1.0)` maps the
+# tanh [-1, 1] actor straight onto the MJCF ctrl [-1, 1] (gear 150), so b=0, c=1 for
+# every joint IS the task's own box. `joints` records the action-vector order the Ant
+# actuator cfg resolves: the eight motors follow leg order, hip then ankle, per leg
+# (same record as configs/trudi/ant_flat.yaml, verified against the resolved entity
+# target names of unitree_rl_mjlab/src/assets/robots/ant).
+diffusion:
+  action_bounds:
+    b: [0, 0, 0, 0, 0, 0, 0, 0]
+    c: [1, 1, 1, 1, 1, 1, 1, 1]
+    joints: [hip_1, ankle_1, hip_2, ankle_2, hip_3, ankle_3, hip_4, ankle_4]

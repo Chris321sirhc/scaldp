@@ -1,0 +1,53 @@
+# KISSKI-side dependency manifest for the unitree_rl_mjlab container (brief AQ,
+# pin chosen by the control plane 2026-09-25: torch 2.12.0+cu126).
+#
+# A copy of containers/pyproject.toml with ONE delta: the torch stack comes from
+# the PyTorch cu126 index instead of PyPI's default cu130 build. KISSKI's driver
+# 570.211.01 provides CUDA 12.8 and refuses the cu130 build ("driver too old");
+# torch 2.12.0 has no cu128 wheel (the cu128 index ends at 2.11.0), so the pinned
+# option is the same torch version with the cu126 build. torchvision rides the
+# same index at the same version the KIT lock pins (0.27.0).
+#
+# This is NOT part of the submodule. It mirrors the submodule's setup.py
+# dependencies (mjlab==1.2.0, mujoco-warp==3.5.0) so that uv can produce a
+# fully-pinned uv.lock for reproducible container builds, while the submodule
+# itself stays byte-for-byte upstream. The submodule's own `src` package is
+# made importable at runtime via PYTHONPATH (see Containerfile.cu126), not
+# installed.
+[project]
+name = "unitree-rl-mjlab-container-cu126"
+version = "0.0.0"
+description = "KISSKI container dependency manifest for the unitree_rl_mjlab submodule (torch cu126)."
+requires-python = "==3.11.*"
+dependencies = [
+    "mjlab==1.2.0",
+    "mujoco-warp==3.5.0",
+    # mujoco-warp 3.5.0 references mjENBL_MULTICCD; neither mjlab nor mujoco-warp
+    # cap `mujoco`, so uv would pull the latest (3.9.0), which dropped that enum.
+    # Pin to the mujoco released the same day as mujoco-warp 3.5.0 (2026-02-13).
+    "mujoco==3.5.0",
+    # Undeclared runtime dependency of mjlab 1.2.0 (mjlab/terrains imports scipy).
+    "scipy",
+    # mjlab 1.2.0 uses warp.context.runtime.driver_version, deprecated and removed
+    # in warp-lang 1.13+. Pin to the warp-lang released alongside mjlab 1.2.0.
+    "warp-lang==1.12.0",
+    # The one intentional delta from containers/pyproject.toml: the torch stack
+    # from the cu126 index. Same versions as the KIT lock (torch 2.12.0,
+    # torchvision 0.27.0); only the CUDA build differs.
+    "torch==2.12.0",
+    "torchvision==0.27.0",
+]
+
+[tool.uv]
+# Aggregator only — there is no package to build/install for this project,
+# so `uv sync` installs the dependencies and nothing else.
+package = false
+
+[[tool.uv.index]]
+url = "https://download.pytorch.org/whl/cu126"
+name = "pytorch-cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }

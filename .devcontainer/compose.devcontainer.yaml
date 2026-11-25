@@ -1,0 +1,21 @@
+# Devcontainer overlay for ../containers/compose.yaml.
+#
+# The base compose (containers/compose.yaml) defines the `dev` service: the baked
+# GPU image, CDI GPU passthrough, ipc=host, the submodule mounted at
+# /workspace/unitree_rl_mjlab, and host logs/. GPU + MUJOCO_GL=egl are inherited, so
+# headless depth rendering / Viser work from the IDE (with devcontainer.json's
+# forwardPorts: [8080]). This overlay adds the whole parent repo mount (so docs/,
+# containers/, .agent/ are editable from the IDE — the base only mounts the submodule)
+# and a persistent Warp kernel cache (avoids ~30 s recompiles each session, matching
+# scripts/view_*.sh).
+#
+# Relative paths here resolve against the FIRST compose file's directory
+# (containers/), so `..` is the repo root — same convention the base file uses.
+#
+# Not used directly; the devcontainer CLI / VS Code loads it via devcontainer.json.
+
+services:
+  dev:
+    volumes:
+      - ..:/workspace/scaldp:cached
+      - ../.cache/warp:/root/.cache/warp

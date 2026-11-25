@@ -1,0 +1,20 @@
+schema_version: results-contrasts/v1
+interpretation: exploratory fixed-weight comparison; not selected-lambda or final hypothesis verdict
+families:
+  - id: H1 scoped
+    label: loss − Base
+    pairing: within_student
+    students: [trudi, gaussian]
+    a: {arm: kd, lambdas: null}
+    b: {arm: zero, lambdas: null}
+  - id: H1b scoped
+    label: loss − reward
+    pairing: within_student
+    students: [trudi, gaussian]
+    a: {arm: kd, lambdas: null}
+    b: {arm: am, lambdas: null}
+  - id: H2 scoped
+    label: "loss: TruDi − Gaussian"
+    pairing: across_students
+    a: {student: trudi, arm: kd, lambdas: null}
+    b: {student: gaussian, arm: kd, lambdas: null}

@@ -1,0 +1,6 @@
+{
+  "family": "gaussian",
+  "task_id": "Unitree-Go2-Rough-G1Cmd",
+  "observation_schema": 1,
+  "supervision": "zero_kd"
+}

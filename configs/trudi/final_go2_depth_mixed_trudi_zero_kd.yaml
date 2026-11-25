@@ -1,0 +1,43 @@
+extends: go2_depth_campaign.yaml
+algorithm_profile: canonical_reverse_base
+task_id: Unitree-Go2-Rough-G1Cmd-Depth
+terrain_family: mixed
+contract:
+  teacher_observation_dim: 5093
+  teacher_kind: actor_camera
+terrain:
+  families:
+  - stairs
+  - slopes
+  - rough
+  - waves
+diffusion:
+  eta_max_fraction: 0.2
+  eta_min: 0.0001
+recipe_parameters:
+  scope: campaign
+  cell: zero_kd
+  campaign_values:
+    total_transitions: 150000000
+    checkpoint_interval_transitions: 15000000
+    seed_ids:
+    - 0
+    - 1
+    - 2
+    selection_protocol:
+      id: best_final_seed_iqm
+      condition: mixed
+      checkpoint: final
+      metric: native_task_return
+      per_arm: true
+      tie_break: smaller_lambda_when_confidence_intervals_overlap
+      show_all_three_lambdas: true
+      headline_label: selected on the same seeds
+      fresh_seed_confirmation: false
+  observations_ratified_for_real_run: true
+eval_preflight: configs/trudi/managed_go2_depth_mixed_trudi_intent.yaml
+managed_checkpoint_grid:
+  condition: mixed
+  intent: configs/trudi/managed_go2_depth_mixed_trudi_intent.yaml
+  final_suite: true
+run_algorithm: trudi-base

@@ -1,0 +1,29 @@
+# Base TruDi box arm, uncapped rom: Unitree-G1-Stairs at 250M transitions (S-T-BOX-ARMS).
+#
+# THE ARM. a = b + c*tanh(x) per joint, with each side at the soft joint limit
+# (mean +- 0.5 * range * 0.9, measured from the home keyframe in action units). The knee
+# box is -0.68 .. 6.93 and the wrist pitch/yaw box is +-19.50 units (+-1.45 rad). Full
+# per-joint table: docs/reports/2026-09-14-teacher-demand-vs-action-box/README.md, "Per-joint boxes compared".
+# W-0g kept uncapped rom open with a wrist-support safety concern; Chris chose it on
+# 2026-09-14.
+#
+# COMPARATOR. The identity stairs cell 6817514_0 (W&B 72e7b9p3), same shared contract,
+# action_bounds 1.0. This overlay differs from configs/campaigns/2026-09-01-base100m-identity-stairs.yaml
+# in exactly two keys: training.total_transitions and diffusion.action_bounds.
+#
+# DENSITY. sum_j log c_j = 39.422677237722475, so the entropy target moves from 116 to
+# 76.57732276227752 (trudi/diffusion.py:488). The running-cost offset is about +0.39 per
+# step at alpha = 0.01, roughly +39 return units, against critic_support [-60.0, 80.0].
+# policy_entropy is not comparable with the identity arm; policy_entropy_unscaled is.
+#
+# BUDGET. 250M ends on evaluation index 50, so the final clip is recorded.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 250000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  action_bounds:
+    rule: rom

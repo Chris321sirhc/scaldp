@@ -1,0 +1,31 @@
+schema_version: results-suite/v1
+analyses:
+  results_final_rows:
+    metrics: null
+  results_matrix_views:
+    metrics: [task_return_v1, travel_v1/command_progress_efficiency]
+  results_contrasts:
+    contrasts_file: configs/results/contrasts.yaml
+    quality_metrics: null
+  results_verdicts:
+    hypotheses_file: configs/results/hypotheses.yaml
+    status_file: configs/results/status.yaml
+    selection_file: configs/results/selection.yaml
+    disagreement_file: configs/results/disagreement.yaml
+    hub_root: null
+  results_curves:
+    metric: task_return_v1
+  results_teacher_reference:
+    metrics: [task_return_v1, travel_v1/command_progress_efficiency]
+  results_threshold_crossings:
+    fractions: [0.7, 0.8, 0.9]
+    headline_fraction: 0.8
+  results_lambda_selection:
+    selection_file: configs/results/selection.yaml
+    metrics: [task_return_v1, travel_v1/command_progress_efficiency]
+  results_clip_selection:
+    clips_dir: planning/reports/2026-10-28-variant-clips
+  results_telemetry:
+    keys: null
+  results_inventory:
+    owner_root: docs

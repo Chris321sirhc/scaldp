@@ -1,0 +1,33 @@
+# Base TruDi box arm, ctrlrange: Unitree-G1-Stairs at 250M transitions (S-T-BOX-ARMS).
+#
+# THE ARM. a = b + c*tanh(x) per joint, with each side at mjlab's informational ctrlrange:
+# the hard MJCF range extended by effort_limit / stiffness, which is 4.0 action units on
+# every G1 joint. Past that point more setpoint buys no torque. Measured 2026-09-14: 93-100%
+# of the effort limit at the endpoint and 100% two units past it; the shortfall is soft-stop
+# penetration. Evidence: docs/reports/2026-09-14-teacher-demand-vs-action-box/README.md, "Why ctrlrange is
+# the outer box" and "Measured endpoints".
+#
+# COMPARATOR. The identity stairs cell 6817514_0 (W&B 72e7b9p3), same shared contract,
+# action_bounds 1.0. This overlay differs from configs/campaigns/2026-09-01-base100m-identity-stairs.yaml
+# in exactly two keys: training.total_transitions and diffusion.action_bounds.
+#
+# DENSITY. sum_j log c_j = 64.22421364374877, so the entropy target moves from 116 to
+# 51.77578635625123 (trudi/diffusion.py:488). The same constant enters the per-step running
+# cost (trudi/diffusion.py:462-463): about +0.64 per step at alpha = 0.01, roughly +64 return
+# units through the bootstrap, against critic_support [-60.0, 80.0]. The smoke's
+# train/critic_boundary_fraction must clear this before the full run.
+# policy_entropy is not comparable with the identity arm; policy_entropy_unscaled is.
+#
+# BUDGET. 250M ends on evaluation index 50, so the final clip is recorded (video every 2
+# evaluations at a 5M interval). Extendable later through a reviewed resume launcher.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 250000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  action_bounds:
+    rule: ctrlrange
+    headroom: 4.0

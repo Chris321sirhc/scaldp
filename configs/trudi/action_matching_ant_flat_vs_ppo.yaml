@@ -1,0 +1,56 @@
+# Action-matching TruDi student on Ant-Flat, sized for arm A3 of the
+# TruDi-vs-PPO comparison (hub node H-E8-A3; the preregistered comparison is
+# docs/reports/2026-09-19-ant-vs-ppo/prereg.md, A3's fixed comparisons are recorded in
+# the hub's 2026-09-19 A3 brief). Standalone overlay over shared.yaml:
+# identical to configs/trudi/action_matching_ant_flat.yaml except the training
+# block below -- same task identity, same loss (Huber, delta 0.25, lambda 1.0,
+# constant schedule), same clamp projection, same representation, same identity
+# action box, same evaluation protocol seeds and empty conditions.
+#
+# Budget: 250 iterations x 4096 envs x 128 steps = 131,072,000 transitions, the
+# PPO arm's total. Checkpoint interval 13,107,200 = one checkpoint per grid
+# point (10 points). The training-time evaluation thins to the same cadence --
+# the A3 comparisons come from the offline shared evaluator, not from these
+# reports.
+task_id: Ant-Flat
+algorithm_profile: canonical_reverse_base
+# No G1 specialist manifest. The single Ant teacher is a bare RSL-RL checkpoint
+# named by --teacher (the PPO campaign seed's final model_999.pt); its sha256
+# is hashed from the file itself into every checkpoint's shaping contract.
+teacher_manifest: null
+teacher:
+  family: flat
+contract:
+  actor_observation_dim: 48
+  critic_observation_dim: 48
+  action_dim: 8
+  control_frequency_hz: 60
+training:
+  total_transitions: 131072000
+  checkpoint_interval_transitions: 13107200
+  evaluation_interval_transitions: 13107200
+action_matching:
+  distance: huber
+  delta: 0.25
+  lambda: 1.0
+  lambda_schedule: constant
+  dt: 0.016666666666666666          # 1/60, the task's own step
+  representation: post_tanh_pre_action_scale
+  projection: clamp_raw_teacher_mean
+student:
+  families: [flat]
+evaluation:
+  episodes: 100
+  conditions: []
+  stairs_slice:
+    enabled: false
+monitor_current:
+  enabled: false
+# Identity action box (JointEffortActionCfg(scale=1.0) maps tanh [-1, 1] onto
+# MJCF ctrl [-1, 1]); joints record the resolved actuator order, hip then ankle
+# per leg (same record as configs/trudi/ant_flat.yaml).
+diffusion:
+  action_bounds:
+    b: [0, 0, 0, 0, 0, 0, 0, 0]
+    c: [1, 1, 1, 1, 1, 1, 1, 1]
+    joints: [hip_1, ankle_1, hip_2, ankle_2, hip_3, ankle_3, hip_4, ankle_4]

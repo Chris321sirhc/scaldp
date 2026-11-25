@@ -1,0 +1,49 @@
+# Dev overlay for the unitree_rl_mjlab container.
+#
+# The baked base image (Containerfile) holds the frozen dependency stack; this
+# overlay mounts the live submodule source + a host logs/ dir so the edit→run
+# loop needs no rebuild. Works with `podman compose` (podman 5.x) and
+# docker compose.
+#
+# Usage:
+#   podman compose -f containers/compose.yaml build
+#   podman compose -f containers/compose.yaml run --rm dev \
+#       python scripts/train.py Unitree-G1-Flat --env.scene.num-envs=1024
+#   podman compose -f containers/compose.yaml run --rm dev bash
+#
+# Paths are relative to this file (containers/).
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: unitree-rl-mjlab:latest
+    # GPU passthrough via the NVIDIA Container Toolkit CDI spec (/etc/cdi/nvidia.yaml).
+    devices:
+      - nvidia.com/gpu=all
+    # torch/dataloader shared memory.
+    ipc: host
+    working_dir: /workspace/unitree_rl_mjlab
+    volumes:
+      # Live submodule source (edits take effect without rebuild).
+      - ../unitree_rl_mjlab:/workspace/unitree_rl_mjlab
+      # Persist checkpoints / policy.onnx on the host, outside the submodule tree.
+      - ../logs:/workspace/unitree_rl_mjlab/logs
+    environment:
+      MUJOCO_GL: egl
+      # wandb is disabled in the image by default (no API key needed). To log to
+      # Weights & Biases, uncomment these and `export WANDB_API_KEY=...` on the host.
+      # WANDB_MODE: online
+      # WANDB_API_KEY: ${WANDB_API_KEY:-}
+    stdin_open: true
+    tty: true
+    command: ["bash"]
+
+    # --- Optional: GUI for scripts/play.py via X11 (XWayland under Hyprland) ---
+    # Run `xhost +local:` on the host first, then uncomment:
+    #   environment:
+    #     MUJOCO_GL: egl        # set to `glfw` for an interactive window
+    #     DISPLAY: ${DISPLAY}
+    #   volumes:
+    #     - /tmp/.X11-unix:/tmp/.X11-unix

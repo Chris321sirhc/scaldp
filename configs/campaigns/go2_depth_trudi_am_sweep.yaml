@@ -1,0 +1,50 @@
+schema_version: 1
+status: proposed
+campaign:
+  slug: 2026-10-13-go2-depth-trudi-am-sweep
+  purpose: ablation-lambda
+  run_algorithm: trudi-action-matching
+  group_profile: go2-depth
+  group: go2-depth-trudi-action-matching-stairs-uniformnoise
+  tag: campaign:2026-10-13-go2-depth-trudi-am-sweep
+arm: trudi_am
+task_id: Unitree-Go2-Stairs-G1Cmd-Depth
+base_config: configs/trudi/candidate_a_go2_depth_stairs_privileged_php_kd001.yaml
+profile: canonical_reverse_base
+entry_point: train_trudi_action_matching.py
+lambda:
+  status: proposed
+  config_path: action_matching.lambda
+  values: ["0", "0.1", "1", "10", "20"]
+seeds: [0, 1, 2]
+seed_status: proposed
+teacher_source:
+  source: KIT job 7637730, model_2.pt
+  path: /workspace/artifacts/go2_privileged_smoke/model_2.pt
+  sha256: 425152c99492f05247e9dc09b94aba4755c2e844147badb5e4beaec4cd1d7ac0
+  observation_dim: 1222
+  kind: privileged_critic
+  loaded_for_positive_lambda: true
+budget:
+  status: proposed
+  num_envs: 4096
+  rollout_steps: 128
+  updates: 954
+  target_transitions: 500000000
+  resolved_transitions: 500170752
+checkpoint:
+  status: proposed
+  every_updates: 25
+  final_update: 954
+  transition_interval: 13107200
+media:
+  training_video: true
+  evaluation_video: true
+  video_every_n_evaluations: 2
+eval_preflight: configs/trudi/managed_go2_depth_trudi_intent.yaml
+zero_control:
+  control_campaign: 2026-10-13-go2-depth-trudi-kd-sweep
+  control_lambda: "0"
+  control_manifest: configs/campaigns/go2_depth_trudi_kd_sweep.yaml
+  alias_only: true
+  billable: false

@@ -1,0 +1,67 @@
+[project]
+name = "scaldp"
+version = "0.1.0"
+description = "Multi-task diffusion-policy research: explicit inference, training and evidence owners."
+requires-python = "==3.11.*"
+# Keep registry/config and pure saved readers usable without a tensor runtime.
+dependencies = ["PyYAML==6.0.3"]
+
+[build-system]
+requires = ["uv_build==0.9.18"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["scaldp", "trudi", "eval"]
+module-root = "src"
+
+# Simulator-side pins come from containers/uv.lock at B0, including torch 2.12.0.
+# They deliberately differ from the isolated paper-repro test environment.
+[project.optional-dependencies]
+inference = ["torch==2.12.0", "numpy==2.4.6"]
+simulator = [
+    "torch==2.12.0",
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "mjlab==1.2.0",
+    "mujoco==3.5.0",
+    "mujoco-warp==3.5.0",
+    "warp-lang==1.12.0",
+]
+analysis = [
+    "numpy==2.4.6",
+    "matplotlib==3.11.0",
+    "pandas==3.0.6",
+    "plotly==7.1.0",
+    "ipykernel==7.4.0",
+    "nbformat==5.11.1",
+]
+diagnostics = ["torch==2.12.0", "numpy==2.4.6"]
+reporting = ["jinja2==3.1.6", "markupsafe==3.0.3"]
+viewer = ["viser==1.0.30", "mujoco==3.5.0", "torch==2.12.0", "numpy==2.4.6"]
+media = ["imageio==2.37.3", "imageio-ffmpeg==0.6.0"]
+wandb = ["wandb==0.27.2"]
+data = ["numpy==2.4.6"]
+# Explicit separate-runtime selection, NEVER combined with simulator-side extras.
+# The collection NPZ artifact is the seam; containers/lerobot remains its owner.
+lerobot = ["lerobot==0.4.4", "torch==2.10.0", "torchvision==0.25.0", "numpy==2.2.6"]
+
+[dependency-groups]
+# unittest is the acceptance runner supplied by Python 3.11.14; pytest supports
+# contributor runs. These are selected versions, not claims of local installation.
+dev = ["ruff==0.14.0", "pytest==8.4.2"]
+
+[tool.uv]
+conflicts = [
+    [{ extra = "lerobot" }, { extra = "inference" }],
+    [{ extra = "lerobot" }, { extra = "simulator" }],
+    [{ extra = "lerobot" }, { extra = "analysis" }],
+    [{ extra = "lerobot" }, { extra = "diagnostics" }],
+    [{ extra = "lerobot" }, { extra = "viewer" }],
+    [{ extra = "lerobot" }, { extra = "data" }],
+    [{ extra = "lerobot" }, { extra = "wandb" }],
+    [{ extra = "lerobot" }, { extra = "media" }],
+    [{ extra = "lerobot" }, { extra = "reporting" }],
+]
+
+[tool.ruff]
+target-version = "py311"

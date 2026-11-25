@@ -1,0 +1,20 @@
+{
+  "schema": "eval-oracle/v1",
+  "experts": [
+    {
+      "family": "waves",
+      "checkpoint": {
+        "path": "../../../artifacts/go2_teachers/fwdscan-sensitivity/go2_waves_g1cmd_s1/model_5086_actor.pt",
+        "sha256": "6a03e22da7ba8697774b20887341facbc50cb9948e3369278d64596878c25014"
+      },
+      "source": {
+        "path": "../../../configs/go2_teachers/fwdscan-sensitivity.json",
+        "sha256": "49021e5d4e14144a2186b9127ae677292b1db15f40609b81ef0c1f8bf874b080"
+      },
+      "training_task_id": "Unitree-Go2-Waves-G1Cmd-FwdScan",
+      "training_seed": 1,
+      "transitions": 500072448
+    }
+  ],
+  "action_mode": "unclipped"
+}

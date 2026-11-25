@@ -1,0 +1,49 @@
+extends: go2_depth_am.yaml
+algorithm_profile: gaussian_reverse_base
+task_id: Unitree-Go2-Rough-G1Cmd-Depth
+terrain_family: mixed
+terrain:
+  families:
+  - rough
+recipe_parameters:
+  scope: h1a
+  cell: am_selected
+  campaign_values:
+    total_transitions: 150000000
+    checkpoint_interval_transitions: 15000000
+    seed_ids:
+    - 0
+    - 1
+    - 2
+    selected_lambda: null
+  observations_ratified_for_real_run: true
+  family: rough
+  guidance: am
+  launch_after: four_terrain_selection_and_KIT_acceptance
+  lambda_selection:
+    source_campaign: four_terrain
+    student: gaussian
+    guidance: am
+    protocol: D7.3
+eval_preflight: configs/trudi/managed_h1a_go2_depth_rough_gaussian_intent.yaml
+managed_checkpoint_grid:
+  condition: rough
+  intent: configs/trudi/managed_h1a_go2_depth_rough_gaussian_intent.yaml
+  final_suite: false
+  final_transfer_conditions:
+  - mixed
+run_algorithm: trudi-action-matching
+student:
+  families:
+  - rough
+action_matching:
+  distance: huber
+  delta: 0.25
+  lambda: null
+  lambda_schedule: constant
+  dt: 0.02
+  representation: post_tanh_pre_action_scale
+  projection: clamp_raw_teacher_mean
+  teacher:
+    families:
+    - rough

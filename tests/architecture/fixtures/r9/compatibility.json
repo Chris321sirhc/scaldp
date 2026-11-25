@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.compat",
+  "source": "def load(): return 1\n",
+  "rule": "alias-implementation"
+}

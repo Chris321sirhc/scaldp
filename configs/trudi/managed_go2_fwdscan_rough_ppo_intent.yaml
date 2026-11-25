@@ -1,0 +1,38 @@
+{
+  "schema": "training-intent/v1",
+  "suite": {
+    "path": "../../eval/configs/suites/go2-fwdscan-experts-v1.yaml",
+    "sha256": "63d6cee43ddf9a64b9d9bc9f3e0a753975998bef6676ff63e1a82e4f5b7af149"
+  },
+  "conditions": [
+    "rough"
+  ],
+  "actor": {
+    "family": "ppo_rsl_rl",
+    "profile": "ppo",
+    "observation_profile": "scan",
+    "robot": "go2",
+    "control_hz": 50,
+    "schema_version": 1,
+    "normalization": {
+      "kind": "EmpiricalNormalization",
+      "eps": 0.01,
+      "statistic_width": 388,
+      "camera": null,
+      "formula": "(x-mean)/(std+eps)"
+    },
+    "history": {
+      "actor": {
+        "history_length": 1,
+        "flatten_history_dim": true
+      }
+    }
+  },
+  "metadata_promises": [
+    "training_task_id",
+    "input_schema",
+    "action",
+    "normalization",
+    "suite"
+  ]
+}

@@ -1,0 +1,47 @@
+schema_version: results-scope/v1
+scope_id: full
+clips_dir: planning/reports/2026-10-28-variant-clips
+label: All five evaluation conditions
+cohorts: [final-42]
+context_cohorts: [teacher-reference, fwdscan-experts, historical-pointer, h1a-72]
+train_terrains: [mixed]
+conditions: [stairs, slopes, rough, mixed, waves]
+condition_labels: {}
+headline_condition: mixed
+students: [trudi, gaussian]
+arms: [zero, kd, am]
+inputs_ablations: [none]
+spawn_regimes: [default]
+rows: [0, 3, 6, 9]
+required_corrections: {mixed: waves_surface_lift_v1, waves: waves_surface_lift_v1}
+
+legacy_checks:
+  comparability_note_conditions: [mixed, waves]
+  counts:
+    final run coverage: 42  # legacy validator expectation
+    raw rows complete: 11760  # legacy validator expectation
+    complete matrix: 2940  # legacy validator expectation
+    all original contrasts: 165  # legacy validator expectation
+    trudi mixed waves contrasts present: 42  # legacy validator expectation
+    all pairwise native returns: 455  # legacy validator expectation
+    all supporting interactions: 45  # legacy validator expectation
+    complete difficulty matrix: 11760  # legacy validator expectation
+    all final owner receipts pass: 840  # legacy validator expectation
+    all curve owner receipts pass: 840  # legacy validator expectation
+    all trudi curve owner receipts pass: 836  # legacy validator expectation
+    trudi curve grid: [836, 209]  # legacy validator expectation
+    mismatch explicitly segmented: [16, 6]  # legacy validator expectation
+    shared-window complete: 21  # legacy validator expectation
+    curve grid: [840, 210, 21]  # legacy validator expectation
+    all row effects: 660  # legacy validator expectation
+    all metric effects: 2310  # legacy validator expectation
+    summaries complete: 980  # legacy validator expectation
+    catalogue complete: 29  # legacy validator expectation
+    teacher rows keep their condition: 25  # legacy validator expectation
+  campaign_provenance:
+    mixed:
+      hash_manifests: [planning/reports/2026-10-27-correction-campaign/harvest/**/harvest-hashes-*.json]
+    waves:
+      hash_manifests: [planning/reports/2026-10-27-correction-campaign/harvest/**/harvest-hashes-*.json]
+  original_contrasts: planning/reports/2026-10-26-hypothesis-results/contrasts.csv
+  teacher_reference: planning/reports/2026-10-27-teacher-reference/reference-return.json

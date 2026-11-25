@@ -1,0 +1,50 @@
+schema_version: results-scope/v1
+scope_id: no-slopes
+clips_dir: planning/reports/2026-11-01-noslopes-clips
+label: No-slopes evaluation conditions
+cohorts: [final-42]
+context_cohorts: [teacher-reference, fwdscan-experts, historical-pointer, h1a-72]
+train_terrains: [mixed]
+conditions: [stairs, rough, mixed-noslopes, waves]
+condition_labels: {mixed-noslopes: mixed (no slopes)}
+headline_condition: mixed-noslopes
+students: [trudi, gaussian]
+arms: [zero, kd, am]
+inputs_ablations: [none]
+spawn_regimes: [default]
+rows: [0, 3, 6, 9]
+required_corrections: {mixed-noslopes: waves_surface_lift_v1, waves: waves_surface_lift_v1}
+
+legacy_checks:
+  # All 1,972 mixed-noslopes cells use evaluator build a1cc4f8, so they need no note.
+  # The waves TruDi cells come from the correction campaign, evaluator build 8e988f1f.
+  comparability_note_conditions: [waves]
+  # Headline grid: the no-slopes campaign scores all 10 checkpoints afresh;
+  # it does not inherit the full scope’s missing TruDi point or runtime split.
+  counts:
+    final run coverage: 42  # same final-42 training cohort; excluding an eval condition removes no runs
+    raw rows complete: 9408  # 42 runs × 4 conditions × 4 rows × 14 metrics
+    complete matrix: 2352  # 42 runs × 4 conditions × 14 metrics
+    all original contrasts: 132  # 33 fixed comparisons × 4 conditions
+    trudi mixed waves contrasts present: 42  # 2 corrected conditions × (3 H1 + 9 H1b + 9 H2)
+    all pairwise native returns: 364  # 14 groups choose 2 × 4 conditions
+    all supporting interactions: 36  # 9 weight pairs × 4 conditions
+    complete difficulty matrix: 9408  # 42 runs × 4 conditions × 4 rows × 14 metrics
+    all final owner receipts pass: 672  # 42 runs × 4 conditions × 4 rows
+    all curve owner receipts pass: 840  # 21 Gaussian runs × 10 headline checkpoints × 4 rows
+    all trudi curve owner receipts pass: 840  # 21 TruDi runs × 10 new headline checkpoints × 4 rows
+    trudi curve grid: [840, 210]  # 21 TruDi runs × 10 new headline points × 4 rows; 210 means
+    mismatch explicitly segmented: [0, 10]  # new headline campaign uses one evaluator build: 0 mismatches, all 10 points common
+    shared-window complete: 21  # 7 Gaussian arm/weight groups × 3 seeds
+    curve grid: [840, 210, 21]  # 21 Gaussian runs × 10 points × 4 rows; 210 means; 21 AUCs
+    all row effects: 528  # 132 contrasts × 4 rows
+    all metric effects: 1848  # 132 contrasts × 14 metrics
+    summaries complete: 784  # 14 groups × 4 conditions × 14 metrics
+    catalogue complete: 29  # scope-independent: 14 F + 5 T + 3 R + 7 X entries
+    teacher rows keep their condition: 20  # 4 conditions × (4 rows + equal-row mean)
+  campaign_provenance:
+    mixed-noslopes:
+      grids: [planning/reports/2026-10-30-mixed-noslopes/harvest/**/grid.json]
+    waves:
+      hash_manifests: [planning/reports/2026-10-27-correction-campaign/harvest/**/harvest-hashes-*.json]
+  original_contrasts: planning/reports/2026-10-26-hypothesis-results/contrasts.csv

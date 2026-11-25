@@ -1,0 +1,69 @@
+# Image for the paper-repro two-arm comparison.
+#
+# Modelled on ../containers/Containerfile. It is a THIRD image rather than a reuse
+# of the sim one because the two stacks pin different torch: the sim image resolves
+# torch 2.12 through mjlab, and the reference implementation pins torch 2.7.1
+# alongside jax 0.5.2. See docs/P1-one-environment.md.
+#
+# Build context is this directory. The vendored reference is NOT baked in: it is
+# extracted at runtime by scripts/setup_vendor.py from the hash-checked archive,
+# which keeps the archive out of both Git and the image.
+
+FROM docker.io/nvidia/cuda:12.6.3-cudnn-runtime-ubuntu22.04
+
+ENV NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics \
+    MUJOCO_GL=egl \
+    DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    # Without this JAX preallocates ~75% of the card on import and torch then OOMs
+    # holding 91 MiB of its own. Set here so no launcher can forget it.
+    XLA_PYTHON_CLIENT_PREALLOCATE=false \
+    JAX_DEFAULT_MATMUL_PRECISION=highest
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libglvnd0 libgl1 libegl1 libgles2 \
+        libglfw3 libx11-6 libxext6 libxrandr2 libxinerama1 libxcursor1 libxi6 \
+        git ca-certificates binutils \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_LINK_MODE=copy \
+    UV_HTTP_TIMEOUT=300
+RUN uv python install 3.11
+
+WORKDIR /opt/app
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev
+
+# jaxlib 0.5.1 ships xla_extension.so marked as needing an executable stack, which
+# kernels from roughly 6.x refuse; `import jax` then dies. Clearing the marker is
+# the upstream fix and does not touch code. binutils above supplies readelf.
+COPY scripts/fix_execstack.py /opt/app/scripts/fix_execstack.py
+RUN /opt/venv/bin/python /opt/app/scripts/fix_execstack.py
+
+# `import mujoco_playground` git-clones mujoco_menagerie into site-packages on first
+# use. Warm it here: a compute node with no outbound network otherwise fails at env
+# construction, and the traceback looks like a config error rather than a download.
+RUN /opt/venv/bin/python -c "import mujoco_playground; print('menagerie warmed')"
+
+# A C compiler, for torch.compile. The reference trainer sets platform.compile: true with
+# mode="max-autotune-no-cudagraphs", and triton shells out to cc at RUN TIME to build a
+# launcher stub. Without it the job dies with "Failed to find C compiler", which no local
+# run shows because the host venv has gcc.
+#
+# Deliberately a late layer rather than folded into the apt line above: that line sits
+# before `uv sync`, so touching it would invalidate the ~7 GB dependency layer and force a
+# full re-download for one package.
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN ln -s "$(/opt/venv/bin/python -c 'import imageio_ffmpeg,sys; sys.stdout.write(imageio_ffmpeg.get_ffmpeg_exe())')" \
+        /usr/local/bin/ffmpeg
+
+ENV PATH="/opt/venv/bin:${PATH}"
+WORKDIR /workspace/paper-repro

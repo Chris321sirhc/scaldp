@@ -1,0 +1,66 @@
+version: 2
+extends: []
+axes: [iteration, transitions]
+external_telemetry: [system/]
+environment_profiles:
+  ant:
+    Episode_Reward: [action_l2, alive, dof_pos_limits, energy, move_to_target, progress, upright]
+    Episode_Termination: [time_out, torso_too_low]
+    Episode_Metrics: [action_abs_mean, action_nominal_exceedance]
+  g1:
+    Episode_Reward: [action_rate_l2, angular_momentum, body_ang_vel, body_orientation_l2, foot_clearance, foot_gait, foot_slip, is_terminated, joint_acc_l2, joint_pos_limits, pose, self_collisions, soft_landing, stand_still, track_angular_velocity, track_linear_velocity]
+    Episode_Termination: [fell_over, time_out]
+    Episode_Metrics: [mean_action_acc, action_abs_mean, action_nominal_exceedance]
+    Metrics: [angular_momentum_mean, landing_force_mean, slip_velocity_mean, twist/error_vel_xy, twist/error_vel_yaw]
+    Curriculum: [terrain_levels]
+  go2:
+    Episode_Reward: [action_rate_l2, angular_momentum, body_ang_vel, body_orientation_l2, foot_clearance, foot_gait, foot_slip, is_terminated, joint_acc_l2, joint_pos_limits, pose, soft_landing, stand_still, track_angular_velocity, track_linear_velocity]
+    Episode_Termination: [fell_over, illegal_contact, time_out]
+    Episode_Metrics: [mean_action_acc, action_abs_mean, action_nominal_exceedance]
+    Metrics: [angular_momentum_mean, landing_force_mean, slip_velocity_mean, twist/error_vel_xy, twist/error_vel_yaw]
+    Curriculum: [terrain_levels]
+environment_conditional_keys:
+  support_bounded: [Episode_Metrics/action_saturation]
+  # Slopes progress curriculum only (scaldp 2026-10-27): the accumulator metric
+  # and the anti-loitering reward exist on slopes training tasks alone. Opt-in
+  # domain, never required for the Go2 tasks that do not emit them.
+  slopes_progress: [Episode_Metrics/command_progress_rate, Episode_Reward/command_progress_deficit]
+semantics:
+  # CONTROL-PLANE P3 amendment, not a Chris attribution: nominal exceedance
+  # uses strict abs(a)>1 in normalized coordinates, not clipping or saturation.
+  Episode_Metrics/action_nominal_exceedance: share of applied normalized coordinates with abs(a)>1, strictly
+  Episode_Metrics/action_saturation: at or beyond resolved support bounds within 1e-3 times half-range; forbidden for unbounded PPO
+  Train/mean_reward: undiscounted task return; rolling last 100 finished episodes
+  Train/mean_episode_length: length of the same rolling last 100 finished episodes
+  video: optional event; capture transitions, not publication or final step
+modes:
+  eval_off: {}
+  eval_single: {evaluation: single}
+  eval_multi: {evaluation: multi}
+  diagnostics_off: {}
+  diagnostics_on: {diagnostics: true}
+  clips_off: {}
+  clips_on: {clips: true}
+  clips_perturbed: {clips: true, perturbed: true}
+  video_off: {}
+  video_on: {video: true}
+rows:
+  update:
+    required: [Perf/total_fps, Perf/collection_time, Perf/learning_time]
+    optional: ['{env_key}']
+    when:
+      episode_history:
+        required: [Train/mean_reward, Train/mean_episode_length]
+      rollout_completions:
+        # Applied-action metrics are per-episode manager reset values, not zeros
+        # before the first reset; fake envs must exercise that same event shape.
+        required: [Episode_Metrics/action_abs_mean, Episode_Metrics/action_nominal_exceedance]
+      bounded_completions:
+        required: [Episode_Metrics/action_saturation]
+  video:
+    required: [video]
+    optional: []
+defaults:
+  return_window_episodes: 100
+  eval_enabled: true
+  video_enabled: true

@@ -1,0 +1,1908 @@
+# UPSTREAM REFERENCE SNAPSHOT — NOT OUR CODE, NOT APPLIED
+#
+# Captured 2026-08-17 from karamdaaboul/unitree_rl_mjlab, branch
+# g1-terrain-noisy-scan-cleanup, so the implementation pass needs no network
+# access and survives a force-push or deletion of that branch.
+#
+#   base   f5bc444  (= last_synced_karam; our unitree_rl_mjlab@d9e1f11 derives from it)
+#   head   ecae408  ("refactor(velocity): resolve specialist checkpoints inside this repo")
+#   clean fast-forward, 15 commits, 10 files
+#
+# THIS IS A REFERENCE, NOT A PATCH TO APPLY.
+#   * Do NOT `git apply` this. Our tree diverges from f5bc444 by design.
+#   * Decisions about what to take: docs/plans/karam-sync-approval-list.md
+#   * Traps while doing it:        docs/plans/karam-sync-implementation-caveats.md
+#   * Evidence:                    .agent/references/karam-sync-ledger.md (2026-08-17)
+#
+# Per .agent/decisions.md (2026-08-17), supervisor material is a TEMPLATE. The
+# merge-route files here (noisy_scan.py, env_cfgs.py, __init__.py, rl_cfg.py) supply
+# exact values we adopt; router.py, specialist_action.py and the scripts are
+# inspiration only and are reimplemented in our conventions.
+#
+# Ideas in this diff that are the supervisor's and require attribution in the
+# thesis text even where our code is ours: the feasibility-routing formulation,
+# majority-vote anti-flap, and soft-blend sharing one code path with hard argmax.
+#
+diff --git a/scripts/experimental/eval/eval_terrain_router.py b/scripts/experimental/eval/eval_terrain_router.py
+new file mode 100644
+index 0000000..ceb7d40
+--- /dev/null
++++ b/scripts/experimental/eval/eval_terrain_router.py
+@@ -0,0 +1,184 @@
++"""Compare routing strategies over the per-terrain G1 specialists.
++
++Runs the mixed grid under each strategy and reports fall
++rate, episode length and velocity tracking:
++
++  generalist  one policy everywhere -- the baseline routing has to beat
++  oracle      privileged sub-terrain -> specialist; the ceiling for any router
++  single      each specialist alone on the mixed grid, to show the spread
++
++Run oracle vs generalist first: if that gap is small, a learned router cannot
++pay for itself no matter how good its classifier is.
++
++  MUJOCO_GL=egl PYTHONPATH=/HOME_PLACEHOLDER/workspaces/unitree_rl_mjlab \\
++    /HOME_PLACEHOLDER/venvs/mjlab_ffs/bin/python \\
++      scripts/experimental/eval/eval_terrain_router.py \\
++      --generalist logs/rsl_rl/g1_velocity/2026-06-26_13-11-31/model_10000.pt \\
++      --num-envs 256 --steps 1200
++"""
++
++from __future__ import annotations
++
++import os
++import sys
++from pathlib import Path
++
++os.environ.setdefault("MUJOCO_GL", "egl")
++os.environ.setdefault("CUDA_DEVICE_ORDER", "PCI_BUS_ID")
++
++import torch
++import tyro
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
++
++import src.tasks  # noqa: F401
++from mjlab.envs import ManagerBasedRlEnv
++from mjlab.envs import mdp as envs_mdp
++from mjlab.managers.event_manager import EventTermCfg
++from mjlab.utils.torch import configure_torch_backends
++from src.tasks.velocity.config.g1.env_cfgs import unitree_g1_rough_env_cfg
++from src.tasks.velocity.router import (
++  DEFAULT_SPECIALIST_ROOT,
++  SPECIALISTS,
++  Hysteresis,
++  OracleRouter,
++  SpecialistPolicy,
++  latest_specialist_checkpoints,
++)
++
++
++class _Stats:
++  """Per-episode outcomes, accumulated over a rollout."""
++
++  def __init__(self, num_envs: int, device: str):
++    self.falls = 0
++    self.timeouts = 0
++    self.length_sum = 0
++    self.err_v = torch.zeros((), device=device)
++    self.err_w = torch.zeros((), device=device)
++    self.steps = 0
++    self._len = torch.zeros(num_envs, dtype=torch.long, device=device)
++
++  def step(
++    self, env, terminated: torch.Tensor, timed_out: torch.Tensor
++  ) -> None:
++    self._len += 1
++    cmd = env.command_manager.get_command("twist")
++    root = env.scene["robot"].data
++    v = root.root_link_lin_vel_b[:, :2]
++    w = root.root_link_ang_vel_b[:, 2]
++    self.err_v += (cmd[:, :2] - v).norm(dim=1).mean()
++    self.err_w += (cmd[:, 2] - w).abs().mean()
++    self.steps += 1
++    done = terminated | timed_out
++    if done.any():
++      self.falls += int(terminated.sum())
++      self.timeouts += int(timed_out.sum())
++      self.length_sum += int(self._len[done].sum())
++      self._len[done] = 0
++
++  def report(self, name: str, extra: str = "") -> None:
++    episodes = self.falls + self.timeouts
++    fall_rate = self.falls / episodes if episodes else float("nan")
++    mean_len = self.length_sum / episodes if episodes else float("nan")
++    print(
++      f"{name:<22s} falls {fall_rate:6.1%}  mean_len {mean_len:7.1f}  "
++      f"|v_err| {float(self.err_v / max(self.steps, 1)):.4f}  "
++      f"|w_err| {float(self.err_w / max(self.steps, 1)):.4f}  "
++      f"episodes {episodes:5d}{extra}"
++    )
++
++
++@torch.no_grad()
++def _rollout(
++  env, policies, choose, steps: int, device: str, hysteresis: int = 0
++) -> _Stats:
++  """Roll out, picking a policy per env each step via `choose(obs)`."""
++  stats = _Stats(env.num_envs, device)
++  vote = (
++    Hysteresis(env.num_envs, len(policies), hysteresis, device) if hysteresis else None
++  )
++  obs, _ = env.reset()
++  for _ in range(steps):
++    actor = obs["actor"]
++    idx = choose(actor)
++    if vote is not None:
++      idx = vote(idx)
++    # Every specialist shares the observation, so evaluating all and gathering
++    # is exact; grouping by index would only save compute.
++    acts = torch.stack([p(actor) for p in policies], dim=1)
++    action = acts.gather(1, idx.view(-1, 1, 1).expand(-1, 1, acts.shape[-1])).squeeze(1)
++    obs, _, terminated, timed_out, _ = env.step(action)
++    stats.step(env, terminated, timed_out)
++  return stats
++
++
++def _eval_env_cfg(num_envs: int):
++  """Mixed grid spanning the full difficulty range, cell redrawn every reset.
++
++  Keeps the generator's curriculum on -- that is what makes each column one
++  sub-terrain family, and so the routing ground truth -- while dropping the
++  terrain-level curriculum that would otherwise keep easy envs easy.
++  """
++  cfg = unitree_g1_rough_env_cfg()
++  cfg.scene.num_envs = num_envs
++  cfg.scene.terrain.terrain_generator.difficulty_range = (0.0, 1.0)
++  cfg.sim.nconmax = max(cfg.sim.nconmax or 0, 512)
++  cfg.sim.mujoco.ccd_iterations = min(cfg.sim.mujoco.ccd_iterations, 250)
++  cfg.observations["actor"].enable_corruption = False
++  cfg.events.pop("push_robot", None)
++  cfg.curriculum.pop("terrain_levels", None)
++  # Ahead of reset_base, which places the robot from env_origins.
++  cfg.events = {
++    "randomize_terrain": EventTermCfg(
++      func=envs_mdp.randomize_terrain, mode="reset", params={}
++    ),
++    **cfg.events,
++  }
++  return cfg
++
++
++def main(
++  specialist_root: str | None = None,
++  generalist: str = "logs/rsl_rl/g1_velocity/2026-06-26_13-11-31/model_10000.pt",
++  num_envs: int = 256,
++  steps: int = 1200,
++  device: str = "cuda:0",
++  hysteresis: int = 0,
++  per_specialist: bool = False,
++) -> None:
++  configure_torch_backends()
++  ckpts = latest_specialist_checkpoints(specialist_root)
++  if ckpts is None:
++    raise FileNotFoundError(
++      f"missing specialist checkpoints under {specialist_root or DEFAULT_SPECIALIST_ROOT}"
++    )
++  for name, path in ckpts.items():
++    print(f"[specialist] {name:<13s} {path}")
++  print(f"[generalist] {generalist}")
++
++  env = ManagerBasedRlEnv(_eval_env_cfg(num_envs), device=device)
++
++  specialists = [SpecialistPolicy(ckpts[n], device) for n in SPECIALISTS]
++  gen = SpecialistPolicy(generalist, device)
++
++  print(f"\n{'strategy':<22s} {'falls':>6s}  {'mean_len':>10s}  {'errors':>10s}")
++  zeros = torch.zeros(num_envs, dtype=torch.long, device=device)
++  _rollout(env, [gen], lambda o: zeros, steps, device).report("generalist")
++
++  oracle = OracleRouter(env, device)
++  _rollout(env, specialists, oracle, steps, device, hysteresis).report(
++    "oracle", f"  hysteresis {hysteresis}" if hysteresis else ""
++  )
++
++  if per_specialist:
++    for i, name in enumerate(SPECIALISTS):
++      const = torch.full((num_envs,), i, dtype=torch.long, device=device)
++      stats = _rollout(env, specialists, lambda o, c=const: c, steps, device)
++      stats.report(f"only:{name}")
++
++  env.close()
++
++
++if __name__ == "__main__":
++  tyro.cli(main)
+diff --git a/scripts/play_safe_rl.py b/scripts/play_safe_rl.py
+new file mode 100644
+index 0000000..d5179d3
+--- /dev/null
++++ b/scripts/play_safe_rl.py
+@@ -0,0 +1,112 @@
++"""Evaluate a safe_rl checkpoint on a task in this repo, optionally recording video.
++
++The counterpart to scripts/play.py, which uses rsl_rl. Loads the actor straight
++out of the checkpoint, so it needs neither the trainer nor the saved agent.yaml.
++
++  python scripts/play_safe_rl.py Unitree-G1-Stairs-Play-L1to6 \
++    --checkpoint logs/safe_rl/g1_velocity_stairs/<run>/model_1999.pt \
++    --video --steps 600
++"""
++
++from __future__ import annotations
++
++import os
++import sys
++from pathlib import Path
++
++_REPO = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(_REPO))
++
++# Both must precede the mujoco import: MUJOCO_GL picks the GL backend at load
++# time, and setting it later leaves GLFW selected and offscreen rendering dead.
++os.environ.setdefault("MUJOCO_GL", "egl")
++os.environ.setdefault("CUDA_DEVICE_ORDER", "PCI_BUS_ID")
++
++import mjlab.tasks  # noqa: F401
++import torch
++import tyro
++from mjlab.envs import ManagerBasedRlEnv
++from mjlab.tasks.registry import list_tasks, load_env_cfg
++from mjlab.utils.gpu import select_gpus
++from mjlab.utils.torch import configure_torch_backends
++
++import src.tasks  # noqa: F401
++from src.tasks.velocity.router import SpecialistPolicy
++
++
++def main(
++  task: str,
++  /,
++  checkpoint: str,
++  num_envs: int = 1,
++  steps: int = 1000,
++  video: bool = False,
++  out: str | None = None,
++  width: int = 960,
++  height: int = 544,
++  episode_s: float | None = None,
++  gpu: int = 0,
++) -> None:
++  """Roll out `checkpoint` on `task`.
++
++  Args:
++    task: Registered task id; the play variant of its config is used.
++    out: Video path. Defaults to videos/<task>.mp4 in this repo.
++    episode_s: Override episode length, e.g. to bound a play config.
++    gpu: nvidia-smi GPU index, pinned by PCI order.
++  """
++  if task not in list_tasks():
++    raise SystemExit(f"unknown task {task!r}; try scripts/list_envs.py")
++
++  selected, _ = select_gpus([gpu])
++  os.environ["CUDA_VISIBLE_DEVICES"] = (
++    "" if selected is None else ",".join(map(str, selected))
++  )
++  device = "cpu" if selected is None else "cuda:0"
++  configure_torch_backends()
++
++  cfg = load_env_cfg(task, play=True)
++  cfg.scene.num_envs = num_envs
++  if episode_s is not None:
++    cfg.episode_length_s = episode_s
++  cfg.viewer.width, cfg.viewer.height = width, height
++
++  env = ManagerBasedRlEnv(cfg, device=device, render_mode="rgb_array" if video else None)
++  policy = SpecialistPolicy(checkpoint, device)
++
++  writer = None
++  if video:
++    import imageio.v2 as imageio
++
++    path = Path(out or _REPO / "videos" / f"{task}.mp4")
++    path.parent.mkdir(parents=True, exist_ok=True)
++    # Streams to ffmpeg as frames render, so length is not capped by memory.
++    writer = imageio.get_writer(
++      str(path), fps=round(1.0 / env.step_dt), macro_block_size=1
++    )
++
++  falls = timeouts = 0
++  obs, _ = env.reset()
++  try:
++    for _ in range(steps):
++      with torch.no_grad():
++        action = policy(obs["actor"])
++      obs, _, terminated, timed_out, _ = env.step(action)
++      falls += int(terminated.sum())
++      timeouts += int(timed_out.sum())
++      if writer is not None:
++        writer.append_data(env.render())
++  finally:
++    if writer is not None:
++      writer.close()
++    env.close()
++
++  episodes = falls + timeouts
++  rate = f"{falls / episodes:.1%}" if episodes else "n/a"
++  print(f"{task}: {episodes} episodes, fall rate {rate}")
++  if video:
++    print(f"wrote {out or _REPO / 'videos' / f'{task}.mp4'}")
++
++
++if __name__ == "__main__":
++  tyro.cli(main)
+diff --git a/scripts/train_safe_rl.py b/scripts/train_safe_rl.py
+new file mode 100644
+index 0000000..7a0aca3
+--- /dev/null
++++ b/scripts/train_safe_rl.py
+@@ -0,0 +1,208 @@
++"""Train a task in this repo with safe_rl's PPO, logging into this repo.
++
++The counterpart to scripts/train.py, which uses rsl_rl. safe_rl supplies the
++algorithm and runner; the hyperparameters come from each task's rl_cfg here
++unless --config points at a safe_rl YAML. Checkpoints land under this repo's
++logs/safe_rl/<experiment>/<timestamp>_<task>/ rather than wherever the shell
++happened to be.
++
++  python scripts/train_safe_rl.py Unitree-G1-Rough --num-envs 4096 --max-iterations 2000
++"""
++
++from __future__ import annotations
++
++import os
++import sys
++from dataclasses import asdict
++from datetime import datetime
++from pathlib import Path
++from typing import Any
++
++_REPO = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(_REPO))
++
++# Both must precede the mujoco import: MUJOCO_GL picks the GL backend at load
++# time, and setting it later leaves GLFW selected and offscreen rendering dead.
++os.environ.setdefault("MUJOCO_GL", "egl")
++os.environ.setdefault("CUDA_DEVICE_ORDER", "PCI_BUS_ID")
++
++# mjlab before torch: it loads libicui18n, which needs the newer libstdc++.
++import mjlab.tasks  # noqa: F401
++import tyro
++import yaml
++from mjlab.tasks.registry import list_tasks, load_env_cfg, load_rl_cfg
++from mjlab.utils.gpu import select_gpus
++from mjlab.utils.torch import configure_torch_backends
++
++import src.tasks  # noqa: F401
++from safe_rl.envs import make_env
++from safe_rl.runners import OnPolicyRunner
++
++DEFAULT_LOG_ROOT = _REPO / "logs" / "safe_rl"
++
++
++class _YamlDumper(yaml.Dumper):
++  pass
++
++
++_YamlDumper.add_representer(
++  None, lambda d, data: d.represent_scalar("tag:yaml.org,2002:str", repr(data))
++)
++
++
++def _dump_yaml(path: Path, data: Any) -> None:
++  path.parent.mkdir(parents=True, exist_ok=True)
++  with path.open("w", encoding="utf-8") as f:
++    yaml.dump(data, f, Dumper=_YamlDumper, sort_keys=False)
++
++
++def _to_safe_rl_cfg(
++  agent_cfg: Any, logger: str, project: str, entity: str | None
++) -> dict:
++  """mjlab's RslRlOnPolicyRunnerCfg -> the dict safe_rl's runner expects."""
++  cfg = asdict(agent_cfg)
++  actor, critic, algo = cfg["actor"], cfg["critic"], cfg["algorithm"]
++  dist = actor.get("distribution_cfg", {})
++  return {
++    "algorithm": {
++      "class_name": "PPO",
++      "normalize_advantage_per_mini_batch": algo.get(
++        "normalize_advantage_per_mini_batch", False
++      ),
++      "value_loss_coef": algo["value_loss_coef"],
++      "clip_param": algo["clip_param"],
++      "use_clipped_value_loss": algo["use_clipped_value_loss"],
++      "desired_kl": algo["desired_kl"],
++      "entropy_coef": algo["entropy_coef"],
++      "gamma": algo["gamma"],
++      "lam": algo["lam"],
++      "max_grad_norm": algo["max_grad_norm"],
++      "learning_rate": algo["learning_rate"],
++      "num_learning_epochs": algo["num_learning_epochs"],
++      "num_mini_batches": algo["num_mini_batches"],
++      "schedule": algo["schedule"],
++      "rnd_cfg": None,
++      "symmetry_cfg": None,
++    },
++    "policy": {
++      "class_name": "ActorCritic",
++      "actor_type": "gaussian",
++      "critic_type": "standard",
++      "actor_obs_normalization": actor.get("obs_normalization", False),
++      "critic_obs_normalization": critic.get("obs_normalization", False),
++      "actor_kwargs": {
++        "hidden_dims": list(actor["hidden_dims"]),
++        "activation": actor["activation"],
++        "init_noise_std": dist.get("init_std", 1.0),
++        "noise_std_type": dist.get("std_type", "scalar"),
++      },
++      "critic_kwargs": {
++        "hidden_dims": list(critic["hidden_dims"]),
++        "activation": critic["activation"],
++      },
++    },
++    "num_steps_per_env": cfg["num_steps_per_env"],
++    "save_interval": cfg["save_interval"],
++    "empirical_normalization": False,
++    "logger": logger,
++    "wandb_project": project,
++    "wandb_entity": entity,
++    "run_name": getattr(agent_cfg, "run_name", ""),
++  }
++
++
++def main(
++  task: str,
++  /,
++  num_envs: int | None = None,
++  max_iterations: int | None = None,
++  seed: int | None = None,
++  config: str | None = None,
++  checkpoint: str | None = None,
++  experiment_name: str | None = None,
++  run_name: str | None = None,
++  log_dir: str = str(DEFAULT_LOG_ROOT),
++  logger: str = "tensorboard",
++  wandb_project: str = "unitree_rl_mjlab",
++  wandb_entity: str | None = None,
++  gpu: int = 0,
++) -> None:
++  """Train `task` with safe_rl PPO.
++
++  Args:
++    task: Registered task id, e.g. Unitree-G1-Rough.
++    gpu: nvidia-smi GPU index. Pinned by PCI order, so it matches the card you
++      see in nvidia-smi rather than torch's own enumeration.
++  """
++  if task not in list_tasks():
++    raise SystemExit(f"unknown task {task!r}; try scripts/list_envs.py")
++
++  env_cfg = load_env_cfg(task)
++  agent_cfg = load_rl_cfg(task)
++  if experiment_name is not None:
++    agent_cfg.experiment_name = experiment_name
++  if run_name is not None:
++    agent_cfg.run_name = run_name
++  if num_envs is not None:
++    env_cfg.scene.num_envs = num_envs
++  if seed is not None:
++    agent_cfg.seed = seed
++  if max_iterations is not None:
++    agent_cfg.max_iterations = max_iterations
++
++  stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
++  suffix = agent_cfg.run_name or task
++  run_dir = Path(log_dir) / agent_cfg.experiment_name / f"{stamp}_{suffix}"
++
++  selected, _ = select_gpus([gpu])
++  os.environ["CUDA_VISIBLE_DEVICES"] = (
++    "" if selected is None else ",".join(map(str, selected))
++  )
++  device = "cpu" if selected is None else "cuda:0"
++  configure_torch_backends()
++
++  env_cfg.seed = agent_cfg.seed
++  print(f"[INFO] safe_rl PPO on {task}, device={device}, seed={agent_cfg.seed}")
++  print(f"[INFO] logging to {run_dir}")
++
++  from src.envs import build_env
++
++  env = build_env(env_cfg, device)
++  vec_env = make_env(
++    env_id=task, env=env, clip_actions=getattr(agent_cfg, "clip_actions", None)
++  )
++
++  if config is not None:
++    with open(config, encoding="utf-8") as f:
++      raw = yaml.safe_load(f)
++    train_cfg = {
++      "algorithm": raw["algorithm"],
++      "policy": raw["policy"],
++      **raw.get("runner", {}),
++    }
++    train_cfg.pop("experiment_name", None)
++    iterations = train_cfg.pop("max_iterations", agent_cfg.max_iterations)
++    if max_iterations is not None:
++      iterations = max_iterations
++  else:
++    train_cfg = _to_safe_rl_cfg(agent_cfg, logger, wandb_project, wandb_entity)
++    iterations = agent_cfg.max_iterations
++
++  runner = OnPolicyRunner(vec_env, train_cfg, log_dir=str(run_dir), device=device)
++  runner.add_git_repo_to_log(__file__)
++  if checkpoint is not None:
++    path = Path(checkpoint).expanduser().resolve()
++    if not path.exists():
++      raise FileNotFoundError(path)
++    print(f"[INFO] resuming from {path}")
++    runner.load(str(path))
++
++  _dump_yaml(run_dir / "params" / "env.yaml", asdict(env_cfg))
++  _dump_yaml(run_dir / "params" / "agent.yaml", train_cfg)
++
++  runner.learn(num_learning_iterations=iterations, init_at_random_ep_len=True)
++  env.close()
++
++
++if __name__ == "__main__":
++  tyro.cli(main)
+diff --git a/src/tasks/velocity/config/g1/README.md b/src/tasks/velocity/config/g1/README.md
+new file mode 100644
+index 0000000..b4cf775
+--- /dev/null
++++ b/src/tasks/velocity/config/g1/README.md
+@@ -0,0 +1,71 @@
++# G1 terrain specialist envs
++
++Each env is the G1 rough recipe restricted to one sub-terrain family, at full
++difficulty (0-1) instead of the mixed grid's 0.6 cap. The play tasks span the
++curriculum levels in their name.
++
++| Train task | Play task | Terrain | Log dir under `logs/safe_rl/` |
++| --- | --- | --- | --- |
++| `Unitree-G1-Stairs` | `Unitree-G1-Stairs-Play-L1to6` | pyramid stairs, up + inverted | `g1_velocity_stairs` |
++| `Unitree-G1-Slopes` | `Unitree-G1-Slopes-Play-L1to4` | pyramid slopes, up + inverted | `g1_velocity_slopes` |
++| `Unitree-G1-Waves` | `Unitree-G1-Waves-Play-L1to7` | wave terrain | `g1_velocity_waves` |
++| `Unitree-G1-RandomRough` | `Unitree-G1-RandomRough-Play-L1to7` | random uniform rough | `g1_velocity_random_rough` |
++
++Noisy-scan variants: `Unitree-G1-Stairs-Noisy`, `Unitree-G1-Stairs-Noisy2`,
++`Unitree-G1-Rough-NoisyStudent`. See `noisy_scan.py`.
++
++`Unitree-G1-Skills` makes the four specialists the action space: the policy
++emits one score each and the winner produces the joint targets, so a high-level
++policy can be trained to route between them. It registers only when all four
++checkpoints exist; `G1_SPECIALIST_ROOT` points at them.
++
++## Train
++
++`scripts/train_safe_rl.py` is the safe_rl counterpart to `scripts/train.py`:
++safe_rl supplies the algorithm, the hyperparameters come from `rl_cfg.py` here
++unless you pass `--config`, and checkpoints land in this repo under
++`logs/safe_rl/<experiment>/`.
++
++```bash
++python scripts/train_safe_rl.py Unitree-G1-Stairs \
++  --num-envs 4096 --max-iterations 2000 --seed 1 \
++  --logger wandb --wandb-project g1_terrain_specialists
++```
++
++The generalist baseline is the same command with `Unitree-G1-Rough`.
++It trains on the mixed grid capped at difficulty 0.6, where the specialists go
++to 1.0 -- lifting that cap is what the recipe warns makes the policy stand
++still rather than track the command.
++
++## Compare routing against the generalist
++
++```bash
++MUJOCO_GL=egl PYTHONPATH=~/workspaces/unitree_rl_mjlab \
++python scripts/experimental/eval/eval_terrain_router.py \
++  --generalist logs/rsl_rl/g1_velocity/<run>/model_10000.pt \
++  --num-envs 1024 --steps 3000 --per-specialist
++```
++
++Reports fall rate, episode length and tracking for the generalist, for oracle
++routing on the privileged sub-terrain, and for each specialist alone. The oracle
++bounds any learned router, so run it before training one.
++
++## Play / evaluate
++
++```bash
++python scripts/play_safe_rl.py Unitree-G1-Stairs-Play-L1to6 \
++  --checkpoint logs/safe_rl/g1_velocity_stairs/<run>/model_1999.pt \
++  --steps 600 --episode-s 12 --video
++```
++
++- Video streams to ffmpeg as it renders, so length is not capped by memory.
++  Defaults to `videos/<task>.mp4`; `--out` overrides.
++- `--episode-s` bounds episodes, which play configs otherwise leave effectively
++  infinite (so nothing terminates and no statistics accumulate).
++- `--gpu` takes the nvidia-smi index. Both scripts pin `CUDA_DEVICE_ORDER` by PCI
++  bus, since torch's `cuda:0` is not always the card you expect.
++- 4096 envs needs ~8 GiB on box terrain, ~22 GiB on heightfield.
++
++safe_rl's own `scripts/eval/unitree_mjlab.py` still works and has more options
++(`--cmd_script` for a fixed command, `--dump_traj`, ONNX export), but writes its
++logs wherever it is run from.
+diff --git a/src/tasks/velocity/config/g1/__init__.py b/src/tasks/velocity/config/g1/__init__.py
+index 91dd3da..40ee911 100644
+--- a/src/tasks/velocity/config/g1/__init__.py
++++ b/src/tasks/velocity/config/g1/__init__.py
+@@ -1,18 +1,23 @@
+ """Gym registration for the Unitree G1 (29-DoF) velocity tracking tasks.
+ 
+-Registers flat, rough, and parkour terrain variants, plus constrained ("Safe")
+-variants that add a cost manager for the external safe-RL trainer.
++Registers flat, rough, and parkour terrain variants; per-terrain specialists
++(stairs, slopes, rough-only, waves) that train on a single sub-terrain family;
++noisy-scan variants that corrupt the actor's height scan with the measured FFS
++reconstructor error model; and constrained ("Safe") variants that add a cost
++manager for the external safe-RL trainer.
+ """
+ 
+ from mjlab.tasks.registry import register_mjlab_task
++from src.tasks.velocity.router import latest_specialist_checkpoints
+ from src.tasks.velocity.rl import VelocityOnPolicyRunner
+ 
+ from .env_cfgs import (
+   unitree_g1_flat_env_cfg,
+   unitree_g1_parkour_env_cfg,
++  unitree_g1_random_rough_env_cfg,
+   unitree_g1_rough_env_cfg,
+   unitree_g1_rough_noisy_student_env_cfg,
+-  unitree_g1_roughonly_env_cfg,
++  unitree_g1_skills_env_cfg,
+   unitree_g1_slopes_env_cfg,
+   unitree_g1_stairs_env_cfg,
+   unitree_g1_stairs_noisy_env_cfg,
+@@ -34,62 +39,6 @@ register_mjlab_task(
+   runner_cls=VelocityOnPolicyRunner,
+ )
+ 
+-register_mjlab_task(
+-  task_id="Unitree-G1-Stairs",
+-  env_cfg=unitree_g1_stairs_env_cfg(),
+-  play_env_cfg=unitree_g1_stairs_env_cfg(play=True),
+-  rl_cfg=unitree_g1_ppo_runner_cfg(),
+-  runner_cls=VelocityOnPolicyRunner,
+-)
+-
+-register_mjlab_task(
+-  task_id="Unitree-G1-Stairs-Noisy",
+-  env_cfg=unitree_g1_stairs_noisy_env_cfg(),
+-  play_env_cfg=unitree_g1_stairs_noisy_env_cfg(play=True),
+-  rl_cfg=unitree_g1_ppo_runner_cfg(),
+-  runner_cls=VelocityOnPolicyRunner,
+-)
+-
+-register_mjlab_task(
+-  task_id="Unitree-G1-Rough-NoisyStudent",
+-  env_cfg=unitree_g1_rough_noisy_student_env_cfg(),
+-  play_env_cfg=unitree_g1_rough_noisy_student_env_cfg(play=True),
+-  rl_cfg=unitree_g1_ppo_runner_cfg(),
+-  runner_cls=VelocityOnPolicyRunner,
+-)
+-
+-register_mjlab_task(
+-  task_id="Unitree-G1-Stairs-Noisy2",
+-  env_cfg=unitree_g1_stairs_noisy2_env_cfg(),
+-  play_env_cfg=unitree_g1_stairs_noisy2_env_cfg(play=True),
+-  rl_cfg=unitree_g1_ppo_runner_cfg(),
+-  runner_cls=VelocityOnPolicyRunner,
+-)
+-
+-register_mjlab_task(
+-  task_id="Unitree-G1-Slopes",
+-  env_cfg=unitree_g1_slopes_env_cfg(),
+-  play_env_cfg=unitree_g1_slopes_env_cfg(play=True),
+-  rl_cfg=unitree_g1_ppo_runner_cfg(),
+-  runner_cls=VelocityOnPolicyRunner,
+-)
+-
+-register_mjlab_task(
+-  task_id="Unitree-G1-RoughOnly",
+-  env_cfg=unitree_g1_roughonly_env_cfg(),
+-  play_env_cfg=unitree_g1_roughonly_env_cfg(play=True),
+-  rl_cfg=unitree_g1_ppo_runner_cfg(),
+-  runner_cls=VelocityOnPolicyRunner,
+-)
+-
+-register_mjlab_task(
+-  task_id="Unitree-G1-Waves",
+-  env_cfg=unitree_g1_waves_env_cfg(),
+-  play_env_cfg=unitree_g1_waves_env_cfg(play=True),
+-  rl_cfg=unitree_g1_ppo_runner_cfg(),
+-  runner_cls=VelocityOnPolicyRunner,
+-)
+-
+ register_mjlab_task(
+   task_id="Unitree-G1-Parkour",
+   env_cfg=unitree_g1_parkour_env_cfg(),
+@@ -106,6 +55,125 @@ register_mjlab_task(
+   runner_cls=VelocityOnPolicyRunner,
+ )
+ 
++# --- Per-terrain specialists ---
++register_mjlab_task(
++  task_id="Unitree-G1-Stairs",
++  env_cfg=unitree_g1_stairs_env_cfg(),
++  play_env_cfg=unitree_g1_stairs_env_cfg(play=True),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_stairs"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++register_mjlab_task(
++  task_id="Unitree-G1-Slopes",
++  env_cfg=unitree_g1_slopes_env_cfg(),
++  play_env_cfg=unitree_g1_slopes_env_cfg(play=True),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_slopes"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++register_mjlab_task(
++  task_id="Unitree-G1-RandomRough",
++  env_cfg=unitree_g1_random_rough_env_cfg(),
++  play_env_cfg=unitree_g1_random_rough_env_cfg(play=True),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_random_rough"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++register_mjlab_task(
++  task_id="Unitree-G1-Waves",
++  env_cfg=unitree_g1_waves_env_cfg(),
++  play_env_cfg=unitree_g1_waves_env_cfg(play=True),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_waves"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++# --- Play across a span of curriculum levels ---
++# Mixed cell by cell, so the robot crosses levels within one episode. Stairs,
++# slopes and waves stop one past the mean level training reached (4.94, 2.88,
++# 5.69 after 2000 PPO iterations at 4096 envs); random rough matches waves.
++STAIRS_PLAY_LEVELS = (1, 6)
++SLOPES_PLAY_LEVELS = (1, 4)
++WAVES_PLAY_LEVELS = (1, 7)
++RANDOM_ROUGH_PLAY_LEVELS = (1, 7)
++
++
++def _play_task_id(name: str, levels: tuple[int, int]) -> str:
++  return f"Unitree-G1-{name}-Play-L{levels[0]}to{levels[1]}"
++
++
++register_mjlab_task(
++  task_id=_play_task_id("Stairs", STAIRS_PLAY_LEVELS),
++  env_cfg=unitree_g1_stairs_env_cfg(),
++  play_env_cfg=unitree_g1_stairs_env_cfg(play=True, play_levels=STAIRS_PLAY_LEVELS),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_stairs"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++register_mjlab_task(
++  task_id=_play_task_id("Slopes", SLOPES_PLAY_LEVELS),
++  env_cfg=unitree_g1_slopes_env_cfg(),
++  play_env_cfg=unitree_g1_slopes_env_cfg(play=True, play_levels=SLOPES_PLAY_LEVELS),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_slopes"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++register_mjlab_task(
++  task_id=_play_task_id("Waves", WAVES_PLAY_LEVELS),
++  env_cfg=unitree_g1_waves_env_cfg(),
++  play_env_cfg=unitree_g1_waves_env_cfg(play=True, play_levels=WAVES_PLAY_LEVELS),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_waves"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++register_mjlab_task(
++  task_id=_play_task_id("RandomRough", RANDOM_ROUGH_PLAY_LEVELS),
++  env_cfg=unitree_g1_random_rough_env_cfg(),
++  play_env_cfg=unitree_g1_random_rough_env_cfg(
++    play=True, play_levels=RANDOM_ROUGH_PLAY_LEVELS
++  ),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_random_rough"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++# --- Mixture-of-specialists skills ---
++# Registered only when the specialist checkpoints exist; set G1_SPECIALIST_ROOT
++# to point elsewhere.
++_specialists = latest_specialist_checkpoints()
++if _specialists is not None:
++  register_mjlab_task(
++    task_id="Unitree-G1-Skills",
++    env_cfg=unitree_g1_skills_env_cfg(_specialists),
++    play_env_cfg=unitree_g1_skills_env_cfg(_specialists, play=True),
++    rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_skills"),
++    runner_cls=VelocityOnPolicyRunner,
++  )
++
++# --- Noisy height scan ---
++register_mjlab_task(
++  task_id="Unitree-G1-Stairs-Noisy",
++  env_cfg=unitree_g1_stairs_noisy_env_cfg(),
++  play_env_cfg=unitree_g1_stairs_noisy_env_cfg(play=True),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_stairs_noisy"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++register_mjlab_task(
++  task_id="Unitree-G1-Stairs-Noisy2",
++  env_cfg=unitree_g1_stairs_noisy2_env_cfg(),
++  play_env_cfg=unitree_g1_stairs_noisy2_env_cfg(play=True),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_stairs_noisy2"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
++register_mjlab_task(
++  task_id="Unitree-G1-Rough-NoisyStudent",
++  env_cfg=unitree_g1_rough_noisy_student_env_cfg(),
++  play_env_cfg=unitree_g1_rough_noisy_student_env_cfg(play=True),
++  rl_cfg=unitree_g1_ppo_runner_cfg("g1_velocity_rough_noisy_student"),
++  runner_cls=VelocityOnPolicyRunner,
++)
++
+ # Safe (constrained) variants: same env config plus a cost config. Trained with
+ # the external safe-RL trainer (e.g. P3O); under the in-repo PPO trainer the cost
+ # config is ignored, so they behave like the plain variants.
+diff --git a/src/tasks/velocity/config/g1/env_cfgs.py b/src/tasks/velocity/config/g1/env_cfgs.py
+index 923d1a5..a530d56 100644
+--- a/src/tasks/velocity/config/g1/env_cfgs.py
++++ b/src/tasks/velocity/config/g1/env_cfgs.py
+@@ -10,6 +10,7 @@ from mjlab.envs import ManagerBasedRlEnvCfg
+ from mjlab.envs import mdp as envs_mdp
+ from mjlab.envs.mdp.actions import JointPositionActionCfg
+ from mjlab.managers.event_manager import EventTermCfg
++from mjlab.managers.observation_manager import ObservationTermCfg
+ from mjlab.managers.reward_manager import RewardTermCfg
+ from mjlab.sensor import ContactMatch, ContactSensorCfg, RayCastSensorCfg
+ from mjlab.tasks.velocity import mdp
+@@ -17,6 +18,12 @@ from mjlab.tasks.velocity.mdp import UniformVelocityCommandCfg
+ from src.tasks.velocity.terrain_cfgs import ISAACLAB_ROUGH_TERRAINS_CFG, PARKOUR_TERRAINS_CFG
+ from src.tasks.velocity.velocity_env_cfg import make_velocity_env_cfg
+ 
++from .noisy_scan import (
++  height_scan_noise_sigma,
++  height_scan_noisy,
++  height_scan_noisy_v2,
++)
++
+ 
+ def unitree_g1_rough_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+   """Create Unitree G1 rough terrain velocity configuration."""
+@@ -197,14 +204,41 @@ def unitree_g1_rough_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+   return cfg
+ 
+ 
+-def _unitree_g1_terrain_subset_env_cfg(
+-  keyword: str, play: bool = False
++TRAIN_TERRAIN_ROWS = 10
++"""Rows in the training grid; each row is one curriculum level."""
++
++
++def _set_play_levels(cfg: ManagerBasedRlEnvCfg, first: int, last: int) -> None:
++  """Span the play grid over training curriculum levels `first`..`last`.
++
++  Leaves play's curriculum off, so each cell draws its own difficulty from the
++  range and the robot crosses levels while walking a single episode.
++  """
++  assert cfg.scene.terrain is not None
++  tg = cfg.scene.terrain.terrain_generator
++  assert tg is not None
++  if not 0 <= first <= last < TRAIN_TERRAIN_ROWS:
++    raise ValueError(
++      f"levels {first}..{last} outside the trained grid 0..{TRAIN_TERRAIN_ROWS - 1}"
++    )
++  lo, hi = tg.difficulty_range
++  span = (hi - lo) / TRAIN_TERRAIN_ROWS
++  tg.difficulty_range = (lo + span * first, lo + span * (last + 1))
++
++
++def _terrain_subset_env_cfg(
++  keyword: str, play: bool = False, play_levels: tuple[int, int] | None = None
+ ) -> ManagerBasedRlEnvCfg:
+   """G1 rough recipe restricted to sub-terrains matching `keyword`, difficulty 0-1.
+ 
+   Specialist-teacher envs: each terrain family gets its own fine-tune of the
+   g1_velocity teacher, later distilled together into one student. The rough
+   recipe's 0.6 difficulty cap is lifted so the curriculum reaches max difficulty.
++
++  Args:
++    keyword: Substring selecting the sub-terrains to keep.
++    play: Build the play variant (no curriculum, 5x5 grid, infinite episodes).
++    play_levels: (first, last) training curriculum levels to span. Play only.
+   """
+   cfg = unitree_g1_rough_env_cfg(play=play)
+   assert cfg.scene.terrain is not None
+@@ -216,56 +250,134 @@ def _unitree_g1_terrain_subset_env_cfg(
+   # The rough recipe's nconmax=70 assumes the mixed grid; an all-heightfield grid
+   # peaks higher at init (random_rough needs >=90, waves >=71 measured).
+   cfg.sim.nconmax = max(cfg.sim.nconmax or 0, 140)
++  # EPA scratch is num_envs * nconmax * ccd_iterations; only box-box grids get the
++  # 16-iteration cap, so heightfield grids need ~30 GiB at 500 and cannot start.
++  cfg.sim.mujoco.ccd_iterations = min(cfg.sim.mujoco.ccd_iterations, 250)
++  if play:
++    # Denser than the training grid's measured 140 peak (slopes level 4 hit 180).
++    cfg.sim.nconmax = max(cfg.sim.nconmax or 0, 512)
++  if play_levels is not None:
++    assert play, "play_levels only applies to the play variant"
++    _set_play_levels(cfg, *play_levels)
++    # Restore the trained lin_vel_y; play only widens it for viser's slider.
++    twist = cfg.commands["twist"]
++    assert isinstance(twist, UniformVelocityCommandCfg)
++    twist.ranges.lin_vel_y = (0.0, 0.0)
+   return cfg
+ 
+ 
+-def unitree_g1_stairs_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
++def unitree_g1_stairs_env_cfg(
++  play: bool = False, play_levels: tuple[int, int] | None = None
++) -> ManagerBasedRlEnvCfg:
+   """Pyramid stairs only (up + inverted)."""
+-  return _unitree_g1_terrain_subset_env_cfg("stairs", play=play)
++  return _terrain_subset_env_cfg("stairs", play=play, play_levels=play_levels)
++
++
++def unitree_g1_slopes_env_cfg(
++  play: bool = False, play_levels: tuple[int, int] | None = None
++) -> ManagerBasedRlEnvCfg:
++  """Pyramid slopes only (up + inverted)."""
++  return _terrain_subset_env_cfg("slope", play=play, play_levels=play_levels)
++
++
++def unitree_g1_random_rough_env_cfg(
++  play: bool = False, play_levels: tuple[int, int] | None = None
++) -> ManagerBasedRlEnvCfg:
++  """Random uniform rough only (the `random_rough` sub-terrain, no structure)."""
++  return _terrain_subset_env_cfg("random_rough", play=play, play_levels=play_levels)
++
++
++def unitree_g1_waves_env_cfg(
++  play: bool = False, play_levels: tuple[int, int] | None = None
++) -> ManagerBasedRlEnvCfg:
++  """Wave terrain only."""
++  return _terrain_subset_env_cfg("wave", play=play, play_levels=play_levels)
++
++
++
++
++def unitree_g1_skills_env_cfg(
++  policy_paths: dict[str, str], play: bool = False, blend: bool = False
++) -> ManagerBasedRlEnvCfg:
++  """Train a high-level policy to pick between frozen terrain specialists.
++
++  The action is one score per specialist and the chosen skill produces the joint
++  targets, so the skills sit inside the env the way the navigation task holds its
++  low-level walker. Reward and terminations stay the plain velocity ones.
++  """
++  from copy import deepcopy
++
++  from src.tasks.velocity.mdp.specialist_action import (
++    SpecialistSelectActionCfg,
++    last_specialist_action,
++  )
++
++  cfg = unitree_g1_rough_env_cfg(play=play)
++
++  # The specialists' own input: the actor group, but reporting the joint targets
++  # they last emitted rather than the high-level scores.
++  skill = deepcopy(cfg.observations["actor"])
++  skill.enable_corruption = False
++  skill.terms["actions"] = ObservationTermCfg(
++    func=last_specialist_action, params={"action_term": "skill"}
++  )
++  cfg.observations["skill"] = skill
++
++  cfg.actions = {
++    "skill": SpecialistSelectActionCfg(
++      entity_name="robot",
++      policy_paths=policy_paths,
++      blend=blend,
++      low_level_action_scale=G1_ACTION_SCALE,
++    )
++  }
++  return cfg
++
++def _use_noisy_scan(cfg: ManagerBasedRlEnvCfg, func, **params) -> None:
++  """Point the actor's height scan at a structured corruption model.
++
++  The model replaces the term's iid Unoise; the critic keeps the clean
++  privileged scan. See :mod:`.noisy_scan` for the available models.
++  """
++  term = cfg.observations["actor"].terms["height_scan"]
++  term.func = func
++  term.params = {"sensor_name": "terrain_scan", **params}
++  term.noise = None
+ 
+ 
+ def unitree_g1_stairs_noisy_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+-  """Stairs grid with the actor's height scan corrupted by the measured FFS
+-  reconstructor error model (see noisy_scan.py). Critic keeps the clean scan."""
+-  from .noisy_scan import height_scan_noisy
++  """Stairs grid, actor scan corrupted by the iid FFS reconstructor error model.
+ 
++  Identical to :func:`unitree_g1_stairs_env_cfg` except for the scan corruption
++  (:func:`.noisy_scan.height_scan_noisy`).
++  """
+   cfg = unitree_g1_stairs_env_cfg(play=play)
+-  term = cfg.observations["actor"].terms["height_scan"]
+-  term.func = height_scan_noisy
+-  term.params = {"sensor_name": "terrain_scan"}
+-  term.noise = None  # the structured model replaces the iid Unoise
++  _use_noisy_scan(cfg, height_scan_noisy)
+   return cfg
+ 
+ 
+ def unitree_g1_stairs_noisy2_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+-  """Stairs grid with Miki-style temporally-PERSISTENT scan corruption
+-  (per-episode frozen bias field / blur / mode mixture; see noisy_scan.py v2).
+-  Critic keeps the clean scan."""
+-  from .noisy_scan import height_scan_noisy_v2
++  """Stairs grid, actor scan corrupted by the temporally-persistent error model.
+ 
++  Identical to :func:`unitree_g1_stairs_env_cfg` except for the scan corruption
++  (:func:`.noisy_scan.height_scan_noisy_v2`).
++  """
+   cfg = unitree_g1_stairs_env_cfg(play=play)
+-  term = cfg.observations["actor"].terms["height_scan"]
+-  term.func = height_scan_noisy_v2
+-  term.params = {"sensor_name": "terrain_scan"}
+-  term.noise = None
++  _use_noisy_scan(cfg, height_scan_noisy_v2)
+   return cfg
+ 
+ 
+ def unitree_g1_rough_noisy_student_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+-  """Phase-3 generalist student env: full mixed rough grid, actor sees the
+-  v2-persistent-corrupted scan PLUS a 187-dim sigma channel describing the
+-  injected corruption — the train-time stand-in for the FFS reconstructor's
+-  calibrated uncertainty head. Critic stays privileged and clean."""
+-  from mjlab.managers.observation_manager import ObservationTermCfg
+-
+-  from .noisy_scan import height_scan_noise_sigma, height_scan_noisy_v2
++  """Generalist student env: full mixed rough grid, persistently corrupted scan.
+ 
++  Identical to :func:`unitree_g1_rough_env_cfg` except the actor sees the
++  v2-corrupted scan plus a per-ray sigma channel describing the injected
++  corruption — the train-time stand-in for the FFS reconstructor's calibrated
++  uncertainty head. The critic stays privileged and clean.
++  """
+   cfg = unitree_g1_rough_env_cfg(play=play)
+-  term = cfg.observations["actor"].terms["height_scan"]
+-  term.func = height_scan_noisy_v2
+-  term.params = {"sensor_name": "terrain_scan"}
+-  term.noise = None
+-  # appended last -> sits at the end of the actor vector; declared after
++  _use_noisy_scan(cfg, height_scan_noisy_v2)
++  # Appended last so it sits at the end of the actor vector, and declared after
+   # height_scan so the v2 per-episode state is current when sigma is read.
+   cfg.observations["actor"].terms["scan_sigma"] = ObservationTermCfg(
+     func=height_scan_noise_sigma,
+@@ -275,21 +387,6 @@ def unitree_g1_rough_noisy_student_env_cfg(play: bool = False) -> ManagerBasedRl
+   return cfg
+ 
+ 
+-def unitree_g1_slopes_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+-  """Pyramid slopes only (up + inverted)."""
+-  return _unitree_g1_terrain_subset_env_cfg("slope", play=play)
+-
+-
+-def unitree_g1_roughonly_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+-  """Random uniform rough only."""
+-  return _unitree_g1_terrain_subset_env_cfg("random_rough", play=play)
+-
+-
+-def unitree_g1_waves_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+-  """Wave terrain only."""
+-  return _unitree_g1_terrain_subset_env_cfg("wave", play=play)
+-
+-
+ def unitree_g1_isaaclab_rough_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+   """Create Unitree G1 IsaacLab-style rough terrain velocity configuration."""
+   cfg = unitree_g1_rough_env_cfg(play=play)
+diff --git a/src/tasks/velocity/config/g1/noisy_scan.py b/src/tasks/velocity/config/g1/noisy_scan.py
+index a7703a6..fb6fa6f 100644
+--- a/src/tasks/velocity/config/g1/noisy_scan.py
++++ b/src/tasks/velocity/config/g1/noisy_scan.py
+@@ -1,32 +1,34 @@
+-"""Height-scan observation corrupted with the measured error model of the FFS
++"""Height-scan observations corrupted with the measured error model of the FFS
+ terrain reconstructor (mjlab_stereo_ffs, DAgger-2 checkpoint).
+ 
+-The plain recipe already trains with iid Unoise(+-0.10) on the scan, yet teachers
+-remain brittle to the reconstructor's 2-3 cm error — because that error is
+-STRUCTURED: spatially blurred step edges and localized spikes where scan rays
+-cross the robot's own legs. This term reproduces that structure:
++The plain recipe trains with iid Unoise(+-0.10) on the scan, yet teachers remain
++brittle to the reconstructor's 2-3 cm error — because that error is STRUCTURED:
++spatially blurred step edges and localized spikes where scan rays cross the
++robot's own legs. Two models reproduce that structure; both leave missed rays
++(sentinel = max_distance) untouched, since blurring the 5 m sentinel into its
++neighbors would create artifacts the reconstructor never makes.
+ 
+-  1. spatial smoothing  : 3x3 box blur on the 11x17 grid, mixed per env-step with
+-                          alpha ~ U(blur_min, blur_max)   (edge softening)
+-  2. per-ray Gaussian   : std = sigma_map * s, s ~ U(gain_min, gain_max), where
+-                          sigma_map is the reconstructor's measured per-ray error
+-                          std on held-out terrain (config/g1/recon_sigma.npz)
+-  3. transient bursts   : with prob transient_p per env-step the Gaussian is x3
+-                          (post-reset / recovery analog)
+-
+-Missed rays (sentinel = max_distance) are passed through untouched — blurring the
+-5 m sentinel into neighbors would create artifacts the reconstructor never makes.
++`sigma_map` below is the reconstructor's measured per-ray error std on held-out
++terrain, shipped as recon_sigma.npz.
+ """
+ 
+ from __future__ import annotations
+ 
++import math
+ import os
++import weakref
++from typing import TYPE_CHECKING
+ 
+ import numpy as np
+ import torch
+ import torch.nn.functional as F
+ 
+ from mjlab.envs.mdp import height_scan
++from mjlab.managers import ManagerTermBase
++
++if TYPE_CHECKING:
++  from mjlab.envs import ManagerBasedRlEnv
++  from mjlab.managers.observation_manager import ObservationTermCfg
+ 
+ _SIGMA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recon_sigma.npz")
+ _SIGMA: torch.Tensor | None = None
+@@ -50,6 +52,29 @@ def _kernel(device: torch.device) -> torch.Tensor:
+   return _KERNEL
+ 
+ 
++def _blur_mix(
++  base: torch.Tensor, miss: torch.Tensor, alpha: torch.Tensor
++) -> torch.Tensor:
++  """Mix the scan grid with its 3x3 box blur by `alpha`, softening step edges.
++
++  Args:
++    base: Raw scan, shape [B, N].
++    miss: Sentinel mask, shape [B, N]; those rays are zero-filled so the blur
++      does not smear the sentinel into its neighbors.
++    alpha: Blur weight, broadcastable to [B, 1, 1, 1].
++
++  Returns:
++    The mixed grid, shape [B, 1, h, w].
++  """
++  h, w = GRID_HW
++  assert h * w == base.shape[1], f"GRID_HW {GRID_HW} does not match {base.shape[1]} rays"
++  g = base.clone()
++  g[miss] = 0.0
++  grid = g.reshape(-1, 1, h, w)
++  blurred = F.conv2d(F.pad(grid, (1, 1, 1, 1), mode="replicate"), _kernel(base.device))
++  return (1.0 - alpha) * grid + alpha * blurred
++
++
+ def height_scan_noisy(
+   env,
+   sensor_name: str,
+@@ -60,124 +85,189 @@ def height_scan_noisy(
+   transient_p: float = 0.02,
+   offset: float = 0.0,
+ ) -> torch.Tensor:
+-  """height_scan + structured reconstructor-noise model. Shape [B, 187]."""
++  """height_scan corrupted by an iid-per-step reconstructor-error model.
++
++  Blurs the grid by alpha ~ U(blur_min, blur_max), adds per-ray Gaussian noise of
++  std sigma_map * U(gain_min, gain_max), and with probability `transient_p` per
++  step scales that noise 3x (the post-reset / recovery analog).
++
++  Returns one value per ray, shape [B, N].
++  """
+   base = height_scan(env, sensor_name=sensor_name, offset=offset)
+   B, N = base.shape
+   device = base.device
+-  miss_value = env.scene[sensor_name].cfg.max_distance
+-  miss = base >= miss_value - 1e-3
++  miss = base >= env.scene[sensor_name].cfg.max_distance - 1e-3
+ 
+-  h, w = GRID_HW
+-  g = base.clone()
+-  g[miss] = 0.0  # neutral fill so the blur doesn't smear the sentinel
+-  grid = g.reshape(B, 1, h, w)
+-  blurred = F.conv2d(F.pad(grid, (1, 1, 1, 1), mode="replicate"), _kernel(device))
+   alpha = torch.rand(B, 1, 1, 1, device=device) * (blur_max - blur_min) + blur_min
+-  grid = (1.0 - alpha) * grid + alpha * blurred
++  grid = _blur_mix(base, miss, alpha)
+ 
+   s = torch.rand(B, 1, device=device) * (gain_max - gain_min) + gain_min
+   burst = (torch.rand(B, 1, device=device) < transient_p).float() * 2.0 + 1.0
+   eps = torch.randn(B, N, device=device) * _sigma(device).unsqueeze(0) * s * burst
+ 
+-  out = grid.reshape(B, N) + eps
+-  return torch.where(miss, base, out)
++  return torch.where(miss, base, grid.reshape(B, N) + eps)
+ 
+ 
+-# ---------------------------------------------------------------------------
+-# v2 — Miki-style temporally-persistent noise (Science Robotics 2022 recipe).
+-#
+-# v1's corruption was resampled iid every step; the trained policy learned to
+-# filter it and became MORE brittle to the reconstructor's persistent error
+-# (closed-loop falls 0.78 -> 1.56 /1k). v2 makes the error stick, per episode:
+-#
+-#   per-episode mode  : 60% nominal / 30% large-offset (drift) / 10% failure
+-#   per-episode bias  : smooth spatial offset field, frozen for the episode
+-#   per-episode blur  : edge-softening alpha frozen for the episode
+-#   per-step residual : small white noise on top (sigma_map-shaped)
+-# ---------------------------------------------------------------------------
++##
++# v2 — Miki-style temporally-persistent corruption.
++##
+ 
+-_V2: dict[int, dict] = {}
+-
+-_MODE_P = (0.60, 0.30, 0.10)              # nominal / offset / failure
+-_FIELD_SCALE = (0.5, 2.0, 4.0)            # x sigma_map for the frozen bias field
+-_GLOBAL_OFF = (0.00, 0.08, 0.15)          # +- uniform global z-offset (m)
++_MODE_P = (0.60, 0.30, 0.10)  # nominal / offset / failure
++_FIELD_SCALE = (0.5, 2.0, 4.0)  # x sigma_map, for the frozen bias field
++_GLOBAL_OFF = (0.00, 0.08, 0.15)  # +- uniform global z-offset (m)
+ _BLUR_RANGE = ((0.2, 0.5), (0.4, 0.9), (0.8, 1.0))
+-_WHITE_GAIN = (0.3, 0.5, 1.5)             # x sigma_map, resampled per step
++_WHITE_GAIN = (0.3, 0.5, 1.5)  # x sigma_map, resampled per step
++
++_COARSE_HW = (3, 5)  # the bias field is drawn here, then upsampled to GRID_HW
++
++# One profile per env instance, shared by the scan term and its sigma channel.
++# Weak keys so a discarded env's state is collected with it.
++_PROFILES: weakref.WeakKeyDictionary = weakref.WeakKeyDictionary()
+ 
+ 
+-def _v2_state(env, B: int, N: int, device) -> dict:
+-  st = _V2.get(id(env))
+-  if st is None or st["field"].shape[0] != B:
+-    st = dict(field=torch.zeros(B, N, device=device),
+-              alpha=torch.zeros(B, 1, 1, 1, device=device),
+-              wgain=torch.zeros(B, 1, device=device))
+-    _V2[id(env)] = st
+-  return st
++def _field_shape_std(device: torch.device) -> torch.Tensor:
++  """Per-ray std of the upsampled unit bias field, shape [N].
++
++  The field is a bilinear upsample of iid N(0, 1) coarse nodes, so it is a fixed
++  linear map W of independent unit-variance inputs and its per-ray variance is
++  ``sum_j W[ray, j]**2`` — below unity everywhere except at the coarse nodes.
++  Recovering W by upsampling the identity keeps the sigma channel honest.
++  """
++  ch, cw = _COARSE_HW
++  basis = torch.eye(ch * cw, device=device).reshape(ch * cw, 1, ch, cw)
++  weights = F.interpolate(basis, size=GRID_HW, mode="bilinear", align_corners=True)
++  return weights.reshape(ch * cw, -1).pow(2).sum(0).sqrt()
+ 
+ 
+-def _resample(st: dict, rows: torch.Tensor, sigma: torch.Tensor, device) -> None:
+-  """Freeze a new corruption profile for envs in `rows` (just reset)."""
+-  n = int(rows.sum().item())
+-  if n == 0:
+-    return
+-  h, w = GRID_HW
+-  mode = torch.multinomial(torch.tensor(_MODE_P, device=device), n, replacement=True)
+-  fs = torch.tensor(_FIELD_SCALE, device=device)[mode]          # (n,)
+-  go = torch.tensor(_GLOBAL_OFF, device=device)[mode]
+-  blo = torch.tensor([r[0] for r in _BLUR_RANGE], device=device)[mode]
+-  bhi = torch.tensor([r[1] for r in _BLUR_RANGE], device=device)[mode]
+-  wg = torch.tensor(_WHITE_GAIN, device=device)[mode]
++class _ScanNoiseProfile:
++  """Per-episode corruption profile for the persistent scan-noise model.
+ 
+-  # smooth frozen bias: coarse 3x5 gaussian field, bilinear-upsampled to the grid
+-  coarse = torch.randn(n, 1, 3, 5, device=device)
+-  field = F.interpolate(coarse, size=(h, w), mode="bilinear", align_corners=True)
+-  field = field.reshape(n, h * w) * sigma.unsqueeze(0) * fs.unsqueeze(1)
+-  field = field + (torch.rand(n, 1, device=device) * 2 - 1) * go.unsqueeze(1)
++  Holds the frozen bias field, blur weight and white-noise gain, plus the scale
++  factors needed to report the corruption's per-ray std. Resampled on reset.
++  """
+ 
+-  st["field"][rows] = field
+-  st["alpha"][rows] = (torch.rand(n, 1, 1, 1, device=device)
+-                       * (bhi - blo).view(n, 1, 1, 1) + blo.view(n, 1, 1, 1))
+-  st["wgain"][rows] = wg.unsqueeze(1)
++  def __init__(self, num_envs: int, num_rays: int, device: torch.device):
++    self.device = device
++    self.sigma = _sigma(device)
++    self.shape_std = _field_shape_std(device)
++    self.bias = torch.zeros(num_envs, num_rays, device=device)
++    self.alpha = torch.zeros(num_envs, 1, 1, 1, device=device)
++    self.white_gain = torch.zeros(num_envs, 1, device=device)
++    self.bias_scale = torch.zeros(num_envs, 1, device=device)
++    self.offset_mag = torch.zeros(num_envs, 1, device=device)
++    # Seed every env so the first observation reports the same quantity as
++    # every later one, before any reset has run.
++    self.resample(slice(None))
++
++  def resample(self, env_ids: torch.Tensor | slice | None) -> None:
++    """Freeze a new corruption profile for `env_ids`."""
++    if env_ids is None:
++      env_ids = slice(None)
++    n = self.bias[env_ids].shape[0]
++    if n == 0:
++      return
++    device = self.device
++    h, w = GRID_HW
++    ch, cw = _COARSE_HW
++
++    mode = torch.multinomial(torch.tensor(_MODE_P, device=device), n, replacement=True)
++    fs = torch.tensor(_FIELD_SCALE, device=device)[mode]
++    go = torch.tensor(_GLOBAL_OFF, device=device)[mode]
++    blo = torch.tensor([r[0] for r in _BLUR_RANGE], device=device)[mode]
++    bhi = torch.tensor([r[1] for r in _BLUR_RANGE], device=device)[mode]
++    wg = torch.tensor(_WHITE_GAIN, device=device)[mode]
++
++    # Smooth bias: coarse gaussian field, bilinear-upsampled to the scan grid.
++    coarse = torch.randn(n, 1, ch, cw, device=device)
++    field = F.interpolate(coarse, size=(h, w), mode="bilinear", align_corners=True)
++    field = field.reshape(n, h * w) * self.sigma.unsqueeze(0) * fs.unsqueeze(1)
++    field = field + (torch.rand(n, 1, device=device) * 2 - 1) * go.unsqueeze(1)
++
++    u = torch.rand(n, 1, 1, 1, device=device)
++    blo, bhi = blo.view(n, 1, 1, 1), bhi.view(n, 1, 1, 1)
++
++    self.bias[env_ids] = field
++    self.alpha[env_ids] = u * (bhi - blo) + blo
++    self.white_gain[env_ids] = wg.unsqueeze(1)
++    self.bias_scale[env_ids] = fs.unsqueeze(1)
++    self.offset_mag[env_ids] = go.unsqueeze(1)
++
++  def per_ray_std(self) -> torch.Tensor:
++    """Std of the corruption this episode's profile injects, shape [B, N].
++
++    The three independent contributions are the per-step white residual, the
++    frozen bias field, and the global z-offset (uniform on +-offset_mag, so its
++    std is offset_mag / sqrt(3)). This describes the *distribution* the profile
++    draws from, which is what a calibrated uncertainty head predicts — not the
++    realized draw, which no such head can know.
++    """
++    white = self.white_gain * self.sigma.unsqueeze(0)
++    field = self.bias_scale * self.sigma.unsqueeze(0) * self.shape_std.unsqueeze(0)
++    offset = self.offset_mag / math.sqrt(3.0)
++    return torch.sqrt(white.pow(2) + field.pow(2) + offset.pow(2))
+ 
+ 
+-def height_scan_noisy_v2(
+-  env,
+-  sensor_name: str,
+-  offset: float = 0.0,
+-) -> torch.Tensor:
+-  """Miki-style persistent scan corruption. Shape [B, 187]."""
+-  base = height_scan(env, sensor_name=sensor_name, offset=offset)
+-  B, N = base.shape
+-  device = base.device
+-  sigma = _sigma(device)
+-  miss_value = env.scene[sensor_name].cfg.max_distance
+-  miss = base >= miss_value - 1e-3
+-
+-  st = _v2_state(env, B, N, device)
+-  _resample(st, env.episode_length_buf == 0, sigma, device)
+-
+-  h, w = GRID_HW
+-  g = base.clone()
+-  g[miss] = 0.0
+-  grid = g.reshape(B, 1, h, w)
+-  blurred = F.conv2d(F.pad(grid, (1, 1, 1, 1), mode="replicate"), _kernel(device))
+-  grid = (1.0 - st["alpha"]) * grid + st["alpha"] * blurred
+-
+-  eps = torch.randn(B, N, device=device) * sigma.unsqueeze(0) * st["wgain"]
+-  out = grid.reshape(B, N) + st["field"] + eps
+-  return torch.where(miss, base, out)
++def _profile(env, num_rays: int) -> _ScanNoiseProfile:
++  """Get (or build) the corruption profile shared by this env's scan terms."""
++  prof = _PROFILES.get(env)
++  if prof is None or prof.bias.shape != (env.num_envs, num_rays):
++    prof = _ScanNoiseProfile(env.num_envs, num_rays, torch.device(env.device))
++    _PROFILES[env] = prof
++  return prof
+ 
+ 
+-def height_scan_noise_sigma(env, sensor_name: str) -> torch.Tensor:
+-  """Per-ray std of the injected v2 corruption — the train-time stand-in for the
+-  reconstructor's calibrated sigma head (same 187-dim layout the student will
+-  receive at deployment). Must be declared AFTER height_scan_noisy_v2 in the obs
+-  group so the per-episode state is current. Shape [B, 187]."""
+-  num_envs = env.scene.num_envs
+-  device = env.device
+-  sigma = _sigma(device)
+-  st = _V2.get(id(env))
+-  if st is None or st["field"].shape[0] != num_envs:
+-    return sigma.unsqueeze(0).expand(num_envs, -1).clone()
+-  white = sigma.unsqueeze(0) * st["wgain"]
+-  return torch.sqrt(white.pow(2) + st["field"].pow(2))
++class height_scan_noisy_v2(ManagerTermBase):
++  """height_scan corrupted by a temporally-PERSISTENT error model.
++
++  Each episode freezes a corruption profile — a mode drawn 60/30/10 from
++  nominal / large-offset / failure, a smooth spatial bias field, and a blur
++  alpha — and adds only a small sigma_map-shaped white residual per step.
++
++  v1's iid corruption was resampled every step, so policies learned to filter it
++  and came out MORE brittle to the reconstructor's persistent error (closed-loop
++  falls 0.78 -> 1.56 per 1k). Making the error stick is the Miki et al. (Science
++  Robotics 2022) recipe.
++
++  Pair with :class:`height_scan_noise_sigma` to expose the corruption's per-ray
++  std; both terms share one profile, so declaration order does not matter.
++
++  Returns one value per ray, shape [B, N].
++  """
++
++  def __init__(self, cfg: ObservationTermCfg, env: ManagerBasedRlEnv):
++    super().__init__(env)
++    self._sensor_name = cfg.params["sensor_name"]
++    self._profile = _profile(env, env.scene[self._sensor_name].num_rays)
++
++  def reset(self, env_ids: torch.Tensor | slice | None) -> None:
++    self._profile.resample(env_ids)
++
++  def __call__(self, env, sensor_name: str, offset: float = 0.0) -> torch.Tensor:
++    base = height_scan(env, sensor_name=sensor_name, offset=offset)
++    B, N = base.shape
++    prof = self._profile
++    miss = base >= env.scene[sensor_name].cfg.max_distance - 1e-3
++
++    grid = _blur_mix(base, miss, prof.alpha)
++    white = prof.sigma.unsqueeze(0) * prof.white_gain
++    eps = torch.randn(B, N, device=base.device) * white
++    return torch.where(miss, base, grid.reshape(B, N) + prof.bias + eps)
++
++
++class height_scan_noise_sigma(ManagerTermBase):
++  """Per-ray std of the corruption injected by :class:`height_scan_noisy_v2`.
++
++  The train-time stand-in for the reconstructor's calibrated sigma head, in the
++  same per-ray layout the student receives at deployment.
++
++  Returns one value per ray, shape [B, N].
++  """
++
++  def __init__(self, cfg: ObservationTermCfg, env: ManagerBasedRlEnv):
++    super().__init__(env)
++    sensor_name = cfg.params["sensor_name"]
++    self._profile = _profile(env, env.scene[sensor_name].num_rays)
++
++  def __call__(self, env, sensor_name: str) -> torch.Tensor:
++    del env, sensor_name  # Profile is resolved at construction.
++    return self._profile.per_ray_std()
+diff --git a/src/tasks/velocity/config/g1/rl_cfg.py b/src/tasks/velocity/config/g1/rl_cfg.py
+index 64673c2..f5e0000 100644
+--- a/src/tasks/velocity/config/g1/rl_cfg.py
++++ b/src/tasks/velocity/config/g1/rl_cfg.py
+@@ -7,8 +7,15 @@ from mjlab.rl import (
+ )
+ 
+ 
+-def unitree_g1_ppo_runner_cfg() -> RslRlOnPolicyRunnerCfg:
+-  """Create RL runner configuration for Unitree G1 velocity task."""
++def unitree_g1_ppo_runner_cfg(
++  experiment_name: str = "g1_velocity",
++) -> RslRlOnPolicyRunnerCfg:
++  """Create RL runner configuration for Unitree G1 velocity task.
++
++  Args:
++    experiment_name: Log directory under ``logs/rsl_rl``. Variants that train
++      separately need distinct names, or their runs overwrite each other.
++  """
+   return RslRlOnPolicyRunnerCfg(
+     actor=RslRlModelCfg(
+       hidden_dims=(512, 256, 128),
+@@ -39,7 +46,7 @@ def unitree_g1_ppo_runner_cfg() -> RslRlOnPolicyRunnerCfg:
+       desired_kl=0.01,
+       max_grad_norm=1.0,
+     ),
+-    experiment_name="g1_velocity",
++    experiment_name=experiment_name,
+     save_interval=100,
+     num_steps_per_env=24,
+     max_iterations=10001,
+diff --git a/src/tasks/velocity/mdp/specialist_action.py b/src/tasks/velocity/mdp/specialist_action.py
+new file mode 100644
+index 0000000..3f45fd3
+--- /dev/null
++++ b/src/tasks/velocity/mdp/specialist_action.py
+@@ -0,0 +1,156 @@
++"""Skill-selection action term: the high-level action picks a frozen specialist.
++
++Same shape as the navigation task's PreTrainedPolicyAction, but holding several
++low-level policies instead of one. The action is a score per specialist; the
++winner (or a softmax blend of all of them) produces the joint targets. That puts
++the skills inside the env, so a high-level policy can be *trained* to route with
++the ordinary velocity reward, rather than routing being hand-written outside it.
++
++The specialists all consume the velocity task's actor observation, so the term
++reads it back from a dedicated observation group rather than rebuilding it --
++term functions, params and scales (the height scan carries scale=0.2) then stay
++in one place. That group is the actor group with its `actions` entry swapped for
++`last_specialist_action`, since the specialists expect the joint targets they
++last emitted, not the high-level score vector.
++"""
++
++from __future__ import annotations
++
++from dataclasses import dataclass, field
++from typing import TYPE_CHECKING
++
++import torch
++
++from mjlab.managers.action_manager import ActionTerm, ActionTermCfg
++
++from src.tasks.velocity.router import SpecialistPolicy
++
++if TYPE_CHECKING:
++  from mjlab.envs import ManagerBasedRlEnv
++
++
++@dataclass(kw_only=True)
++class SpecialistSelectActionCfg(ActionTermCfg):
++  """Configuration for the skill-selection action term."""
++
++  policy_paths: dict[str, str]
++  """Specialist name -> checkpoint. Action dim is the number of entries."""
++
++  obs_group: str = "skill"
++  """Observation group holding the specialists' input."""
++
++  low_level_decimation: int = 4
++  """Physics substeps between low-level inferences."""
++
++  low_level_action_scale: dict[str, float] = field(default_factory=dict)
++
++  blend: bool = False
++  """Softmax-weighted mix of every specialist instead of a hard argmax pick."""
++
++  blend_temperature: float = 1.0
++
++  def build(self, env: ManagerBasedRlEnv) -> SpecialistSelectAction:
++    return SpecialistSelectAction(self, env)
++
++
++class SpecialistSelectAction(ActionTerm):
++  """High-level score per specialist -> frozen specialist -> joint targets."""
++
++  cfg: SpecialistSelectActionCfg
++
++  def __init__(self, cfg: SpecialistSelectActionCfg, env: ManagerBasedRlEnv):
++    super().__init__(cfg=cfg, env=env)
++    self.names = list(cfg.policy_paths)
++    self._policies = [
++      SpecialistPolicy(cfg.policy_paths[n], str(self.device)) for n in self.names
++    ]
++    obs_dims = {p.obs_dim for p in self._policies}
++    assert len(obs_dims) == 1, f"specialists disagree on obs dim: {obs_dims}"
++    self._obs_dim = obs_dims.pop()
++
++    joint_ids, joint_names = self._entity.find_joints_by_actuator_names((".*",))
++    self._joint_ids = torch.tensor(joint_ids, device=self.device, dtype=torch.long)
++    self._num_joints = len(joint_ids)
++
++    from mjlab.utils.lab_api.string import resolve_matching_names_values
++
++    self._scale = torch.ones(self._num_joints, device=self.device) * 0.25
++    if cfg.low_level_action_scale:
++      idx, _, val = resolve_matching_names_values(cfg.low_level_action_scale, joint_names)
++      self._scale[idx] = torch.tensor(val, device=self.device)
++    self._offset = self._entity.data.default_joint_pos[:, self._joint_ids].clone()
++
++    n = len(self.names)
++    self._raw_actions = torch.zeros(self.num_envs, n, device=self.device)
++    self._weights = torch.zeros(self.num_envs, n, device=self.device)
++    self._ll_actions = torch.zeros(self.num_envs, self._num_joints, device=self.device)
++    self._ll_processed = self._offset.clone()
++    self._substep = 0
++
++  @property
++  def action_dim(self) -> int:
++    return len(self.names)
++
++  @property
++  def raw_action(self) -> torch.Tensor:
++    return self._raw_actions
++
++  @property
++  def low_level_action(self) -> torch.Tensor:
++    """Raw (unscaled) joint action from the active specialist."""
++    return self._ll_actions
++
++  @property
++  def selected(self) -> torch.Tensor:
++    """Index of the specialist driving each env, for logging."""
++    return self._weights.argmax(dim=1)
++
++  def process_actions(self, actions: torch.Tensor) -> None:
++    self._raw_actions[:] = actions
++    if self.cfg.blend:
++      self._weights[:] = torch.softmax(actions / self.cfg.blend_temperature, dim=1)
++    else:
++      self._weights.zero_()
++      self._weights.scatter_(1, actions.argmax(dim=1, keepdim=True), 1.0)
++    self._substep = 0
++
++  def apply_actions(self) -> None:
++    if self._substep % self.cfg.low_level_decimation == 0:
++      obs = self._low_level_obs()
++      with torch.inference_mode():
++        stacked = torch.stack([p(obs) for p in self._policies], dim=1)
++      self._ll_actions[:] = (stacked * self._weights.unsqueeze(-1)).sum(dim=1)
++      self._ll_processed = self._ll_actions * self._scale + self._offset
++
++    encoder_bias = self._entity.data.encoder_bias[:, self._joint_ids]
++    self._entity.set_joint_position_target(
++      self._ll_processed - encoder_bias, joint_ids=self._joint_ids
++    )
++    self._substep += 1
++
++  def reset(self, env_ids: torch.Tensor | slice | None = None) -> None:
++    if env_ids is None:
++      env_ids = slice(None)
++    self._raw_actions[env_ids] = 0.0
++    self._weights[env_ids] = 0.0
++    self._ll_actions[env_ids] = 0.0
++    self._ll_processed[env_ids] = self._offset[env_ids]
++    self._substep = 0
++
++  def _low_level_obs(self) -> torch.Tensor:
++    obs = self._env.observation_manager.compute_group(self.cfg.obs_group)
++    assert isinstance(obs, torch.Tensor)
++    assert obs.shape[-1] == self._obs_dim, (
++      f"group '{self.cfg.obs_group}' is {obs.shape[-1]}-dim, "
++      f"specialists expect {self._obs_dim}"
++    )
++    return obs
++
++
++def last_specialist_action(env, action_term: str = "skill") -> torch.Tensor:
++  """The joint targets the specialists last emitted.
++
++  Stands in for `last_action` in the specialists' observation group, where the
++  action manager otherwise reports the high-level score vector.
++  """
++  return env.action_manager.get_term(action_term).low_level_action
+diff --git a/src/tasks/velocity/router.py b/src/tasks/velocity/router.py
+new file mode 100644
+index 0000000..f0fc318
+--- /dev/null
++++ b/src/tasks/velocity/router.py
+@@ -0,0 +1,239 @@
++"""Mixture-of-specialists routing over the per-terrain G1 policies.
++
++The specialists share the velocity task's actor observation, so they are
++interchangeable at the action interface and a router only has to pick which one
++drives each env. Two routers live here:
++
++- `OracleRouter` reads the privileged sub-terrain each env stands on. It is the
++  ceiling any router can reach, and the baseline to measure a learned one against.
++- `FeasibilityRouter` scores every specialist with a learned head predicting its
++  velocity-tracking reward on the current height scan, then takes the argmax and
++  falls back to a generalist when no specialist looks competent.
++"""
++
++from __future__ import annotations
++
++import os
++from itertools import pairwise
++from pathlib import Path
++
++import numpy as np
++import torch
++import torch.nn as nn
++
++# Sub-terrain name -> specialist. The mixed grid's `flat` has no specialist of
++# its own; random rough is the closest (unstructured ground, no features).
++SUB_TERRAIN_SPECIALIST = {
++  "flat": "random_rough",
++  "random_rough": "random_rough",
++  "hf_pyramid_slope": "slope",
++  "hf_pyramid_slope_inv": "slope",
++  "pyramid_stairs": "stairs",
++  "pyramid_stairs_inv": "stairs",
++  "wave_terrain": "wave",
++}
++SPECIALISTS = ("random_rough", "slope", "stairs", "wave")
++
++# Specialist -> the experiment directory its checkpoints land in.
++SPECIALIST_EXPERIMENT = {
++  "random_rough": "g1_velocity_random_rough",
++  "slope": "g1_velocity_slopes",
++  "stairs": "g1_velocity_stairs",
++  "wave": "g1_velocity_waves",
++}
++SPECIALIST_ROOT_ENV = "G1_SPECIALIST_ROOT"
++DEFAULT_SPECIALIST_ROOT = Path(__file__).resolve().parents[3] / "logs" / "safe_rl"
++
++
++def latest_specialist_checkpoints(
++  root: str | Path | None = None,
++) -> dict[str, str] | None:
++  """Newest checkpoint per specialist, or None if any is missing."""
++  base = Path(root or os.environ.get(SPECIALIST_ROOT_ENV, DEFAULT_SPECIALIST_ROOT))
++  found: dict[str, str] = {}
++  for name, experiment in SPECIALIST_EXPERIMENT.items():
++    runs = sorted((base / experiment).glob("*/model_*.pt"))
++    if not runs:
++      return None
++    best = max(runs, key=lambda p: (p.parent.name, int(p.stem.split("_")[1])))
++    found[name] = str(best)
++  return found
++
++
++def column_sub_terrains(terrain_generator) -> list[str]:
++  """Sub-terrain name per grid column, mirroring `_generate_curriculum_terrains`.
++
++  Only valid when the generator's curriculum is on; the random path picks a type
++  per cell instead, and the column no longer identifies the terrain.
++  """
++  assert terrain_generator.curriculum, "column -> sub-terrain needs curriculum=True"
++  names = list(terrain_generator.sub_terrains)
++  proportions = np.array(
++    [c.proportion for c in terrain_generator.sub_terrains.values()], dtype=np.float64
++  )
++  proportions /= proportions.sum()
++  cumsum = np.cumsum(proportions)
++  n = terrain_generator.num_cols
++  return [
++    names[int(np.min(np.where(i / n + 0.001 < cumsum)[0]))] for i in range(n)
++  ]
++
++
++def specialist_index_per_column(terrain_generator) -> torch.Tensor:
++  """Specialist index per grid column, for indexing by `terrain.terrain_types`."""
++  order = {name: i for i, name in enumerate(SPECIALISTS)}
++  return torch.tensor(
++    [order[SUB_TERRAIN_SPECIALIST[n]] for n in column_sub_terrains(terrain_generator)],
++    dtype=torch.long,
++  )
++
++
++class SpecialistPolicy(nn.Module):
++  """A frozen actor loaded straight from a checkpoint.
++
++  Rebuilds the MLP from the stored shapes rather than a config, so it does not
++  depend on the trainer that produced it. Handles both layouts in use here:
++  safe_rl's `model_state_dict`/`actor.network.*` and rsl_rl's
++  `actor_state_dict`/`mlp.*`.
++  """
++
++  def __init__(self, checkpoint: str | Path, device: str = "cuda:0"):
++    super().__init__()
++    root = torch.load(str(checkpoint), map_location="cpu", weights_only=False)
++    if "model_state_dict" in root:
++      sd = root["model_state_dict"]
++      body, norm = "actor.network.", "actor_obs_normalizer."
++    elif "actor_state_dict" in root:
++      sd = root["actor_state_dict"]
++      body, norm = "mlp.", "obs_normalizer."
++    else:
++      raise KeyError(f"unrecognized checkpoint layout: {sorted(root)[:5]}")
++
++    idx = sorted({
++      int(k[len(body) :].split(".")[0])
++      for k in sd
++      if k.startswith(body) and k.endswith("weight")
++    })
++    layers: list[nn.Module] = []
++    for j, i in enumerate(idx):
++      w = sd[f"{body}{i}.weight"]
++      lin = nn.Linear(w.shape[1], w.shape[0])
++      lin.weight.data.copy_(w)
++      lin.bias.data.copy_(sd[f"{body}{i}.bias"])
++      layers.append(lin)
++      if j < len(idx) - 1:
++        layers.append(nn.ELU())
++    self.network = nn.Sequential(*layers)
++    self.register_buffer("obs_mean", sd[f"{norm}_mean"].clone())
++    self.register_buffer("obs_std", sd[f"{norm}_std"].clone())
++    self.obs_dim = int(self.obs_mean.shape[-1])
++    self.to(device).eval()
++    for p in self.parameters():
++      p.requires_grad_(False)
++
++  @torch.no_grad()
++  def forward(self, obs: torch.Tensor) -> torch.Tensor:
++    return self.network((obs - self.obs_mean) / (self.obs_std + 1e-8))
++
++
++class Hysteresis:
++  """Majority vote over the last `window` choices, to stop mid-stride flapping."""
++
++  def __init__(self, num_envs: int, num_choices: int, window: int, device: str):
++    self.window = window
++    self.num_choices = num_choices
++    self._votes = torch.zeros(num_envs, window, dtype=torch.long, device=device)
++    self._i = 0
++    self._filled = 0
++
++  def __call__(self, choice: torch.Tensor) -> torch.Tensor:
++    self._votes[:, self._i] = choice
++    self._i = (self._i + 1) % self.window
++    self._filled = min(self._filled + 1, self.window)
++    votes = self._votes[:, : self._filled]
++    counts = torch.zeros(votes.shape[0], self.num_choices, device=votes.device)
++    counts.scatter_add_(1, votes, torch.ones_like(votes, dtype=torch.float))
++    return counts.argmax(dim=1)
++
++  def reset(self, env_ids: torch.Tensor) -> None:
++    self._votes[env_ids] = 0
++
++
++class OracleRouter:
++  """Routes on the privileged sub-terrain each env stands on.
++
++  `live=True` derives the grid column from the robot's current position, which
++  is what the robot is actually walking on; `terrain.terrain_types` only records
++  the column it spawned in and goes stale as soon as it crosses a cell border.
++  """
++
++  def __init__(self, env, device: str = "cuda:0", live: bool = True):
++    terrain = env.scene.terrain
++    tg = terrain.cfg.terrain_generator
++    self._col_to_specialist = specialist_index_per_column(tg).to(device)
++    self._terrain = terrain
++    self._env = env
++    self._live = live
++    self._num_cols = tg.num_cols
++    self._cell_y = tg.size[1]
++    self._origin_y = -tg.num_cols * tg.size[1] * 0.5
++
++  def _current_column(self) -> torch.Tensor:
++    y = self._env.scene["robot"].data.root_link_pos_w[:, 1]
++    col = ((y - self._origin_y) / self._cell_y).floor().long()
++    return col.clamp_(0, self._num_cols - 1)
++
++  def __call__(self, obs: torch.Tensor) -> torch.Tensor:
++    del obs  # Privileged: the grid column already says which terrain this is.
++    col = self._current_column() if self._live else self._terrain.terrain_types.long()
++    return self._col_to_specialist[col]
++
++
++class FeasibilityHead(nn.Module):
++  """Predicts one specialist's velocity-tracking reward on the current scan.
++
++  Trained by regression onto exp(-||v - v_cmd|| / sigma), the score the
++  Feasibility-Net line of work routes on: what the policy will achieve here,
++  not what the terrain is called.
++  """
++
++  def __init__(self, in_dim: int, hidden: tuple[int, ...] = (256, 128)):
++    super().__init__()
++    dims = (in_dim, *hidden)
++    layers: list[nn.Module] = []
++    for a, b in pairwise(dims):
++      layers += [nn.Linear(a, b), nn.ELU()]
++    layers += [nn.Linear(dims[-1], 1), nn.Sigmoid()]
++    self.network = nn.Sequential(*layers)
++
++  def forward(self, x: torch.Tensor) -> torch.Tensor:
++    return self.network(x).squeeze(-1)
++
++
++class FeasibilityRouter:
++  """Argmax over per-specialist predicted tracking score, with a generalist fallback.
++
++  `abstain_below` is the score under which no specialist is trusted and index
++  `len(SPECIALISTS)` (the generalist) is returned instead.
++  """
++
++  def __init__(self, heads: dict[str, FeasibilityHead], abstain_below: float = 0.0):
++    self.names = [n for n in SPECIALISTS if n in heads]
++    self.heads = [heads[n] for n in self.names]
++    self.abstain_below = abstain_below
++
++  @torch.no_grad()
++  def scores(self, features: torch.Tensor) -> torch.Tensor:
++    return torch.stack([h(features) for h in self.heads], dim=1)
++
++  @torch.no_grad()
++  def __call__(self, features: torch.Tensor) -> torch.Tensor:
++    s = self.scores(features)
++    best = s.argmax(dim=1)
++    if self.abstain_below > 0.0:
++      best = torch.where(
++        s.gather(1, best.unsqueeze(1)).squeeze(1) < self.abstain_below,
++        torch.full_like(best, len(SPECIALISTS)),
++        best,
++      )
++    return best

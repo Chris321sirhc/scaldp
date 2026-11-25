@@ -1,0 +1,44 @@
+# Managed training intent for the depth tanh-Gaussian student (PF7); no checkpoint or training reward overrides.
+{
+  "schema": "training-intent/v1",
+  "suite": {
+    "path": "../../eval/configs/suites/go2-native-stairs-v1.yaml",
+    "sha256": "f987fd6d22f65907c0dfd644738ea3398c5e62a5c700817095da32ee9f0d9a01"
+  },
+  "conditions": [
+    "stairs"
+  ],
+  "actor": {
+    "family": "go2_depth_trudi",
+    "profile": "gaussian_reverse_base",
+    "observation_profile": "depth",
+    "robot": "go2",
+    "control_hz": 50,
+    "schema_version": 2,
+    "normalization": {
+      "kind": "DepthNormalizer",
+      "eps": 0.01,
+      "chan_delta": "pre",
+      "statistic_width": 47,
+      "camera": "identity",
+      "formula": "(x-mean)/sqrt(var+eps)"
+    },
+    "history": {
+      "actor": {
+        "history_length": 1,
+        "flatten_history_dim": true
+      },
+      "camera": {
+        "history_length": null,
+        "flatten_history_dim": true
+      }
+    }
+  },
+  "metadata_promises": [
+    "training_task_id",
+    "input_schema",
+    "action",
+    "normalization",
+    "suite"
+  ]
+}

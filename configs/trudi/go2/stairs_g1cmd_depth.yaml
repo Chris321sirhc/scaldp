@@ -1,0 +1,35 @@
+# Evaluation overlay for measuring the stairs depth PPO's own action demand (O6M,
+# H-E68; Chris 2026-10-10: pool it into the Go2 union box under the H-E32 rule).
+# The schema-2 contract and perception block are the student configs' own
+# (configs/trudi/candidate_a_go2_depth_stairs_kd001.yaml): noisy delayed camera
+# actor, clean 1222 critic. The conditions are the two every scan expert's demand
+# was measured under (configs/campaigns/derived/go2_*_teacher_box_2026-09-*.json);
+# bridged evaluation handles a depth actor without a height scan (7e267d4).
+task_id: Unitree-Go2-Stairs-G1Cmd-Depth
+terrain_family: stairs
+contract:
+  actor_observation_dim: 47
+  critic_observation_dim: 1222
+  action_dim: 12
+  control_frequency_hz: 50
+  observation_schema_version: 2
+  teacher_observation_dim: 5093
+  teacher_kind: actor_camera
+  forward_scan_rays: 961
+  camera_shape: [1, 58, 87]
+perception:
+  sensor: front_depth
+  near: 0.3
+  far: 3.0
+  fovy: 58.0
+  latency_steps: 7
+  parent_body: robot/base_link
+  pos: [0.350, 0.0, 0.100]
+  quat: [0.6472, 0.2848, -0.2848, -0.6472]
+  storage_dtype: float32
+  camera_noise: {kind: gaussian, units: normalized, mean: 0.0, std: 0.0115470054}
+  camera_clip: [-0.5, 0.5]
+evaluation:
+  conditions: [play_headline, training_bridge]
+monitor_current:
+  enabled: false

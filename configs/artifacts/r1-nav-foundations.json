@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "bundle_id": "r1-nav-foundations-20260710",
+  "description": "Referenced flat frozen walker and post-sync high-level navigation producers used by Navigation Stage 1 and downstream collection/evaluation; null-result N4 producers are intentionally excluded.",
+  "thesis_critical": true,
+  "run_ids": ["R1", "N3b"],
+  "job_ids": ["14087522", "14099963", "14099964"],
+  "wandb_run_ids": ["nefsygx6", "jhpfkj6o", "ys1qa7x1"],
+  "config_references": ["configs/nav_experts.yaml", "configs/nav_stage1.yaml", "configs/nav_stage2.yaml"],
+  "components": [
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-02_23-07-22_flat-ppo-lateral0/model_1499.pt", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-02_23-07-22_flat-ppo-lateral0/policy.onnx", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-02_23-07-22_flat-ppo-lateral0/params", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_navigation/2026-07-10_20-29-43_nav-flat-ppo-postsync/model_1499.pt", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_navigation/2026-07-10_20-29-43_nav-flat-ppo-postsync/policy.onnx", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_navigation/2026-07-10_20-29-43_nav-flat-ppo-postsync/params", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_navigation_obstacles/2026-07-10_20-29-29_nav-obstacles-ppo-postsync/model_1999.pt", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_navigation_obstacles/2026-07-10_20-29-29_nav-obstacles-ppo-postsync/policy.onnx", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_navigation_obstacles/2026-07-10_20-29-29_nav-obstacles-ppo-postsync/params", "required": true}
+  ]
+}

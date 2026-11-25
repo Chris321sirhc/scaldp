@@ -1,0 +1,67 @@
+# RETAINED MULTI-HEAD KD CANDIDATE, EXPLORATORY INFRASTRUCTURE ONLY.
+# This configuration is NOT congruent with the current canonical_reverse_base Base TruDi
+# implementation. It shares primitives with Base TruDi but uses the legacy pre-canonical
+# graph/trainer and four oracle-routed heads. Do not use its runs as a Base control or as
+# evidence of action matching. The future design is one canonical-reverse action-matching
+# TruDi policy with an oracle-routed PPO teacher action-distance reward, no per-teacher
+# heads, and no KD.
+#
+# Overlays configs/trudi/shared.yaml for the environment contract only. The retained
+# candidate deliberately opts out of the canonical Base profile below; its old graph and
+# loss coefficients are checkpoint compatibility requirements, not source-parity targets.
+#
+# The task is the unfiltered rough recipe: the parent of all four specialist tasks, and
+# the only registered task whose curriculum columns span every teacher's domain. It is
+# deliberately not in trudi.config.TASKS, which is the per-family specialist axis.
+task_id: Unitree-G1-Rough
+algorithm_profile: retained_multiteacher_candidate
+aux_loss_mult: 0.1
+
+diffusion:
+  candidate_graph: legacy_pre_canonical
+  learn_backward: true
+  learn_dt: true
+  dt_base: null
+  dt_factors: null
+  friction: 0.6931471805599453
+  learn_friction: true
+  entropy_start: 1.0
+  kl_start: 0.01
+
+# D10, answered 2026-08-19: a learned router is not a required contribution. This value
+# is also what the checkpoint metadata records. `learned` is a valid metadata value but no
+# trainer produces it, and swapping routing is gated on 95% held-out router accuracy.
+routing_mode: oracle
+
+# The live specialist set (D27, 2026-08-18). Hash-verified at load.
+teacher_manifest: configs/karam_specialists/artifacts.json
+
+terrain:
+  # The training grid the specialists used: 10 curriculum levels (rows) x 20 terrain
+  # columns, 8 m cells.
+  num_rows: 10
+  num_cols: 20
+  seed: 0
+  # (0.0, 1.0), matching _terrain_subset_env_cfg, NOT the rough recipe's 0.6 cap: the
+  # teachers were trained over the full range and the student is distilled from them.
+  difficulty_range: [0.0, 1.0]
+  # Drop the `flat` cell, which no specialist trained on. See trudi/oracle_env.py --
+  # family_for_subterrain maps it to `rough` as a fallback, but the rough specialist's
+  # own filter never selected it, so keeping it would label a teacher an expert on
+  # terrain it never saw. Set false to keep the fallback instead.
+  restrict_to_teacher_subterrains: true
+
+student:
+  # The retained candidate's shared encoder output width, and therefore each head's
+  # conditioning width. These heads are candidate structure, not four base-policy runs.
+  encoded_dim: 285
+  # Omitted deliberately: the family set comes from trudi.manifests.CANONICAL_FAMILIES
+  # via ordered_families, which is the locked LABEL order. Adding a fifth family is a
+  # manifest edit, not an edit here.
+  # families: [stairs, slopes, rough, waves]
+
+evaluation:
+  # The student's oracle needs the terrain columns, so its evaluation environment keeps
+  # generator curriculum ON (columns are terrain types) and drops only the terrain_levels
+  # curriculum TERM, which is what promotes environments between difficulty rows.
+  terrain_levels_curriculum: false

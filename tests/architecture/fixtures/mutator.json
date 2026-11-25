@@ -1,0 +1,7 @@
+{
+  "rule": "foreign-mutation",
+  "files": {
+    "client.py": "critic.support.fill_(3)\n"
+  },
+  "manifest": {}
+}

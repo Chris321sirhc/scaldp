@@ -1,0 +1,1872 @@
+{
+  "action_matching_v3": {
+    "actions": {
+      "ode": [
+        [
+          -0.6672938466072083,
+          0.738800048828125,
+          0.893190324306488,
+          -0.2586051821708679,
+          0.051983632147312164,
+          0.33209723234176636,
+          -0.430960088968277,
+          0.19130758941173553,
+          0.16135498881340027,
+          0.10219082236289978,
+          0.19188040494918823,
+          0.2865231931209564,
+          0.1786348819732666,
+          -0.17074984312057495,
+          -0.14161399006843567,
+          -0.31941884756088257,
+          0.11648344993591309,
+          -0.13022692501544952,
+          -0.04627392068505287,
+          -0.4500807821750641,
+          -0.773069441318512,
+          -0.88762366771698,
+          0.05131492018699646,
+          0.878791093826294,
+          0.5154707431793213,
+          0.7020909190177917,
+          -0.9626283645629883,
+          0.8019479513168335,
+          0.7017496228218079
+        ]
+      ],
+      "sde": [
+        [
+          -0.885241687297821,
+          0.8197544813156128,
+          0.7630898952484131,
+          -0.08859769254922867,
+          -0.0037779926788061857,
+          0.8571404814720154,
+          0.7433217167854309,
+          0.6478027701377869,
+          0.7651404738426208,
+          0.37531861662864685,
+          0.4878060519695282,
+          0.6027355790138245,
+          0.6284487843513489,
+          -0.3598901629447937,
+          -0.2554343342781067,
+          0.7895206809043884,
+          0.06612493097782135,
+          0.0511324368417263,
+          -0.2901540696620941,
+          0.4667317867279053,
+          -0.8243681788444519,
+          -0.8109958171844482,
+          0.517673134803772,
+          0.9417141079902649,
+          0.7936750650405884,
+          0.6505380272865295,
+          -0.9891738295555115,
+          0.8762774467468262,
+          -0.3890688121318817
+        ]
+      ]
+    },
+    "actor_state": {
+      "base_dt": {
+        "dtype": "torch.float32",
+        "sha256": "31b67dba7cfd6e2d7540f9c96d90a45b8f2d44956620723024d4e1beeacd4602",
+        "shape": []
+      },
+      "dt_factors": {
+        "dtype": "torch.float32",
+        "sha256": "377e5fadbe0b7f3028f10fc3d454c9944d20aa430814bd2d75b99a2060a42839",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "013c190d2360a4c61bfc0234c9acc04bfb14d2a02c82997062cb5b2d8ebc9d09",
+        "shape": [
+          16
+        ]
+      },
+      "forward_score.net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "27a3808c4111949358c3d08687e1a4e7932bf032a12d6ef7b4b2b553cb8f21f0",
+        "shape": [
+          16,
+          330
+        ]
+      },
+      "forward_score.net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+        "shape": [
+          29
+        ]
+      },
+      "forward_score.net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "82ba30a094d25f827f977ba9222e9c81ef6d8743c6350bad4a75520d311951cc",
+        "shape": [
+          29,
+          16
+        ]
+      },
+      "forward_score.time_coder.mlp.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "cb27be9fa30312778268b704a578629f2a055910a359b05a0378a928213183a5",
+        "shape": [
+          32
+        ]
+      },
+      "forward_score.time_coder.mlp.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "767519d987d11da484968e057e02896b49ec1691b3133a7c6d4782bc56242bae",
+        "shape": [
+          32,
+          64
+        ]
+      },
+      "forward_score.time_coder.mlp.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "8e83940fcbe929b93eed6f22f6ce4539095cccb2082588bc568f72b1d43d8f26",
+        "shape": [
+          16
+        ]
+      },
+      "forward_score.time_coder.mlp.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "3da515d40330ec1aa7ba0a4f3e188082259309b3908c069e3e8c975ed51d9697",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_coeff": {
+        "dtype": "torch.float32",
+        "sha256": "551230c50dde0c40c8f964e75a29b851c1a6cdf820006a8a5dd26bb34c83d5d4",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_phase": {
+        "dtype": "torch.float32",
+        "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "log_lagrangian": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "log_temperature": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "raw_friction": {
+        "dtype": "torch.float32",
+        "sha256": "55bbaef7eb6941400054c40d46c9feafaf4bfa67e38edb649353692227fc91c2",
+        "shape": [
+          29
+        ]
+      }
+    },
+    "format_version": 3,
+    "objective": "reward_shaped_action_matching",
+    "payload_keys": [
+      "action_bounds",
+      "actor",
+      "actor_normalizer",
+      "actor_optimizer",
+      "auxiliary_predictor",
+      "critic",
+      "critic_normalizer",
+      "critic_optimizer",
+      "format_version",
+      "global_transitions",
+      "iteration",
+      "metadata",
+      "objective",
+      "profile",
+      "reference_actor",
+      "resolved_config",
+      "rng",
+      "scaler",
+      "score_architecture",
+      "storage",
+      "support_restarts",
+      "training_mode"
+    ],
+    "profile": "canonical_reverse_base",
+    "provenance": "seeded_initialized_fixture",
+    "seed": 41,
+    "training_mode": "action_matching"
+  },
+  "canonical_v3": {
+    "actions": {
+      "ode": [
+        [
+          -0.6672938466072083,
+          0.738800048828125,
+          0.893190324306488,
+          -0.2586051821708679,
+          0.051983632147312164,
+          0.33209723234176636,
+          -0.430960088968277,
+          0.19130758941173553,
+          0.16135498881340027,
+          0.10219082236289978,
+          0.19188040494918823,
+          0.2865231931209564,
+          0.1786348819732666,
+          -0.17074984312057495,
+          -0.14161399006843567,
+          -0.31941884756088257,
+          0.11648344993591309,
+          -0.13022692501544952,
+          -0.04627392068505287,
+          -0.4500807821750641,
+          -0.773069441318512,
+          -0.88762366771698,
+          0.05131492018699646,
+          0.878791093826294,
+          0.5154707431793213,
+          0.7020909190177917,
+          -0.9626283645629883,
+          0.8019479513168335,
+          0.7017496228218079
+        ]
+      ],
+      "sde": [
+        [
+          -0.885241687297821,
+          0.8197544813156128,
+          0.7630898952484131,
+          -0.08859769254922867,
+          -0.0037779926788061857,
+          0.8571404814720154,
+          0.7433217167854309,
+          0.6478027701377869,
+          0.7651404738426208,
+          0.37531861662864685,
+          0.4878060519695282,
+          0.6027355790138245,
+          0.6284487843513489,
+          -0.3598901629447937,
+          -0.2554343342781067,
+          0.7895206809043884,
+          0.06612493097782135,
+          0.0511324368417263,
+          -0.2901540696620941,
+          0.4667317867279053,
+          -0.8243681788444519,
+          -0.8109958171844482,
+          0.517673134803772,
+          0.9417141079902649,
+          0.7936750650405884,
+          0.6505380272865295,
+          -0.9891738295555115,
+          0.8762774467468262,
+          -0.3890688121318817
+        ]
+      ]
+    },
+    "actor_state": {
+      "base_dt": {
+        "dtype": "torch.float32",
+        "sha256": "31b67dba7cfd6e2d7540f9c96d90a45b8f2d44956620723024d4e1beeacd4602",
+        "shape": []
+      },
+      "dt_factors": {
+        "dtype": "torch.float32",
+        "sha256": "377e5fadbe0b7f3028f10fc3d454c9944d20aa430814bd2d75b99a2060a42839",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "ca495eb5f1be75aae033012fc693f5791e1685ad8a814487a35c961756cb925c",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "22f12d2cc98039da5db3001006ca07240e9c76b297d8acc73ef6b980bfcbfd92",
+        "shape": [
+          8,
+          330
+        ]
+      },
+      "forward_score.net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+        "shape": [
+          29
+        ]
+      },
+      "forward_score.net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "f59e79923d6f6798a48bfc28737e5284135a50d66143657222ac1ec85f2c8d59",
+        "shape": [
+          29,
+          8
+        ]
+      },
+      "forward_score.time_coder.mlp.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "cb27be9fa30312778268b704a578629f2a055910a359b05a0378a928213183a5",
+        "shape": [
+          32
+        ]
+      },
+      "forward_score.time_coder.mlp.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "767519d987d11da484968e057e02896b49ec1691b3133a7c6d4782bc56242bae",
+        "shape": [
+          32,
+          64
+        ]
+      },
+      "forward_score.time_coder.mlp.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "8e83940fcbe929b93eed6f22f6ce4539095cccb2082588bc568f72b1d43d8f26",
+        "shape": [
+          16
+        ]
+      },
+      "forward_score.time_coder.mlp.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "3da515d40330ec1aa7ba0a4f3e188082259309b3908c069e3e8c975ed51d9697",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_coeff": {
+        "dtype": "torch.float32",
+        "sha256": "551230c50dde0c40c8f964e75a29b851c1a6cdf820006a8a5dd26bb34c83d5d4",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_phase": {
+        "dtype": "torch.float32",
+        "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "log_lagrangian": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "log_temperature": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "raw_friction": {
+        "dtype": "torch.float32",
+        "sha256": "55bbaef7eb6941400054c40d46c9feafaf4bfa67e38edb649353692227fc91c2",
+        "shape": [
+          29
+        ]
+      }
+    },
+    "format_version": 3,
+    "objective": null,
+    "payload_keys": [
+      "action_bounds",
+      "actor",
+      "actor_normalizer",
+      "actor_optimizer",
+      "auxiliary_predictor",
+      "critic",
+      "critic_normalizer",
+      "critic_optimizer",
+      "format_version",
+      "global_transitions",
+      "iteration",
+      "metadata",
+      "profile",
+      "reference_actor",
+      "resolved_config",
+      "rng",
+      "scaler",
+      "score_architecture",
+      "storage",
+      "support_restarts"
+    ],
+    "profile": "canonical_reverse_base",
+    "provenance": "seeded_initialized_fixture",
+    "seed": 41,
+    "training_mode": null
+  },
+  "depth_dagger_v1": {
+    "action": [
+      [
+        0.007078603375703096,
+        -0.007112760096788406,
+        0.03063387982547283,
+        -0.05542147904634476,
+        0.04982927069067955,
+        0.04701322317123413,
+        0.03073604591190815,
+        0.03845015540719032,
+        0.02214052900671959,
+        -0.06625014543533325,
+        0.06179956719279289,
+        0.046697504818439484
+      ]
+    ],
+    "algorithm": "routed_depth_dagger",
+    "format_version": 1,
+    "observation_schema": {
+      "camera": {
+        "camera_clip": [
+          -0.5,
+          0.5
+        ],
+        "camera_noise": {
+          "kind": "gaussian",
+          "mean": 0.0,
+          "std": 0.0115470054,
+          "units": "normalized"
+        },
+        "far": 3.0,
+        "fovy": 58.0,
+        "latency_steps": 7,
+        "near": 0.3,
+        "normalized_range": [
+          -0.5,
+          0.5
+        ],
+        "parent_body": "robot/base_link",
+        "pos": [
+          0.35,
+          0.0,
+          0.1
+        ],
+        "quat": [
+          0.6472,
+          0.2848,
+          -0.2848,
+          -0.6472
+        ],
+        "sensor": "front_depth",
+        "storage_dtype": "float32"
+      },
+      "critic_observation_dim": 1222,
+      "forward_scan_rays": 961,
+      "groups": {
+        "actor": [
+          47
+        ],
+        "camera": [
+          1,
+          58,
+          87
+        ],
+        "critic": [
+          1222
+        ]
+      },
+      "task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+      "teacher_kind": "actor_camera",
+      "version": 2
+    },
+    "payload_keys": [
+      "algorithm",
+      "clocks",
+      "format_version",
+      "optimizer",
+      "resolved_config",
+      "rng",
+      "schemas",
+      "storage",
+      "student"
+    ],
+    "provenance": "seeded_initialized_fixture_with_mocked_teacher",
+    "seed": 41,
+    "student_state": {
+      "cnns.camera.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "7313ad70ad366c2f91f1891263bb6e08c885f38b130f6593ba940e1c942e15a4",
+        "shape": [
+          16
+        ]
+      },
+      "cnns.camera.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "f1979ac07c9259826beb88f0719a20b792bc4668fd9a0de1250f5f275c106fc1",
+        "shape": [
+          16,
+          1,
+          5,
+          5
+        ]
+      },
+      "cnns.camera.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "177bbd88c0eec39dc20d9dc03cfaf7763bea53aa88b36b9d1a32a87958a4fbed",
+        "shape": [
+          32
+        ]
+      },
+      "cnns.camera.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "0b6002654144ff2989c21eed8d147ad1376dc243d2293654b392db6320fa5683",
+        "shape": [
+          32,
+          16,
+          3,
+          3
+        ]
+      },
+      "cnns.camera.4.bias": {
+        "dtype": "torch.float32",
+        "sha256": "83c7c2c5a9372eb140e95404cb313b61fcba59ba88acdebf11467969e80f065c",
+        "shape": [
+          64
+        ]
+      },
+      "cnns.camera.4.weight": {
+        "dtype": "torch.float32",
+        "sha256": "855da4d599a7bb7440e4602028fc8e973e50279cf3910be7558490abf17485fe",
+        "shape": [
+          64,
+          32,
+          3,
+          3
+        ]
+      },
+      "mlp.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "07d5c9725d8901e15dac9fc1a11449ffabf6869adfe6e7c9ac185a5764666fc8",
+        "shape": [
+          512
+        ]
+      },
+      "mlp.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "27155472f4b8e277ea33ad64ef12406f4c5fdb7f37a1ad6cda3df56818212a0d",
+        "shape": [
+          512,
+          111
+        ]
+      },
+      "mlp.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "3a1a6a5fc57d708f4226d4ead22ca5523b1a8738396ff17d988bc09dab1eef8b",
+        "shape": [
+          256
+        ]
+      },
+      "mlp.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "a0a290d83db6c3951c83826fc3d3e26f6a99da41ea41ca7f3ae6631217f5aad3",
+        "shape": [
+          256,
+          512
+        ]
+      },
+      "mlp.4.bias": {
+        "dtype": "torch.float32",
+        "sha256": "afc2a04a0e93cd20ef15207d170c4892f6d9ef700f3c780cdf4d4707721a9925",
+        "shape": [
+          128
+        ]
+      },
+      "mlp.4.weight": {
+        "dtype": "torch.float32",
+        "sha256": "5a6c8584fb334fd5fce3a040ab43d534c8a5052aa7e8bc06724d5cd66f506443",
+        "shape": [
+          128,
+          256
+        ]
+      },
+      "mlp.6.bias": {
+        "dtype": "torch.float32",
+        "sha256": "43bd6439cf1ea942acb2f1c56300872b97a16b27238681ed8a4ff7d324a50ff7",
+        "shape": [
+          12
+        ]
+      },
+      "mlp.6.weight": {
+        "dtype": "torch.float32",
+        "sha256": "6c52ccd740e0b23bb71caf6fb6e746bfe8efd5d83cc893ac68fa052e4fd9192f",
+        "shape": [
+          12,
+          128
+        ]
+      },
+      "obs_normalizer._mean": {
+        "dtype": "torch.float32",
+        "sha256": "e37ce3b00a1f15b3de62029972345420b76313a885c6ccc6e3b5547857b3ecc6",
+        "shape": [
+          1,
+          47
+        ]
+      },
+      "obs_normalizer._std": {
+        "dtype": "torch.float32",
+        "sha256": "4345aa042552a96a5ec0202c4d851c1ab7fab694074b64041674453cd4bd33ea",
+        "shape": [
+          1,
+          47
+        ]
+      },
+      "obs_normalizer._var": {
+        "dtype": "torch.float32",
+        "sha256": "4345aa042552a96a5ec0202c4d851c1ab7fab694074b64041674453cd4bd33ea",
+        "shape": [
+          1,
+          47
+        ]
+      },
+      "obs_normalizer.count": {
+        "dtype": "torch.int64",
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "shape": []
+      }
+    }
+  },
+  "depth_schema1_v5": {
+    "actions": {
+      "ode": [
+        [
+          -1.793257474899292,
+          1.0565667152404785,
+          0.8112346529960632,
+          1.3160083293914795,
+          -0.2518153786659241,
+          -2.3935256004333496,
+          -1.818660855293274,
+          -2.4678218364715576,
+          4.181674480438232,
+          0.41308078169822693,
+          1.0660583972930908,
+          -3.011455535888672
+        ]
+      ],
+      "sde": [
+        [
+          -1.7777378559112549,
+          1.8903899192810059,
+          -2.4645135402679443,
+          1.782191514968872,
+          -0.8313038945198059,
+          -2.696970224380493,
+          -1.792331576347351,
+          -2.4009058475494385,
+          4.183338165283203,
+          -0.12627726793289185,
+          1.8223811388015747,
+          -3.0114006996154785
+        ]
+      ]
+    },
+    "actor_state": {
+      "base_dt": {
+        "dtype": "torch.float32",
+        "sha256": "31b67dba7cfd6e2d7540f9c96d90a45b8f2d44956620723024d4e1beeacd4602",
+        "shape": []
+      },
+      "dt_factors": {
+        "dtype": "torch.float32",
+        "sha256": "377e5fadbe0b7f3028f10fc3d454c9944d20aa430814bd2d75b99a2060a42839",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.depth_encoder.cnn.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "7313ad70ad366c2f91f1891263bb6e08c885f38b130f6593ba940e1c942e15a4",
+        "shape": [
+          16
+        ]
+      },
+      "forward_score.depth_encoder.cnn.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "f1979ac07c9259826beb88f0719a20b792bc4668fd9a0de1250f5f275c106fc1",
+        "shape": [
+          16,
+          1,
+          5,
+          5
+        ]
+      },
+      "forward_score.depth_encoder.cnn.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "177bbd88c0eec39dc20d9dc03cfaf7763bea53aa88b36b9d1a32a87958a4fbed",
+        "shape": [
+          32
+        ]
+      },
+      "forward_score.depth_encoder.cnn.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "0b6002654144ff2989c21eed8d147ad1376dc243d2293654b392db6320fa5683",
+        "shape": [
+          32,
+          16,
+          3,
+          3
+        ]
+      },
+      "forward_score.depth_encoder.cnn.4.bias": {
+        "dtype": "torch.float32",
+        "sha256": "83c7c2c5a9372eb140e95404cb313b61fcba59ba88acdebf11467969e80f065c",
+        "shape": [
+          64
+        ]
+      },
+      "forward_score.depth_encoder.cnn.4.weight": {
+        "dtype": "torch.float32",
+        "sha256": "855da4d599a7bb7440e4602028fc8e973e50279cf3910be7558490abf17485fe",
+        "shape": [
+          64,
+          32,
+          3,
+          3
+        ]
+      },
+      "forward_score.net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "188c1326dae6003f82c4879c579a4ef8c006fd8f9330f52c786dff119c293bee",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "eadc057195ab9e194ad908e1147e6c87088326ffe92a4a134694f3f287bbd728",
+        "shape": [
+          8,
+          139
+        ]
+      },
+      "forward_score.net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "ac1bd025a836fd682b68d146c1cf2d7fb6e9211fb6ea04baff8504f19ff2cc48",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "583309c85f005a1ebdb62fb5a456c25baea0066e26366331e3bae8e6b43a3122",
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "forward_score.net.3.bias": {
+        "dtype": "torch.float32",
+        "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.3.weight": {
+        "dtype": "torch.float32",
+        "sha256": "4f05df05f8da9356bd66425351f166a5f7305b7c805e6900d9ec0f50790c9886",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.5.bias": {
+        "dtype": "torch.float32",
+        "sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+        "shape": [
+          12
+        ]
+      },
+      "forward_score.net.5.weight": {
+        "dtype": "torch.float32",
+        "sha256": "f0d08dd3c10c546a481435d0c82f5083b0b3988d0f1c02676914d8647575903c",
+        "shape": [
+          12,
+          8
+        ]
+      },
+      "forward_score.time_coder.mlp.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "dd3e25f790c08577e6e05336f4b39eafc297e24b4788f83cfba8c309b75839e5",
+        "shape": [
+          32
+        ]
+      },
+      "forward_score.time_coder.mlp.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "de0c12b569801f314abc291929dae7087fad1fc9824764452a9cff823478e72b",
+        "shape": [
+          32,
+          64
+        ]
+      },
+      "forward_score.time_coder.mlp.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "d011ba743f4a44ec568993b99a61eb85f26f3ece6bffb5709de0d2f0f1e9ae62",
+        "shape": [
+          16
+        ]
+      },
+      "forward_score.time_coder.mlp.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "7d54ac9b22e16e5ba3a29652b2f10011dcb9aedfbbc7255976ecd969dac1b569",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_coeff": {
+        "dtype": "torch.float32",
+        "sha256": "551230c50dde0c40c8f964e75a29b851c1a6cdf820006a8a5dd26bb34c83d5d4",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_phase": {
+        "dtype": "torch.float32",
+        "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "log_lagrangian": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "log_temperature": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "raw_friction": {
+        "dtype": "torch.float32",
+        "sha256": "687cd55e25fce1f119ae4d2c25016b7f36c17d55315a75b91b91f372e23f2ab7",
+        "shape": [
+          12
+        ]
+      }
+    },
+    "format_version": 5,
+    "objective": null,
+    "payload_keys": [
+      "action_bounds",
+      "actor",
+      "actor_normalizer",
+      "actor_normalizer_schema",
+      "actor_optimizer",
+      "auxiliary_predictor",
+      "critic",
+      "critic_normalizer",
+      "critic_optimizer",
+      "format_version",
+      "global_transitions",
+      "iteration",
+      "metadata",
+      "observation_schema",
+      "profile",
+      "reference_actor",
+      "resolved_config",
+      "rng",
+      "scaler",
+      "score_architecture",
+      "storage",
+      "support_restarts"
+    ],
+    "profile": "canonical_reverse_base",
+    "provenance": "seeded_initialized_fixture",
+    "seed": 41,
+    "training_mode": null
+  },
+  "depth_schema2_v5": {
+    "actions": {
+      "ode": [
+        [
+          -1.793257474899292,
+          1.0565667152404785,
+          0.8112346529960632,
+          1.3160083293914795,
+          -0.2518153786659241,
+          -2.3935256004333496,
+          -1.818660855293274,
+          -2.4678218364715576,
+          4.181674480438232,
+          0.41308078169822693,
+          1.0660583972930908,
+          -3.011455535888672
+        ]
+      ],
+      "sde": [
+        [
+          -1.7777378559112549,
+          1.8903899192810059,
+          -2.4645135402679443,
+          1.782191514968872,
+          -0.8313038945198059,
+          -2.696970224380493,
+          -1.792331576347351,
+          -2.4009058475494385,
+          4.183338165283203,
+          -0.12627726793289185,
+          1.8223811388015747,
+          -3.0114006996154785
+        ]
+      ]
+    },
+    "actor_state": {
+      "base_dt": {
+        "dtype": "torch.float32",
+        "sha256": "31b67dba7cfd6e2d7540f9c96d90a45b8f2d44956620723024d4e1beeacd4602",
+        "shape": []
+      },
+      "dt_factors": {
+        "dtype": "torch.float32",
+        "sha256": "377e5fadbe0b7f3028f10fc3d454c9944d20aa430814bd2d75b99a2060a42839",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.depth_encoder.cnn.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "7313ad70ad366c2f91f1891263bb6e08c885f38b130f6593ba940e1c942e15a4",
+        "shape": [
+          16
+        ]
+      },
+      "forward_score.depth_encoder.cnn.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "f1979ac07c9259826beb88f0719a20b792bc4668fd9a0de1250f5f275c106fc1",
+        "shape": [
+          16,
+          1,
+          5,
+          5
+        ]
+      },
+      "forward_score.depth_encoder.cnn.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "177bbd88c0eec39dc20d9dc03cfaf7763bea53aa88b36b9d1a32a87958a4fbed",
+        "shape": [
+          32
+        ]
+      },
+      "forward_score.depth_encoder.cnn.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "0b6002654144ff2989c21eed8d147ad1376dc243d2293654b392db6320fa5683",
+        "shape": [
+          32,
+          16,
+          3,
+          3
+        ]
+      },
+      "forward_score.depth_encoder.cnn.4.bias": {
+        "dtype": "torch.float32",
+        "sha256": "83c7c2c5a9372eb140e95404cb313b61fcba59ba88acdebf11467969e80f065c",
+        "shape": [
+          64
+        ]
+      },
+      "forward_score.depth_encoder.cnn.4.weight": {
+        "dtype": "torch.float32",
+        "sha256": "855da4d599a7bb7440e4602028fc8e973e50279cf3910be7558490abf17485fe",
+        "shape": [
+          64,
+          32,
+          3,
+          3
+        ]
+      },
+      "forward_score.net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "188c1326dae6003f82c4879c579a4ef8c006fd8f9330f52c786dff119c293bee",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "eadc057195ab9e194ad908e1147e6c87088326ffe92a4a134694f3f287bbd728",
+        "shape": [
+          8,
+          139
+        ]
+      },
+      "forward_score.net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "ac1bd025a836fd682b68d146c1cf2d7fb6e9211fb6ea04baff8504f19ff2cc48",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "583309c85f005a1ebdb62fb5a456c25baea0066e26366331e3bae8e6b43a3122",
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "forward_score.net.3.bias": {
+        "dtype": "torch.float32",
+        "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.3.weight": {
+        "dtype": "torch.float32",
+        "sha256": "4f05df05f8da9356bd66425351f166a5f7305b7c805e6900d9ec0f50790c9886",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.5.bias": {
+        "dtype": "torch.float32",
+        "sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+        "shape": [
+          12
+        ]
+      },
+      "forward_score.net.5.weight": {
+        "dtype": "torch.float32",
+        "sha256": "f0d08dd3c10c546a481435d0c82f5083b0b3988d0f1c02676914d8647575903c",
+        "shape": [
+          12,
+          8
+        ]
+      },
+      "forward_score.time_coder.mlp.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "dd3e25f790c08577e6e05336f4b39eafc297e24b4788f83cfba8c309b75839e5",
+        "shape": [
+          32
+        ]
+      },
+      "forward_score.time_coder.mlp.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "de0c12b569801f314abc291929dae7087fad1fc9824764452a9cff823478e72b",
+        "shape": [
+          32,
+          64
+        ]
+      },
+      "forward_score.time_coder.mlp.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "d011ba743f4a44ec568993b99a61eb85f26f3ece6bffb5709de0d2f0f1e9ae62",
+        "shape": [
+          16
+        ]
+      },
+      "forward_score.time_coder.mlp.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "7d54ac9b22e16e5ba3a29652b2f10011dcb9aedfbbc7255976ecd969dac1b569",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_coeff": {
+        "dtype": "torch.float32",
+        "sha256": "551230c50dde0c40c8f964e75a29b851c1a6cdf820006a8a5dd26bb34c83d5d4",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_phase": {
+        "dtype": "torch.float32",
+        "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "log_lagrangian": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "log_temperature": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "raw_friction": {
+        "dtype": "torch.float32",
+        "sha256": "687cd55e25fce1f119ae4d2c25016b7f36c17d55315a75b91b91f372e23f2ab7",
+        "shape": [
+          12
+        ]
+      }
+    },
+    "format_version": 5,
+    "objective": null,
+    "payload_keys": [
+      "action_bounds",
+      "actor",
+      "actor_normalizer",
+      "actor_normalizer_schema",
+      "actor_optimizer",
+      "auxiliary_predictor",
+      "critic",
+      "critic_normalizer",
+      "critic_optimizer",
+      "format_version",
+      "global_transitions",
+      "iteration",
+      "metadata",
+      "observation_schema",
+      "profile",
+      "reference_actor",
+      "resolved_config",
+      "rng",
+      "scaler",
+      "score_architecture",
+      "storage",
+      "support_restarts"
+    ],
+    "profile": "canonical_reverse_base",
+    "provenance": "seeded_initialized_fixture",
+    "seed": 41,
+    "training_mode": null
+  },
+  "forward_v4": {
+    "actions": {
+      "ode": [
+        [
+          -0.6672938466072083,
+          0.738800048828125,
+          0.893190324306488,
+          -0.2586051821708679,
+          0.051983632147312164,
+          0.33209723234176636,
+          -0.430960088968277,
+          0.19130758941173553,
+          0.16135498881340027,
+          0.10219082236289978,
+          0.19188040494918823,
+          0.2865231931209564,
+          0.1786348819732666,
+          -0.17074984312057495,
+          -0.14161399006843567,
+          -0.31941884756088257,
+          0.11648344993591309,
+          -0.13022692501544952,
+          -0.04627392068505287,
+          -0.4500807821750641,
+          -0.773069441318512,
+          -0.88762366771698,
+          0.05131492018699646,
+          0.878791093826294,
+          0.5154707431793213,
+          0.7020909190177917,
+          -0.9626283645629883,
+          0.8019479513168335,
+          0.7017496228218079
+        ]
+      ],
+      "sde": [
+        [
+          -0.885241687297821,
+          0.8197544813156128,
+          0.7630898952484131,
+          -0.08859769254922867,
+          -0.0037779926788061857,
+          0.8571404814720154,
+          0.7433217167854309,
+          0.6478027701377869,
+          0.7651404738426208,
+          0.37531861662864685,
+          0.4878060519695282,
+          0.6027355790138245,
+          0.6284487843513489,
+          -0.3598901629447937,
+          -0.2554343342781067,
+          0.7895206809043884,
+          0.06612493097782135,
+          0.0511324368417263,
+          -0.2901540696620941,
+          0.4667317867279053,
+          -0.8243681788444519,
+          -0.8109958171844482,
+          0.517673134803772,
+          0.9417141079902649,
+          0.7936750650405884,
+          0.6505380272865295,
+          -0.9891738295555115,
+          0.8762774467468262,
+          -0.3890688121318817
+        ]
+      ]
+    },
+    "actor_state": {
+      "base_dt": {
+        "dtype": "torch.float32",
+        "sha256": "31b67dba7cfd6e2d7540f9c96d90a45b8f2d44956620723024d4e1beeacd4602",
+        "shape": []
+      },
+      "dt_factors": {
+        "dtype": "torch.float32",
+        "sha256": "377e5fadbe0b7f3028f10fc3d454c9944d20aa430814bd2d75b99a2060a42839",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "ca495eb5f1be75aae033012fc693f5791e1685ad8a814487a35c961756cb925c",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "22f12d2cc98039da5db3001006ca07240e9c76b297d8acc73ef6b980bfcbfd92",
+        "shape": [
+          8,
+          330
+        ]
+      },
+      "forward_score.net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+        "shape": [
+          29
+        ]
+      },
+      "forward_score.net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "f59e79923d6f6798a48bfc28737e5284135a50d66143657222ac1ec85f2c8d59",
+        "shape": [
+          29,
+          8
+        ]
+      },
+      "forward_score.time_coder.mlp.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "cb27be9fa30312778268b704a578629f2a055910a359b05a0378a928213183a5",
+        "shape": [
+          32
+        ]
+      },
+      "forward_score.time_coder.mlp.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "767519d987d11da484968e057e02896b49ec1691b3133a7c6d4782bc56242bae",
+        "shape": [
+          32,
+          64
+        ]
+      },
+      "forward_score.time_coder.mlp.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "8e83940fcbe929b93eed6f22f6ce4539095cccb2082588bc568f72b1d43d8f26",
+        "shape": [
+          16
+        ]
+      },
+      "forward_score.time_coder.mlp.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "3da515d40330ec1aa7ba0a4f3e188082259309b3908c069e3e8c975ed51d9697",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_coeff": {
+        "dtype": "torch.float32",
+        "sha256": "551230c50dde0c40c8f964e75a29b851c1a6cdf820006a8a5dd26bb34c83d5d4",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "forward_score.time_coder.timestep_phase": {
+        "dtype": "torch.float32",
+        "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "shape": [
+          1,
+          32
+        ]
+      },
+      "log_lagrangian": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "log_temperature": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "raw_friction": {
+        "dtype": "torch.float32",
+        "sha256": "55bbaef7eb6941400054c40d46c9feafaf4bfa67e38edb649353692227fc91c2",
+        "shape": [
+          29
+        ]
+      }
+    },
+    "format_version": 4,
+    "objective": null,
+    "payload_keys": [
+      "action_bounds",
+      "actor",
+      "actor_normalizer",
+      "actor_optimizer",
+      "auxiliary_predictor",
+      "critic",
+      "critic_normalizer",
+      "critic_optimizer",
+      "format_version",
+      "global_transitions",
+      "iteration",
+      "metadata",
+      "profile",
+      "reference_actor",
+      "resolved_config",
+      "rng",
+      "scaler",
+      "score_architecture",
+      "storage",
+      "support_restarts"
+    ],
+    "profile": "forward_trajectory_kl_base",
+    "provenance": "seeded_initialized_fixture",
+    "seed": 41,
+    "training_mode": null
+  },
+  "gaussian_v5": {
+    "actions": {
+      "ode": [
+        [
+          -0.033842261880636215,
+          0.10762955993413925,
+          0.18922866880893707,
+          -0.06477072834968567,
+          -0.1717289388179779,
+          0.022445198148489,
+          -0.04311858117580414,
+          0.13154461979866028
+        ]
+      ],
+      "sde": [
+        [
+          -0.8951712846755981,
+          0.3289753496646881,
+          0.22182072699069977,
+          0.27757778763771057,
+          -0.1857861876487732,
+          -0.5298330187797546,
+          -0.8416171669960022,
+          -0.8742285966873169
+        ]
+      ]
+    },
+    "actor_state": {
+      "log_lagrangian": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "log_temperature": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "mean_net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "0115f74a4f1952dadd897dfa8b60d78a705070e96bd73a45d8a65167d52067cf",
+        "shape": [
+          32
+        ]
+      },
+      "mean_net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "0dc1bd016c3d6e7439333517944cdacc92f6ff4d2bb6d5bf1816025f8657e06a",
+        "shape": [
+          32,
+          48
+        ]
+      },
+      "mean_net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "512b7562bc1f1ef8f81b09daa9ce7e610dc7cd32d38e02362f1398bffc0baf6f",
+        "shape": [
+          32
+        ]
+      },
+      "mean_net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "feb1d64847561f49fd870163a2450f3a29865179a6f922986e606b8d3f8c09aa",
+        "shape": [
+          32,
+          32
+        ]
+      },
+      "mean_net.4.bias": {
+        "dtype": "torch.float32",
+        "sha256": "a383bf275439d809e060fd19f3303ec89141a75f5d3b116023a44e3770cae6b0",
+        "shape": [
+          8
+        ]
+      },
+      "mean_net.4.weight": {
+        "dtype": "torch.float32",
+        "sha256": "fa7c0f131e26a7361fd221d96d00542c75098af01b373c3c2785ae60b276849d",
+        "shape": [
+          8,
+          32
+        ]
+      },
+      "raw_log_sigma": {
+        "dtype": "torch.float32",
+        "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+        "shape": [
+          8
+        ]
+      }
+    },
+    "format_version": 5,
+    "objective": null,
+    "payload_keys": [
+      "action_bounds",
+      "actor",
+      "actor_normalizer",
+      "actor_optimizer",
+      "auxiliary_predictor",
+      "critic",
+      "critic_normalizer",
+      "critic_optimizer",
+      "format_version",
+      "global_transitions",
+      "iteration",
+      "metadata",
+      "profile",
+      "reference_actor",
+      "resolved_config",
+      "rng",
+      "scaler",
+      "score_architecture",
+      "storage",
+      "support_restarts"
+    ],
+    "profile": "gaussian_reverse_base",
+    "provenance": "seeded_initialized_fixture",
+    "seed": 41,
+    "training_mode": null
+  },
+  "legacy_v1": {
+    "actions": {
+      "ode": [
+        [
+          -0.6304359436035156,
+          0.7633270621299744,
+          0.8827741146087646,
+          -0.2852814495563507,
+          0.013639599084854126,
+          0.40468862652778625,
+          -0.39661896228790283,
+          0.2423347532749176,
+          0.10159997642040253,
+          0.11859598010778427,
+          0.11918103694915771,
+          0.32532259821891785,
+          0.20178107917308807,
+          -0.07530951499938965,
+          -0.1874915361404419,
+          -0.21295180916786194,
+          0.15848933160305023,
+          -0.05731223151087761,
+          -0.005667821504175663,
+          -0.39523836970329285,
+          -0.7406056523323059,
+          -0.8823108077049255,
+          0.12291841208934784,
+          0.8577411770820618,
+          0.49761679768562317,
+          0.7074140310287476,
+          -0.9589285850524902,
+          0.8163716793060303,
+          0.6633732318878174
+        ]
+      ],
+      "sde": [
+        [
+          -0.8739101886749268,
+          0.8347011208534241,
+          0.7392246127128601,
+          -0.11341282725334167,
+          -0.05702314153313637,
+          0.8815112709999084,
+          0.7745834589004517,
+          0.6801463961601257,
+          0.7372981309890747,
+          0.3776325285434723,
+          0.44160252809524536,
+          0.6378720998764038,
+          0.644910454750061,
+          -0.2756642699241638,
+          -0.29845356941223145,
+          0.8332345485687256,
+          0.11937031149864197,
+          0.1264529675245285,
+          -0.26630690693855286,
+          0.5343796610832214,
+          -0.8013927340507507,
+          -0.8020606637001038,
+          0.5794981718063354,
+          0.9327426552772522,
+          0.7876893281936646,
+          0.6626471281051636,
+          -0.9884061813354492,
+          0.8876726627349854,
+          -0.4535459578037262
+        ]
+      ]
+    },
+    "actor_state": {
+      "backward_score.net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "7b13ef34f7f34c61964a631b1dcc6694c9c9bcea559ae957c5c5ed4ae1e380b8",
+        "shape": [
+          8
+        ]
+      },
+      "backward_score.net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "814f71c220749a8419e8673749f231a2f495f10daac3243d8684d98e918def8c",
+        "shape": [
+          8,
+          346
+        ]
+      },
+      "backward_score.net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "a6eec966cc8f33491fc5822bf6af00061c7a0b26fbe684c3d5fc8e2f2d458cfa",
+        "shape": [
+          29
+        ]
+      },
+      "backward_score.net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "c6e458a46f22a2733f2a766b3027d036365d9f6191972fb1eae32d728f0e07b9",
+        "shape": [
+          29,
+          8
+        ]
+      },
+      "forward_score.net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "bfffdf787d16526bf1b9a90eee931ef04bc48288e34227e748ca236ea6ebb0dd",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "931edb52cbde2180de568bb2dd7326759c106a33b57fb52ddb616b4e18b49e7f",
+        "shape": [
+          8,
+          346
+        ]
+      },
+      "forward_score.net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "6afb046af3c056a3b4b461fd4064c3146c6fe1cfec37463d20c49cf821babb87",
+        "shape": [
+          29
+        ]
+      },
+      "forward_score.net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "9f590c457e3f69e2bb54fcc67454c464ee706743bd2ecadff4769d189019d7f2",
+        "shape": [
+          29,
+          8
+        ]
+      },
+      "log_lagrangian": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "log_temperature": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "raw_dt": {
+        "dtype": "torch.float32",
+        "sha256": "a7c35a9814446597f2a1b4d6d04816cfbca61ca504e4fa3d9bcf340b3e6a589f",
+        "shape": [
+          2
+        ]
+      },
+      "raw_friction": {
+        "dtype": "torch.float32",
+        "sha256": "55bbaef7eb6941400054c40d46c9feafaf4bfa67e38edb649353692227fc91c2",
+        "shape": [
+          29
+        ]
+      }
+    },
+    "format_version": 1,
+    "objective": null,
+    "payload_keys": [
+      "action_bounds",
+      "actor",
+      "actor_normalizer",
+      "actor_optimizer",
+      "auxiliary_predictor",
+      "critic",
+      "critic_normalizer",
+      "critic_optimizer",
+      "format_version",
+      "global_transitions",
+      "iteration",
+      "metadata",
+      "reference_actor",
+      "resolved_config",
+      "rng",
+      "scaler",
+      "score_architecture",
+      "storage",
+      "support_restarts"
+    ],
+    "profile": null,
+    "provenance": "seeded_initialized_fixture",
+    "seed": 123,
+    "training_mode": null
+  },
+  "legacy_v2": {
+    "actions": {
+      "ode": [
+        [
+          -0.6304359436035156,
+          0.7633270621299744,
+          0.8827741146087646,
+          -0.2852814495563507,
+          0.013639599084854126,
+          0.40468862652778625,
+          -0.39661896228790283,
+          0.2423347532749176,
+          0.10159997642040253,
+          0.11859598010778427,
+          0.11918103694915771,
+          0.32532259821891785,
+          0.20178107917308807,
+          -0.07530951499938965,
+          -0.1874915361404419,
+          -0.21295180916786194,
+          0.15848933160305023,
+          -0.05731223151087761,
+          -0.005667821504175663,
+          -0.39523836970329285,
+          -0.7406056523323059,
+          -0.8823108077049255,
+          0.12291841208934784,
+          0.8577411770820618,
+          0.49761679768562317,
+          0.7074140310287476,
+          -0.9589285850524902,
+          0.8163716793060303,
+          0.6633732318878174
+        ]
+      ],
+      "sde": [
+        [
+          -0.8739101886749268,
+          0.8347011208534241,
+          0.7392246127128601,
+          -0.11341282725334167,
+          -0.05702314153313637,
+          0.8815112709999084,
+          0.7745834589004517,
+          0.6801463961601257,
+          0.7372981309890747,
+          0.3776325285434723,
+          0.44160252809524536,
+          0.6378720998764038,
+          0.644910454750061,
+          -0.2756642699241638,
+          -0.29845356941223145,
+          0.8332345485687256,
+          0.11937031149864197,
+          0.1264529675245285,
+          -0.26630690693855286,
+          0.5343796610832214,
+          -0.8013927340507507,
+          -0.8020606637001038,
+          0.5794981718063354,
+          0.9327426552772522,
+          0.7876893281936646,
+          0.6626471281051636,
+          -0.9884061813354492,
+          0.8876726627349854,
+          -0.4535459578037262
+        ]
+      ]
+    },
+    "actor_state": {
+      "backward_score.net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "7b13ef34f7f34c61964a631b1dcc6694c9c9bcea559ae957c5c5ed4ae1e380b8",
+        "shape": [
+          8
+        ]
+      },
+      "backward_score.net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "814f71c220749a8419e8673749f231a2f495f10daac3243d8684d98e918def8c",
+        "shape": [
+          8,
+          346
+        ]
+      },
+      "backward_score.net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "a6eec966cc8f33491fc5822bf6af00061c7a0b26fbe684c3d5fc8e2f2d458cfa",
+        "shape": [
+          29
+        ]
+      },
+      "backward_score.net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "c6e458a46f22a2733f2a766b3027d036365d9f6191972fb1eae32d728f0e07b9",
+        "shape": [
+          29,
+          8
+        ]
+      },
+      "forward_score.net.0.bias": {
+        "dtype": "torch.float32",
+        "sha256": "bfffdf787d16526bf1b9a90eee931ef04bc48288e34227e748ca236ea6ebb0dd",
+        "shape": [
+          8
+        ]
+      },
+      "forward_score.net.0.weight": {
+        "dtype": "torch.float32",
+        "sha256": "931edb52cbde2180de568bb2dd7326759c106a33b57fb52ddb616b4e18b49e7f",
+        "shape": [
+          8,
+          346
+        ]
+      },
+      "forward_score.net.2.bias": {
+        "dtype": "torch.float32",
+        "sha256": "6afb046af3c056a3b4b461fd4064c3146c6fe1cfec37463d20c49cf821babb87",
+        "shape": [
+          29
+        ]
+      },
+      "forward_score.net.2.weight": {
+        "dtype": "torch.float32",
+        "sha256": "9f590c457e3f69e2bb54fcc67454c464ee706743bd2ecadff4769d189019d7f2",
+        "shape": [
+          29,
+          8
+        ]
+      },
+      "log_lagrangian": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "log_temperature": {
+        "dtype": "torch.float32",
+        "sha256": "5da8e6916f598f8557486b900b457e5a818e3961a2d52c1b877345cd8230a522",
+        "shape": [
+          1
+        ]
+      },
+      "raw_dt": {
+        "dtype": "torch.float32",
+        "sha256": "a7c35a9814446597f2a1b4d6d04816cfbca61ca504e4fa3d9bcf340b3e6a589f",
+        "shape": [
+          2
+        ]
+      },
+      "raw_friction": {
+        "dtype": "torch.float32",
+        "sha256": "55bbaef7eb6941400054c40d46c9feafaf4bfa67e38edb649353692227fc91c2",
+        "shape": [
+          29
+        ]
+      }
+    },
+    "format_version": 2,
+    "objective": null,
+    "payload_keys": [
+      "action_bounds",
+      "actor",
+      "actor_normalizer",
+      "actor_optimizer",
+      "auxiliary_predictor",
+      "critic",
+      "critic_normalizer",
+      "critic_optimizer",
+      "format_version",
+      "global_transitions",
+      "iteration",
+      "metadata",
+      "reference_actor",
+      "resolved_config",
+      "rng",
+      "scaler",
+      "score_architecture",
+      "storage",
+      "support_restarts"
+    ],
+    "profile": null,
+    "provenance": "seeded_initialized_fixture",
+    "seed": 123,
+    "training_mode": null
+  }
+}

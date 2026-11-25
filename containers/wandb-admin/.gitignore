@@ -1,0 +1,4 @@
+.venv/
+
+# Generated inventory dumps — regenerate with wandb-inventory.
+wandb-inventory.json

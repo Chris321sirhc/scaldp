@@ -1,0 +1,40 @@
+version: 2
+extends: [l1-trudi-base]
+rows:
+  update:
+    required:
+      - trudi/teacher/task_reward_mean
+      - trudi/teacher/shaped_reward_mean
+      - trudi/teacher/matching_reward_mean
+      - 'trudi/teacher/distance_{quantile}'
+      - 'trudi/teacher/matching_penalty_{quantile}'
+      - trudi/teacher/lambda_value
+      - trudi/teacher/distance_delta
+      - trudi/teacher/dt
+      - trudi/teacher/teacher_raw_max_abs
+      - trudi/teacher/teacher_raw_mean_abs
+      - trudi/teacher/teacher_raw_fraction_outside_support
+      - trudi/teacher/teacher_raw_fraction_coordinates_outside_support
+      - trudi/teacher/teacher_raw_fraction_envs_outside_support
+      - trudi/teacher/projection_delta_mean
+      - trudi/teacher/student_saturation_fraction
+      - trudi/teacher/action_support_unit_box
+      - trudi/teacher/action_support_mean_diameter
+      - trudi/teacher/teacher_queries
+      - trudi/teacher/teacher_query_seconds
+      - trudi/teacher/teacher_query_seconds_per_step
+      - 'trudi/teacher/oracle/share_{family}'
+      - trudi/teacher/oracle/valid_fraction
+      - trudi/teacher/oracle/family_switches
+      # CONTROL-PLANE P3: literal raw, unbounded PPO means before teacher-box
+      # conversion. Valid sampled families only; no teacher saturation metric.
+      - 'trudi/teacher/{valid_family}/action_abs_mean'
+      - 'trudi/teacher/{valid_family}/action_nominal_exceedance'
+      - 'trudi/teacher/family/{visited_family}/{family_field}'
+    optional: [trudi/progress, trudi/teacher/step_seconds, trudi/teacher/transitions_per_second, trudi/teacher/peak_gpu_memory_mb]
+    when:
+      rollout_completions:
+        required: [trudi/teacher/task_episode_return_mean, trudi/teacher/shaped_return_mean]
+  slice:
+    required: ['eval/slice/{gate_field}']
+    optional: ['eval/slice/{eval_extra}', eval/slice/command_seed, eval/slice/terrain_seed]

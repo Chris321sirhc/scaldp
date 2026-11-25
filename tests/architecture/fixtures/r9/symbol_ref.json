@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.inference.fixture",
+  "source": "SymbolRef(\"scaldp.trainers\", \"Base\")\n",
+  "rule": "dependency"
+}

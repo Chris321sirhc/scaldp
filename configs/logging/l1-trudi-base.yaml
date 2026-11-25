@@ -1,0 +1,85 @@
+version: 2
+extends: [l0-common]
+rows:
+  update:
+    required:
+      - trudi/actor_loss
+      - trudi/critic_loss
+      - trudi/auxiliary_loss
+      - trudi/actor_reward
+      - trudi/objective_entropy
+      - 'trudi/{kl_metric}'
+      - 'trudi/{kl_metric}_max'
+      - trudi/kl_violation_fraction
+      - trudi/entropy_temperature
+      - trudi/trust_region_multiplier
+      - 'trudi/actor_term_{actor_term}'
+      - 'trudi/unmasked_{actor_term}_{mask_branch}'
+      - trudi/kl_compliant_fraction
+      - trudi/critic_boundary_fraction
+      - 'trudi/return_target_{summary}'
+      - trudi/policy_entropy
+      - trudi/policy_entropy_unscaled
+      - trudi/policy_entropy_bounds_offset
+      - trudi/soft_reward_offset
+      - trudi/mean_q
+      - trudi/seconds
+      - trudi/diag/critic_truncation_mask_enabled
+    optional: [trudi/diag/critic_truncation_mask_fraction, trudi/env_step_seconds, trudi/update_seconds, trudi/peak_gpu_memory_mb]
+    when:
+      rollout_completions:
+        required: [trudi/episodes_finished, trudi/terminated_fraction]
+      # H-E70: actors without a denoising schedule (the Gaussian arm) report no
+      # eta. Absent stays absent; no fabricated zeros.
+      actor_has_eta:
+        required: [trudi/eta_min, trudi/eta_max, trudi/a_min]
+      # H-E70: the Gaussian arm's live actor extrema are its per-joint sigma.
+      actor_has_sigma:
+        required: [trudi/policy_sigma_min, trudi/policy_sigma_max]
+  eval_single:
+    required: ['eval/{gate_field}']
+    optional: ['eval/{eval_extra}']
+  eval_multi:
+    required: ['eval/{condition}/{gate_field}']
+    optional: ['eval/{condition}/{eval_extra}']
+  eval_zero_single:
+    required: [eval/episodes, eval/transitions]
+    optional: []
+  eval_zero_multi:
+    required: ['eval/{condition}/episodes', 'eval/{condition}/transitions']
+    optional: []
+  eval_slice:
+    required: ['eval/slice/{gate_field}']
+    optional: ['eval/slice/{eval_extra}']
+  eval_stratified:
+    required: ['eval/stratified/row_{terrain_row}/{gate_field}']
+    optional: ['eval/stratified/row_{terrain_row}/{eval_extra}', 'eval/stratified/row_{terrain_row}/{travel_field}']
+  monitor_current:
+    required: ['trudi/diag/monitor_current/{gate_field}', trudi/diag/monitor_current/pelvis_height_mean, trudi/diag/monitor_current/feet_contact_mean, 'trudi/diag/monitor_current/source_row_fraction_{terrain_row}', 'trudi/diag/monitor_current/sampled_row_fraction_{terrain_row}']
+    optional: []
+  evaluation_status:
+    required: [trudi/diag/evaluation_status/attempts, trudi/diag/evaluation_status/completed, trudi/diag/evaluation_status/failed]
+    optional: []
+  clip:
+    required: [media/clip]
+    optional: []
+  clip_perturbed:
+    required: [media/clip_perturbed]
+    optional: []
+  clip_status:
+    required: [media/clip_attempts, media/clip_written, media/clip_failed]
+    optional: []
+diagnostics:
+  eta_bound:
+    optional: [trudi/eta_bound/at_max_fraction, trudi/eta_bound/at_min_fraction, trudi/eta_bound/eta_min, trudi/eta_bound/eta_max, trudi/eta_bound/eta_raw_max]
+  term_gradients:
+    required: ['trudi/grad_norm_actor_term_{actor_term}', trudi/grad_cosine_reward_vs_beta_kl]
+  value_heads:
+    # Namespace migration only: preserve the producer's raw diag_* suffix.
+    # Stripping diag_ was suggested by P1 but is not ratified in the standard.
+    required: [trudi/diag/diag_value_task_mse, trudi/diag/diag_value_teacher_penalty_mse, trudi/diag/diag_action_grad_norm_task, trudi/diag/diag_action_grad_norm_teacher_penalty, trudi/diag/diag_action_grad_cosine_task_vs_teacher_penalty]
+  curriculum_audit:
+    optional: ['trudi/diag/curriculum_audit/{audit_field}', 'trudi/diag/curriculum_audit/row_before/{terrain_row}', 'trudi/diag/curriculum_audit/row_after/{terrain_row}', 'trudi/diag/curriculum_audit/termination_cause/{termination_cause}']
+  monitor_current:
+    required: ['trudi/diag/monitor_current/{gate_field}', trudi/diag/monitor_current/pelvis_height_mean, trudi/diag/monitor_current/feet_contact_mean, 'trudi/diag/monitor_current/source_row_fraction_{terrain_row}', 'trudi/diag/monitor_current/sampled_row_fraction_{terrain_row}']
+config_notes: [run_algorithm, 'evaluation_conditions/{condition}']

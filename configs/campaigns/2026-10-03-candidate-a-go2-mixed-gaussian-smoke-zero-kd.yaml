@@ -1,0 +1,66 @@
+# KIT smoke for configs/trudi/candidate_a_go2_mixed_gaussian_zero_kd.yaml (H-E70): the
+# zero-KD control smoke, lambda 0; identical to the gaussian smoke-kd overlay except
+# lambda. No KD object, no teacher columns — Base TruDi with the tanh-Gaussian actor.
+algorithm_profile: gaussian_reverse_base
+task_id: Unitree-Go2-Rough-G1Cmd
+terrain_family: mixed
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+terrain:
+  num_rows: 10
+  num_cols: 20
+  seed: 0
+  difficulty_range: [0.0, 1.0]
+  restrict_to_teacher_subterrains: true
+  family_allocation: uniform
+training:
+  total_transitions: 4718592
+  checkpoint_interval_transitions: 2621440
+  evaluation_interval_transitions: 2621440
+  video_every_n_evaluations: 0
+evaluation:
+  conditions: []
+  episodes: 40
+monitor_current:
+  enabled: false
+rewards:
+  action_rate_space: tanh
+diffusion:
+  # Dual settings and the action box are load-bearing; steps/initial_std are
+  # inert on this profile and kept only for config-shape parity.
+  steps: 8
+  initial_std: 2.5
+  kl_bound: 0.1
+  kl_start: 0.01
+  entropy_start: 0.01
+  entropy_target_mult: 4.0
+  action_bounds:
+    joints: ['FL_hip_joint', 'FL_thigh_joint', 'FL_calf_joint', 'FR_hip_joint', 'FR_thigh_joint', 'FR_calf_joint', 'RL_hip_joint', 'RL_thigh_joint', 'RL_calf_joint', 'RR_hip_joint', 'RR_thigh_joint', 'RR_calf_joint']
+    b: [-0.34683483839035034, -0.17175859212875366, 0.5443105697631836, 0.2972342371940613, -0.16971725225448608, 0.5559191107749939, -0.3345818519592285, 0.21386975049972534, 0.8150317668914797, 0.3797329068183899, 0.20826232433319092, 0.5824235677719116]
+    c: [1.4509638667106628, 2.5158792614936827, 3.4400553703308105, 1.5350011706352233, 2.4756298422813416, 3.332238233089447, 1.497442650794983, 2.6878166079521177, 3.3684445858001713, 1.524922502040863, 2.5464049100875856, 3.5939165353775024]
+guided_distillation:
+  lambda: 0.0
+  timestep_distribution: uniform
+  delta: 0.02
+  smoothing_std: teacher_std_centre
+  eta_min: 1.0e-4
+  a_min: 0.8
+  kd_seed_offset: 7919
+  kd_sigma_stopgrad: false
+  diagnostics_every: 2
+  teacher:
+    manifest: configs/go2_teachers/artifacts.json
+    families: [stairs, slopes, rough, waves]
+    observation_dim: 234
+    action_dim: 12
+    action_term: joint_pos
+    action_scale: [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+    action_offset: [-0.1, 0.9, -1.8, 0.1, 0.9, -1.8, -0.1, 0.9, -1.8, 0.1, 0.9, -1.8]
+    joint_order: ['FL_hip_joint', 'FL_thigh_joint', 'FL_calf_joint', 'FR_hip_joint', 'FR_thigh_joint', 'FR_calf_joint', 'RL_hip_joint', 'RL_thigh_joint', 'RL_calf_joint', 'RR_hip_joint', 'RR_thigh_joint', 'RR_calf_joint']
+  evaluation:
+    sde_pass: true
+    teacher_action_distance: true
+    huber_delta: 0.25

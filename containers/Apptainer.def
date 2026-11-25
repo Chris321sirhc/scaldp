@@ -1,0 +1,85 @@
+# Apptainer definition mirroring containers/Containerfile, for HPC clusters that
+# run Apptainer/Singularity instead of podman/docker (e.g. JUWELS at JSC, retired).
+#
+# PREFERRED path is to convert the already-built podman image instead of building
+# from this file (no fakeroot/network needed):
+#   # on a machine with podman + the image:
+#   podman save unitree-rl-mjlab:latest -o unitree-rl-mjlab.tar
+#   # on the cluster:
+#   apptainer build unitree-rl-mjlab.sif docker-archive://unitree-rl-mjlab.tar
+#
+# Use THIS file only when you cannot move the tar across. It re-runs apt + uv, so
+# it needs network (JSC HTTP proxy) and fakeroot. Build from the containers/ dir
+# so the %files paths resolve:
+#   cd containers && apptainer build --fakeroot ../unitree-rl-mjlab.sif Apptainer.def
+#
+# See docs/current/deploy.md for the full cluster workflow.
+
+Bootstrap: docker
+From: nvidia/cuda:12.6.3-cudnn-runtime-ubuntu22.04
+
+# Copied into the image *before* %post so uv sync can see them. Paths are relative
+# to the build CWD (run the build from containers/).
+%files
+    pyproject.toml /opt/app/pyproject.toml
+    uv.lock /opt/app/uv.lock
+
+%post
+    set -eux
+    export DEBIAN_FRONTEND=noninteractive
+
+    # Runtime libs: GL/EGL loaders for MUJOCO_GL=egl, GLFW + X11 for the play.py
+    # viewer, git/ca-certificates/curl for general use + fetching uv.
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        libglvnd0 libgl1 libegl1 libgles2 \
+        libglfw3 libx11-6 libxext6 libxrandr2 libxinerama1 libxcursor1 libxi6 \
+        git ca-certificates curl
+    rm -rf /var/lib/apt/lists/*
+
+    # uv: the Containerfile copies it from ghcr.io/astral-sh/uv (multi-stage COPY,
+    # unavailable in a .def); use the standalone installer into a system dir.
+    export UV_INSTALL_DIR=/usr/local/bin
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+
+    # uv-managed Python 3.11 + locked deps baked into /opt/venv (matches Containerfile).
+    export UV_PYTHON_INSTALL_DIR=/opt/uv-python
+    export UV_PROJECT_ENVIRONMENT=/opt/venv
+    export UV_LINK_MODE=copy
+    export UV_HTTP_TIMEOUT=300
+    uv python install 3.11
+    cd /opt/app
+    uv sync --locked --no-dev
+
+    # mjlab's video recorder shells out to ffmpeg; expose the imageio-ffmpeg binary.
+    ln -s "$(/opt/venv/bin/python -c 'import imageio_ffmpeg,sys; sys.stdout.write(imageio_ffmpeg.get_ffmpeg_exe())')" \
+        /usr/local/bin/ffmpeg
+
+    # Bind-mount point for the submodule at runtime (Apptainer < 1.1 needs it to exist).
+    mkdir -p /workspace/unitree_rl_mjlab
+
+%environment
+    export NVIDIA_VISIBLE_DEVICES=all
+    export NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
+    export MUJOCO_GL=egl
+    export PYTHONUNBUFFERED=1
+    # The submodule is bind-mounted read-write; don't litter __pycache__ into it.
+    export PYTHONDONTWRITEBYTECODE=1
+    export PATH=/opt/venv/bin:$PATH
+    # Make `import src.tasks` resolve against the mounted submodule.
+    export PYTHONPATH=/workspace/unitree_rl_mjlab
+    # rsl_rl defaults its logger to wandb (needs a key); disable so runs are offline.
+    export WANDB_MODE=disabled
+    export WANDB_DIR=/workspace/unitree_rl_mjlab/logs
+
+%runscript
+    exec "$@"
+
+%help
+    GPU container for the unitree_rl_mjlab train/play workflow. Run with:
+      apptainer exec --nv \
+        --bind <repo>/unitree_rl_mjlab:/workspace/unitree_rl_mjlab \
+        --bind <logs>:/workspace/unitree_rl_mjlab/logs \
+        --pwd /workspace/unitree_rl_mjlab \
+        unitree-rl-mjlab.sif python scripts/train.py <Task-ID> --env.scene.num-envs=4096
+    See docs/current/deploy.md.

@@ -1,0 +1,83 @@
+# O5 — canonical DP evaluation contract (G11).
+# STATUS: RATIFIED by user 2026-07-14 (decision D1): thresholds as proposed,
+# 100 paired evaluation seeds per cell, offline DP is a reported control only
+# (it does not gate). Prose rationale: docs/continuous/eval-contract-o5.md. Stage-1 v1
+# (P3.3) remains governed by configs/nav_stage1.yaml; this contract covers
+# locomotion P3.2 and the authorized Stage-1 v2 (configs/nav_stage1_v2.yaml).
+ratified: true
+ratified_on: 2026-07-14
+
+policies:
+  teachers: configs/experts.yaml            # the 5 canonical experts, model_4999
+  offline_dp: logs/dp/dp_merged_locomotion/train/checkpoints/last/pretrained_model
+  corrected_dp: logs/dp/dp_loco_corrected/train/checkpoints/last/pretrained_model
+                                            # trained 2026-07-16 (job 14110192, A1 phase);
+                                            # scratch: scaldp-dp-outputs/dp_loco_corrected/...
+
+cells:                                      # terrain × expert-mode evaluation cells
+  - {terrain: flat,     mode: blind,       expert_tag: flat_blind}
+  - {terrain: rough,    mode: blind,       expert_tag: rough_blind}
+  - {terrain: rough,    mode: privileged,  expert_tag: rough_privileged}
+  - {terrain: pyramid,  mode: privileged,  expert_tag: pyramid_privileged}
+  - {terrain: inverted, mode: privileged,  expert_tag: inverted_privileged}
+
+protocol:
+  env: collect_env_cfg                      # matching-terrain collection env, 1 env
+  episode_length_s: 20                      # 1000 steps @ 50 Hz
+  paired_seed_start: 30000                  # evaluation seeds; paired across policies
+  paired_seeds_per_cell: 100                # ratified D1: 100 (halved CI width; the
+                                            # Stage-1 gate failed inside its CI at 50)
+  command_space: forward_yaw_only           # benchmark contract, lin_vel_y = 0
+  inference:
+    use_saved_processors: true              # checkpoint pre/postprocessors, always
+    reset_policy_history_per_episode: true  # POST /reset at every episode boundary
+    n_obs_steps: 2
+    horizon: 16
+    n_action_steps: 8                       # AMENDED for the correction phase by A1
+                                            # (configs/eval_o5_amendment_nas1.yaml,
+                                            # ratified 2026-07-15): n_action_steps=1
+                                            # for correction rollouts, corrected eval,
+                                            # and the offline-control re-run. The
+                                            # chunked offline wave stands as evidence.
+    num_inference_steps: null               # null = trained value (100); changes must
+                                            # be pre-declared here before any run
+  checkpoint_policy: final                  # never relabelled; any `best` rule must be
+                                            # pre-declared before evaluation starts
+
+correction:
+  episodes_per_cell: 20
+  seed_start: 40000                         # disjoint from evaluation by construction;
+                                            # collectors fail without an explicit seed
+  teachers:                                 # privileged correction (D6); flat is blind
+    flat: flat_blind
+    rough: rough_privileged
+    pyramid: pyramid_privileged
+    inverted: inverted_privileged
+  balance: complete_deterministic_episode_replication   # 1:1 offline/correction
+
+metrics:
+  per_episode: [velocity_tracking_error, survival_time_s, termination_reason,
+                raw_action_magnitude_mean]
+  aggregates: [survival_rate, fall_rate, base_contact_rate,
+               velocity_tracking_error_mean]
+  bootstrap_samples: 10000                  # paired 95% CIs mandatory next to every
+                                            # gate metric (reported, not gating)
+
+acceptance:                                 # corrected DP vs its cell expert,
+                                            # point estimates over paired seeds
+  survival_rate_relative_to_expert: 0.90
+  max_fall_rate_increase_pp: 5
+  max_base_contact_rate_increase_pp: 5
+  max_tracking_error_ratio: 1.5
+  all_cells_must_pass: true
+  offline_dp_gates: false                   # offline DP is the reported control only
+
+evidence:
+  wandb_project: scaldp-dp
+  attach_to_policy_training_run: true       # resume same-run; fail-closed like Stage 1
+  videos_per_trained_policy: 1              # rollout from the gated checkpoint
+  summary_files: [summary.json, summary.csv]
+  provenance_hashes: [dp_artifact_tree, expert_checkpoint]
+
+# Filled only after execution; code/config readiness is not a run result.
+runs: {}

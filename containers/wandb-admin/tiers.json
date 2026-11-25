@@ -1,0 +1,185 @@
+{
+  "_comment": [
+    "Prune tiers for the christopher-gabrian wandb account. Chris signed off on the",
+    "shape on 2026-08-20: T5 moves out of 'do not touch' and is thinned to 24 clips.",
+    "NOTHING IS EXECUTED BY DEFAULT. wandb_admin.prune reads this file with --plan and",
+    "still requires --confirm; it has never been run with --confirm.",
+    "Every id was resolved from docs/continuous/run-{overview,details}.md and then",
+    "verified against the live wandb run (state, log_dir, historyLineCount)."
+  ],
+  "entity": "christopher-gabrian",
+  "quota_bytes": 5000000000,
+  "tiers": {
+    "1_delete_run": {
+      "title": "Tier 1 \u2014 delete run outright",
+      "action": "delete the run outright \u2014 it is dead evidence",
+      "prune": {
+        "mode": "run"
+      },
+      "runs": {
+        "mjlab/5s7hsvuv": "6311772_1 Stairs s1 \u2014 134:0 node fault on uc3n075",
+        "mjlab/ijm12b3o": "6311772_8 RoughOnly s2 \u2014 134:0 node fault on uc3n075",
+        "mjlab/58l21v2y": "6311772_9 Waves s0 \u2014 134:0 node fault on uc3n075",
+        "mjlab/7igay3a3": "6311772_10 Waves s1 \u2014 134:0 node fault on uc3n075",
+        "mjlab/d4dhic96": "6311772_11 Waves s2 \u2014 134:0 node fault on uc3n075",
+        "mjlab/aq8ws0rw": "nav-flat-ppo failed first sync; run-details.md:206 'iter-0 only; ignore'",
+        "mjlab/zlraxeah": "T3 Slopes s2 (6300995_5) \u2014 collided run dir, excluded from all claims",
+        "mjlab/bo4oqr3o": "T3 RoughOnly s0 (6300995_6) \u2014 collided run dir, excluded from all claims"
+      }
+    },
+    "2_strip_video": {
+      "title": "Tier 2 \u2014 thin to 3 clips, keep metrics",
+      "action": "delete media/videos/* down to one early, one mid and one final clip",
+      "prune": {
+        "mode": "files",
+        "glob": "media/videos/*",
+        "keep": 3,
+        "strategy": "first-mid-last"
+      },
+      "runs": {
+        "mjlab/qm2f1323": "T3 Stairs s0 (6292829_0)",
+        "mjlab/xnm0fusp": "T3 Stairs s1 (6292829_1)",
+        "mjlab/aq1pzmzs": "T3 Stairs s2 (6292829_2)",
+        "mjlab/0vygc1qw": "T3 Slopes s0 (6300995_3)",
+        "mjlab/0huua74j": "T3 Slopes s1 (6300995_4)",
+        "mjlab/xwzlknps": "T3 RoughOnly s1 (6300995_7)",
+        "mjlab/v94t3gbd": "T3 RoughOnly s2 (6300995_8)",
+        "mjlab/9nw02c8o": "T3 Waves s0 (6300995_9)",
+        "mjlab/kusjw3ke": "T3 Waves s1 (6300995_10)",
+        "mjlab/cmnh57o6": "T3 Waves s2 (6300995_11)",
+        "mjlab/1galn942": "old-contract repair 6311569_0 (roughonly-noisy-s0)",
+        "mjlab/j04l0uor": "old-contract repair 6311623_0 (slopes-noisy-s2)"
+      }
+    },
+    "3_thin_t5": {
+      "title": "Tier 3 \u2014 thin T5 to 24 clips, keep metrics",
+      "action": "delete media/videos/* down to 24 clips evenly spaced across training, final clip included",
+      "prune": {
+        "mode": "files",
+        "glob": "media/videos/*",
+        "keep": 24,
+        "strategy": "evenly-spaced"
+      },
+      "runs": {
+        "mjlab/nuc2c7q4": "T5 Stairs s0",
+        "mjlab/4lm12ijm": "T5 Stairs s1",
+        "mjlab/0jmd1ev0": "T5 Stairs s2",
+        "mjlab/vtj3fgi1": "T5 Slopes s0",
+        "mjlab/utfihdpz": "T5 Slopes s1",
+        "mjlab/ptf78mkz": "T5 Slopes s2",
+        "mjlab/y2fk67f4": "T5 RoughOnly s0",
+        "mjlab/2fvehbrr": "T5 RoughOnly s1",
+        "mjlab/eliwcgyj": "T5 RoughOnly s2",
+        "mjlab/15mxg71f": "T5 Waves s0",
+        "mjlab/zaqvlifd": "T5 Waves s1",
+        "mjlab/6k0kqku0": "T5 Waves s2"
+      }
+    },
+    "4_do_not_touch": {
+      "title": "Tier 4 \u2014 do not touch",
+      "action": "leave alone",
+      "prune": {
+        "mode": "none"
+      },
+      "runs": {
+        "mjlab/muv67nai": "T4 C-TruDi seed 0 Stairs (6304769)",
+        "mjlab/4yb5991a": "T4 C-TruDi seed 0 Slopes (6304769)",
+        "mjlab/7wzqjmj2": "T4 C-TruDi seed 0 RoughOnly (6304769)",
+        "mjlab/qh4rped7": "T4 C-TruDi seed 0 Waves (6304769)"
+      },
+      "projects": [
+        "scaldp-eval"
+      ]
+    }
+  },
+  "caveats": [
+    "## What the retained clips are",
+    "",
+    "Which clips survive matters as much as how many, so the selection is explicit rather than incidental. Files are ordered by the training step parsed out of the filename, not lexically, and every retained set includes the run's **final** clip \u2014 no run is left with its newest surviving clip stranded mid-training.",
+    "",
+    "- **Tier 2** keeps three clips at steps **8 / 5008 / 9924** \u2014 first, middle, last of a 10k-iteration run.",
+    "- **Tier 3** keeps 24 clips at steps **8, 841, 1758, \u2026 19091, 19924**, evenly spaced across the 20k-iteration budget. The last recorded T5 clip is step 19924, not 19999; the checkpoint at 19999 is on scratch and can be re-rendered, so the selection was not contorted to chase it.",
+    "",
+    "Every Tier 2 and Tier 3 run keeps its metrics **and** keeps video, so the standing evidence rule holds throughout. What changes is density: T3 drops from 120 clips to 3, T5 from 240 to 24.",
+    "",
+    "## Caveat \u2014 the T3 comparison gets much coarser",
+    "",
+    "Tier 2 leaves the old-contract T3-vs-T4 comparison numerically untouched \u2014 reward curves, episode length, config and summary all survive \u2014 but three clips per run against T4's ten is a thin visual record. It is enough to show what the baseline gait looks like at the start, the middle and the end, and not enough to watch a failure mode develop. T5, at 24 clips, stays comfortably denser than that.",
+    "",
+    "## Caveat \u2014 clips are not recoverable from wandb",
+    "",
+    "Checkpoints live on cluster scratch, but the rollout videos were rendered during training and only ever existed in wandb. Re-rendering means re-running evaluation against the checkpoints, which is compute you would have to ask for. Treat every deletion in this manifest as permanent.",
+    "",
+    "## Caveat \u2014 the scratch workspace expires 2026-10-12",
+    "",
+    "`pfs7wor9` on KIT is not backed up and expires 2026-10-12 with three extensions left. Pruning wandb while that workspace holds the only other copy narrows the evidence base twice over. Evacuate what matters before signing this off.",
+    "",
+    "## Caveat \u2014 the headroom has to absorb a live campaign",
+    "",
+    "`6362903` is running right now and still writing video. Its two finished terrains hold 15.7 MiB (Stairs) and 14.3 MiB (Slopes), so seed 0 should land near 60 MiB and `6369146`'s seeds 1\u20132 near 120 MiB \u2014 roughly 180 MiB against 0.87 GB of headroom. Comfortable, but the headroom is not free space; it is the campaign's."
+  ],
+  "footnotes": [
+    "## How each Tier 1 id was confirmed",
+    "",
+    "The brief named these by Slurm job or by doc line, not by wandb id. Each was resolved and then checked against the live run before being listed.",
+    "",
+    "| Doc claim | Resolved to | Live check |",
+    "|---|---|---|",
+    "| `6311772_1` Stairs s1, `134:0` after ~90 s | `mjlab/5s7hsvuv` | `state=crashed`, `historyLineCount=0`, `log_dir=\u2026/2026-08-14_13-01-01_stairs-noisy-corrected-v1-s1` |",
+    "| `6311772_8` RoughOnly s2 | `mjlab/ijm12b3o` | `state=crashed`, `historyLineCount=1`, `log_dir=\u2026/2026-08-14_13-05-12_roughonly-noisy-corrected-v1-s2` |",
+    "| `6311772_9` Waves s0 | `mjlab/58l21v2y` | `state=crashed`, `historyLineCount=1`, `log_dir=\u2026/2026-08-14_13-07-24_waves-noisy-corrected-v1-s0` |",
+    "| `6311772_10` Waves s1 | `mjlab/7igay3a3` | `state=crashed`, `historyLineCount=1`, `log_dir=\u2026/2026-08-14_13-09-45_waves-noisy-corrected-v1-s1` |",
+    "| `6311772_11` Waves s2 | `mjlab/d4dhic96` | `state=crashed`, `historyLineCount=1`, `log_dir=\u2026/2026-08-14_13-11-56_waves-noisy-corrected-v1-s2` |",
+    "| run-details.md:206 \u2014 `aq8ws0rw` \"iter-0 only; ignore\" | `mjlab/aq8ws0rw` | `historyLineCount=1` (iteration 0 and nothing else), no video files, 479 KB |",
+    "| run-overview.md:187 \u2014 Slopes s2 and RoughOnly s0 shared one timestamp directory | `mjlab/zlraxeah`, `mjlab/bo4oqr3o` | both carry the **identical** `log_dir=logs/rsl_rl/g1_velocity/2026-08-13_19-03-40` and both display as `2026-08-13_19-03-40`. The collision is visible in wandb, not only on disk. |",
+    "",
+    "The five cascade stubs match the node-fault table at `run-details.md:1313-1323` cell for cell \u2014 Stairs s1, RoughOnly s2, Waves s0/s1/s2 \u2014 and their timestamps (13:01, 13:05, 13:07, 13:09, 13:11) reproduce the eleven-minute cascade described there. **Each holds about 4.9 KB**, so deleting them tidies the run list and reclaims nothing measurable. All 403 MiB of Tier 1 is the two collided T3 cells plus `aq8ws0rw`.",
+    "",
+    "The two Tier 2 repairs were resolved the same way: `mjlab/1galn942` has `log_dir=\u2026/2026-08-14_12-12-25_roughonly-noisy-s0`, matching `6311569_0`'s 12:12:25 start, and `mjlab/j04l0uor` has `\u2026/2026-08-14_12-32-16_slopes-noisy-s2`, matching `6311623_0`'s 12:32:16. Both carry `historyLineCount=10001`, so both ran the full 10k iterations.",
+    "",
+    "## Deferred: the C-TruDi campaign video is a future prune target",
+    "",
+    "Not part of this manifest, by Chris's decision on 2026-08-20: one of the two campaign jobs had already left PENDING, so `configs/trudi/shared.yaml` stays untouched and `6362903` / `6369146` keep their current video density. The knob for a later pass is `training.evaluation_interval_transitions` in `configs/trudi/shared.yaml`, recorded via `trudi/runner.py:438`. Revisit once both jobs are terminal.",
+    "",
+    "## Four things found while resolving the plan",
+    "",
+    "1. **T3 clip counts.** The register says 121 videos per T3 cell. wandb holds **120** for eleven of the twelve \u2014 and **121** for `zlraxeah`, one of the two collided cells. The extra clip is the collision showing up in the file listing as well as the run directory. T5 (240) and T4 (10 per terrain, 40 total) match the docs exactly.",
+    "2. **Two extra dead stubs the plan does not name.** `mjlab/7idx7zpa` (`2026-08-14_12-12-25_slopes-noisy-s2`) and `mjlab/6yvvl4d2` (`2026-08-14_12-16-35_slopes-noisy-s2`) are both `crashed` with one history line \u2014 failed attempts at the `6311623_0` repair before the 12:32:16 run that succeeded. About 4.9 KB each. They look like Tier 1 material but are left unassigned, since no decision covers them.",
+    "3. **`6373204` is not PENDING \u2014 it ran on 2026-08-19 and died.** `scaldp-eval/nio7pm8l` carries `slurm.job_id=6373204`, `array_task_id=0`, `job_name=t5-eval`, `job_nodelist=uc3n106`. It started 2026-08-19T19:45:34Z and last beat at 19:46:20Z \u2014 45 seconds \u2014 with `historyLineCount=0`, `computeSeconds=0` and an empty summary. The register's \"PENDING, est. 2026-08-20T15:50\" is stale by about 20 hours in the wrong direction. Details below; it is untouched by every tier.",
+    "4. **`mjlab/1u8ox1xk` is `6362903` running.** Not an unknown run: it is the third terrain of the C-TruDi seed-0 campaign. Details below; it is untouched by every tier.",
+    "",
+    "## `scaldp-eval/nio7pm8l` \u2014 what the crashed eval actually says",
+    "",
+    "| Field | Value |",
+    "|---|---|",
+    "| Slurm | `job_id=6373204`, `array_task_id=0`, `job_name=t5-eval`, `job_account=ka`, `job_nodelist=uc3n106`, 24 CPUs, 1 GPU |",
+    "| Started | `2026-08-19T19:45:34.727542Z` (`wandb-metadata.json` `startedAt`) |",
+    "| Last heartbeat | `2026-08-19T19:46:20Z` \u2014 **45 seconds of life** |",
+    "| Program | `/workspace/scripts/eval_ppo_reference.py` |",
+    "| Args | `stairs --task Unitree-G1-Stairs-Noisy --episodes 100 --output logs/trudi/t5-finals/stairs/ppo_corrected-s0.json --wandb --wandb-project scaldp-eval --wandb-name eval-stairs-ppo_corrected-s0 --checkpoint logs/rsl_rl/g1_velocity_corrected_v1/2026-08-14_13-01-01_stairs-noisy-corrected-v1-s0/model_19999.pt --training-seed 0 --clip 1.0` |",
+    "| Recorded | nothing \u2014 `historyLineCount=0`, `computeSeconds=0`, `summaryMetrics={}` |",
+    "| Files | two, 5,157 bytes total: `requirements.txt` and `wandb-metadata.json` |",
+    "| Error surface in wandb | **none.** No `output.log`, no `wandb-summary.json`, no system metrics. It died before wandb flushed anything. |",
+    "| Environment | CPython 3.11.15, NVIDIA H100, Linux 5.14.0-570.128.1.el9_6 |",
+    "",
+    "So the job did run, on the right node, with the right contract and the right T5 checkpoint, and it aborted inside a minute having logged nothing. The allocation's `job_end_time` is 2026-08-19T20:08:58Z, ~23 minutes after start, consistent with the `--time=00:25:00` it was submitted under \u2014 so this was not a walltime kill. The stderr is in the cluster's `slurm-logs`, which this session did not touch.",
+    "",
+    "**What this changes:** the gate in cluster-run-ledger session 16 \u2014 \"metrics AND video in `scaldp-eval`\" \u2014 has already failed once, silently, and the register still shows the job as queued. The `--array=1-11` sweep should not be launched off the stale record.",
+    "",
+    "## `mjlab/1u8ox1xk` \u2014 what the live run is",
+    "",
+    "| Field | Value |",
+    "|---|---|",
+    "| Display name | `Unitree-G1-RandomRough-2026-08-20_11-07-37_s0`, group `Unitree-G1-RandomRough` |",
+    "| State | `running` at 2026-08-20T09:31:38Z, started 09:08:33Z |",
+    "| Host | `uc3n103.localdomain` (a `gpu_h100` node) |",
+    "| Program | `/workspace/scripts/train_trudi_mjlab.py` |",
+    "| Args | `Unitree-G1-RandomRough --config configs/trudi/rough.yaml --device cuda:0 --num-envs 8192 --seed 0 --target-minibatch-size 2048 --wandb` |",
+    "| Progress | `train/iteration=9`, `train/transitions=9,437,184`, `evaluation/fall_rate=1.0` at iteration 9 (expected this early) |",
+    "| Accounted bytes | 0 \u2014 the server does not bill a live run; its two clips are not yet in the account total |",
+    "",
+    "**It is `6362903`, the C-TruDi seed-0 campaign, and it started about two days earlier than the register predicts.** Two sibling runs on the same host confirm the sequence: `mjlab/0m0bgt4s` (`Unitree-G1-Stairs`, `configs/trudi/stairs.yaml`) ran 05:51\u219207:23Z and finished, `mjlab/enrztp6d` (`Unitree-G1-Slopes`, `configs/trudi/slopes.yaml`) ran 07:26\u219209:05Z and finished, and this one picked up at 09:08Z. Same seed, same 8192 envs, same `target-minibatch-size 2048`, four terrains sequentially \u2014 the campaign shape `6362903` was submitted with. Waves has not started yet.",
+    "",
+    "The register at `run-overview.md:117` still reads \"seed 0 `6362903` (PENDING, est. 2026-08-22T00:30) \u2026 both verified untouched 2026-08-19\". That was true on 2026-08-19 and is not true now. `RandomRough` is the post-rename name for `RoughOnly` (`cluster-run-ledger.md:57`), so the terrain set is the expected one."
+  ]
+}

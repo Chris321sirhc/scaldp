@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "bundle_id": "p1-locomotion-experts-20260711",
+  "description": "Five canonical locomotion PPO producers plus the validated merged_locomotion dataset consumed by P3.1.",
+  "thesis_critical": true,
+  "run_ids": ["P1"],
+  "job_ids": ["14101787", "14101788", "14101789", "14101790", "14101791"],
+  "wandb_run_ids": [],
+  "config_references": ["configs/experts.yaml", "configs/eval_o5.yaml"],
+  "components": [
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-18_canon-flat/model_4999.pt", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-18_canon-flat/policy.onnx", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-18_canon-flat/params", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-rough-blind/model_4999.pt", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-rough-blind/policy.onnx", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-rough-blind/params", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-rough/model_4999.pt", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-rough/policy.onnx", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-rough/params", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-pyramid/model_4999.pt", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-pyramid/policy.onnx", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-pyramid/params", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-inverted/model_4999.pt", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-inverted/policy.onnx", "required": true},
+    {"path": "scaldp-logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-inverted/params", "required": true},
+    {"path": "scaldp-datasets/lerobot/merged_locomotion", "required": true}
+  ]
+}

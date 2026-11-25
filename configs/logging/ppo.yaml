@@ -1,0 +1,6 @@
+version: 2
+extends: [l0-common]
+rows:
+  update:
+    required: [Loss/value, Loss/surrogate, Loss/entropy, Loss/learning_rate, Policy/mean_std]
+    optional: []

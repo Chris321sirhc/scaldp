@@ -1,0 +1,14 @@
+{
+  "rule": "dependency",
+  "files": {
+    "scaldp/inference/loading.py": "import scaldp.trainers.base\ndef restore():\n    from scaldp.runs.runner import CTrudiMjlabRunner\n    return CTrudiMjlabRunner\ndef evaluate():\n    from scaldp.eval import runner\n    return runner\n"
+  },
+  "manifest": {
+    "dependencies": [
+      {
+        "from": "scaldp.inference",
+        "deny": ["scaldp.trainers", "scaldp.runs", "scaldp.eval.runner"]
+      }
+    ]
+  }
+}

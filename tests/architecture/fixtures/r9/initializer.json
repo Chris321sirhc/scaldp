@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.fixture.__init__",
+  "source": "register_tasks()\n",
+  "rule": "initializer-effect"
+}

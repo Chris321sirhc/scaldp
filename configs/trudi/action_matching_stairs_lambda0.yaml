@@ -1,0 +1,44 @@
+# Matching-weight ablation arm A0. Derived from
+# configs/trudi/action_matching_stairs.yaml; only action_matching.lambda differs.
+task_id: Unitree-G1-Rough
+algorithm_profile: canonical_reverse_base
+teacher_manifest: configs/karam_specialists/artifacts.json
+
+action_matching:
+  distance: huber
+  delta: 0.25
+  lambda: 0.0
+  lambda_schedule: constant
+  dt: 0.02
+  representation: post_tanh_pre_action_scale
+  projection: clamp_raw_teacher_mean
+
+terrain:
+  num_rows: 10
+  num_cols: 20
+  seed: 0
+  difficulty_range: [0.0, 1.0]
+  restrict_to_teacher_subterrains: true
+
+student:
+  families: [stairs]
+
+training:
+  # Matches predecessor 6708830's 250M budget.
+  total_transitions: 250000000
+
+evaluation:
+  terrain_levels_curriculum: false
+  # Training uses stairs columns from the `Unitree-G1-Rough` grid recipe. This slice uses
+  # the separately registered `Unitree-G1-Stairs` environment that W0e run 6625085 used,
+  # so it remains enabled beside the training-grid evaluation for that comparison.
+  stairs_slice:
+    enabled: true
+    replaces_mixed: false
+    task_id: Unitree-G1-Stairs
+    episodes: 100
+    # `interval_transitions` is deliberately absent. Left out, the slice follows
+    # `training.evaluation_interval_transitions` (5M here), so the two evaluations land on
+    # the same transition counts and can be read side by side -- and a smoke that passes
+    # `--evaluation-interval-transitions` moves the slice with it instead of leaving it
+    # scheduled past the end of the run. Set it here to give it its own cadence.

@@ -1,0 +1,20 @@
+# CPU-only image for the presentation-only W&B Workspaces client.
+# The repository is not mounted into this image at runtime; pass only the layout
+# file or bind the small client directory read-only when using the Make targets.
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_LINK_MODE=copy
+
+COPY --from=ghcr.io/astral-sh/uv:0.9.18 /uv /uvx /bin/
+
+WORKDIR /opt/app
+COPY pyproject.toml uv.lock ./
+COPY src ./src
+COPY layouts ./layouts
+RUN uv sync --locked --no-dev
+
+ENV PATH="/opt/venv/bin:${PATH}"
+ENTRYPOINT ["wandb-workspaces-client"]

@@ -1,0 +1,58 @@
+# G11 Phase 1 — canonical locomotion experts (the 5-expert matrix).
+#
+# Single source of truth for (a) cluster retraining and (b) expert data collection.
+# "flat is inherently blind" (no terrain to scan); blind stair variants are dropped
+# (hard to learn, low value) — so the matrix is flat(blind) + rough/pyramid/inverted
+# split by {blind, privileged} only where a privileged scan exists.
+#
+# Retrain (cluster, code-rsync only; see docs/current/deploy.md). One job per task, 5000-iter
+# first leg (launched 2026-07-11 as canon-<tag>, jobs 14101787-91). Historical — the JUWELS
+# launcher is retired into containers/retired/juwels/, with no KIT equivalent for this
+# TASKS/ARGS contract:
+#   TASKS="Unitree-G1-Flat" SEED=42 \
+#   ARGS="--agent.max_iterations=5000 --agent.run_name=canon-flat" \
+#   sbatch --job-name=canon-flat containers/juwels-train.sbatch      # retired; record only
+# Extend a task toward the 10k O4 ceiling ONLY if its curve is still climbing:
+#   TASKS="<task>" RESUME_RUN='.*_canon-<tag>' RESUME_CKPT=model_4999.pt \
+#   ARGS="--agent.max_iterations=5000 --agent.run_name=canon-<tag>-r2" sbatch ...
+#
+# Collect (per expert; fill `checkpoint` from the run's model_4999.pt — the 5000-iter
+# save is 0-indexed as model_4999 — or the resumed model if extended):
+#   python scripts/collect_expert.py --expert-task <task> --terrain <terrain> \
+#     --mode <mode> --checkpoint <checkpoint> --num-episodes <N>
+
+iters: 5000           # first leg; 10k is the O4 ceiling (rl_cfg default 10001 / karam
+                      # ~10k) — extend a task toward it only if still climbing.
+seed: 42
+fps: 50               # locomotion (200 Hz physics, decimation 4)
+
+experts:
+  - tag: flat_blind
+    task: Unitree-G1-Flat
+    terrain: flat
+    mode: blind
+    checkpoint: logs/rsl_rl/g1_velocity/2026-07-11_18-43-18_canon-flat/model_4999.pt
+
+  - tag: rough_blind
+    task: Unitree-G1-Rough-Blind
+    terrain: rough
+    mode: blind
+    checkpoint: logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-rough-blind/model_4999.pt
+
+  - tag: rough_privileged
+    task: Unitree-G1-Rough
+    terrain: rough
+    mode: privileged
+    checkpoint: logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-rough/model_4999.pt
+
+  - tag: pyramid_privileged
+    task: Unitree-G1-Pyramid
+    terrain: pyramid
+    mode: privileged
+    checkpoint: logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-pyramid/model_4999.pt
+
+  - tag: inverted_privileged
+    task: Unitree-G1-Inverted-Pyramid
+    terrain: inverted
+    mode: privileged
+    checkpoint: logs/rsl_rl/g1_velocity/2026-07-11_18-43-13_canon-inverted/model_4999.pt

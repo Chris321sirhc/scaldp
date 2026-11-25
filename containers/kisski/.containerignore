@@ -1,0 +1,7 @@
+# Keep the build context minimal — only the dependency manifest, lock, and
+# Containerfile are needed. The submodule source is mounted at runtime, not
+# copied into the image.
+*
+!pyproject.toml
+!uv.lock
+!Containerfile.cu126

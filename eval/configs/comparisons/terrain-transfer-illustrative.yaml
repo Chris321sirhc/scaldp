@@ -1,0 +1,23 @@
+# ILLUSTRATIVE / UNRUNNABLE: resolve artifact/evidence refs before execution.
+schema: eval-spec/v1
+id: depth-terrain-transfer-v1
+suite: {path: ../suites/go2-terrain-transfer-v1.yaml, sha256: <suite-sha256>}
+policies:
+  depth:
+    loader: go2_depth_ppo
+    observation_profile: depth
+    checkpoint: {path: <depth-checkpoint>, sha256: <depth-sha256>}
+    sampling: deterministic_mean
+    provenance:
+      training_task_id: Unitree-Go2-Stairs-G1Cmd-Depth
+      training_seed: 0
+      transitions: <verified-producer-budget>
+      source: {path: <evidence-manifest>, sha256: <evidence-sha256>}
+cells:
+  - {policies: [depth], conditions: [stairs, slopes]}
+comparisons: [] # Compare saved per-condition outputs with environment_response_v1.
+runtime:
+  parent_commit: d6e6e33b9b5ba0dbb6d93ebc20f251d37f90fc18
+  env_commit: 4513b535650b8fc9ab1f33806708bcc80afaea37
+  image_digest: sha256:a580149c25606988f17dcc82f1ebff412272348d01a9f4c06444f80940b17ecf
+publication: {mode: disk_only}

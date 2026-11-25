@@ -1,0 +1,76 @@
+{
+  "task_id": "Unitree-Go2-RandomRough-G1Cmd",
+  "task_id_as_trained": "Unitree-Go2-RandomRough-G1Cmd",
+  "checkpoint_sha256": "a995735670ca7c0829bdbe3c5e0938e3f21263b142234ce602a9043fca20407c",
+  "condition": "training_bridge",
+  "episodes": 100,
+  "mode": "raw",
+  "clip": null,
+  "per_joint": [
+    {
+      "joint": "FL_hip_joint",
+      "p1": -1.383237600326538,
+      "p99": 0.6893011331558228
+    },
+    {
+      "joint": "FL_thigh_joint",
+      "p1": -1.523353099822998,
+      "p99": 1.625298023223877
+    },
+    {
+      "joint": "FL_calf_joint",
+      "p1": -1.4545118808746338,
+      "p99": 2.978858232498169
+    },
+    {
+      "joint": "FR_hip_joint",
+      "p1": -0.7188827991485596,
+      "p99": 1.3936636447906494
+    },
+    {
+      "joint": "FR_thigh_joint",
+      "p1": -1.4914991855621338,
+      "p99": 1.5953105688095093
+    },
+    {
+      "joint": "FR_calf_joint",
+      "p1": -1.4166123867034912,
+      "p99": 2.890592098236084
+    },
+    {
+      "joint": "RL_hip_joint",
+      "p1": -1.4041837453842163,
+      "p99": 0.7350200414657593
+    },
+    {
+      "joint": "RL_thigh_joint",
+      "p1": -1.6407222747802734,
+      "p99": 1.6341966390609741
+    },
+    {
+      "joint": "RL_calf_joint",
+      "p1": -1.3267436027526855,
+      "p99": 2.8271865844726562
+    },
+    {
+      "joint": "RR_hip_joint",
+      "p1": -0.7093486785888672,
+      "p99": 1.4689632654190063
+    },
+    {
+      "joint": "RR_thigh_joint",
+      "p1": -1.4798681735992432,
+      "p99": 2.027122974395752
+    },
+    {
+      "joint": "RR_calf_joint",
+      "p1": -1.3959790468215942,
+      "p99": 3.0248031616210938
+    }
+  ],
+  "source_report": {
+    "path": "logs/action-distribution/2026-09-30-go2-rough-teacher/training_bridge.json",
+    "sha256": "f507a5999fe6681ddf17a872da341d3610bda28b2c1239f964ae14fffd8029ca"
+  },
+  "archive_note": "Exact signed p1/p99 and rollout identity extracted from the hash-verified original report; raw action stream and episode details are not duplicated."
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "eval-suite/v1",
+  "id": "f18-state-matched-v1",
+  "conditions": {
+    "mixed": {
+      "robot": "go2",
+      "factory_profile": "go2-g1cmd-mixed-v1",
+      "observation_profiles": {
+        "scan": {
+          "task_id": "Unitree-Go2-Rough-G1Cmd",
+          "mode": "bare_unoise"
+        },
+        "depth": {
+          "task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+          "schema": 2,
+          "diagnostic_teacher": "fwdscan_actor"
+        }
+      },
+      "protocol": "mixed_grid_v1",
+      "terrain": {
+        "families": [
+          "stairs",
+          "slopes",
+          "rough",
+          "waves"
+        ],
+        "num_rows": 10,
+        "num_cols": 20,
+        "difficulty_range": [
+          0.0,
+          1.0
+        ],
+        "family_allocation": "uniform",
+        "restrict_to_teacher_subterrains": true
+      },
+      "rows": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "episodes_per_row": 200,
+      "batch_envs": 200,
+      "control_hz": 50,
+      "horizon_steps": 1000,
+      "scoring_reward": "native_go2_g1cmd_v1",
+      "level_promotion": false,
+      "terrain_seed": 0,
+      "command_seed": 0,
+      "sensor_seed": 0,
+      "actor_seed": 0,
+      "inclusion": "all_episodes",
+      "row_weights": "equal",
+      "metrics": [
+        "task_return_v1",
+        "survival_v1",
+        "fall_v1",
+        "tracking_xy_v1",
+        "tracking_yaw_v1",
+        "travel_v1"
+      ]
+    }
+  },
+  "comparison_rules": {}
+}

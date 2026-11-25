@@ -1,0 +1,6 @@
+# W-0d D1 bounded diagnostic. The only environment-contract delta from
+# configs/trudi/slopes.yaml is the training terrain-generator range below.
+task_id: Unitree-G1-Slopes
+terrain_family: slopes
+teacher: slopes
+training_difficulty_range: [0.0, 0.6]

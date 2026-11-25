@@ -1,0 +1,62 @@
+{
+  "schema": "eval-oracle/v1",
+  "experts": [
+    {
+      "family": "stairs",
+      "checkpoint": {
+        "path": "../../../artifacts/go2_teachers/fwdscan/go2_stairs_g1cmd/model_5086_actor.pt",
+        "sha256": "67d2d2a565431fb55ed65a2e1b61fc87d95c28a015bb12a119f9c8f79190f373"
+      },
+      "source": {
+        "path": "../../../configs/go2_teachers/fwdscan/artifacts.json",
+        "sha256": "9a64afacf6f3a777fd0816181b2e1d5b6a59458cc4de30b1d6adf34dc0b8c1d4"
+      },
+      "training_task_id": "Unitree-Go2-Stairs-G1Cmd-FwdScan",
+      "training_seed": 1,
+      "transitions": 500072448
+    },
+    {
+      "family": "slopes",
+      "checkpoint": {
+        "path": "../../../artifacts/go2_teachers/fwdscan/go2_slopes_g1cmd/model_5086_actor.pt",
+        "sha256": "b9deaa92798fbdc9945e2f848ac8ca9cb0841299a257902c0bfe59019ad3ec41"
+      },
+      "source": {
+        "path": "../../../configs/go2_teachers/fwdscan/artifacts.json",
+        "sha256": "9a64afacf6f3a777fd0816181b2e1d5b6a59458cc4de30b1d6adf34dc0b8c1d4"
+      },
+      "training_task_id": "Unitree-Go2-Slopes-G1Cmd-FwdScan",
+      "training_seed": 2,
+      "transitions": 500072448
+    },
+    {
+      "family": "rough",
+      "checkpoint": {
+        "path": "../../../artifacts/go2_teachers/fwdscan/go2_rough_g1cmd/model_5086_actor.pt",
+        "sha256": "627f1c2e8f76024fffd01ad05e5640d58ec47c64c8dbd72c482219ac81e07930"
+      },
+      "source": {
+        "path": "../../../configs/go2_teachers/fwdscan/artifacts.json",
+        "sha256": "9a64afacf6f3a777fd0816181b2e1d5b6a59458cc4de30b1d6adf34dc0b8c1d4"
+      },
+      "training_task_id": "Unitree-Go2-Rough-G1Cmd-FwdScan",
+      "training_seed": 1,
+      "transitions": 500072448
+    },
+    {
+      "family": "waves",
+      "checkpoint": {
+        "path": "../../../artifacts/go2_teachers/fwdscan/go2_waves_g1cmd/model_5086_actor.pt",
+        "sha256": "caae500baf4094fffb9147c06de326558bd750282ef3c16ab855031e3c428564"
+      },
+      "source": {
+        "path": "../../../configs/go2_teachers/fwdscan/artifacts.json",
+        "sha256": "9a64afacf6f3a777fd0816181b2e1d5b6a59458cc4de30b1d6adf34dc0b8c1d4"
+      },
+      "training_task_id": "Unitree-Go2-Waves-G1Cmd-FwdScan",
+      "training_seed": 0,
+      "transitions": 500072448
+    }
+  ],
+  "action_mode": "unclipped"
+}

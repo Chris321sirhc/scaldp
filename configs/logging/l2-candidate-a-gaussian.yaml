@@ -1,0 +1,38 @@
+version: 2
+extends: [l1-trudi-base]
+mapping_default:
+  source_prefix: guided_kd/
+  target_prefix: trudi/teacher/guided_kd/
+  rule: preserve the suffix unless an explicit mapping below overrides it
+mapping:
+  guided_kd/route/valid_fraction: trudi/teacher/oracle/valid_fraction
+  'guided_kd/route/share/{family}': 'trudi/teacher/oracle/share_{family}'
+  guided_kd/lambda: trudi/teacher/lambda_value
+  'guided_kd/teacher_projection_rate/family/{family}': 'trudi/teacher/family/{family}/guided_kd/teacher_projection_rate'
+  'guided_kd/teacher_outside_box_rate/family/{family}': 'trudi/teacher/family/{family}/guided_kd/teacher_outside_box_rate'
+  'guided_kd/active_rows/{family}': 'trudi/teacher/family/{family}/guided_kd/active_rows'
+  'guided_kd/kl_active_mean/{family}': 'trudi/teacher/family/{family}/guided_kd/kl_active_mean'
+semantics:
+  trudi/teacher/oracle/valid_fraction: valid environment-step samples / all environment-step samples
+  trudi/teacher/guided_kd/valid_fraction: valid minibatch rows / all minibatch rows; not oracle validity
+  trudi/teacher/guided_kd/kl_active_mean: closed-form pre-squash KL(student || routed expert); variance leg may be stopped by kd_sigma_stopgrad
+  trudi/policy_sigma_min: live per-joint Gaussian sigma extrema; the eta analogue for the Gaussian arm
+  trudi/policy_sigma_max: live per-joint Gaussian sigma extrema; the eta analogue for the Gaussian arm
+rows:
+  eval_guided:
+    optional: ['trudi/teacher/guided_kd/eval_ode/teacher_action_distance_{distance_stat}', 'trudi/teacher/guided_kd/eval_ode/teacher_action_distance_mean/{family}', 'trudi/teacher/guided_kd/eval_ode/teacher_action_distance_steps/{family}', 'trudi/teacher/guided_kd/eval_sde/{gate_field}', 'trudi/teacher/guided_kd/eval_sde/{eval_extra}', 'trudi/teacher/guided_kd/eval_sde/teacher_action_distance_{distance_stat}', 'trudi/teacher/guided_kd/eval_sde/teacher_action_distance_mean/{family}', 'trudi/teacher/guided_kd/eval_sde/teacher_action_distance_steps/{family}']
+  update:
+    # CONTROL-PLANE P3 teacher rows as on the diffusion arm; the KD leg is the
+    # closed-form KL (H-E70). The live sigma extrema come from l1's
+    # actor_has_sigma conditional; they are not repeated here.
+    required: [trudi/teacher/lambda_value, 'trudi/teacher/guided_kd/{gaussian_kd_field}', 'trudi/teacher/{valid_family}/action_abs_mean', 'trudi/teacher/{valid_family}/action_nominal_exceedance', 'trudi/teacher/guided_kd/{collection_field}', 'trudi/teacher/guided_kd/{joint_field}/{joint}']
+    optional: []
+diagnostics:
+  routed:
+    required: [trudi/teacher/oracle/valid_fraction, 'trudi/teacher/oracle/share_{family}', 'trudi/teacher/guided_kd/route/count/{family}', trudi/teacher/guided_kd/route/invalid_rows, 'trudi/teacher/family/{family}/guided_kd/active_rows', 'trudi/teacher/family/{valid_family}/guided_kd/teacher_projection_rate', 'trudi/teacher/family/{valid_family}/guided_kd/teacher_outside_box_rate', 'trudi/teacher/family/{active_family}/guided_kd/kl_active_mean']
+  guided:
+    # The KL term has no timestep or score-error diagnostics; the engine-side
+    # gradient split and dual steps are the whole guided set. The scalar KD
+    # metrics live in the update row and are not repeated here.
+    required: ['trudi/teacher/guided_kd/grad/{gradient_field}', 'trudi/teacher/guided_kd/grad/{gradient_term}_{gradient_stat}', 'trudi/teacher/guided_kd/grad/dot_{gradient_pair}', 'trudi/teacher/guided_kd/grad/cosine_{gradient_pair}', 'trudi/teacher/guided_kd/grad/layer/{actor_parameter}/{layer_term}_norm_postclip']
+    optional: []

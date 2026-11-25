@@ -1,0 +1,58 @@
+extends: go2_depth_kd.yaml
+algorithm_profile: canonical_reverse_base
+task_id: Unitree-Go2-Rough-G1Cmd-Depth
+terrain_family: mixed
+terrain:
+  families:
+  - stairs
+  - slopes
+  - rough
+  - waves
+diffusion:
+  eta_max_fraction: 0.2
+  eta_min: 0.0001
+training:
+  target_minibatch_size: null
+  total_transitions: 384
+  rollout_steps: 8
+  epochs: 1
+  minibatches: 1
+  checkpoint_interval_transitions: 128
+  evaluation_interval_transitions: 128
+  max_boundary_restarts: 0
+logging:
+  checkpoint:
+    interval_transitions: 128
+recipe_parameters:
+  scope: smoke_only
+  cell: kd2
+  campaign_values:
+    total_transitions: 150000000
+    checkpoint_interval_transitions: null
+    selection_protocol: null
+    lambda: 0.01
+  observations_ratified_for_real_run: false
+eval_preflight: configs/trudi/managed_go2_depth_mixed_trudi_intent.yaml
+managed_checkpoint_grid:
+  condition: mixed
+  intent: configs/trudi/managed_go2_depth_mixed_trudi_intent.yaml
+guided_distillation:
+  lambda: 0.01
+  timestep_distribution: uniform
+  delta: 0.02
+  smoothing_std: teacher_std_centre
+  eta_min: 0.0001
+  a_min: 0.8
+  kd_seed_offset: 7919
+  diagnostics_every: 1
+  teacher:
+    families:
+    - stairs
+    - slopes
+    - rough
+    - waves
+  evaluation:
+    sde_pass: true
+    teacher_action_distance: false
+    huber_delta: 0.25
+run_algorithm: trudi-base

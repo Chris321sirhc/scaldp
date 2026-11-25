@@ -1,0 +1,60 @@
+schema_version: results-claims/v1
+# Thresholds fixed 2026-10-31 against the 2026-10-28 brief's source data.
+# Gaussian KD's largest per-condition IQM spread is 1.2729203130695623.
+# At the brief's common training endpoint (150208512), the Gaussian KD
+# minimum exceeds every other arm's maximum by 12.74400512218475;
+# TruDi's seed-level training-return range is 17.802222979068757.
+# A different endpoint has no matching rows and gets neutral text.
+claims:
+  - id: sensitivity-90
+    text: 'Sensitivity: at 70% of teacher {checks[0][crossed]} of {checks[0][total]} seeds cross; at 90% only the {checks[1][crossed]} Gaussian loss seeds do'
+    neutral: 'Sensitivity to the teacher threshold'
+    checks:
+      - check: count_crossing
+        args: {fraction: 0.7}
+      - check: only_group_crosses
+        args: {fraction: 0.9, group: {student: gaussian, arm: kd}, count: 9}
+  - id: sweep-heading
+    text: 'Gaussian loss return barely moves with λ; reward scores best at λ 10 on every condition'
+    neutral: 'Return across teacher weights'
+    checks:
+      - check: range_within
+        args:
+          artifact: sweep-tables
+          where: {student: gaussian, arm: kd, metric: task_return_v1}
+          over: lambda
+          value: iqm
+          max_range: 1.3
+      - check: all_conditions_argmax
+        args:
+          artifact: sweep-tables
+          where: {student: gaussian, arm: am, metric: task_return_v1}
+          over: lambda
+          value: iqm
+          expect: 10
+  - id: training-heading
+    text: 'Gaussian loss runs end training far above every other arm; TruDi arms end close together'
+    neutral: 'Training return at the reference endpoint'
+    checks:
+      - check: group_above_others
+        args:
+          artifact: training-series
+          where: {key: Train/mean_reward, transitions: 150208512, seed: ['0', '1', '2']}
+          group: {student: gaussian, arm: kd}
+          value: value
+          margin: 12
+      - check: range_within
+        args:
+          artifact: training-series
+          where: {student: trudi, key: Train/mean_reward, transitions: 150208512, seed: ['0', '1', '2']}
+          over: run_id
+          value: value
+          max_range: 18
+  - id: not-answerable
+    text: '{checks[0][n]} rows are not answerable yet; {checks[1][n]} wait only on λ selection'
+    neutral: 'Outstanding comparisons'
+    checks:
+      - check: rows_count
+        args: {artifact: pending, where: {result: null}}
+      - check: rows_count
+        args: {artifact: pending, where: {result: null, lambda_only: true}}

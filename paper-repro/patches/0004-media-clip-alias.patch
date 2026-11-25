@@ -1,0 +1,31 @@
+Log the reference arm's clip under `media/clip` as well as `render_video`.
+
+Our arm writes `eval/render_video` and the upstream trainer writes `render_video`,
+so the two arms' clips landed in different wandb panes. A workspace keyed on the
+reference's name showed the reference and nothing else, which is exactly what it
+looked like from outside: "only the reference has video". Both clips existed.
+
+`media/clip` is the destination `docs/current/logging-authority.md` ratifies, and
+`trudi/telemetry.py:227` already emits it alongside the historical key on the G1
+path. This does the same here, so a side-by-side of the same task is one pane.
+
+Only the mjx branch is patched. It is the only one the DMC reference arm reaches;
+humanoid_bench and maniskill are dead paths in this harness. Logging only: `logs`
+goes to wandb.log and is never read back, so no compared number can move.
+
+--- a/src/torchrl/reppo_dime_rev_kl.py
++++ b/src/torchrl/reppo_dime_rev_kl.py
+@@ -1494,11 +1494,13 @@
+                                 if hasattr(renders, 'shape') and len(renders) > 0:
+                                     video_array = np.array(renders)
+                                     if video_array.ndim == 4:
+                                         video_array = video_array.transpose(0, 3, 1, 2)
+                                     render_video = wandb.Video(
+                                         video_array,
+                                         fps=cfg.hyperparameters.render_fps,
+                                         format="gif",
+                                     )
+                                     logs["render_video"] = render_video
++                                    # Same clip, second key: the ratified destination in logging-authority.md. Keeps both arms in one pane.
++                                    logs["media/clip"] = render_video
+                                     print(f"Video recorded with {len(renders)} frames")

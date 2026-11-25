@@ -1,0 +1,119 @@
+schema_version: results-thesis-coverage/v1
+# Every results item the thesis cites (overleaf-thesis sections/results.tex,
+# appendix.tex and the Ch5 rules), with where each tier of the results pages
+# carries it. Tiers: raw = published CSVs in each scope folder; scope = the
+# scope pages (full/, no-slopes/) by section anchor; tiered = the combined page
+# by panel or supplement id. tests/results/test_thesis_coverage.py checks that
+# every named artifact is a registered results table, every scope anchor is a
+# scope-page section and every tiered id is declared in hypotheses.yaml.
+# `gap` names what no tier carries yet; it is never silently dropped.
+as_of: '2026-11-05'
+attributed_to: lane results-thesis-coverage
+thesis_source: overleaf-thesis main 69c0b70 (sections/results.tex, appendix.tex, experimental-setup.tex)
+items:
+  - id: repro-dmc
+    thesis: Ch6 Reproducing the Reference Implementation (sec:res-repro); F14
+    raw: [owner-results]
+    scope: [sec-owner-results]
+    tiered: [supp-owner-results]
+  - id: h1-final
+    thesis: Ch6 H1 (sec:res-h1); F1, T1
+    raw: [headline-contrasts, hypothesis-answers, kd-vs-base, matrix-cells, seed-values]
+    scope: [sec-hypotheses, sec-kd-vs-base, sec-matrix]
+    tiered: [panel-h1]
+  - id: h1-class-split
+    thesis: Ch5 H1 judged per student class; a split is inconclusive
+    raw: [hypothesis-answers]
+    scope: [sec-hypotheses]
+    tiered: [supp-h1-sample-efficiency]
+  - id: h1-sample-efficiency
+    thesis: Ch6 H1; F2, T2; Ch5 Metrics (O2 = 80% of teacher return)
+    raw: [group-summaries, crossings, headline-crossings, hypothesis-answers]
+    scope: [sec-detail]
+    tiered: [supp-h1-sample-efficiency, supp-h1-crossings]
+  - id: h1-wall-clock
+    thesis: Ch6 H1; F3
+    raw: [compute]
+    scope: [sec-appendix]
+    tiered: [supp-wall-clock]
+  - id: h1-stills
+    thesis: Ch6 H1; R1
+    raw: [clip-selection]
+    scope: [sec-clips]
+    tiered: []
+    gap: Clips stay on the scope pages; the tiered page links runs, not clips.
+  - id: h1a-disagreement
+    thesis: Ch6 H1a (sec:res-h1a); F5, T4; Ch5 H1a test (D_f ordering)
+    raw: [h1a2-points, hypothesis-answers]
+    scope: [sec-hypotheses]
+    tiered: [supp-h1a-disagreement, supp-h1a-points]
+    gap: >-
+      The saved word uses Spearman rho >= 0.8; the thesis states a strict ordering.
+      Same word on the v3 points; decision for Chris (coverage report G2).
+  - id: h1a-single-vs-four
+    thesis: Ch6 H1a supporting comparison (sec:res-h1a-support); F4
+    raw: [headline-contrasts, hypothesis-answers]
+    scope: [sec-hypotheses]
+    tiered: [panel-h1a]
+    gap: >-
+      The tiered page headlines this comparison as H1a; the thesis makes it a supporting
+      comparison with no predicted direction. Decision for Chris (coverage report G1).
+  - id: h1b
+    thesis: Ch6 H1b (sec:res-h1b); F6, F7
+    raw: [headline-contrasts, hypothesis-answers, sweep-tables, lambda-selection, contrasts]
+    scope: [sec-hypotheses, sec-lambda]
+    tiered: [panel-h1b]
+  - id: h2
+    thesis: Ch6 H2 (sec:res-h2); F8
+    raw: [headline-contrasts, hypothesis-answers, contrasts]
+    scope: [sec-hypotheses]
+    tiered: [panel-h2]
+  - id: h2-interaction
+    thesis: Ch6 H2 supporting interaction; T3
+    raw: [fixed-weight-interactions]
+    scope: [sec-detail]
+    tiered: [supp-h2-interaction]
+  - id: h2-action-distributions
+    thesis: Ch1 H2 mechanism; F13
+    raw: []
+    scope: []
+    tiered: []
+    gap: No action-probe runs on the final cells (figures_plan F13 blocked).
+  - id: teacher-reference
+    thesis: Ch6 Teacher Reference (sec:res-teacher); F9; Ch5 teacher trial uncertainty
+    raw: [teacher-reference, headline-contrasts, hypothesis-answers]
+    scope: [sec-hypotheses, sec-matrix]
+    tiered: [panel-teacher-vs-student]
+  - id: ant-flat
+    thesis: Ch6 Ant-Flat (sec:res-ant)
+    raw: [owner-results, other-results]
+    scope: [sec-owner-results]
+    tiered: [supp-owner-results]
+  - id: protocol-map
+    thesis: Appendix; T5
+    raw: [run-inventory]
+    scope: [sec-appendix]
+    tiered: [runs]
+  - id: training-curves
+    thesis: Appendix training diagnostics; F10
+    raw: [curves, curve-rows, auc-summaries, common-window-auc-summaries]
+    scope: [sec-appendix]
+    tiered: []
+    gap: Context, not verdict; the tiered page carries verdict panels only.
+  - id: training-diagnostics
+    thesis: Appendix training diagnostics; F11, F12
+    raw: [training-series, logged-final-diagnostics, telemetry-sources]
+    scope: [sec-appendix]
+    tiered: []
+    gap: Context, not verdict; the tiered page carries verdict panels only.
+  - id: stills-appendix
+    thesis: Appendix; R2, R3
+    raw: [clip-selection]
+    scope: [sec-clips]
+    tiered: []
+    gap: Clips stay on the scope pages.
+  - id: pending-status
+    thesis: Every \pending in Ch6 until the port
+    raw: [pending]
+    scope: [sec-hypotheses]
+    tiered: [panel-depth-vs-blind]

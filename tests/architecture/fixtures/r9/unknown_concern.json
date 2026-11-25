@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.inference.fixture",
+  "source": "import scaldp.unreviewed\n",
+  "rule": "dependency"
+}

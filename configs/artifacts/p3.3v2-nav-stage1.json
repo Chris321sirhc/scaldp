@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "bundle_id": "p3.3v2-nav-stage1-20260714",
+  "description": "Navigation Stage-1 v2 corrected policy, filtered assembled dataset, and final evidence; depends on p3.3-nav-stage1-20260714 for the byte-identical offline control.",
+  "thesis_critical": true,
+  "run_ids": ["P3.3v2"],
+  "job_ids": ["14107418", "14107419", "14107441", "14107442", "14107443", "14107444", "14107445", "14107491", "14107492"],
+  "wandb_run_ids": ["innnc0er"],
+  "config_references": ["configs/nav_stage1.yaml", "configs/nav_stage1_v2.yaml", "configs/nav_experts.yaml"],
+  "components": [
+    {"path": "scaldp-dp-outputs/nav_stage1_v2_corrected/train/checkpoints/last", "required": true},
+    {"path": "scaldp-datasets/lerobot_nav_stage1/nav_stage1_v2_corrected", "required": true},
+    {"path": "scaldp-logs/nav_stage1_v2_eval", "required": true, "include": ["summary.json", "summary.csv", "wandb_policy_evidence.json", "flat/**/*.json", "flat/**/*.csv", "obstacles/**/*.json", "obstacles/**/*.csv", "videos/**/*.mp4"], "exclude": ["wandb/**"]}
+  ]
+}

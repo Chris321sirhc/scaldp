@@ -1,0 +1,38 @@
+# Runtime outputs (checkpoints, ONNX, TensorBoard, W&B runs, videos).
+/logs/
+/.cache/
+
+# Assembled LeRobot datasets, rebuilt from the dumps in logs/ with scripts/assemble_lerobot.py.
+/datasets/
+
+# Supplied TruDi and specialist-policy inputs. Their hashes are versioned in
+# configs/trudi/artifacts.json; the binaries stay local.
+/artifacts/
+/trudi.zip
+/wave_transfer.zip
+
+# Python bytecode.
+__pycache__/
+*.pyc
+
+# Container images (multi-GB; built or transferred).
+*.tar
+*.tar.zst
+*.tar.gz
+*.sif
+
+# Credentials.
+*.key
+*.token
+.netrc
+
+# Site values. Copy site.env.example to site.env and fill it in.
+/site.env
+containers/kisski/smoke.env
+
+# uv environment.
+/.venv
+
+# Local tool state.
+.ignore
+.apptainer-tmp/

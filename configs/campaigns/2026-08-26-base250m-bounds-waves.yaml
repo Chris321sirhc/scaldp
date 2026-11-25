@@ -1,0 +1,57 @@
+# W-0f action-bounds campaign, seed 0 — Unitree-G1-Waves at 250M transitions, s=3.5.
+#
+# Exactly two keys differ from configs/trudi/waves.yaml: training.total_transitions
+# and diffusion.action_bounds. trudi.config.load_config deep-merges this file over
+# configs/trudi/shared.yaml, so shared.yaml keeps its 50,000,000 and gains no
+# action_bounds key: every other run in the estate resolves byte for byte as it did
+# before. Same pattern as the W-0e base250m overlays and the P5 support overlays.
+#
+# THE ARM. a = 3.5 * tanh(x) with the exact density correction: the trajectory
+# log-prob gains -29*ln(3.5), and the entropy target moves 116 -> 79.67 inside the
+# actor (config.py:174-179 stays untouched). Derivation, math and pre-registered
+# predictions: docs/plans/W0f-action-bounds-for-base-trudi.md and
+# docs/current/action-bounds-saturation-prior.md (expert knee p99 3.33,
+# max_abs_action 7.56; upstream ships 3.0 on its two Franka tasks). Matched to the
+# W0e campaign 6625085-6625088 — this arm's twin is 6625088 (waves) — and differs
+# from it in exactly diffusion.action_bounds.
+#
+# DO NOT COMPOSE WITH configs/campaigns/2026-08-24-p5-support-archive.yaml (plan section 5.7).
+# The bounds constant offsets shaped rewards by +gamma*alpha*29*ln(3.5) ~ +0.36/step
+# at alpha=0.01, ~+36 return units through the bootstrap, and it DRIFTS with alpha.
+# Interior to this config's critic_support [-60.0, 80.0] with ~42 units of headroom;
+# every target would sit outside [-10.0, 10.0]. The offset also makes return_target_*
+# and policy_entropy non-comparable against the s=1 arms; policy_entropy_unscaled is
+# the comparable one.
+#
+# WHY 250M AND NOT A TUNING BUDGET. The video cadence still binds — trudi/runner.py
+# records a clip only when (transitions // evaluation_interval) %
+# video_every_n_evaluations == 0, and shared.yaml sets 5,000,000 and 2, so a budget
+# must end on an EVEN evaluation index or the trained policy's own clip is never
+# recorded. 250M ends on index 50. And the W0e comparison is the whole point: four
+# tasks that ran different budgets cannot be compared, and a budget mismatch voids
+# it. Matched to W0e's 250,000,000 exactly.
+#
+# MEASURED, NOT PROJECTED. 250M at 4096 envs x 128 rollout steps is 477 iterations.
+# Per-terrain seconds per iteration at exactly that shape, iteration 2 of a
+# two-iteration probe on dev_gpu_h100 so warp's JIT is out of the number, at
+# action_bounds 1.0:
+#
+#   stairs 29.55 (job 6622230)   slopes 30.41 (6622231)
+#   rough  28.99 (6622232)       waves  31.72 (6622233)
+#
+# Unitree-G1-Waves is 31.72 s/iteration at s=1.0 (job 6622233) and THIS ARM IS THE
+# BINDING ONE: 477 x 31.72 s of training plus 50 evaluations and 25 clips is 5.90 h
+# against the 8 h wall, margin 2.10 h; iteration time would have to rise past 47.5 s
+# (a 1.50x penalty) to reach the wall. The only s=3.5 measurement so far is the
+# Slopes preflight smoke: 6713544 ran 28.2-29.2 s/iteration against 30.2-30.8 on the
+# s1 control 6713543, with episodes terminating earlier (27-34 steps vs 64-66 early
+# on) — faster on Slopes, but Waves carries no s=3.5 measurement and is the slowest
+# terrain at s=1.0. Watch the live seconds-per-iteration on this arm first; a
+# wall-clock kill truncates the budget and voids the W0e comparison.
+task_id: Unitree-G1-Waves
+terrain_family: waves
+teacher: waves
+training:
+  total_transitions: 250000000
+diffusion:
+  action_bounds: 3.5

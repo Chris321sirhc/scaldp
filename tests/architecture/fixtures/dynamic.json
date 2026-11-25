@@ -1,0 +1,7 @@
+{
+  "rule": "dynamic-access",
+  "files": {
+    "client.py": "getattr(actor, name)()\n"
+  },
+  "manifest": {}
+}

@@ -1,0 +1,8 @@
+{
+  "rule": "cycle",
+  "files": {
+    "a.py": "import b\n",
+    "b.py": "import a\n"
+  },
+  "manifest": {}
+}

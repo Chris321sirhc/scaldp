@@ -1,0 +1,5 @@
+# Keep the build context tiny — only pyproject.toml + uv.lock are needed. Mirrors
+# the sim container's containers/.containerignore.
+*
+!pyproject.toml
+!uv.lock

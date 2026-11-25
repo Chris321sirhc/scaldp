@@ -1,0 +1,26 @@
+# Arm registry for the A3 action-matching student evaluation (hub node
+# H-E8-A3). Same shared evaluator and protocol as
+# configs/eval_ant_flat_vs_ppo.yaml -- that file's two arms (ppo via the
+# --checkpoint path, trudi via its ctrudi spec) are untouched; this file only
+# registers how an action-matching student checkpoint loads.
+#
+# The `trudi_student` loader is the fail-closed marked path
+# (trudi/policy_adapters.py): it refuses any checkpoint not carrying the
+# action-matching training_mode/objective markers and revalidates the recorded
+# shaping-contract digest before the actor is exposed. The sampler, denoising
+# steps and deployment seed come from the checkpoint's own resolved config, so
+# the protocol is the same deterministic ODE at c = 1.0 the other two arms run.
+# No manifest or teacher file is needed at evaluation time: the shaping
+# contract carries the teacher's sha256, and validation is digest-only.
+protocol:
+  task: Ant-Flat
+  contract:
+    actor_obs: 48
+    action: 8
+    control_hz: 60
+policies:
+  am:
+    loader: trudi_student
+    control_hz: 60
+    task_id: Ant-Flat
+    action_bounds: 1.0

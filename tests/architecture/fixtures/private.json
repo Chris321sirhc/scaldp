@@ -1,0 +1,7 @@
+{
+  "rule": "foreign-private-call",
+  "files": {
+    "client.py": "def f(actor):\n    other = actor\n    other._coefficients(0)\n"
+  },
+  "manifest": {}
+}

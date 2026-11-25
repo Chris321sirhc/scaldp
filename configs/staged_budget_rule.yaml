@@ -1,0 +1,163 @@
+# W1 item I10 — the staged-budget stop/continue rule for PPO specialist waves.
+#
+# STATUS: RATIFIED 2026-08-18 by Chris.
+#
+# WHAT THE STAGED BUDGET IS (Chris, 2026-08-18 -- read this before the rules below).
+# The 10k -> 20k ladder is a SUFFICIENCY MECHANISM: "train further if the behaviour is not
+# yet good enough". It is NOT a hypothesis this thesis tests, and no claim anywhere rests on
+# how much budget a cell consumed. Choosing to continue a cell because it is performing well
+# is ordinary MODEL SELECTION ON PERFORMANCE, which is legitimate practice and is NOT a
+# research flaw. Earlier drafts of this file called that "post-hoc selection by another
+# name"; that framing was wrong and is corrected here.
+#
+# WHAT IS ACTUALLY FORBIDDEN is narrower, and both parts are already handled:
+#   1. Reporting a checkpoint chosen from WITHIN a stage because it looked best -- the
+#      reported artifact is always `checkpoint_policy` below: the FINAL checkpoint of
+#      whatever stage the cell reached. Cherry-picking iteration 14,200 is the flaw; letting
+#      a cell run to 20k because it was doing well is not.
+#   2. Comparing arms while hiding that their budgets differed -- `compute_parity` below
+#      reports budgets rather than equalizing them, so the comparison stays legible.
+#
+# WHY THE RULE IS STILL WRITTEN DOWN IN ADVANCE. Two practical reasons, neither of which is
+# an accusation of cheating: the mechanical floor means nobody has to make a judgement call
+# about an obviously dead cell at 2am, and the recorded boundary decisions make the budget
+# each cell actually received recoverable afterwards -- which is what makes the budget
+# REPORTABLE per point 2. The 2026-08-17 gates ADR requires the rule before a wave starts.
+#
+# RATIFIED 2026-08-18 by Chris. This file no longer gates W-1; the remaining gates are
+# D22, D23 and an explicit lift of the 2026-08-14 hold.
+#
+# Shape decided by Chris 2026-08-18 (W1 §E D8, option C): a MECHANICAL FLOOR that stops
+# cells needing no judgement, plus HIS CALL on everything above the floor. The floor is
+# the part that must be fixed in advance; the call above it is a recorded qualitative
+# gate, which the gates ADR explicitly permits.
+#
+# ADR: .agent/decisions.md 2026-08-18 -- "W-0 unblocked: four registered noise paths,
+# the staged-budget floor, the pin, and child-write scope".
+
+ratified: true
+ratified_on: "2026-08-18"
+ratified_by: "Chris"
+
+applies_to:
+  # The staged budget itself is already decided (ADR 2026-08-17, Tier-1 Q12/A2-Q11) and is
+  # NOT reopened here. This file governs only what happens AT a stage boundary.
+  wave: "Unoise PPO specialist wave (W-1)"
+  cells: 12          # 4 terrain families x 3 seeds
+  stages: [10000, 12000, 15000, 17000, 20000]
+  checkpoint_policy: "final checkpoint of whatever stage the cell reaches"
+  # Scoped deliberately -- see the header. Continuing a cell BECAUSE it is performing well is
+  # legitimate model selection and is explicitly allowed. What is forbidden is selecting a
+  # checkpoint from within a stage on the strength of its curve.
+  within_stage_checkpoint_selection: forbidden
+
+metrics:
+  # Real rsl_rl / mjlab log keys, verified 2026-08-18 against the installed packages.
+  # `Train/mean_episode_length` is already a rolling mean over the last 100 FINISHED
+  # EPISODES (rsl_rl/utils/logger.py:48, deque(maxlen=100)); the windows below are a
+  # further mean over logged ITERATIONS, so read them from the W&B history, not from a
+  # single point.
+  episode_length: "Train/mean_episode_length"
+  reward: "Train/mean_reward"
+  terrain_level: "Curriculum/terrain_levels"
+  window_iterations: 100          # mean over the final 100 iterations of the stage
+  max_episode_steps: 1000         # episode_length_s 20.0 / (timestep 0.005 * decimation 4)
+
+floor:
+  # A cell that trips ANY rule below STOPS at that boundary. No judgement, no appeal, and
+  # the stop is recorded with the rule that fired. Stopping is not failure: the cell's
+  # final checkpoint stands as its result at the stage it reached.
+  #
+  # THRESHOLDS ARE THE PART THAT NEEDS RATIFYING. They are set to catch cells that have
+  # plainly not learned to stand, not to prune mediocre ones -- pruning above the floor
+  # is Chris's call, deliberately.
+  rules:
+    - id: F1
+      name: "has not learned to stand"
+      applies_at: "every stage boundary, including the first (10k)"
+      condition: "mean(episode_length, last 100 iters) < 0.20 * max_episode_steps"
+      threshold_steps: 200
+      settled: "2026-08-18 by Chris -- 200 of 1000 steps, kept as drafted"
+      rationale: >
+        An untrained G1 policy holds ~61-76 of 1000 steps (run-details.md:1195). A cell
+        still under 200 steps after 10k iterations is not slow, it is not learning, and
+        four more stages will not change that. 200 is ~3x untrained: it is set to
+        under-stop rather than over-stop, because a slow starter and a dead cell are not
+        distinguishable from the curve alone and only one of those errors is recoverable.
+
+    - id: F2
+      name: "no progress, and not yet competent"
+      applies_at: "every stage boundary from the second (12k) onward"
+      condition: >
+        mean(episode_length, last 100 iters) < 0.50 * max_episode_steps
+        AND that mean has improved by < 10% (relative) over its value at the previous
+        stage boundary
+      settled: "2026-08-18 by Chris -- 0.50 competence and the 10% bar, both kept as drafted"
+      rationale: >
+        Two independent conditions on purpose. A cell that is competent (>= 500 steps) is
+        never stopped by the floor even if it has plateaued -- a plateau at competence is
+        a result, and stopping it is a judgement call, which is Chris's to make. A cell
+        that is both incompetent and flat is spending budget for nothing.
+      known_asymmetry: >
+        The stages are unevenly spaced (+2k, +3k, +2k, +3k), so the flat 10% bar asks the
+        same improvement of a 2000-iteration stage as of a 3000-iteration one, making the
+        2k boundaries slightly harsher. Accepted as drafted on 2026-08-18 rather than
+        normalised per 1000 iterations: the AND with the competence condition means F2 only
+        ever bites cells that are already struggling, so the asymmetry cannot reach a cell
+        that is doing well. Recorded so it is not rediscovered as a defect.
+
+  confound_to_check_before_applying:
+    # This trap has already cost this project one reported result. See the run register's
+    # G12 entry: an in-training curve was quoted at difficulty ~0 -- near-flat ground, not
+    # stairs -- because the terrain curriculum was active.
+    key: "Curriculum/terrain_levels"
+    rule: >
+      Episode length is confounded by terrain level while the curriculum is climbing. A
+      cell may LENGTHEN episodes because it stalled at a low level, or SHORTEN them because
+      it was promoted. Record `Curriculum/terrain_levels` alongside every floor evaluation,
+      and if a cell trips F2 while its terrain level ROSE over the same stage, the trip is
+      referred to Chris rather than applied -- the cell got harder, it did not get worse.
+      F1 is not referred: 200 steps is failure at any terrain level.
+
+above_the_floor:
+  # Everything the floor does not stop is a recorded qualitative gate.
+  decider: Chris
+  rule: >
+    Every cell above the floor needs an EXPLICIT recorded continue/stop decision before its
+    next stage is submitted. Silence is not continuation. The decision and its one-line
+    reason go in .agent/activity-ledger.md, before the sbatch, naming the cell, the stage,
+    the observed metrics and the call.
+  why: >
+    Not a guard against cheating -- continuing a good cell is exactly what the ladder is for.
+    Recording the call before the sbatch is what makes each cell's actual budget recoverable
+    later, so the budgets can be REPORTED alongside the results (`compute_parity`). A decision
+    reconstructed from memory afterwards cannot be reported honestly.
+
+per_arm_stop_rule:
+  # A1-Q20, default carried unchanged from W1 §E D8; not a new decision.
+  rule: "one matched campaign per arm under the ratified protocol; a documented negative closes the arm"
+  precedent: "M4 navigation and FastSAC were both closed as negatives under pre-registered rules"
+
+compute_parity:
+  # A1-Q21, default carried unchanged; A3 confirms.
+  seeds_per_arm: 3
+  budgets: "reported, not equalized"
+  why: "the arms' natural budgets differ by orders of magnitude; equalizing handicaps arms rather than comparing them"
+
+restart_rule:
+  # Settled 2026-08-18 by Chris. This was the third item open for ratification.
+  stopped_cell: closed
+  rule: >
+    A cell stopped by the floor is CLOSED. Its final checkpoint stands as its result at the
+    stage it reached, and it is not resubmitted. The one exception is a DOCUMENTED
+    INFRASTRUCTURE FAULT -- node failure, OOM, a corrupt or missing checkpoint -- which may
+    be rerun, with the SAME SEED, and the fault recorded in .agent/activity-ledger.md before
+    the resubmission.
+  why: >
+    This one IS a real selection problem, unlike budget choice. The three seeds per family
+    exist to estimate variance; resubmitting the ones that came out badly under fresh seeds
+    replaces that estimate with a best-of-N and silently biases every reported number upward.
+    Reusing the same seed after an infrastructure fault restores a cell that hardware
+    destroyed, without giving anyone a choice over which result is kept.
+
+open_for_ratification: []   # all three settled 2026-08-18; see `settled:` keys above

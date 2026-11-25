@@ -1,0 +1,17 @@
+{
+  "rule": "alias-dependency",
+  "files": {
+    "old.py": "from new import Actor\n",
+    "new.py": "class Actor: pass\n",
+    "client.py": "from old import Actor\n"
+  },
+  "manifest": {
+    "compatibility": {
+      "old": {
+        "obligations": [
+          "alias"
+        ]
+      }
+    }
+  }
+}

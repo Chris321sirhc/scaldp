@@ -1,0 +1,31 @@
+# H1a.2 declared input: the expert-disagreement panel and the rank rule (H-R12).
+# The verdicts read the panel through adapters/disagreement.py::read_panel and
+# refuse it unless its recomputed fingerprint equals panel_fingerprint.
+schema_version: results-disagreement/v1
+as_of: '2026-11-05'
+attributed_to: Chris, hub .agent/decisions.md 2026-11-02 "H1a.2 verdict design"
+panel:
+  # Hub-relative (the publisher resolves it against --hub-root). KIT job 8237430.
+  path: scaldp/logs/herdr-scratch/disagreement-run/managed-panel-8237430
+  panel_id: go2-fwdscan-mixed-headline-v1
+  panel_fingerprint: d59883959948843fdc24da060fac32d45a39fef0472c4e009d50bc6e81ca41e7
+  report: planning/reports/2026-11-02-disagreement-panel/report.md
+rank_rule:
+  statistic: spearman
+  supported_at: 0.8
+  against_at: -0.8
+  min_families: 3
+  reason: >-
+    Retained by Chris (G2, 2026-11-05) beside the strict all-pairs headline rule. At four families
+    Spearman rho moves in steps of 0.2, so rho >= 0.8 means the disagreement
+    order and the gain order agree exactly or differ by one adjacent swap.
+    Four of the 24 orderings reach that by chance (1 in 6); rho <= -0.8 is the
+    mirror image. At three families (no-slopes scope) only rho = 1 reaches
+    0.8, again 1 in 6 by chance. Anything between is inconclusive.
+# A caveat is plain text, or {family, text} when it applies only while that family
+# is in scope. The verdicts compute the chance line ("k of n! orderings") from n.
+caveats:
+  - Four families at most, one rank per family; this is a descriptive rank rule with no inferential test.
+  - Rho uses the per-family point estimates; the seed-bootstrap intervals in h1a2-points do not enter it.
+  - family: slopes
+    text: The slopes teacher is weak (H-E186), so the slopes point mixes disagreement with a poor target.

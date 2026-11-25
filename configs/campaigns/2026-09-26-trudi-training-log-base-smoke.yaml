@@ -1,0 +1,17 @@
+# Paired G1 Stairs logging smoke. Both arms use this exact config and seed;
+# the video arm differs only by its --training-video command-line options.
+# Two 16-step updates provide two evaluation/deployment-clip and checkpoint events.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 64
+  rollout_steps: 16
+  epochs: 1
+  minibatches: 1
+  checkpoint_interval_transitions: 32
+  evaluation_interval_transitions: 32
+  video_every_n_evaluations: 1
+evaluation:
+  conditions: [play_headline]
+  episodes: 1

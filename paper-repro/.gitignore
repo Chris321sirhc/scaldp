@@ -1,0 +1,24 @@
+# The upstream archive and anything extracted from it. trudi/THIRD_PARTY.md gates
+# publication of derived code until the missing upstream LICENSE is resolved.
+vendor/
+
+# Run outputs
+runs/
+wandb/
+outputs/
+multirun/
+
+# uv / python
+.venv/
+__pycache__/
+*.py[cod]
+
+# The 50M extension (6730743), split out of the campaign directories by wandb_run.
+runs-50m/
+
+# Pre-re-implementation records, moved out of runs/ so compare.py cannot read old and
+# new code as one curve. Same rule as runs/: the JSON is a run output, not source. The
+# README is the part worth versioning -- it carries the before column and the HopperHop
+# ruling, and without it the tree is 975 files with no explanation.
+runs-preimpl/*
+!runs-preimpl/README.md

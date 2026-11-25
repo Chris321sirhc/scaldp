@@ -1,0 +1,47 @@
+{
+  "schema": "eval-spec/v1",
+  "id": "go2-fwdscan-waves-s1-sensitivity",
+  "suite": {
+    "path": "../suites/go2-fwdscan-final-v1.yaml",
+    "sha256": "a4ae75495429230d23efbe23b493e437090072408ee8893dcbb527a0e033c864"
+  },
+  "policies": {
+    "fwdscan_waves_s1_sensitivity": {
+      "loader": "oracle_ppo",
+      "observation_profile": "scan",
+      "checkpoint": {
+        "path": "../disagreement/fwdscan-waves-s1-sensitivity.json",
+        "sha256": "e1e7266cb54316971546a1ce3ee1770ad80b3e1478ff2d72dd1fab2b84ad7449"
+      },
+      "sampling": "deterministic_mean",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Waves-G1Cmd-FwdScan",
+        "training_seed": 1,
+        "transitions": 500072448,
+        "source": {
+          "path": "../../../configs/go2_teachers/fwdscan-sensitivity.json",
+          "sha256": "49021e5d4e14144a2186b9127ae677292b1db15f40609b81ef0c1f8bf874b080"
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "policies": [
+        "fwdscan_waves_s1_sensitivity"
+      ],
+      "conditions": [
+        "waves"
+      ]
+    }
+  ],
+  "comparisons": [],
+  "runtime": {
+    "parent_commit": "96fec6a4b92ef650c32ca5a941e1dd6f28ac5896",
+    "env_commit": "5a44d26bd288d61a62e639821fbebb80450d4137",
+    "image_digest": "sha256:a580149c25606988f17dcc82f1ebff412272348d01a9f4c06444f80940b17ecf"
+  },
+  "publication": {
+    "mode": "disk_only"
+  }
+}

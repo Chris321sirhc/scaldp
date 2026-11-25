@@ -1,0 +1,452 @@
+[
+  {
+    "id": "V002",
+    "old_source": "scaldp.analysis.gait_probe",
+    "source": "scaldp.cli.gait_probe",
+    "old_targets": [
+      "scaldp.eval.diagnostics.gait.record"
+    ],
+    "targets": [
+      "scaldp.eval.diagnostics.gait.record"
+    ],
+    "scopes": [
+      "record"
+    ]
+  },
+  {
+    "id": "V003",
+    "old_source": "scaldp.checkpoints.action_matching",
+    "source": "scaldp.runs.action_matching_checkpoint",
+    "old_targets": [
+      "scaldp.supervision.manifests.DEFAULT_TEACHER_MANIFEST",
+      "scaldp.supervision.manifests.load_teacher_records",
+      "scaldp.supervision.manifests.ordered_families",
+      "scaldp.supervision.manifests.sha256",
+      "scaldp.supervision.manifests.student_family_records"
+    ],
+    "targets": [
+      "scaldp.supervision.manifests.DEFAULT_TEACHER_MANIFEST",
+      "scaldp.supervision.manifests.load_teacher_records",
+      "scaldp.tasks.ordered_families",
+      "scaldp.supervision.manifests.sha256",
+      "scaldp.supervision.manifests.student_family_records"
+    ],
+    "scopes": [
+      "<module>"
+    ]
+  },
+  {
+    "id": "V004",
+    "old_source": "scaldp.checkpoints.action_matching",
+    "source": "scaldp.runs.action_matching_checkpoint",
+    "old_targets": [
+      "scaldp.runs.metadata.checkpoint_metadata"
+    ],
+    "targets": [
+      "scaldp.runs.metadata.checkpoint_metadata"
+    ],
+    "scopes": [
+      "<module>"
+    ]
+  },
+  {
+    "id": "V005",
+    "old_source": "scaldp.checkpoints.action_matching",
+    "source": "scaldp.runs.action_matching_checkpoint",
+    "old_targets": [
+      "scaldp.supervision.action_matching_config.ACTION_MATCHING_MODE",
+      "scaldp.supervision.action_matching_config.ACTION_MATCHING_OBJECTIVE",
+      "scaldp.supervision.action_matching_config.shaping_contract",
+      "scaldp.supervision.action_matching_config.shaping_contract_digest",
+      "scaldp.supervision.action_matching_config.validate_shaping_contract"
+    ],
+    "targets": [
+      "scaldp.config_action_matching.ACTION_MATCHING_MODE",
+      "scaldp.config_action_matching.ACTION_MATCHING_OBJECTIVE",
+      "scaldp.config_action_matching.shaping_contract",
+      "scaldp.config_action_matching.shaping_contract_digest",
+      "scaldp.config_action_matching.validate_shaping_contract"
+    ],
+    "scopes": [
+      "<module>"
+    ]
+  },
+  {
+    "id": "V006",
+    "old_source": "scaldp.checkpoints.action_matching",
+    "source": "scaldp.runs.action_matching_checkpoint",
+    "old_targets": [
+      "scaldp.trainers.action_matching.ActionMatchingTrainer"
+    ],
+    "targets": [
+      "scaldp.trainers.action_matching.ActionMatchingTrainer"
+    ],
+    "scopes": [
+      "<module>",
+      "load_action_matching_checkpoint",
+      "load_action_matching_clip_snapshot"
+    ]
+  },
+  {
+    "id": "V008",
+    "old_source": "scaldp.checkpoints.contracts",
+    "source": "scaldp.checkpoints.contracts",
+    "old_targets": [
+      "scaldp.supervision.denoising_targets.SCHEDULE_MARGIN_RTOL"
+    ],
+    "targets": [
+      "scaldp.checkpoints.contracts.SCHEDULE_MARGIN_RTOL"
+    ],
+    "scopes": [
+      "check_eta_bounds_against_guard"
+    ]
+  },
+  {
+    "id": "V010",
+    "old_source": "scaldp.config",
+    "source": "scaldp.config",
+    "old_targets": [
+      "scaldp.runs.logging.resolve_logging"
+    ],
+    "targets": [
+      "scaldp.config_logging.resolve_logging"
+    ],
+    "scopes": [
+      "load_config"
+    ]
+  },
+  {
+    "id": "V011",
+    "old_source": "scaldp.config",
+    "source": "scaldp.config",
+    "old_targets": [
+      "scaldp.supervision.config.BLOCK",
+      "scaldp.supervision.config.ROUTED_TERRAIN_FAMILY",
+      "scaldp.supervision.config.parse_guided_settings"
+    ],
+    "targets": [
+      "scaldp.config_guided.BLOCK",
+      "scaldp.config_guided.ROUTED_TERRAIN_FAMILY",
+      "scaldp.config_guided.parse_guided_settings"
+    ],
+    "scopes": [
+      "_validate_routed_mixed_task"
+    ]
+  },
+  {
+    "id": "V012",
+    "old_source": "scaldp.config",
+    "source": "scaldp.config",
+    "old_targets": [
+      "scaldp.supervision.config.parse_guided_settings"
+    ],
+    "targets": [
+      "scaldp.config_guided.parse_guided_settings"
+    ],
+    "scopes": [
+      "_validate_teacher_free_mixed_depth",
+      "validate_config"
+    ]
+  },
+  {
+    "id": "V013",
+    "old_source": "scaldp.config",
+    "source": "scaldp.config",
+    "old_targets": [
+      "scaldp.policies.diffusion.resolve_eta_bounds"
+    ],
+    "targets": [
+      "scaldp.checkpoints.contracts.resolve_eta_bounds"
+    ],
+    "scopes": [
+      "_validate_shared_blocks"
+    ]
+  },
+  {
+    "id": "V014",
+    "old_source": "scaldp.envs.mjlab",
+    "source": "scaldp.envs.mjlab",
+    "old_targets": [
+      "scaldp.training_eval.stratified.STRATIFIED_EVALUATION_PROFILE",
+      "scaldp.training_eval.stratified.TRAIN_TERRAIN_ROWS",
+      "scaldp.training_eval.stratified.TRAVEL_METRIC_DEFINITIONS",
+      "scaldp.training_eval.stratified.resolve_sub_terrains",
+      "scaldp.training_eval.stratified.stratified_difficulty_band"
+    ],
+    "targets": [
+      "scaldp.envs.stratified.STRATIFIED_EVALUATION_PROFILE",
+      "scaldp.envs.stratified.TRAIN_TERRAIN_ROWS",
+      "scaldp.envs.stratified.TRAVEL_METRIC_DEFINITIONS",
+      "scaldp.envs.stratified.resolve_sub_terrains",
+      "scaldp.envs.stratified.stratified_difficulty_band"
+    ],
+    "scopes": [
+      "<module>"
+    ]
+  },
+  {
+    "id": "V015",
+    "old_source": "scaldp.envs.oracle",
+    "source": "scaldp.envs.oracle",
+    "old_targets": [
+      "scaldp.supervision.oracle.OracleLabelBatch",
+      "scaldp.supervision.oracle.OracleTerrainLabels"
+    ],
+    "targets": [
+      "scaldp.envs.oracle_labels.OracleLabelBatch",
+      "scaldp.envs.oracle_labels.OracleTerrainLabels"
+    ],
+    "scopes": [
+      "<module>"
+    ]
+  },
+  {
+    "id": "V016",
+    "old_source": "scaldp.envs.recipe",
+    "source": "scaldp.envs.recipe",
+    "old_targets": [
+      "scaldp.training_eval.stratified.STRATIFIED_EVALUATION_PROFILE",
+      "scaldp.training_eval.stratified.TRAIN_TERRAIN_ROWS",
+      "scaldp.training_eval.stratified.TRAVEL_METRIC_DEFINITIONS",
+      "scaldp.training_eval.stratified.resolve_sub_terrains",
+      "scaldp.training_eval.stratified.stratified_difficulty_band"
+    ],
+    "targets": [
+      "scaldp.envs.stratified.STRATIFIED_EVALUATION_PROFILE",
+      "scaldp.envs.stratified.TRAIN_TERRAIN_ROWS",
+      "scaldp.envs.stratified.TRAVEL_METRIC_DEFINITIONS",
+      "scaldp.envs.stratified.resolve_sub_terrains",
+      "scaldp.envs.stratified.stratified_difficulty_band"
+    ],
+    "scopes": [
+      "<module>"
+    ]
+  },
+  {
+    "id": "V017",
+    "old_source": "scaldp.eval.diagnostics.gait",
+    "source": "scaldp.eval.diagnostics.gait",
+    "old_targets": [
+      "scripts.tools.action_distribution._action_term_scale",
+      "scripts.tools.action_distribution.build_policy"
+    ],
+    "targets": [
+      "scaldp.training_eval.diagnostic_policy._action_term_scale",
+      "scaldp.training_eval.diagnostic_policy.build_policy"
+    ],
+    "scopes": [
+      "record"
+    ]
+  },
+  {
+    "id": "V018",
+    "old_source": "scaldp.inference.adapters.depth",
+    "source": "scaldp.inference.adapters.depth",
+    "old_targets": [
+      "scaldp.eval.protocols.native.facts"
+    ],
+    "targets": [
+      "scaldp.inference.contracts.facts"
+    ],
+    "scopes": [
+      "<module>"
+    ]
+  },
+  {
+    "id": "V019",
+    "old_source": "scaldp.inference.adapters.flat",
+    "source": "scaldp.inference.adapters.flat",
+    "old_targets": [
+      "scaldp.supervision.action_matching_config.ACTION_MATCHING_MODE",
+      "scaldp.supervision.action_matching_config.ACTION_MATCHING_OBJECTIVE",
+      "scaldp.supervision.action_matching_config.validate_shaping_contract"
+    ],
+    "targets": [
+      "scaldp.config_action_matching.ACTION_MATCHING_MODE",
+      "scaldp.config_action_matching.ACTION_MATCHING_OBJECTIVE",
+      "scaldp.config_action_matching.validate_shaping_contract"
+    ],
+    "scopes": [
+      "validate_base_source"
+    ]
+  },
+  {
+    "id": "V020",
+    "old_source": "scaldp.inference.adapters.flat",
+    "source": "scaldp.inference.adapters.flat",
+    "old_targets": [
+      "scaldp.eval.protocols.native.facts"
+    ],
+    "targets": [
+      "scaldp.inference.contracts.facts"
+    ],
+    "scopes": [
+      "validate_base_source"
+    ]
+  },
+  {
+    "id": "V023",
+    "old_source": "scaldp.inference.loading",
+    "source": "scaldp.inference.loading",
+    "old_targets": [
+      "scaldp.supervision.config.parse_guided_settings"
+    ],
+    "targets": [
+      "scaldp.config_guided.parse_guided_settings"
+    ],
+    "scopes": [
+      "load_base_actor_payload"
+    ]
+  },
+  {
+    "id": "V024",
+    "old_source": "scaldp.inference.loading",
+    "source": "scaldp.inference.loading",
+    "old_targets": [
+      "scaldp.supervision.action_matching_config.ACTION_MATCHING_MODE",
+      "scaldp.supervision.action_matching_config.ACTION_MATCHING_OBJECTIVE",
+      "scaldp.supervision.action_matching_config.validate_shaping_contract",
+      "scaldp.supervision.action_matching_config.validate_action_matching_actor_config"
+    ],
+    "targets": [
+      "scaldp.config_action_matching.ACTION_MATCHING_MODE",
+      "scaldp.config_action_matching.ACTION_MATCHING_OBJECTIVE",
+      "scaldp.config_action_matching.validate_shaping_contract",
+      "scaldp.config_action_matching.validate_action_matching_actor_config"
+    ],
+    "scopes": [
+      "load_action_matching_actor_checkpoint"
+    ]
+  },
+  {
+    "id": "V030",
+    "old_source": "scaldp.playback.adapters.trudi",
+    "source": "scaldp.playback.adapters.trudi",
+    "old_targets": [
+      "scaldp.supervision.config.parse_guided_settings"
+    ],
+    "targets": [
+      "scaldp.config_guided.parse_guided_settings"
+    ],
+    "scopes": [
+      "routed_playback_requested"
+    ]
+  },
+  {
+    "id": "V031",
+    "old_source": "scaldp.playback.adapters.trudi",
+    "source": "scaldp.playback.adapters.trudi",
+    "old_targets": [
+      "scaldp.runs.environments.build_routed_mixed_env"
+    ],
+    "targets": [
+      "scaldp.envs.builders.build_routed_mixed_env"
+    ],
+    "scopes": [
+      "main"
+    ]
+  },
+  {
+    "id": "V035",
+    "old_source": "scaldp.supervision.action_matching_config",
+    "source": "scaldp.config_action_matching",
+    "old_targets": [
+      "scaldp.runs.logging.resolve_logging"
+    ],
+    "targets": [
+      "scaldp.config_logging.resolve_logging"
+    ],
+    "scopes": [
+      "load_action_matching_config"
+    ]
+  },
+  {
+    "id": "V036",
+    "old_source": "scaldp.supervision.guided_kd",
+    "source": "scaldp.supervision.guided_kd",
+    "old_targets": [
+      "scaldp.runs.telemetry.TeacherActionStats"
+    ],
+    "targets": [
+      "scaldp.supervision.teacher_stats.TeacherActionStats"
+    ],
+    "scopes": [
+      "TeacherCollectionStats.__init__"
+    ]
+  },
+  {
+    "id": "V037",
+    "old_source": "scaldp.trainers.depth_dagger",
+    "source": "scaldp.runs.depth_dagger",
+    "old_targets": [
+      "scaldp.runs.environments.build_mixed_family_env"
+    ],
+    "targets": [
+      "scaldp.envs.builders.build_mixed_family_env"
+    ],
+    "scopes": [
+      "DepthDaggerRunner.build_env"
+    ]
+  },
+  {
+    "id": "V038",
+    "old_source": "scaldp.trainers.depth_dagger",
+    "source": "scaldp.runs.depth_dagger",
+    "old_targets": [
+      "scaldp.runs.telemetry.TeacherActionStats",
+      "scaldp.runs.telemetry.finished_episode_metrics"
+    ],
+    "targets": [
+      "scaldp.supervision.teacher_stats.TeacherActionStats",
+      "scaldp.runs.telemetry.finished_episode_metrics"
+    ],
+    "scopes": [
+      "DepthDaggerRunner.collect_rollout"
+    ]
+  },
+  {
+    "id": "V039",
+    "old_source": "scaldp.trainers.depth_dagger",
+    "source": "scaldp.runs.depth_dagger",
+    "old_targets": [
+      "scaldp.media.training.attach_training_video"
+    ],
+    "targets": [
+      "scaldp.media.training.attach_training_video"
+    ],
+    "scopes": [
+      "DepthDaggerRunner.from_config"
+    ]
+  },
+  {
+    "id": "L04-terrain",
+    "old_source": "scaldp.policies.multihead",
+    "source": "scaldp.policies.multihead",
+    "old_targets": [
+      "scaldp.envs.terrain.CANONICAL_FAMILIES",
+      "scaldp.envs.terrain.ordered_families"
+    ],
+    "targets": [
+      "scaldp.tasks.CANONICAL_FAMILIES",
+      "scaldp.tasks.ordered_families"
+    ],
+    "scopes": [
+      "<module>"
+    ]
+  },
+  {
+    "id": "L04-profile",
+    "old_source": "scaldp.registry",
+    "source": "scaldp.runs.family_registry",
+    "old_targets": [
+      "scaldp.trainers.base.registry.get_base_profile"
+    ],
+    "targets": [
+      "scaldp.trainers.base.registry.get_base_profile"
+    ],
+    "scopes": [
+      "get_base_profile",
+      "FamilyDescriptor.as_dict"
+    ]
+  }
+]

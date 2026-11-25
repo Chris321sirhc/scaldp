@@ -1,0 +1,73 @@
+# P3O config for the hierarchical navigation obstacle task with fall + obstacle-
+# collision cost constraints (Unitree-G1-Nav-Obstacles-Safe-Collision).
+#
+#   python .../scripts/train_safe_mjlab.py Unitree-G1-Nav-Obstacles-Safe-Collision \
+#     --config configs/safe_rl/p3o_nav_collision.yaml --num_envs 4096
+#     (G1_VELOCITY_POLICY_PATH must point at the frozen low-level walker)
+#
+# Differs from p3o.yaml ONLY in the cost contract and run naming. The velocity
+# p3o.yaml hard-codes cost_limits [0.25, 0.0] for the velocity costs
+# [base_orientation, self_collision] — WRONG for nav. Here cost_limits is OMITTED so
+# the runner reads them from the env CostManager (the single repository-defined
+# source). After the 2026-07-10 karam upstream sync, g1_navigation_collision_costs()
+# defines THREE constraints in dict order [fall=0.0, collision=0.5, velocity=2.0]
+# (upstream lowered the collision budget 2.0->0.5 and added a velocity_command_limit
+# cost that keeps the high-level command inside the frozen walker's trained range).
+# The cost-critic width follows the env (3), so nothing here hard-codes the count.
+# The exact cost names / order / critic width and the meaning of each budget are
+# enumerated + logged at runtime (plan gate G-COST) before trusting a run — in
+# particular confirm P3O's adaptive kappa handles all three constraints.
+
+algorithm:
+  class_name: P3O
+  # --- PPO core (inherited, matches p3o.yaml) ---
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  clip_param: 0.2
+  gamma: 0.99
+  lam: 0.95
+  value_loss_coef: 1.0
+  entropy_coef: 0.01
+  learning_rate: 1.0e-3
+  max_grad_norm: 1.0
+  use_clipped_value_loss: true
+  schedule: adaptive
+  desired_kl: 0.01
+  normalize_advantage_per_mini_batch: false
+  rnd_cfg: null
+  symmetry_cfg: null
+  # --- P3O cost machinery ---
+  # cost_limits intentionally omitted -> runner reads env.cost_limits (CostManager):
+  # [fall=0.0, collision=2.0]. Do not hard-code the order here.
+  gamma_cost: null            # defaults to gamma when null
+  cost_loss_coef: 1.0
+  use_clipped_cost_loss: true
+  rho: 1.5                    # kappa growth factor (adaptive penalty)
+  kappa_max: 1000.0
+  adaptive_penalty: true
+  constraint_margin: 0.85
+
+policy:
+  class_name: ActorCritic
+  actor_type: gaussian
+  critic_type: standard
+  actor_obs_normalization: true
+  critic_obs_normalization: true
+  actor_kwargs:
+    hidden_dims: [512, 256, 128]
+    activation: elu
+    init_noise_std: 1.0
+    noise_std_type: scalar
+  critic_kwargs:
+    hidden_dims: [512, 256, 128]
+    activation: elu
+
+runner:
+  experiment_name: g1_navigation_obstacles_safe
+  max_iterations: 2000
+  num_steps_per_env: 24
+  save_interval: 100
+  empirical_normalization: false
+  logger: tensorboard
+  wandb_project: safe_rl
+  run_name: ""

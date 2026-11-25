@@ -1,0 +1,47 @@
+{
+  "schema": "eval-spec/v1",
+  "id": "disagreement-fwdscan-v1",
+  "suite": {
+    "path": "../disagreement/fwdscan-suite.yaml",
+    "sha256": "cc733ea03054e8c6a056901b2fadfe454cc507fdfc7d36d61c452aa0c56a0ace"
+  },
+  "policies": {
+    "fwdscan_oracle": {
+      "loader": "oracle_ppo",
+      "observation_profile": "scan",
+      "checkpoint": {
+        "path": "../disagreement/fwdscan-oracle.json",
+        "sha256": "58117677ec2aa8e642c2467392b0b0b9d50fa5266a4365d4e5dcf7d28d3f4d1e"
+      },
+      "sampling": "deterministic_mean",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Stairs-G1Cmd-FwdScan",
+        "training_seed": 1,
+        "transitions": 500072448,
+        "source": {
+          "path": "../../../configs/go2_teachers/fwdscan/artifacts.json",
+          "sha256": "9a64afacf6f3a777fd0816181b2e1d5b6a59458cc4de30b1d6adf34dc0b8c1d4"
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "policies": [
+        "fwdscan_oracle"
+      ],
+      "conditions": [
+        "mixed"
+      ]
+    }
+  ],
+  "comparisons": [],
+  "runtime": {
+    "parent_commit": "f2ab5c589cc1c75fbc942fefb24803e41d8bff44",
+    "env_commit": "5a44d26bd288d61a62e639821fbebb80450d4137",
+    "image_digest": "sha256:884d534d52e46287cb127eb7b3063dfbaa1c4f4ce8d7e6c7852e2489c1c3091b"
+  },
+  "publication": {
+    "mode": "disk_only"
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "bridged_wandb_payload": {
+    "CONFIG:evaluation_conditions/bridge": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "episode_sampling": {
+        "length_bias": "none",
+        "num_envs": 4,
+        "rule": "one_episode_per_env"
+      },
+      "evaluation_config": "training_bridge",
+      "grid_shape": [
+        10,
+        20
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "ode",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "recreated_training_condition"
+    },
+    "CONFIG:evaluation_conditions/play": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "episode_sampling": {
+        "length_bias": "none",
+        "num_envs": 4,
+        "rule": "one_episode_per_env"
+      },
+      "evaluation_config": "play_headline",
+      "grid_shape": [
+        5,
+        5
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "ode",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "play_terrain_grid"
+    },
+    "CONFIG:evaluation_conditions/sde": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "episode_sampling": {
+        "length_bias": "none",
+        "num_envs": 4,
+        "rule": "one_episode_per_env"
+      },
+      "evaluation_config": "sde_headline",
+      "grid_shape": [
+        5,
+        5
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "sde",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "play_terrain_grid"
+    },
+    "episodes": 4,
+    "eval/bridge/episode_length_max": 1000.0,
+    "eval/bridge/episode_length_mean": 900.0,
+    "eval/bridge/episodes": 4,
+    "eval/bridge/fall_rate": 0.25,
+    "eval/bridge/feet_contact_mean": 1.1,
+    "eval/bridge/pelvis_height_mean": 0.75,
+    "eval/bridge/return_mean": 1.0,
+    "eval/bridge/return_std": 0.5,
+    "eval/bridge/terminated_fraction": 0.25,
+    "eval/bridge/transitions": 128,
+    "eval/bridge/velocity_tracking_error_mean": 0.4,
+    "eval/bridge/velocity_tracking_error_yaw_mean": 0.3,
+    "eval/play/episode_length_max": 1000.0,
+    "eval/play/episode_length_mean": 900.0,
+    "eval/play/episodes": 4,
+    "eval/play/fall_rate": 0.25,
+    "eval/play/feet_contact_mean": 1.1,
+    "eval/play/pelvis_height_mean": 0.75,
+    "eval/play/return_mean": 1.0,
+    "eval/play/return_std": 0.5,
+    "eval/play/terminated_fraction": 0.25,
+    "eval/play/transitions": 128,
+    "eval/play/velocity_tracking_error_mean": 0.4,
+    "eval/play/velocity_tracking_error_yaw_mean": 0.3,
+    "eval/sde/episode_length_max": 1000.0,
+    "eval/sde/episode_length_mean": 900.0,
+    "eval/sde/episodes": 4,
+    "eval/sde/fall_rate": 0.25,
+    "eval/sde/feet_contact_mean": 1.1,
+    "eval/sde/pelvis_height_mean": 0.75,
+    "eval/sde/return_mean": 1.0,
+    "eval/sde/return_std": 0.5,
+    "eval/sde/terminated_fraction": 0.25,
+    "eval/sde/transitions": 128,
+    "eval/sde/velocity_tracking_error_mean": 0.4,
+    "eval/sde/velocity_tracking_error_yaw_mean": 0.3,
+    "play_headline/episode_length_max": 1000.0,
+    "play_headline/episode_length_mean": 900.0,
+    "play_headline/episodes": 4,
+    "play_headline/fall_rate": 0.25,
+    "play_headline/feet_contact_mean": 1.1,
+    "play_headline/pelvis_height_mean": 0.75,
+    "play_headline/return_mean": 1.0,
+    "play_headline/return_std": 0.5,
+    "play_headline/terminated_fraction": 0.25,
+    "play_headline/transitions": 128,
+    "play_headline/velocity_tracking_error_mean": 0.4,
+    "play_headline/velocity_tracking_error_yaw_mean": 0.3,
+    "sde_headline/episode_length_max": 1000.0,
+    "sde_headline/episode_length_mean": 900.0,
+    "sde_headline/episodes": 4,
+    "sde_headline/fall_rate": 0.25,
+    "sde_headline/feet_contact_mean": 1.1,
+    "sde_headline/pelvis_height_mean": 0.75,
+    "sde_headline/return_mean": 1.0,
+    "sde_headline/return_std": 0.5,
+    "sde_headline/terminated_fraction": 0.25,
+    "sde_headline/transitions": 128,
+    "sde_headline/velocity_tracking_error_mean": 0.4,
+    "sde_headline/velocity_tracking_error_yaw_mean": 0.3,
+    "training_bridge/episode_length_max": 1000.0,
+    "training_bridge/episode_length_mean": 900.0,
+    "training_bridge/episodes": 4,
+    "training_bridge/fall_rate": 0.25,
+    "training_bridge/feet_contact_mean": 1.1,
+    "training_bridge/pelvis_height_mean": 0.75,
+    "training_bridge/return_mean": 1.0,
+    "training_bridge/return_std": 0.5,
+    "training_bridge/terminated_fraction": 0.25,
+    "training_bridge/transitions": 128,
+    "training_bridge/velocity_tracking_error_mean": 0.4,
+    "training_bridge/velocity_tracking_error_yaw_mean": 0.3
+  },
+  "fallback_metadata": {
+    "play_headline": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "evaluation_config": "play_headline",
+      "grid_shape": [
+        5,
+        5
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "ode",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "play_terrain_grid"
+    },
+    "sde_headline": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "evaluation_config": "sde_headline",
+      "grid_shape": [
+        5,
+        5
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "sde",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "play_terrain_grid"
+    },
+    "training_bridge": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "evaluation_config": "training_bridge",
+      "grid_shape": [
+        10,
+        20
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "ode",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "recreated_training_condition"
+    }
+  },
+  "profiles": [
+    "play_headline",
+    "training_bridge",
+    "sde_headline"
+  ],
+  "resolved_metadata": {
+    "play_headline": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "evaluation_config": "play_headline",
+      "grid_shape": [
+        5,
+        5
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "ode",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "play_terrain_grid"
+    },
+    "sde_headline": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "evaluation_config": "sde_headline",
+      "grid_shape": [
+        5,
+        5
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "sde",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "play_terrain_grid"
+    },
+    "training_bridge": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "evaluation_config": "training_bridge",
+      "grid_shape": [
+        10,
+        20
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "ode",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "recreated_training_condition"
+    }
+  },
+  "zero_episode_report": {
+    "episodes": 0,
+    "evaluation_config": "bridged",
+    "evaluation_configs": [
+      "play_headline",
+      "training_bridge",
+      "sde_headline"
+    ],
+    "play_headline/bare_unoise": true,
+    "play_headline/bare_unoise_range": [
+      -0.1,
+      0.1
+    ],
+    "play_headline/condition_metadata": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "evaluation_config": "play_headline",
+      "grid_shape": [
+        5,
+        5
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "ode",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "play_terrain_grid"
+    },
+    "play_headline/control_frequency_hz": 50.0,
+    "play_headline/difficulty_range": [
+      0.0,
+      1.0
+    ],
+    "play_headline/episode_sampling": {
+      "length_bias": "none",
+      "num_envs": 0,
+      "rule": "one_episode_per_env"
+    },
+    "play_headline/episodes": 0,
+    "play_headline/evaluation_config": "play_headline",
+    "play_headline/grid_shape": [
+      5,
+      5
+    ],
+    "play_headline/lateral_command": [
+      0.0,
+      0.0
+    ],
+    "play_headline/lin_vel_y": [
+      0.0,
+      0.0
+    ],
+    "play_headline/max_episode_steps": 1000,
+    "play_headline/observation_mode": "bare_unoise",
+    "play_headline/sampler": "ode",
+    "play_headline/step_dt": 0.02,
+    "play_headline/terrain_curriculum": false,
+    "play_headline/terrain_source": "play_terrain_grid",
+    "sde_headline/bare_unoise": true,
+    "sde_headline/bare_unoise_range": [
+      -0.1,
+      0.1
+    ],
+    "sde_headline/condition_metadata": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "evaluation_config": "sde_headline",
+      "grid_shape": [
+        5,
+        5
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "sde",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "play_terrain_grid"
+    },
+    "sde_headline/control_frequency_hz": 50.0,
+    "sde_headline/difficulty_range": [
+      0.0,
+      1.0
+    ],
+    "sde_headline/episode_sampling": {
+      "length_bias": "none",
+      "num_envs": 0,
+      "rule": "one_episode_per_env"
+    },
+    "sde_headline/episodes": 0,
+    "sde_headline/evaluation_config": "sde_headline",
+    "sde_headline/grid_shape": [
+      5,
+      5
+    ],
+    "sde_headline/lateral_command": [
+      0.0,
+      0.0
+    ],
+    "sde_headline/lin_vel_y": [
+      0.0,
+      0.0
+    ],
+    "sde_headline/max_episode_steps": 1000,
+    "sde_headline/observation_mode": "bare_unoise",
+    "sde_headline/sampler": "sde",
+    "sde_headline/step_dt": 0.02,
+    "sde_headline/terrain_curriculum": false,
+    "sde_headline/terrain_source": "play_terrain_grid",
+    "training_bridge/bare_unoise": true,
+    "training_bridge/bare_unoise_range": [
+      -0.1,
+      0.1
+    ],
+    "training_bridge/condition_metadata": {
+      "bare_unoise": true,
+      "bare_unoise_range": [
+        -0.1,
+        0.1
+      ],
+      "control_frequency_hz": 50.0,
+      "difficulty_range": [
+        0.0,
+        1.0
+      ],
+      "evaluation_config": "training_bridge",
+      "grid_shape": [
+        10,
+        20
+      ],
+      "lateral_command": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "max_episode_steps": 1000,
+      "observation_mode": "bare_unoise",
+      "sampler": "ode",
+      "step_dt": 0.02,
+      "terrain_curriculum": false,
+      "terrain_source": "recreated_training_condition"
+    },
+    "training_bridge/control_frequency_hz": 50.0,
+    "training_bridge/difficulty_range": [
+      0.0,
+      1.0
+    ],
+    "training_bridge/episode_sampling": {
+      "length_bias": "none",
+      "num_envs": 0,
+      "rule": "one_episode_per_env"
+    },
+    "training_bridge/episodes": 0,
+    "training_bridge/evaluation_config": "training_bridge",
+    "training_bridge/grid_shape": [
+      10,
+      20
+    ],
+    "training_bridge/lateral_command": [
+      0.0,
+      0.0
+    ],
+    "training_bridge/lin_vel_y": [
+      0.0,
+      0.0
+    ],
+    "training_bridge/max_episode_steps": 1000,
+    "training_bridge/observation_mode": "bare_unoise",
+    "training_bridge/sampler": "ode",
+    "training_bridge/step_dt": 0.02,
+    "training_bridge/terrain_curriculum": false,
+    "training_bridge/terrain_source": "recreated_training_condition"
+  }
+}

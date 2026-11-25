@@ -1,0 +1,39 @@
+# Rejection example: current flat evaluator cannot preserve native PPO normalization.
+{
+  "schema": "training-intent/v1",
+  "suite": {
+    "path": "../../eval/configs/suites/ant-flat-v1.yaml",
+    "sha256": "fb907786fb1ba100454d1c595d580c2e50e36646e1e0d332ffbfb02e9146c142"
+  },
+  "conditions": [
+    "flat"
+  ],
+  "actor": {
+    "family": "ppo_rsl_rl",
+    "profile": "ppo",
+    "observation_profile": "state",
+    "robot": "ant",
+    "control_hz": 60,
+    "schema_version": 1,
+    "normalization": {
+      "kind": "Identity",
+      "eps": null,
+      "statistic_width": 0,
+      "camera": null,
+      "formula": "identity"
+    },
+    "history": {
+      "actor": {
+        "history_length": null,
+        "flatten_history_dim": true
+      }
+    }
+  },
+  "metadata_promises": [
+    "training_task_id",
+    "input_schema",
+    "action",
+    "normalization",
+    "suite"
+  ]
+}

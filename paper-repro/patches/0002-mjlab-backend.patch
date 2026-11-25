@@ -1,0 +1,132 @@
+--- /dev/null	2026-08-27 11:01:07.209460251 +0200
++++ b/src/env_utils/torch_wrappers/mjlab_env.py	2026-08-27 19:36:53.007787469 +0200
+@@ -0,0 +1,129 @@
++"""mjlab environments behind the same torch interface the MJX wrappers expose.
++
++Added by paper-repro (patches/0002-mjlab-backend.patch), not upstream. It lives in
++the vendored tree rather than in paper-repro/ so that BOTH arms import one
++implementation: the reference reaches it through `make_envs`, and our arm imports it
++directly. Two wrappers with the same intent could drift, and a drift in the
++environment would look exactly like a drift in the algorithm.
++
++Contract copied from `mujoco_playground_env.PlaygroundEvalEnvWrapper` so the
++trainer's collection and evaluation loops need no branching: `num_envs`,
++`num_obs`, `num_actions`, `max_episode_steps`, `asymmetric_obs`, `reset() -> obs`,
++and `step(actions) -> (obs, reward, done, truncation, info)`.
++
++One deliberate difference from the MJX path. There,
++`RandomizeInitialWrapper.step` returns `done` in the truncation slot, so every
++episode boundary counts as a truncation -- correct for DMC, which never terminates.
++mjlab reports `terminated` and `truncated` separately and Ant genuinely terminates
++(root height below minimum), so this returns the real truncation flag. That matches
++what the reference already does on its IsaacLab path, where truncation comes from
++`infos["time_outs"]` rather than from `done`.
++"""
++
++import os
++import pathlib
++import sys
++
++import torch
++
++# The vendored reference and unitree_rl_mjlab BOTH ship a top-level package named
++# `src`, so whichever is imported first shadows the other and `src.tasks` or
++# `src.torchrl` disappears depending on path order. Rather than rename either tree,
++# merge the two subtrees into one package: append unitree's directory to the already
++# imported `src.__path__`, so `src.torchrl` keeps resolving from the reference and
++# `src.tasks` resolves from unitree.
++#
++# One attribute has to be carried across by hand. unitree's `src/__init__.py` defines
++# `SRC_PATH` and its asset modules do `from src import SRC_PATH`; the reference's
++# `src/__init__.py` is empty, and it is the one that gets loaded. A grep over the
++# unitree tree shows SRC_PATH is the ONLY name imported from bare `src`, so this shim
++# is complete rather than merely sufficient today.
++MJLAB_SRC = os.environ.get(
++    "UNITREE_RL_MJLAB_SRC",
++    str(pathlib.Path(__file__).resolve().parents[6] / "unitree_rl_mjlab" / "src"),
++)
++
++
++def enable_mjlab_imports(mjlab_src: str | None = None) -> str:
++    """Make `src.tasks` importable alongside the reference's `src.torchrl`."""
++    source = str(pathlib.Path(mjlab_src or MJLAB_SRC).resolve())
++    if not pathlib.Path(source).is_dir():
++        raise FileNotFoundError(
++            f"unitree_rl_mjlab src not found at {source}. Set UNITREE_RL_MJLAB_SRC."
++        )
++    import src as reference_src
++
++    if source not in reference_src.__path__:
++        reference_src.__path__.append(source)
++    if not hasattr(reference_src, "SRC_PATH"):
++        reference_src.SRC_PATH = pathlib.Path(source)
++    return source
++
++
++class MjlabEnvWrapper:
++    def __init__(self, task_id: str, num_envs: int, seed: int, device: str = "cuda", play: bool = False):
++        enable_mjlab_imports()
++        import mjlab.tasks  # noqa: F401  (registers the built-in tasks)
++        import src.tasks  # noqa: F401  (registers Ant-Flat and friends)
++        from mjlab.envs import ManagerBasedRlEnv
++        from mjlab.tasks.registry import list_tasks, load_env_cfg
++
++        if task_id not in list_tasks():
++            raise ValueError(f"unknown mjlab task {task_id!r}; known: {sorted(list_tasks())}")
++
++        cfg = load_env_cfg(task_id, play=play)
++        cfg.scene.num_envs = num_envs
++        cfg.seed = seed
++        self.env = ManagerBasedRlEnv(cfg, device=device)
++        self.task_id = task_id
++        self.num_envs = num_envs
++        self.device = device
++        self.num_actions = int(self.env.action_manager.total_action_dim)
++        self.max_episode_steps = int(self.env.max_episode_length)
++
++        observations = self._groups(self._unwrap(self.env.reset()))
++        self.asymmetric_obs = observations["critic"].shape[-1] != observations["actor"].shape[-1]
++        self.num_obs = int(observations["actor"].shape[-1])
++        self.num_privileged_obs = int(observations["critic"].shape[-1])
++
++    @staticmethod
++    def _unwrap(result):
++        return result[0] if isinstance(result, tuple) else result
++
++    @staticmethod
++    def _groups(observations) -> dict:
++        """Resolve the actor and critic tensors, whatever the task names its groups."""
++        if not isinstance(observations, dict):
++            return {"actor": observations, "critic": observations}
++        actor = observations.get("actor", observations.get("policy"))
++        if actor is None:
++            raise KeyError(f"no actor/policy observation group in {sorted(observations)}")
++        return {"actor": actor, "critic": observations.get("critic", actor)}
++
++    def reset(self) -> torch.Tensor:
++        return self._groups(self._unwrap(self.env.reset()))["actor"]
++
++    def reset_with_critic_obs(self):
++        groups = self._groups(self._unwrap(self.env.reset()))
++        return groups["actor"], groups["critic"]
++
++    def step(self, actions: torch.Tensor):
++        observations, rewards, terminated, truncated, info = self.env.step(actions)
++        groups = self._groups(observations)
++        dones = torch.logical_or(terminated.bool(), truncated.bool())
++        if not isinstance(info, dict):
++            info = {}
++        info = dict(info)
++        info["time_outs"] = truncated
++        info["observations"] = {"critic": groups["critic"] if self.asymmetric_obs else None}
++        return groups["actor"], rewards, dones, truncated, info
++
++    def render_trajectory(self, states, height: int = 240, width: int = 320):
++        raise NotImplementedError("mjlab video goes through mjlab's own recorder, not this path")
++
++
++def make_mjlab_env(task_id: str, seed: int, num_envs: int, num_eval_envs: int, device: str = "cuda"):
++    """Mirror of mujoco_playground_env.make_env: a training env and an eval env."""
++    train_env = MjlabEnvWrapper(task_id, num_envs, seed, device=device)
++    eval_env = MjlabEnvWrapper(task_id, num_eval_envs, seed, device=device, play=True)
++    return train_env, eval_env

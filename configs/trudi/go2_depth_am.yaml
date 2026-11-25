@@ -1,0 +1,49 @@
+# Shared forward teacher contract; family routing stays in each leaf.
+extends: go2_depth_campaign.yaml
+teacher_manifest: configs/go2_teachers/fwdscan/artifacts.json
+action_matching:
+  teacher:
+    manifest: configs/go2_teachers/fwdscan/artifacts.json
+    observation_dim: 388
+    action_dim: 12
+    action_term: joint_pos
+    action_scale:
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    action_offset:
+    - -0.1
+    - 0.9
+    - -1.8
+    - 0.1
+    - 0.9
+    - -1.8
+    - -0.1
+    - 0.9
+    - -1.8
+    - 0.1
+    - 0.9
+    - -1.8
+    joint_order:
+    - FL_hip_joint
+    - FL_thigh_joint
+    - FL_calf_joint
+    - FR_hip_joint
+    - FR_thigh_joint
+    - FR_calf_joint
+    - RL_hip_joint
+    - RL_thigh_joint
+    - RL_calf_joint
+    - RR_hip_joint
+    - RR_thigh_joint
+    - RR_calf_joint
+    loader: ppo_mlp

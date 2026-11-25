@@ -1,0 +1,66 @@
+{
+  "schema": "eval-spec/v1",
+  "id": "f18-blind-v1",
+  "suite": {
+    "path": "suite.json",
+    "sha256": "913b40a6e28479e383d3060c3bdeff7212cc8a5da8ff8039533b41555fc5b48a"
+  },
+  "policies": {
+    "gaussian-kd-blind-s1": {
+      "loader": "go2_depth_gaussian",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-17-f18-blind-inputs/go2-depth.g1cmd.ablation-blind.trudi-base-mixed-uniformnoise-s1-job17061922-1/model_150208512.pt",
+        "sha256": "fbe337ef28094fcc5695b2882d03cb1d6c1c0e4bca903af2ea1075655499991d"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 1,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-17-f18-blind-inputs/go2-depth.g1cmd.ablation-blind.trudi-base-mixed-uniformnoise-s1-job17061922-1/producer.json",
+          "sha256": "acdb72b3a0965f1abaa09ed60ae2d0bb0ef987986bb8e0f6ff5ff5be997145b8"
+        }
+      }
+    },
+    "trudi-kd-blind-s1": {
+      "loader": "go2_depth_trudi",
+      "observation_profile": "depth",
+      "checkpoint": {
+        "path": "/workspace/logs/2026-11-17-f18-blind-inputs/go2-depth.g1cmd.ablation-blind.trudi-base-mixed-uniformnoise-s1-job17061923-4/model_150208512.pt",
+        "sha256": "fc3c3d30a57118cdd7498674756f3b51b0b06ee5e72932de5b00fc25adb46a5f"
+      },
+      "sampling": "ode",
+      "provenance": {
+        "training_task_id": "Unitree-Go2-Rough-G1Cmd-Depth",
+        "training_seed": 1,
+        "transitions": 150208512,
+        "source": {
+          "path": "/workspace/logs/2026-11-17-f18-blind-inputs/go2-depth.g1cmd.ablation-blind.trudi-base-mixed-uniformnoise-s1-job17061923-4/producer.json",
+          "sha256": "34fbdd191d119b6afe12127db8235f7f5370106af185f0d483d66747bf9de4dd"
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "policies": [
+        "gaussian-kd-blind-s1",
+        "trudi-kd-blind-s1"
+      ],
+      "conditions": [
+        "mixed"
+      ]
+    }
+  ],
+  "comparisons": [],
+  "runtime": {
+    "parent_commit": "cf5692343b566da1ad801345cf78c2f76f5a2d49",
+    "env_commit": "89fb59398e3a01cc1d47bd70be469acf993ea973",
+    "image_digest": "sha256:884d534d52e46287cb127eb7b3063dfbaa1c4f4ce8d7e6c7852e2489c1c3091b"
+  },
+  "publication": {
+    "mode": "disk_only"
+  }
+}

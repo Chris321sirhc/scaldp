@@ -1,0 +1,23 @@
+schema: eval-suite/v1
+id: ant-flat-v1
+conditions:
+  flat:
+    robot: ant
+    factory_profile: ant-flat-v1
+    observation_profiles:
+      state: {task_id: Ant-Flat, mode: state}
+    protocol: plain_episode_v1
+    episodes: 100
+    batch_envs: 100
+    control_hz: 60
+    horizon_steps: 1000
+    scoring_reward: native_ant_v1
+    level_promotion: false
+    terrain_seed: 0
+    command_seed: 0
+    sensor_seed: 0
+    actor_seed: 0
+    inclusion: all_episodes
+    row_weights: equal
+    metrics: [task_return_v1, survival_v1]
+comparison_rules: {}

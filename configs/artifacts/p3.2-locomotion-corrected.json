@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "bundle_id": "p3.2-locomotion-corrected-20260716",
+  "description": "A1 per-step corrected locomotion DP, exact balanced correction dataset, correction provenance, and selected final paired-evaluation evidence; depends on p3-locomotion-dp-20260712 for the offline control.",
+  "thesis_critical": true,
+  "run_ids": ["P3.2"],
+  "job_ids": ["14109806", "14109807", "14109808", "14109809", "14110192", "14110202", "14110203", "14110204", "14110205", "14110206", "14110207", "14110208", "14110209", "14110210", "14110211", "14110212", "14110213", "14110214", "14110215", "14110216", "14110217", "14110218", "14110219", "14110220", "14110221"],
+  "wandb_run_ids": [],
+  "config_references": ["configs/eval_o5.yaml", "configs/eval_o5_amendment_nas1.yaml"],
+  "components": [
+    {"path": "scaldp-dp-outputs/dp_loco_corrected/train/checkpoints/last", "required": true},
+    {"path": "scaldp-datasets/lerobot_dp/loco_corrected", "required": true},
+    {"path": "scaldp-logs/loco_correction", "required": true, "include": ["**/*.json", "**/*.csv"]},
+    {"path": "scaldp-logs/loco_dp_eval_corrected_nas1", "required": true, "include": ["**/*.json", "**/*.csv", "seeds30000/videos/flat_blind/corrected_dp/*.mp4"]}
+  ]
+}

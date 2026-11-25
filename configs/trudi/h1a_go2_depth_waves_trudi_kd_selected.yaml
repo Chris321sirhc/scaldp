@@ -1,0 +1,54 @@
+extends: go2_depth_kd.yaml
+algorithm_profile: canonical_reverse_base
+task_id: Unitree-Go2-Rough-G1Cmd-Depth
+terrain_family: mixed
+terrain:
+  families:
+  - waves
+diffusion:
+  eta_max_fraction: 0.2
+  eta_min: 0.0001
+recipe_parameters:
+  scope: h1a
+  cell: kd_selected
+  campaign_values:
+    total_transitions: 150000000
+    checkpoint_interval_transitions: 15000000
+    seed_ids:
+    - 0
+    - 1
+    - 2
+    selected_lambda: null
+  observations_ratified_for_real_run: true
+  family: waves
+  guidance: kd
+  launch_after: four_terrain_selection_and_KIT_acceptance
+  lambda_selection:
+    source_campaign: four_terrain
+    student: trudi
+    guidance: kd
+    protocol: D7.3
+eval_preflight: configs/trudi/managed_h1a_go2_depth_waves_trudi_intent.yaml
+managed_checkpoint_grid:
+  condition: waves
+  intent: configs/trudi/managed_h1a_go2_depth_waves_trudi_intent.yaml
+  final_suite: false
+  final_transfer_conditions:
+  - mixed
+guided_distillation:
+  lambda: null
+  timestep_distribution: uniform
+  delta: 0.02
+  smoothing_std: teacher_std_centre
+  eta_min: 0.0001
+  a_min: 0.8
+  kd_seed_offset: 7919
+  diagnostics_every: 1
+  teacher:
+    families:
+    - waves
+  evaluation:
+    sde_pass: true
+    teacher_action_distance: false
+    huber_delta: 0.25
+run_algorithm: trudi-base

@@ -1,0 +1,18 @@
+# Evaluation overlay for Go2 recipe A rough (`Unitree-Go2-RandomRough-G1Cmd`, H-E42
+# task, H-E45 expert evaluation). Same shape as stairs_g1cmd.yaml: the measured
+# Go2 contract (234/261/12 at 50 Hz, shared by all recipe A families) and the
+# bridged evaluation set, legal because recipe A pins lateral to 0. The card
+# exists so the fixed-protocol expert evaluation records the right family; the
+# per-task values the checks compare against live in trudi/tasks.py.
+task_id: Unitree-Go2-RandomRough-G1Cmd
+terrain_family: rough
+contract:
+  actor_observation_dim: 234
+  critic_observation_dim: 261
+  action_dim: 12
+  control_frequency_hz: 50
+evaluation:
+  conditions: [play_headline, training_bridge, sde_headline]
+# Never measured on a Go2 mount, as for stairs_g1cmd.yaml.
+monitor_current:
+  enabled: false

@@ -1,0 +1,35 @@
+# Base TruDi (canonical_reverse_base) on Ant-Flat, sized for the preregistered
+# TruDi-vs-PPO comparison (docs/reports/2026-09-19-ant-vs-ppo/prereg.md, hub ADR
+# 2026-09-19). Standalone overlay over shared.yaml: load_config merges with
+# shared.yaml, never with ant_flat.yaml, so every key of that file is repeated
+# here unchanged and only the training budget/cadence differs.
+#
+# Budget: 250 iterations x 4096 envs x 128 steps = 131,072,000 transitions, the
+# PPO arm's total. Checkpoint interval 13,107,200 = one checkpoint per grid
+# point (10 points). The training-time evaluation thins to the same cadence --
+# the verdict comes from the offline shared evaluator, not from these reports;
+# 10 evaluations cost ~84 s against ~25 x 8.4 s on the 5M cadence.
+#
+# Everything else -- algorithm, profile, network, diffusion, evaluation
+# protocol seeds, the explicit-empty conditions list, the monitor opt-out and
+# the identity action box -- is the ant_flat.yaml bring-up config verbatim.
+task_id: Ant-Flat
+terrain_family: flat
+contract:
+  actor_observation_dim: 48
+  critic_observation_dim: 48
+  action_dim: 8
+  control_frequency_hz: 60
+training:
+  total_transitions: 131072000
+  checkpoint_interval_transitions: 13107200
+  evaluation_interval_transitions: 13107200
+evaluation:
+  conditions: []
+monitor_current:
+  enabled: false
+diffusion:
+  action_bounds:
+    b: [0, 0, 0, 0, 0, 0, 0, 0]
+    c: [1, 1, 1, 1, 1, 1, 1, 1]
+    joints: [hip_1, ankle_1, hip_2, ankle_2, hip_3, ankle_3, hip_4, ankle_4]

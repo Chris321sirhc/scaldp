@@ -1,0 +1,15 @@
+{
+  "rule": "alias-dependency",
+  "files": {
+    "client.py": "REGISTRY = \"trudi.diffusion.DiffusionActor\"\n"
+  },
+  "manifest": {
+    "compatibility": {
+      "trudi.diffusion": {
+        "obligations": [
+          "alias"
+        ]
+      }
+    }
+  }
+}

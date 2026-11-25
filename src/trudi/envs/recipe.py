@@ -1,0 +1,51 @@
+"""Compatibility forwarder. Logic lives in scaldp.envs.recipe.
+Kept because: R3a preserves exact historical import and pickle paths.
+Do not edit or patch this module."""
+
+from scaldp.envs.recipe import (
+    D1_BASELINE_DIFFICULTY_RANGE,
+    D1_DIFFICULTY_RANGE,
+    D1_SLOPES_TASK,
+    EVALUATION_CONDITION_NAMESPACES,
+    EVALUATION_MAX_EPISODE_STEPS,
+    EVALUATION_PROFILES,
+    EVALUATION_PROFILE_SAMPLERS,
+    G1_CONTRACT,
+    G1_STEP_DT,
+    MjlabRecipe,
+    PLAY_EVALUATION_PROFILES,
+    _FrozenList,
+    _apply_monitor_current_config,
+    _apply_qualitative_config,
+    _bare_unoise_fields,
+    _depth_actor_corruption,
+    _resolve_expected,
+    _restore_bare_actor_unoise,
+    _set_zero_lateral_command,
+    freeze_config,
+    resolve_mjlab_recipe,
+)
+
+__all__ = [
+    "D1_BASELINE_DIFFICULTY_RANGE",
+    "D1_DIFFICULTY_RANGE",
+    "D1_SLOPES_TASK",
+    "EVALUATION_CONDITION_NAMESPACES",
+    "EVALUATION_MAX_EPISODE_STEPS",
+    "EVALUATION_PROFILES",
+    "EVALUATION_PROFILE_SAMPLERS",
+    "G1_CONTRACT",
+    "G1_STEP_DT",
+    "MjlabRecipe",
+    "PLAY_EVALUATION_PROFILES",
+    "_FrozenList",
+    "_apply_monitor_current_config",
+    "_apply_qualitative_config",
+    "_bare_unoise_fields",
+    "_depth_actor_corruption",
+    "_resolve_expected",
+    "_restore_bare_actor_unoise",
+    "_set_zero_lateral_command",
+    "freeze_config",
+    "resolve_mjlab_recipe",
+]

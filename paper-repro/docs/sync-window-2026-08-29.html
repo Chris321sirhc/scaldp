@@ -1,0 +1,609 @@
+<title>The Sync Window</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+
+<style>
+  :root {
+    --ground: #f6f7f9;
+    --surface: #ffffff;
+    --sunk: #eef1f4;
+    --ink: #171d24;
+    --muted: #5c6b79;
+    --line: #d8dee4;
+    --accent: #1f6f6b;
+    --pass: #3d7a4c;
+    --fail: #a9463a;
+    --watch: #8f6318;
+
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #14181d;
+      --surface: #1b2026;
+      --sunk: #10141a;
+      --ink: #e4e9ee;
+      --muted: #93a1ae;
+      --line: #2c343d;
+      --accent: #5fb3ad;
+      --pass: #6fb37f;
+      --fail: #d9776a;
+      --watch: #cfa050;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #14181d;
+    --surface: #1b2026;
+    --sunk: #10141a;
+    --ink: #e4e9ee;
+    --muted: #93a1ae;
+    --line: #2c343d;
+    --accent: #5fb3ad;
+    --pass: #6fb37f;
+    --fail: #d9776a;
+    --watch: #cfa050;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.62;
+    margin: 0;
+    padding: 0 1.25rem 6rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 45rem; margin: 0 auto; }
+
+  header.masthead {
+    padding: 4rem 0 2rem;
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 6vw, 3rem);
+    line-height: 1.1;
+    font-weight: 500;
+    margin: 0;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  .standfirst {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin: 0;
+    max-width: 38rem;
+  }
+
+  h2 {
+    font-family: var(--sans);
+    font-size: 1.28rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 3.5rem 0 0.25rem;
+    text-wrap: balance;
+  }
+
+  h2 + .sub { color: var(--muted); margin: 0 0 1.25rem; font-size: 0.95rem; }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 2rem 0 0.4rem;
+  }
+
+  p { margin: 0 0 1rem; }
+  .wrap > section > p:last-child { margin-bottom: 0; }
+
+  code, .id {
+    font-family: var(--mono);
+    font-size: 0.87em;
+    background: var(--sunk);
+    padding: 0.1em 0.36em;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+  }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- state table ---------- */
+  .table-scroll { overflow-x: auto; margin: 1.25rem 0 0; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 0 0.9rem 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.6rem 0.9rem 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  td:first-child { font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
+
+  .chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.16em 0.5em;
+    border-radius: 2px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .chip.pass { color: var(--pass); }
+  .chip.fail { color: var(--fail); }
+  .chip.run  { color: var(--accent); }
+  .chip.wait { color: var(--muted); }
+
+  /* ---------- decision log ---------- */
+  .log { display: flex; flex-direction: column; gap: 2.25rem; margin-top: 1.5rem; }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0 1.5rem;
+  }
+
+  .stamp {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-top: 0.28rem;
+    border-right: 1px solid var(--line);
+    margin-right: -0.75rem;
+  }
+
+  .entry-body > h3 { margin-top: 0; }
+
+  .verdict {
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    border-left: 3px solid var(--accent);
+    padding: 0.1rem 0 0.1rem 1rem;
+    margin: 0.9rem 0;
+    color: var(--ink);
+  }
+
+  .rejected {
+    background: var(--sunk);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    margin-top: 0.9rem;
+    font-size: 0.92rem;
+  }
+  .rejected .label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .rejected p { margin: 0; }
+
+  pre {
+    background: var(--sunk);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    margin: 1rem 0;
+  }
+  pre code { background: none; border: none; padding: 0; font-size: inherit; }
+
+  ul { padding-left: 1.15rem; margin: 0 0 1rem; }
+  li { margin-bottom: 0.45rem; }
+  li::marker { color: var(--muted); }
+
+  .open-item { border-top: 1px solid var(--line); padding-top: 1.1rem; margin-top: 1.1rem; }
+  .open-item:first-of-type { border-top: none; }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  details summary {
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  details[open] summary { margin-bottom: 0.75rem; }
+
+  @media (max-width: 34rem) {
+    .entry { grid-template-columns: 1fr; gap: 0.35rem; }
+    .stamp { border-right: none; margin-right: 0; padding-top: 0; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <span class="eyebrow">paper-repro · 2026-08-29 · 02:20 – 03:50 CEST</span>
+    <h1>The Sync Window</h1>
+    <p class="standfirst">Ninety minutes to put four fixes on the cluster between one campaign
+    launching and the next one starting. What went in, what the gates caught, and the
+    decisions I made without you.</p>
+  </header>
+
+  <section>
+    <h2>Where the cluster stands</h2>
+    <p class="sub">As of 03:50. Everything below runs on tree <code>b444bd5</code>.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Job</th><th>What</th><th>State</th><th>Artefacts</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>6730743</td>
+            <td>50M extension — WalkerRun + FingerSpin, both arms, 5 seeds</td>
+            <td><span class="chip run">16/20 done</span></td>
+            <td>4 clips per cell; models on the ours arm only</td>
+          </tr>
+          <tr>
+            <td>6730744</td>
+            <td>Ant-Flat reference, 15M, 5 seeds</td>
+            <td><span class="chip run">running</span></td>
+            <td><strong>models, 18.9 MB</strong> — the fix landed</td>
+          </tr>
+          <tr>
+            <td>6730763</td>
+            <td>video / checkpoint pass, ours, 5 DMC tasks</td>
+            <td><span class="chip wait">09:42</span></td>
+            <td>clips + models</td>
+          </tr>
+          <tr>
+            <td>6735281</td>
+            <td><strong>P9</strong> — ours_runner, Ant-Flat, 15M, 5 seeds</td>
+            <td><span class="chip wait">queued</span></td>
+            <td>models; no video, see below</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:1.5rem">The thing you asked about is fixed going forward. The
+    campaign's 80 cells saved no policy on <em>either</em> arm — I had that wrong yesterday,
+    it wasn't one-sided. Upstream ships <code>save_final_checkpoint: false</code> and our
+    reference arm overrode nothing. Two hydra overrides fix it, and
+    <span class="id">6730744</span> was still queued when they landed, so its five cells are
+    writing models right now.</p>
+  </section>
+
+  <section>
+    <h2>The defect the gates caught</h2>
+    <p class="sub">76 seconds, one A100 slot. It would otherwise have surfaced as five dead
+    cells at 15:00.</p>
+
+    <p>P9's <code>run_arm.py</code> imported all three arms at module scope. That looks
+    harmless and isn't, because the two arms disagree about what a bare <code>src</code>
+    means — divergence register entry D2, which until tonight was a documented hazard rather
+    than an observed one.</p>
+
+    <pre><code>ours.py         → sys.path[0] = vendor/trudi-b564c531   so `src` is src.env_utils
+ours_runner.py  → sys.path[0] = unitree_rl_mjlab/      so `src` is src.tasks</code></pre>
+
+    <p>Both insert at position zero, so whichever imports last wins for the whole process.
+    The runner imported last. Every DMC cell then lost the reference's environment wrappers:</p>
+
+    <pre><code>ModuleNotFoundError: No module named 'src.env_utils'</code></pre>
+
+    <p>Fixed twice over, because either fix alone would do and the pair removes the whole
+    class: <code>run_arm.py</code> now imports only the selected arm, and
+    <code>ours_runner</code> mutates <code>sys.path</code> inside <code>run()</code> rather
+    than on import. Three tests guard it, including an AST check that the runner touches no
+    path at module scope. Verified locally that importing <em>both</em> arms still resolves
+    <code>src.env_utils</code> to the vendored tree, then re-gated on the cluster.</p>
+
+    <p>This is the fifth defect the 1M-gate pattern has caught, each for a few minutes of
+    compute.</p>
+  </section>
+
+  <section>
+    <h2>Decisions I made without you</h2>
+    <p class="sub">Each one with what I turned down, since that's the part you can't see from
+    the result.</p>
+
+    <div class="log">
+
+      <div class="entry">
+        <span class="stamp">02:20</span>
+        <div class="entry-body">
+          <h3>Not syncing early to beat the clock</h3>
+          <p>The window's estimate had collapsed from most of a day to about ninety minutes,
+          overnight, with you away. Syncing immediately would have made the deadline trivially.</p>
+          <div class="rejected">
+            <span class="label">Rejected</span>
+            <p>Cells 18–19 of the extension are seed 5000's FingerSpin pair. Starting them on
+            a different commit from cells 0–17 would split one campaign across two
+            <code>.scaldp-commit</code> shas — in a project whose entire argument is that
+            <code>trudi/</code> was byte-identical to a named commit. One checkpoint on one
+            reference cell is not worth that.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="stamp">02:30</span>
+        <div class="entry-body">
+          <h3>Waiting for <em>launched</em>, not <em>finished</em></h3>
+          <p>The window opened when the last extension cell started, four hours ahead of
+          estimate. Cells already running have imported their modules and can't be disturbed;
+          only a cell that starts <em>after</em> a sync is a problem. Waiting for the array to
+          finish would have cost hours for no additional safety.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="stamp">02:32</span>
+        <div class="entry-body">
+          <h3>Three trees, not six</h3>
+          <p>Every leg dry-run with <code>rsync -azn -i</code> before the real one. That's how
+          I found the sixth:</p>
+          <div class="rejected">
+            <span class="label">Rejected</span>
+            <p><code>unitree_rl_mjlab/</code>, which the standing grant permits and the older
+            plan named out of habit. Its dry run fails on <code>.git</code> and would have
+            pushed local wandb log directories up to the cluster. Nothing in this change
+            touches it.</p>
+          </div>
+          <p style="margin-top:0.9rem">Also skipped <code>setup_vendor.py --force</code>: the
+          reference fix is a hydra override, not a patch, so the vendored tree never moved.
+          Re-extracting 1928 files underneath the extension's <em>running</em> reference cells
+          would have been risk for nothing.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="stamp">02:35</span>
+        <div class="entry-body">
+          <h3>Cancelling nothing</h3>
+          <p class="verdict">Queued jobs read the tree at job start. A gated rsync upgrades
+          them in place and they keep their queue positions.</p>
+          <p>This is better than the cancel-and-resubmit you approved, and it's the same
+          change either way. It also avoids <code>scancel</code>, which sits outside the
+          standing grant and would have needed you. The fallback if a gate failed was to
+          re-sync the pre-fix file — inside the grant, needs nobody.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="stamp">02:40</span>
+        <div class="entry-body">
+          <h3>Adding a third gate</h3>
+          <p>The plan had two. I added one for the DMC path after reading the P9 diff and
+          noticing that <code>run_arm.py</code> now imports <code>ours_runner</code> at module
+          scope, and that module mutates <code>sys.path</code>. It looked like a small thing
+          worth six minutes.</p>
+          <p>It was the only gate that failed.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="stamp">02:45</span>
+        <div class="entry-body">
+          <h3>Gate runs get their own log root</h3>
+          <p>The collision guard I added yesterday fired on real data the first time it ran:
+          <code>CartpoleBalance/reference/seed1000</code> holds records from two runs plus a
+          stray step at 524,288 from an old 1M gate. Inert for the verdict — one seed's extra
+          step isn't in the cross-seed intersection, and all seven campaign gates reproduce to
+          the decimal — but it was invisible before. Gates now write to
+          <code>scaldp-logs-gate</code> so they stop doing it.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="stamp">03:30</span>
+        <div class="entry-body">
+          <h3>Stopping work on Ant-Flat video</h3>
+          <p>Gate C finished green while recording nothing —
+          <code>clip recording failed: 'deployment_sampler'</code>, caught and swallowed every
+          evaluation. I supplied that key. The next gate failed on
+          <code>'deployment_seed'</code>. Rather than keep guessing at six minutes a go, I read
+          the clip path and found the real blocker:
+          <code>record_deployment_clip</code> calls <code>build_mjlab_env</code> with no
+          <code>expected_contract</code>, so it takes the G1 defaults and Ant trips the very
+          assertion P9 parameterised.</p>
+          <div class="rejected">
+            <span class="label">Rejected</span>
+            <p>Fixing it. It's a third <code>trudi/</code> change of exactly P9's shape, and
+            every further edit to <code>trudi/</code> before the runner arm executes dilutes
+            what P9 measures — which is the code path that produced the G1 results. That
+            trade is bad in the direction that matters.</p>
+          </div>
+          <p style="margin-top:0.9rem">So <span class="id">6735281</span> runs with
+          <code>VIDEO=0</code>, and your metrics-and-video rule is knowingly unmet on this one
+          task. The reason is now written down precisely instead of standing as "mjlab can't
+          record video", which was too broad — the runner arm records through mjlab's own
+          recorder and could, with that one change.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="stamp">03:40</span>
+        <div class="entry-body">
+          <h3>P9 to <code>gpu_h100</code> despite the idle A100s</h3>
+          <p>You spotted nine idle nodes. They're real, and they're all in
+          <code>gpu_a100_short</code> — a 30-minute wall. That's what binds, not memory.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Partition</th><th>Idle</th><th>A 2 h job starts</th></tr></thead>
+              <tbody>
+                <tr><td>gpu_a100_short</td><td>9</td><td>minutes — but 30 min max</td></tr>
+                <tr><td>gpu_a100_il</td><td>0</td><td>2026-09-04</td></tr>
+                <tr><td>gpu_h100</td><td>0</td><td>2026-08-30 09:39</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:1.2rem">A 15M runner cell is ~114 iterations at 26 s, measured
+          from the gate, plus twenty evaluations over 1024 envs — call it 80 minutes. It
+          doesn't fit in 30, and asking <code>gpu_h100</code> for a shorter wall doesn't help:
+          2 h and 4 h return the identical estimate, so there's no backfill lever.</p>
+          <p>The free capacity is gate-sized, not campaign-sized. That's exactly what it
+          bought tonight — three gates starting in minutes instead of behind a 31-hour queue,
+          which is why the <code>src</code> collision surfaced at 02:40 rather than as five
+          dead cells this afternoon.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>What the gates actually showed</h2>
+    <p class="sub">Six jobs, all on <code>gpu_a100_short</code>, all 1M steps.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Job</th><th>Arm / task</th><th></th><th>What it proved</th></tr></thead>
+        <tbody>
+          <tr><td>6735236</td><td>ours / Cartpole</td><td><span class="chip fail">failed</span></td><td>the <code>src</code> collision, 76 s in</td></tr>
+          <tr><td>6735237</td><td>reference / Ant</td><td><span class="chip pass">passed</span></td><td>checkpoint written, 18.9 MB ×2</td></tr>
+          <tr><td>6735238</td><td>ours_runner / Ant</td><td><span class="chip pass">passed</span></td><td>P9 runs; clip silently absent</td></tr>
+          <tr><td>6735263</td><td>ours / Cartpole</td><td><span class="chip pass">passed</span></td><td>501-frame clip, 12.3 MB policy</td></tr>
+          <tr><td>6735264</td><td>ours_runner / Ant</td><td><span class="chip pass">passed</span></td><td>clip blocked one layer deeper</td></tr>
+          <tr><td>6735266</td><td>reference / Ant</td><td><span class="chip pass">passed</span></td><td>unaffected by the lazy import</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Two things only the runner arm has</h3>
+    <p>Both were on my watch list from reading the code, and the gate settled both.
+    <code>critic_boundary_fraction</code> is <strong>0.000 at every iteration</strong>, so
+    register entry D3's restart — which would double the critic support and restart training
+    from transition zero, losing a cell at 15M — will not fire. And
+    <code>fall_rate</code> with both twist metrics come back <code>null</code> rather than
+    zero, which is what P9 designed: a task with no <code>fell_over</code> term has no fall
+    rate, and a zero there reads as "it never fell".</p>
+  </section>
+
+  <section>
+    <h2>Still open</h2>
+
+    <div class="open-item">
+      <h3>The ten reference cells of the extension have no model</h3>
+      <p>Permanently. That was your call and it was the right one — the alternative cost
+      about 22 hours on the measurement the write-up rests on. They still have four clips each
+      and the full wandb series.</p>
+    </div>
+
+    <div class="open-item">
+      <h3>The 50M records will land beside the 15M ones</h3>
+      <p>A run directory carries no budget in its name and the extension went out with no
+      <code>LOGS</code> override. <code>compare.py</code> now opens with a STOP banner naming
+      the arm, seed and run ids when it sees two runs in one seed directory, so you won't read
+      a mixed curve by accident — but the splitting is still manual. Our arm's campaign records
+      carry <code>"wandb_run": null</code>; the new ones carry an id.</p>
+    </div>
+
+    <div class="open-item">
+      <h3>The G1 logging question is still yours</h3>
+      <p>Which metrics a G1 run logs, and how they're separated by comparability. It's recorded
+      as blocking in <code>next-actions.md</code> — no G1 arm gets submitted until you've
+      answered. Nothing tonight touched it.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What to read when you're back</h2>
+    <ol>
+      <li><strong>The extension</strong>, <span class="id">6730743</span> — split the budgets
+      first. Does our arm keep climbing past the reference's 806.9 on Walker, or plateau below
+      it? Everything in the write-up's interpretation forks there.</li>
+      <li><strong><code>make compare TASK=Ant-Flat</code></strong> once
+      <span class="id">6730744</span> finishes — the reference column the campaign never
+      produced.</li>
+      <li><strong>P9</strong>, <span class="id">6735281</span>. <code>compare.py</code> now
+      carries a third column and a section mapped onto the plan's three outcomes.</li>
+    </ol>
+  </section>
+
+  <details style="margin-top:3rem">
+    <summary>Commits, oldest first</summary>
+    <pre><code>7ed36c9  Gate the next G1 run on the logging-metrics question
+4ddc052  Make the reference arm save a model
+abf4f96  Record the sync window: start condition, deadline, three gates
+94ed6ab  compare.py: refuse to read two runs as one curve, and carry P9's arm
+4035583  Narrow the sync set to the three trees that actually changed
+6c505ea  Write the window's four submit lines out literally
+7691a39  Give the window a fallback that does not need Chris
+e2799af  Correct the recovery pointer: 4ddc052~1, not 94ed6ab~2
+13322c0  Two runner-only things to read out of the P9 gate
+d2407cf  Ledger: the reproducibility gap, the two compare.py guards, the window
+aea6ae8  Pickup block: the window moved, and it has two deadlines not one
+4713937  Pickup: window taken at 02:30, sync done, three gates in flight
+5f718f2  Stop the two arms fighting over what `src` means
+3e869a8  Give the runner arm the video it was silently not recording
+b444bd5  Register: why Ant-Flat video is a trudi change, not a config fix
+d0f72c3  Pickup: window taken, P9 submitted, four reads left
+39811f9  Cluster ledger: the 2026-08-29 window, six gates, P9 submitted</code></pre>
+    <p style="font-size:0.9rem;color:var(--muted)">Nothing pushed to any remote. Tests: 58 in
+    <code>paper-repro</code> (43 at the start of the night), 12 in the launcher suite.</p>
+  </details>
+
+  <footer>
+    Durable record lives in <code>.agent/cluster-run-ledger.md</code> (2026-08-29) and
+    <code>archive/docs-stale/next-actions.md</code>. The video diagnosis is in
+    <code>paper-repro/docs/divergence-register.md</code>, P9 section. This page is a read of
+    those, not a second source of truth.
+  </footer>
+
+</div>

@@ -1,0 +1,5 @@
+{
+  "module": "scaldp.inference.fixture",
+  "source": "from scaldp import trainers as t\n",
+  "rule": "dependency"
+}

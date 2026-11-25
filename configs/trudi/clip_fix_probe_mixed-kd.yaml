@@ -1,0 +1,28 @@
+extends: final_go2_depth_mixed_trudi_kd1.yaml
+training:
+  total_transitions: 4718592
+  minibatches: 64
+  checkpoint_interval_transitions: 1572864
+  evaluation_interval_transitions: 1572864
+  video_every_n_evaluations: 1
+logging:
+  eval:
+    enabled: true
+    episodes: 1
+  checkpoint:
+    interval_transitions: 1572864
+  clip:
+    every_n_evaluations: 1
+  video:
+    enabled: true
+    interval_transitions: 1572864
+    length_frames: 200
+managed_checkpoint_grid:
+  enabled: false
+recipe_parameters:
+  scope: smoke_only
+  observations_ratified_for_real_run: false
+evaluation:
+  episodes: 1
+  conditions: []
+  max_episode_steps: 100

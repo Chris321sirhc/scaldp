@@ -1,0 +1,28 @@
+# TEST ONLY, NOT A CAMPAIGN ARM. Critic-range investigation for the `ctrlrange` box.
+# Plan: docs/plans/ctrlrange-critic-range.md. Chris reopened the lane 2026-09-20 after
+# the raw-route smoke 6922445 died at iteration 2.
+#
+# Source overlay: configs/campaigns/2026-09-14-box-arms-250m-ctrlrange-tanhrate.yaml. This file differs from
+# it in exactly one block, `network`, and shortens the budget so a stray full launch is
+# obvious. Arm, route, log-determinant and entropy target are untouched:
+# sum_j log c_j = 64.22421364374877, entropy target 51.77578635625123.
+#
+# CELL 2 — WIDE, COARSE. Atoms held at 151, so the bin width triples to 2.67. Paired with
+# cell 3, which holds the bin width instead. The pair separates "the support was too
+# narrow" from "the bins got too coarse"; neither cell answers that alone.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 250000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  action_bounds:
+    rule: ctrlrange
+    headroom: 4.0
+rewards:
+  action_rate_space: tanh
+network:
+  critic_support: [-300.0, 100.0]
+  critic_atoms: 151

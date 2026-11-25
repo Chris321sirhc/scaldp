@@ -1,0 +1,76 @@
+# Base image for the unitree_rl_mjlab Python training/play workflow.
+#
+# Build context is this `containers/` directory only (see .containerignore) — the
+# multi-GB submodule, logs/ and .git are never sent to the build daemon. The
+# submodule source is mounted at runtime (see compose.yaml / Makefile), so code
+# edits need no rebuild; only dependency changes (pyproject.toml/uv.lock) do.
+
+# CUDA runtime base. torch and mujoco-warp/warp-lang bundle their own CUDA, so
+# this minor version need not match torch's bundled CUDA; it provides cuDNN and a
+# graphics-capable userland that pairs with the NVIDIA Container Toolkit (CDI).
+FROM docker.io/nvidia/cuda:12.6.3-cudnn-runtime-ubuntu22.04
+
+# Let the toolkit expose compute + the driver's EGL/GL libs for headless GPU
+# rendering (MUJOCO_GL=egl, used during training and offscreen video).
+ENV NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics \
+    MUJOCO_GL=egl \
+    DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    # The submodule is mounted read-write; without this, importing `src` writes
+    # __pycache__ into it and dirties the pristine submodule working tree.
+    PYTHONDONTWRITEBYTECODE=1
+
+# Runtime libs:
+#  - libglvnd0/libgl1/libegl1/libgles2: the GL/EGL *loaders* (vendor ICD comes
+#    from the host driver via CDI) needed for MUJOCO_GL=egl.
+#  - libglfw3 + libx11/xext/xrandr/xinerama/xcursor/xi: the play.py MuJoCo viewer.
+#  - git, ca-certificates: general.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libglvnd0 libgl1 libegl1 libgles2 \
+        libglfw3 libx11-6 libxext6 libxrandr2 libxinerama1 libxcursor1 libxi6 \
+        git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# uv (pinned-by-digest-free, copied from the official image).
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# uv-managed Python 3.11 (independent of the system interpreter).
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_LINK_MODE=copy \
+    # The CUDA torch stack is large (~0.5 GB torch + cuDNN); bump from the 30s
+    # default so big wheel downloads don't time out on slower links.
+    UV_HTTP_TIMEOUT=300
+RUN uv python install 3.11
+
+# Resolve + install dependencies from the locked manifest into /opt/venv. This
+# bakes the heavy stack (torch+CUDA, mjlab, mujoco-warp) into the image layer.
+WORKDIR /opt/app
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev
+
+# mjlab's video recorder (mediapy) shells out to `ffmpeg`. Rather than apt-install
+# it, expose the static binary already bundled with the imageio-ffmpeg dependency
+# — keeps the image build (and `--video` at runtime) fully offline.
+RUN ln -s "$(/opt/venv/bin/python -c 'import imageio_ffmpeg,sys; sys.stdout.write(imageio_ffmpeg.get_ffmpeg_exe())')" \
+        /usr/local/bin/ffmpeg
+
+# Put the venv on PATH so `python`/`csv_to_npz.py` etc. use it directly.
+ENV PATH="/opt/venv/bin:${PATH}"
+
+# The submodule is mounted here at runtime. WORKDIR + PYTHONPATH make
+# `import src.tasks` resolve and relative asset paths (src/assets/...) work,
+# without an editable install writing into the pristine submodule.
+WORKDIR /workspace/unitree_rl_mjlab
+ENV PYTHONPATH=/workspace/unitree_rl_mjlab \
+    # rsl_rl defaults its logger to wandb, which hard-requires an API key. Disable
+    # by default so training runs offline (tensorboard logs still written). For
+    # offline capture + later upload use -e WANDB_MODE=offline; for live logging
+    # -e WANDB_MODE=online -e WANDB_API_KEY=... (see containers/README.md).
+    WANDB_MODE=disabled \
+    # Keep wandb run dirs (incl. offline runs) under the host-mounted logs volume,
+    # not in the submodule cwd. wandb writes to $WANDB_DIR/wandb/.
+    WANDB_DIR=/workspace/unitree_rl_mjlab/logs
+
+CMD ["bash"]

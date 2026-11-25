@@ -1,0 +1,76 @@
+{
+  "task_id": "Unitree-Go2-Waves-G1Cmd",
+  "task_id_as_trained": "Unitree-Go2-Waves-G1Cmd",
+  "checkpoint_sha256": "81a0738ee02fcdee045a7c7066e6d95c6306580acb160d7fceda11e135a34437",
+  "condition": "training_bridge",
+  "episodes": 100,
+  "mode": "raw",
+  "clip": null,
+  "per_joint": [
+    {
+      "joint": "FL_hip_joint",
+      "p1": -1.2700848579406738,
+      "p99": 0.6470581293106079
+    },
+    {
+      "joint": "FL_thigh_joint",
+      "p1": -1.9222326278686523,
+      "p99": 1.5715965032577515
+    },
+    {
+      "joint": "FL_calf_joint",
+      "p1": -1.8440465927124023,
+      "p99": 3.001492977142334
+    },
+    {
+      "joint": "FR_hip_joint",
+      "p1": -0.7123174667358398,
+      "p99": 1.263268232345581
+    },
+    {
+      "joint": "FR_thigh_joint",
+      "p1": -1.8891023397445679,
+      "p99": 1.4851871728897095
+    },
+    {
+      "joint": "FR_calf_joint",
+      "p1": -1.6309869289398193,
+      "p99": 2.9333956241607666
+    },
+    {
+      "joint": "RL_hip_joint",
+      "p1": -1.3085641860961914,
+      "p99": 0.6400307416915894
+    },
+    {
+      "joint": "RL_thigh_joint",
+      "p1": -1.7059992551803589,
+      "p99": 2.119565486907959
+    },
+    {
+      "joint": "RL_calf_joint",
+      "p1": -1.5734331607818604,
+      "p99": 2.8845138549804688
+    },
+    {
+      "joint": "RR_hip_joint",
+      "p1": -0.6730051040649414,
+      "p99": 1.3120763301849365
+    },
+    {
+      "joint": "RR_thigh_joint",
+      "p1": -1.58742094039917,
+      "p99": 1.8913501501083374
+    },
+    {
+      "joint": "RR_calf_joint",
+      "p1": -1.7411295175552368,
+      "p99": 3.1495068073272705
+    }
+  ],
+  "source_report": {
+    "path": "logs/action-distribution/2026-09-30-go2-waves-teacher/training_bridge.json",
+    "sha256": "46d89fcc86d7e926cedbeabee37752ba0118311ac5c03f25e5d25bffd83a9577"
+  },
+  "archive_note": "Exact signed p1/p99 and rollout identity extracted from the hash-verified original report; raw action stream and episode details are not duplicated."
+}

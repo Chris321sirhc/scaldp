@@ -1,0 +1,6 @@
+{
+  "files": {
+    "a.py": "class A: pass\nclass B(A): pass\nclass C(B): pass\n"
+  },
+  "rule": "inheritance-depth"
+}

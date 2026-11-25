@@ -1,0 +1,13 @@
+# Current-code Base TruDi 100M identity launch: Unitree-G1-Waves.
+# The shared config supplies the canonical reverse profile (checkpoint format v3),
+# fixed rollout/evaluation cadence, and the 4096-capacity preflight contract.
+task_id: Unitree-G1-Waves
+terrain_family: waves
+teacher: waves
+training:
+  total_transitions: 100000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  # Explicit default box: a = 0 + 1*tanh(x), sum(log c) = 0.0.
+  action_bounds: 1.0

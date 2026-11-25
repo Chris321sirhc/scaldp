@@ -1,0 +1,177 @@
+schema_version: 2
+algorithm_profile: canonical_reverse_base
+aux_loss_mult: 1.0
+seed: 0
+contract:
+  actor_observation_dim: 285
+  critic_observation_dim: 300
+  action_dim: 29
+  control_frequency_hz: 50
+training:
+  total_transitions: 50000000
+  rollout_steps: 128
+  epochs: 4
+  minibatches: 128
+  optimizer: adam
+  learning_rate: 0.0003
+  max_grad_norm: 0.5
+  gamma: 0.99
+  gae_lambda: 0.95
+  polyak: 1.0
+  critic_truncation_mask: true
+  normalizer_chan_delta: pre
+  checkpoint_interval_transitions: 50000000
+  evaluation_interval_transitions: 5000000
+  # Legacy aliases mirror the resolved logging block for retained consumers.
+  video_every_n_evaluations: 2
+  critic_boundary_restart_threshold: 0.01
+  critic_boundary_expansion: 2.0
+  max_boundary_restarts: 1
+  # S-T-TERM-LOGGING: per-term actor loss values log every update unconditionally;
+  # this key additionally samples per-term gradient norms every Nth update (on that
+  # update's last minibatch), 0 = off. Off is the default: the pass costs five extra
+  # backward sweeps per sampled update. Formulas and names:
+  # docs/plans/term-logging-metrics.md.
+  term_grad_norm_every: 0
+  # S-T-TERM-LOGGING step 4: two diagnostic value heads, one fit to the task return
+  # and one to the teacher-penalty return of the action-matching reward. Off by
+  # default; when on, the runner must supply the reward component columns and the
+  # heads log their fit MSE every update plus their action-gradient norms and cosine
+  # at the term_grad_norm_every cadence. Pure diagnostics: own optimizers, and
+  # nothing on the policy path reads them. Schema: docs/plans/term-logging-metrics.md.
+  diagnostic_value_heads: false
+network:
+  actor_width: 512
+  actor_layers: 2
+  critic_width: 512
+  critic_atoms: 151
+  critic_support: [-60.0, 80.0]
+  auxiliary_feature_dim: 512
+  score_activation: gelu
+  time_embedding: fourier_mlp
+  score_output_clip: 10000.0
+  critic_target_mode: hl_gauss
+  critic_zero_dist: true
+diffusion:
+  steps: 8
+  initial_std: 2.5
+  learn_backward: false
+  learn_dt: false
+  dt_base: 0.125
+  # Fixed archive cosine factors; effective dt is dt_base * dt_factors[i].
+  dt_factors: [0.99984472, 0.95769808, 0.84703368, 0.68443608, 0.49427304, 0.30504320, 0.14510544, 0.03842864]
+  friction: 1.0
+  learn_friction: true
+  sampler: sde
+  deployment_sampler: ode
+  deployment_seed: 0
+  # `dime_loss` is inert on both sides: our code never reads it, and neither does the
+  # reference's `src/torchrl/reppo_dime_rev_kl.py`. Kept because the reference config
+  # carries it (`config/reppo_dime_rev_kl_isaaclab.yaml:65`).
+  dime_loss: reverse_kl
+  # epsilon of Eq. 16/19, compared against the PER-STATE trajectory KL (the sum over
+  # the 8 denoising transitions). Before the 2026-08-23 fidelity repair it was compared
+  # against a step-AVERAGED, batch-averaged scalar and consequently never bound --
+  # docs/reports/2026-08-23-trust-region-fidelity/README.md section 4.
+  kl_bound: 0.1
+  # Dual variables of Eq. 21/22. Values transcribed from
+  # `config/reppo_dime_rev_kl_isaaclab.yaml:59,67,68`.
+  kl_start: 0.01              # beta(0), the trust-region multiplier
+  entropy_start: 0.01         # alpha(0), the launched archive value
+  entropy_target_mult: 4.0    # target_entropy variable = +mult*action_dim = +116, the NEGATION
+                             # of the regulated target (-116); diffusion.py shifts it by
+                             # -sum_j log(c_j) whenever the action box is not b=0, c=1
+capacity_preflight:
+  candidates: [4096, 2048, 1024]
+  require_rollout_and_update: true
+logging:
+  axis: transitions
+  train:
+    return_window_episodes: 100
+  eval:
+    enabled: true
+    interval_transitions: 5000000
+    episodes: 100
+    conditions: [play_headline, training_bridge, sde_headline]
+  checkpoint:
+    interval_transitions: 50000000
+    keep_final: true
+    slim: true
+  video:
+    enabled: true
+    interval_transitions: 50000000
+    length_frames: 200
+  clip:
+    every_n_evaluations: 2
+    perturbed: false
+    seconds: 10
+    fps: 30
+  diagnostics:
+    curriculum_audit: false
+    monitor_current: {enabled: false, interval_transitions: 10000000, population: 100}
+    term_grad_norm_every: 0
+    diagnostic_value_heads: false
+evaluation:
+  episodes: 100
+  # Headline evaluation is capped at the 20-second training horizon (1000 policy steps),
+  # independent of the play task's effectively unbounded episode_length_s.
+  max_episode_steps: 1000
+  command_seed: 0
+  terrain_seed: 0
+  # The deterministic probability-flow ODE: the paper's evaluation-strategy ablation
+  # (Fig. 4, right) has it beating both the SDE and best-of-K, and SDE stochasticity is
+  # for exploration during training.
+  #
+  # AMENDED 2026-09-03. The ablation is the paper's argument for the ODE; it is not what
+  # the reference reports. Its headline `eval/episode_return` is the SDE
+  # (`reppo_dime_rev_kl.py:1399`) and the ODE is logged beside it as
+  # `eval/episode_return_ode_100`, which is also the series its own IQM plots read. So
+  # the ODE is the right headline and the wrong ONLY number: it is the greedier of the
+  # two, and measuring nothing else hides how much of the score is greediness. Hence
+  # `sde_headline` in the conditions below.
+  #
+  # This is the RUN-WIDE sampler. A condition may override it for itself; nothing
+  # overrides it for the whole run, so a report always says which policy it measured.
+  sampler: ode
+  fail_on_non_finite: true
+  # Named conditions, here rather than per-overlay. Left to the overlays, a new config
+  # silently inherited the bare `play` build -- actor corruption off, `push_robot`
+  # popped, lateral widened to +-0.5 -- and reported that as the headline. Every
+  # W0e-era number and every `*_base250m` / `*_bounds250m` number was measured that
+  # way, which is why they are not comparable to the campaigns that opted in.
+  #
+  # play_headline   canonical headline: play terrain grid, bare Unoise restored,
+  #                 lateral pinned, 1000 steps, deterministic ODE.
+  # training_bridge the recreated training condition on the 10x20 grid, same sampler.
+  # sde_headline    the same environment as play_headline under the STOCHASTIC
+  #                 sampler. The reference logs exactly this pair -- SDE as its
+  #                 headline `eval/episode_return`, the ODE beside it as
+  #                 `eval/episode_return_ode_100` -- and reporting only the ODE
+  #                 reports only the greedier of the two policies.
+  #
+  # stratified_v2   ADDITIVE, off by default (added 2026-09-08). The same environment
+  #                 and sampler as play_headline, measured one curriculum ROW at a
+  #                 time instead of spread over [0, 1], and reporting travel:
+  #                 distance_mean (planar displacement from the tile origin, the
+  #                 quantity terrain_levels_vel promotes on) and a dimensionless
+  #                 travel_efficiency. Every row carries the terrain it measured on --
+  #                 row, band, and the resolved step height / slope / amplitude /
+  #                 noise. Add it to the list below to enable it; set
+  #                 `stratified_rows: [...]` to override the default 0 3 6 9.
+  #
+  # Cost: one 100-episode rollout per condition per 5M boundary, so three rather than
+  # one. Small against training, but it is not free; drop a condition in an overlay
+  # if a run needs the time back. stratified_v2 costs one rollout PER ROW, so adding
+  # it at the default four rows more than doubles the evaluation bill.
+  conditions: [play_headline, training_bridge, sde_headline]
+monitor_current:
+  # The resolved logging.diagnostics.monitor_current policy owns these aliases.
+  enabled: false
+  interval_transitions: 10000000
+  population: 100
+  grid_rows: 10
+  grid_columns: 20
+  seed: 0
+deployment:
+  latency_p95_ms: 20.0
+  num_envs: 1

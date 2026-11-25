@@ -1,0 +1,25 @@
+# Base TruDi box arm, uncapped rom on the tanh-space action-rate route: Unitree-G1-Stairs
+# at 250M transitions (S-T-BOX-ARMS, route decided in S-T-BOX-CRITIC).
+#
+# Same arm as configs/trudi/stairs_rom250m.yaml plus one opt-in route key. That overlay
+# completed smoke 6922445 only after an automatic critic-support doubling: mjlab's
+# action_rate_l2 reads the post-box action, so the rom box inflated the penalty 41x over
+# the identity arm. The route measures action rate in the box's own coordinates,
+# sum_j ((a_t - a_{t-1}) / c_j)**2, which equals mjlab's term exactly at c = 1, so the
+# identity comparator 6817514_0 trained under this same definition. joint_acc_l2 and
+# joint_pos_limits stay physical. Motivation and evidence: docs/plans/W0i-tanh-rate-route.md.
+#
+# DENSITY. Unchanged from the raw overlay: sum_j log c_j = 39.422677237722475, entropy
+# target 76.57732276227752, running-cost offset about +0.39 per step at alpha = 0.01.
+task_id: Unitree-G1-Stairs
+terrain_family: stairs
+teacher: stairs
+training:
+  total_transitions: 250000000
+evaluation:
+  conditions: [play_headline, training_bridge]
+diffusion:
+  action_bounds:
+    rule: rom
+rewards:
+  action_rate_space: tanh

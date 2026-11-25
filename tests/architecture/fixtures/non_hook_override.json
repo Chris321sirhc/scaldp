@@ -1,0 +1,7 @@
+{
+  "files": {
+    "base.py": "class Base:\n    def update(self): return 1\n",
+    "child.py": "from base import Base as Parent\nclass Child(Parent):\n    def update(self): return 2\n"
+  },
+  "rule": "non-hook-override"
+}

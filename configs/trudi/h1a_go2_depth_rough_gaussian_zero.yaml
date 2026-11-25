@@ -1,0 +1,32 @@
+extends: go2_depth_campaign.yaml
+algorithm_profile: gaussian_reverse_base
+task_id: Unitree-Go2-Rough-G1Cmd-Depth
+terrain_family: mixed
+contract:
+  teacher_observation_dim: 5093
+  teacher_kind: actor_camera
+terrain:
+  families:
+  - rough
+recipe_parameters:
+  scope: h1a
+  cell: zero
+  campaign_values:
+    total_transitions: 150000000
+    checkpoint_interval_transitions: 15000000
+    seed_ids:
+    - 0
+    - 1
+    - 2
+  observations_ratified_for_real_run: true
+  family: rough
+  guidance: zero
+  launch_after: four_terrain_selection_and_KIT_acceptance
+eval_preflight: configs/trudi/managed_h1a_go2_depth_rough_gaussian_intent.yaml
+managed_checkpoint_grid:
+  condition: rough
+  intent: configs/trudi/managed_h1a_go2_depth_rough_gaussian_intent.yaml
+  final_suite: false
+  final_transfer_conditions:
+  - mixed
+run_algorithm: trudi-base
