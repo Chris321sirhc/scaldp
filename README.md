@@ -148,6 +148,36 @@ Checkpoints, teacher weights, evaluation records, videos, logs and dated reports
 this repository. `configs/go2_teachers/*/artifacts.json` name the teacher checkpoints and their
 SHA-256 for anyone who has them.
 
+## AI Usage Disclosure
+
+Generative AI coding agents were used during the development of `scaldp` in agreement with the thesis supervisor. All design, software architecture, metric and evaluation specifications, and experimental campaign orchestration originate from the author. Agents operated as human-directed executors against explicit specifications, reference examples, and repository state.
+
+### Scope in this repository
+
+- **Codebase (`src/`, `scripts/`, `eval/`, `containers/`, `tests/`):** The author decided and pre-specified the design and architecture, supplied reference examples and explicit implementation instructions, and reviewed and approved merges. Agents implemented most training, evaluation, analysis, figure-pipeline, and test code through feature-branch pull requests.
+- **Experiment execution:** The author orchestrated all campaigns end-to-end, authenticated cluster access, and approved every campaign, compute budget, and partition. Agents acted as Slurm/shell script executors: preparing and submitting jobs, harvesting artifacts, and running verification checks.
+- **Results tables and figures:** The author specified the underlying training and evaluation metrics, contrasts, and figure layouts in detail and verified all outputs. Agents implemented the deterministic export and plotting pipeline; no AI generated or hand-typed experimental numbers.
+- **Repository documentation:** Agents generated human- and agent-facing documentation (`docs/`, guides, and contracts) based on the repository and the author's preliminary notes.
+- **Vendored `safe_rl/` submodule:** `safe_rl/` was used only by early G1 experiments and their loaders; no thesis result depends on it (Go2 PPO experts were trained with `rsl_rl` via `mjlab`, and the TruDi/Gaussian students are `scaldp`'s own code).
+
+### Models and harnesses
+
+The following harnesses and models were used across code implementation and testing, Slurm/cluster script execution, documentation generation, and verification checks:
+
+| Harness | Models |
+|---|---|
+| Claude Code, `omp` | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| Codex CLI, `omp` | GPT-6.1 Sol, GPT-6 Luna, GPT-6.2 Sol |
+| `opencode` (`ocos zai`, `opencode build`) | GLM 5.x, MiMo-V2.6-Pro |
+| `agy` (Antigravity) | Gemini 4 Argon, Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 3.8 Flash |
+
+### Verification
+
+- **Code:** Feature-branch pull requests, automated CPU unit/architecture/figure-pipeline test suites, and human review before merge.
+- **Results and figures:** Deterministic export scripts with SHA-256 artifact manifests; visual inspection of rendered figures and rollout clips.
+
+For AI usage covering thesis writing, literature notes, and the defense presentation deck, see the *Tool Usage* chapter of the thesis document.
+
 ## Credits
 
 - [unitree_rl_mjlab](https://github.com/unitreerobotics/unitree_rl_mjlab) (Apache-2.0), with
