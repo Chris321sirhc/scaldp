@@ -150,7 +150,7 @@ SHA-256 for anyone who has them.
 
 ## AI Usage Disclosure
 
-Generative AI coding agents were used during the development of `scaldp` in agreement with the thesis supervisor. All design, software architecture, metric and evaluation specifications, and experimental campaign orchestration originate from the author. Agents operated as human-directed executors against explicit specifications, reference examples, and repository state.
+Generative AI coding agents were used during the development of `scaldp`. All design, software architecture, metric and evaluation specifications, and experimental campaign orchestration originate from the author. Agents operated as human-directed executors against explicit specifications, reference examples, and repository state.
 
 ### Scope in this repository
 
@@ -168,7 +168,7 @@ The following harnesses and models were used across code implementation and test
 |---|---|
 | Claude Code, `omp` | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
 | Codex CLI, `omp` | GPT-6.1 Sol, GPT-6 Luna, GPT-6.2 Sol |
-| `opencode` (`ocos zai`, `opencode build`) | GLM 5.x, MiMo-V2.6-Pro |
+| `opencode` (`oh-my-opencode-slim`, `opencode build`) | GLM 5.x, MiMo-V2.6-Pro |
 | `agy` (Antigravity) | Gemini 4 Argon, Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 3.8 Flash |
 
 ### Verification
